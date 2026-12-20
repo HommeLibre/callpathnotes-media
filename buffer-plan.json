@@ -4,5 +4,10 @@
   {"date": "2026-12-21", "time": "13:30", "id": "005-disconnect", "mode": "publish", "networks": ["linkedin", "tiktok"]},
   {"date": "2026-12-21", "time": "17:00", "id": "006-journey", "mode": "publish", "networks": ["linkedin", "tiktok"]},
   {"date": "2026-12-21", "time": "19:30", "id": "007-callback", "mode": "publish", "networks": ["linkedin", "tiktok"]},
-  {"date": "2026-12-22", "time": "08:30", "id": "008-friday-change", "mode": "publish", "networks": ["linkedin", "tiktok"]}
+  {"date": "2026-12-22", "time": "08:30", "id": "008-friday-change", "mode": "publish", "networks": ["linkedin", "tiktok"]},
+  {"date": "2026-12-22", "time": "11:00", "id": "009-shared-greeting", "mode": "publish", "networks": ["linkedin", "tiktok"]},
+  {"date": "2026-12-22", "time": "13:30", "id": "010-queue-map", "mode": "publish", "networks": ["linkedin", "tiktok"]},
+  {"date": "2026-12-22", "time": "17:00", "id": "011-holiday-hours", "mode": "publish", "networks": ["linkedin", "tiktok"]},
+  {"date": "2026-12-22", "time": "19:30", "id": "012-callback-window", "mode": "publish", "networks": ["linkedin", "tiktok"]},
+  {"date": "2026-12-23", "time": "08:30", "id": "013-resolution-cost", "mode": "publish", "networks": ["linkedin", "tiktok"]}
 ]
