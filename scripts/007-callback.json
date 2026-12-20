@@ -1,0 +1,85 @@
+{
+ "id": "007-callback",
+ "title": "Why the promised callback never comes",
+ "scenes": [
+  {
+   "say": "We will call you back. And then, nothing.",
+   "show": {
+    "big": "No callback",
+    "bigColor": "fail",
+    "sub": "you were promised one this morning"
+   }
+  },
+  {
+   "say": "You pressed one to keep your place, and the system recorded a callback request.",
+   "caption": "You pressed one. The system recorded a *callback request*.",
+   "show": {
+    "nodes": [
+     "Caller",
+     "Callback offer",
+     "Callback queue",
+     "Agent"
+    ],
+    "active": 1
+   }
+  },
+  {
+   "say": "One possible reason for the silence: the request sits in a separate queue that nobody watches.",
+   "caption": "One possible reason: a separate queue that *nobody watches*.",
+   "show": {
+    "nodes": [
+     "Caller",
+     "Callback offer",
+     "Callback queue",
+     "Agent"
+    ],
+    "active": 2,
+    "fail": 2
+   }
+  },
+  {
+   "say": "Or it quietly expires at closing time, and no report shows it.",
+   "caption": "Or it *quietly expires* at closing time.",
+   "show": {
+    "nodes": [
+     "Caller",
+     "Callback offer",
+     "Callback: expired",
+     "Agent"
+    ],
+    "active": 2,
+    "fail": 2
+   }
+  },
+  {
+   "say": "Treat a callback like a live call. Staff the queue, set a deadline, and alert before it is missed.",
+   "caption": "Staff the queue, set a deadline, *alert before it is missed*.",
+   "show": {
+    "nodes": [
+     "Caller",
+     "Callback offer",
+     "Callback queue",
+     "Agent"
+    ],
+    "active": 2,
+    "fix": "Deadline + alert"
+   }
+  },
+  {
+   "say": "Follow Call Path Notes for more.",
+   "caption": "Follow *Call Path Notes* for more.",
+   "show": {
+    "big": "Call Path Notes",
+    "sub": "Inside the contact center. Beyond the AI hype."
+   }
+  }
+ ],
+ "post": {
+  "linkedin": "Ever been promised a callback that never came?\n\nOne possible cause: the callback request lands in a separate queue that nobody watches, or it quietly expires at closing time, and no report shows it.\n\nA callback is a promise. Treat it like a live call: staff the callback queue, set a deadline for each request, and raise an alert before that deadline is missed.\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #CustomerExperience #Callback #IVR",
+  "youtube": {
+   "title": "Why the Promised Callback Never Comes #shorts",
+   "description": "The contact center promised to call you back and nobody did. Here is what can happen to a callback request inside the queue, and how to keep the promise.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps."
+  },
+  "tiktok": "They promised to call you back. Nobody did. Here's one reason why. #customerservice #callcenter #callback #contactcenter"
+ }
+}
