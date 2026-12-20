@@ -1,0 +1,94 @@
+{
+ "updatedAt": "2026-12-20T14:02:13+01:00",
+ "youtube": {
+  "subscribers": 0,
+  "views": 0,
+  "videoViews": 5
+ },
+ "tiktok": {
+  "views": 0
+ },
+ "linkedin": {
+  "reactions": 0,
+  "impressions": 0
+ },
+ "ideasPending": 3,
+ "upcoming": [
+  {
+   "id": "001-loop",
+   "title": "Why your call gets stuck in a loop",
+   "date": "2026-12-21",
+   "time": "17:00",
+   "networks": [
+    "linkedin",
+    "tiktok"
+   ]
+  },
+  {
+   "id": "002-repeat",
+   "title": "Why you repeat your account number",
+   "date": "2026-12-23",
+   "time": "17:00",
+   "networks": [
+    "linkedin",
+    "tiktok"
+   ]
+  },
+  {
+   "id": "003-menu",
+   "title": "The most expensive phone menu",
+   "date": "2026-12-25",
+   "time": "17:00",
+   "networks": [
+    "youtube",
+    "linkedin",
+    "tiktok"
+   ]
+  },
+  {
+   "id": "004-bot",
+   "title": "The bot that refused to transfer me",
+   "date": "2026-12-27",
+   "time": "17:00",
+   "networks": [
+    "youtube",
+    "linkedin",
+    "tiktok"
+   ]
+  },
+  {
+   "id": "005-disconnect",
+   "title": "Why your call suddenly disconnects",
+   "date": "2026-12-29",
+   "time": "17:00",
+   "networks": [
+    "youtube",
+    "linkedin",
+    "tiktok"
+   ]
+  },
+  {
+   "id": "006-journey",
+   "title": "What happens when you dial support?",
+   "date": "2026-12-31",
+   "time": "17:00",
+   "networks": [
+    "youtube",
+    "linkedin",
+    "tiktok"
+   ]
+  },
+  {
+   "id": "007-callback",
+   "title": "Why the promised callback never comes",
+   "date": "2027-01-02",
+   "time": "17:00",
+   "networks": [
+    "youtube",
+    "linkedin",
+    "tiktok"
+   ]
+  }
+ ],
+ "alert": null
+}
