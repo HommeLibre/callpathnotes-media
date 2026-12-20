@@ -14,5 +14,23 @@
    "privacy": "public",
    "at": "2026-12-20T20:18:52+01:00"
   }
+ },
+ "003-menu": {
+  "youtube": {
+   "id": "4FU-RKd5ryE",
+   "url": "https://www.youtube.com/shorts/4FU-RKd5ryE",
+   "privacy": "private",
+   "publishAt": "2026-12-21T08:30:00+01:00",
+   "at": "2026-12-20T21:15:45+01:00"
+  }
+ },
+ "004-bot": {
+  "youtube": {
+   "id": "58RaiS_kmI8",
+   "url": "https://www.youtube.com/shorts/58RaiS_kmI8",
+   "privacy": "private",
+   "publishAt": "2026-12-21T11:00:00+01:00",
+   "at": "2026-12-20T21:15:46+01:00"
+  }
  }
 }
