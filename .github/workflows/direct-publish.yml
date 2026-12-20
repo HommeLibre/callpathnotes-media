@@ -1,0 +1,86 @@
+name: Direct publish
+
+# Publishes videos straight to YouTube and LinkedIn through their official
+# APIs. Runs by itself every 30 minutes for the entries of direct/queue.json,
+# and on demand (Actions tab or GitHub mobile app > Actions > Direct publish >
+# Run workflow) for one video.
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "Video id (e.g. 001-loop). Empty = run the queue, as the schedule does"
+        required: false
+        default: ""
+      networks:
+        description: "Networks"
+        type: choice
+        options: ["youtube,linkedin", "youtube", "linkedin"]
+        default: "youtube,linkedin"
+      privacy:
+        description: "YouTube visibility"
+        type: choice
+        options: ["public", "unlisted", "private"]
+        default: "public"
+      dry_run:
+        description: "Dry run (send nothing)"
+        type: boolean
+        default: false
+      check:
+        description: "Only check the credentials"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: direct-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+      LINKEDIN_AUTHOR_URN: ${{ vars.LINKEDIN_AUTHOR_URN }}
+      IN_ID: ${{ inputs.id }}
+      IN_NETWORKS: ${{ inputs.networks }}
+      IN_PRIVACY: ${{ inputs.privacy }}
+      IN_DRY: ${{ inputs.dry_run }}
+      IN_CHECK: ${{ inputs.check }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publish
+        run: |
+          set -u
+          args=()
+          [ "${IN_DRY:-false}" = "true" ] && args+=(--dry-run)
+          if [ "${IN_CHECK:-false}" = "true" ]; then
+            python3 direct/publish.py check
+          elif [ -n "${IN_ID:-}" ]; then
+            python3 direct/publish.py one --id "$IN_ID" --networks "$IN_NETWORKS" --privacy "$IN_PRIVACY" "${args[@]}"
+          else
+            python3 direct/publish.py due "${args[@]}"
+          fi
+
+      - name: Record what was published
+        if: always()
+        run: |
+          git add direct/published.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git config user.name "callpathnotes-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Direct publish: record"
+            for i in 1 2 3; do
+              git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+              sleep 5
+            done
+          fi
