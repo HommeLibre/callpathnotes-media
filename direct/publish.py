@@ -309,6 +309,14 @@ def due_entries(queue, now):
             yield entry
 
 
+def upcoming_entries(queue, now, hours):
+    """Entries that fall due within the next `hours` hours, with their time."""
+    for entry in queue:
+        when = dt.datetime.fromisoformat(f"{entry['date']}T{entry.get('time', DEFAULT_TIME)}").replace(tzinfo=PARIS)
+        if now < when <= now + dt.timedelta(hours=hours):
+            yield entry, when
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("command", choices=("check", "due", "one"))
@@ -317,6 +325,8 @@ def main():
     p.add_argument("--privacy", default="public", choices=("public", "unlisted", "private"))
     p.add_argument("--publish-at", default="", help="YouTube only: ISO date-time; uploaded private, released by YouTube")
     p.add_argument("--linkedin-visibility", default="PUBLIC", choices=("PUBLIC", "CONNECTIONS"))
+    p.add_argument("--ahead-hours", type=float, default=0,
+                   help="due only: also upload YouTube videos due within this many hours, released by YouTube on time")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--force", action="store_true", help="publish again even if already recorded")
     opts = p.parse_args()
@@ -340,11 +350,20 @@ def main():
         failures = publish(opts.id, networks, opts, published)
     else:
         now = dt.datetime.now(PARIS)
-        entries = list(due_entries(load_json(QUEUE, []), now))
-        if not entries:
+        queue = load_json(QUEUE, [])
+        entries = list(due_entries(queue, now))
+        early = list(upcoming_entries(queue, now, opts.ahead_hours))
+        if not entries and not early:
             print("nothing due")
         for entry in entries:
             failures += publish(entry["id"], entry.get("networks", list(NETWORKS)), opts, published)
+        # Scheduled runs of GitHub Actions can be hours late. So a YouTube video due
+        # later today is uploaded now as private, and YouTube itself releases it on time.
+        for entry, when in early:
+            if "youtube" in entry.get("networks", list(NETWORKS)):
+                opts.publish_at = when.isoformat()
+                failures += publish(entry["id"], ["youtube"], opts, published)
+        opts.publish_at = ""
     return 1 if failures else 0
 
 
