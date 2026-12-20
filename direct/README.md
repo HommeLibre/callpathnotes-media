@@ -22,7 +22,7 @@ A second way out, next to Buffer: `publish.py` sends a video straight to YouTube
 
 ## Secrets (repository settings > Secrets and variables > Actions)
 
-`YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`: OAuth client of a Google Cloud project with the YouTube Data API v3, consent screen *In production* (in *Testing* the refresh token dies after 7 days), scope `youtube.upload` + `youtube.readonly`.
+`YT_CREDENTIALS`: one JSON object `{"client_id": …, "client_secret": …, "refresh_token": …}` from an OAuth client (type *TVs and limited input devices*) of a Google Cloud project with the YouTube Data API v3, consent screen *In production* (in *Testing* the refresh token dies after 7 days), scope `youtube`.
 
 `LINKEDIN_ACCESS_TOKEN`: token of a LinkedIn developer app with the products *Share on LinkedIn* and *Sign in with LinkedIn using OpenID Connect* (scopes `openid profile w_member_social`). Renew every 60 days.
 

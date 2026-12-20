@@ -12,7 +12,8 @@ Standard library only, so the GitHub Actions job needs no install step.
 Add --dry-run to any command to see what would be sent without sending it.
 
 Credentials come from the environment (GitHub Actions secrets):
-  YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
+  YT_CREDENTIALS  one JSON object: {"client_id": ..., "client_secret": ..., "refresh_token": ...}
+                  (or the three variables YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN)
   LINKEDIN_ACCESS_TOKEN  (LINKEDIN_AUTHOR_URN and LINKEDIN_VERSION are optional)
 """
 import argparse
@@ -53,6 +54,14 @@ def http(method, url, headers=None, data=None, timeout=120):
 
 def need(name):
     value = os.environ.get(name, "").strip()
+    if not value and name.startswith("YT_"):
+        # Single-secret form: YT_CREDENTIALS holds the three values as JSON.
+        bundle = os.environ.get("YT_CREDENTIALS", "").strip()
+        if bundle:
+            try:
+                value = str(json.loads(bundle).get(name[3:].lower(), "")).strip()
+            except ValueError:
+                raise ApiError("secret YT_CREDENTIALS is not valid JSON") from None
     if not value:
         raise ApiError(f"missing secret {name}")
     return value
