@@ -39,7 +39,7 @@ window.setTime=function(t){
     g.appendChild(el('text',{x:0,y:13,'text-anchor':'middle','font-size':Math.min(38,Math.floor(840/label.length)),'font-weight':700,fill:isF?C.fail:C.txt},label));st.appendChild(g)});
   if(act>=0&&nodes.length){const y=P[from].y+(P[act].y-P[from].y)*p;st.appendChild(el('circle',{cx:P[act].x-290,cy:y,r:20,fill:sh.fail===act?C.fail:C.line}))}
   if(sh.big){const g=el('g',{opacity:String(p)});g.appendChild(el('text',{x:540,y:470,'text-anchor':'middle','font-size':Math.min(230,Math.floor(1750/sh.big.length)),'font-weight':800,fill:sh.bigColor==='fail'?C.fail:C.line},sh.big));
-    if(sh.sub)g.appendChild(el('text',{x:540,y:590,'text-anchor':'middle','font-size':48,'font-weight':600,fill:'#cbd5e1'},sh.sub));st.appendChild(g)}
+    if(sh.sub)g.appendChild(el('text',{x:540,y:590,'text-anchor':'middle','font-size':Math.min(48,Math.floor(2050/sh.sub.length)),'font-weight':600,fill:'#cbd5e1'},sh.sub));st.appendChild(g)}
   const cap=document.getElementById('capi');cap.innerHTML=(s.caption||s.say).replace(/\*(.+?)\*/g,'<b>$1</b>');
   const a=Math.min(1,(t-s.start)/0.18);cap.style.opacity=a;cap.style.transform=`translateY(${(1-a)*24}px)`;
   document.getElementById('bar').style.width=(1080*t/T.duration)+'px';

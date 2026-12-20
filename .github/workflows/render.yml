@@ -73,7 +73,19 @@ jobs:
         if: steps.todo.outputs.list != ''
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          sudo apt-get install -y -qq ffmpeg fonts-open-sans
+          # The template asks for Segoe UI (Windows). Open Sans is the closest free face:
+          # without this alias the wider default font overflows the screen.
+          mkdir -p ~/.config/fontconfig
+          cat > ~/.config/fontconfig/fonts.conf <<'XML'
+          <?xml version="1.0"?>
+          <!DOCTYPE fontconfig SYSTEM "fonts.dtd">
+          <fontconfig>
+            <alias binding="same"><family>Segoe UI</family><prefer><family>Open Sans</family></prefer></alias>
+          </fontconfig>
+          XML
+          fc-cache -f >/dev/null
+          fc-match "Segoe UI"
           bash pipeline/setup.sh
           npm install --no-save --no-audit --no-fund playwright
           npx playwright install --with-deps chromium
