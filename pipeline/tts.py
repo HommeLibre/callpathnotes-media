@@ -2,16 +2,21 @@
 model folder exists (see setup.sh); otherwise writes silence sized to the reading time."""
 import json, os, sys, wave, struct
 script, out = sys.argv[1], sys.argv[2]
-model = os.environ.get("CPN_KOKORO", os.path.join(os.path.dirname(__file__), "models", "kokoro-en-v0_19"))
-voice_id = int(os.environ.get("CPN_VOICE", "9"))
+model = os.environ.get("CPN_KOKORO", os.path.join(os.path.dirname(__file__), "models", "kokoro-multi-lang-v1_0"))
+voice_id = int(os.environ.get("CPN_VOICE", "3"))
 scenes = json.load(open(script, encoding="utf-8"))["scenes"]
 os.makedirs(out, exist_ok=True)
 tts = None
 if os.path.exists(os.path.join(model, "model.onnx")):
     import sherpa_onnx
+    kw = dict(model=f"{model}/model.onnx", voices=f"{model}/voices.bin", tokens=f"{model}/tokens.txt",
+              data_dir=f"{model}/espeak-ng-data")
+    if os.path.exists(f"{model}/lexicon-us-en.txt"):  # Kokoro v1.0: voice 3 = af_heart (female, US)
+        kw["lexicon"] = f"{model}/lexicon-us-en.txt,{model}/lexicon-zh.txt"
+        if os.path.isdir(f"{model}/dict"):
+            kw["dict_dir"] = f"{model}/dict"
     cfg = sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(
-        kokoro=sherpa_onnx.OfflineTtsKokoroModelConfig(model=f"{model}/model.onnx", voices=f"{model}/voices.bin",
-            tokens=f"{model}/tokens.txt", data_dir=f"{model}/espeak-ng-data"), num_threads=4))
+        kokoro=sherpa_onnx.OfflineTtsKokoroModelConfig(**kw), num_threads=4))
     tts = sherpa_onnx.OfflineTts(cfg)
 durs = []
 for i, s in enumerate(scenes):
