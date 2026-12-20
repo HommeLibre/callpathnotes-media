@@ -1,0 +1,19 @@
+{
+  "id": "001-loop",
+  "title": "Why your call gets stuck in a loop",
+  "scenes": [
+    {"say": "You've been here before.", "show": {"big": "Press 1", "sub": "for customer support"}},
+    {"say": "Press one for customer support. You press one.", "caption": "“Press one for customer support.” You press *one*.", "show": {"nodes": ["Caller", "Main menu", "Queue selection", "Agent"], "active": 1}},
+    {"say": "And suddenly, you are back at the main menu.", "caption": "And suddenly, you're *back at the main menu*.", "show": {"nodes": ["Caller", "Main menu", "Queue selection", "Agent"], "active": 2, "fail": 2, "loopTo": 1}},
+    {"say": "Here is one possible reason.", "caption": "Here's *one possible reason*.", "show": {"nodes": ["Caller", "Main menu", "Queue selection", "Agent"], "active": 2, "fail": 2, "loopTo": 1}},
+    {"say": "The contact flow sends callers back to the start whenever a routing step fails.", "caption": "The flow sends callers back to the start whenever *a routing step fails*.", "show": {"nodes": ["Caller", "Main menu", "Routing error", "Agent"], "active": 2, "fail": 2, "loopTo": 1}},
+    {"say": "With no retry limit and no escape route, one small mistake becomes an endless loop.", "caption": "No retry limit. No escape route. *An endless loop.*", "show": {"big": "∞", "bigColor": "fail", "sub": "retries, no way out"}},
+    {"say": "Always design a way out. Especially when something goes wrong.", "caption": "Always design *a way out*.", "show": {"nodes": ["Caller", "Main menu", "Routing error", "Agent"], "active": 2, "fail": 2, "fix": "Fallback queue"}},
+    {"say": "Follow Call Path Notes for more.", "caption": "Follow *Call Path Notes* for more.", "show": {"big": "Call Path Notes", "sub": "Inside the contact center. Beyond the AI hype."}}
+  ],
+  "post": {
+    "linkedin": "Ever pressed 1 and landed back at the main menu?\n\nOne common cause: the contact flow routes every failed step back to the start, with no retry limit and no fallback.\n\nA small routing error becomes an endless loop for the customer.\n\nAlways design a way out, especially for the failure path.\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #CustomerExperience #IVR #AmazonConnect",
+    "youtube": {"title": "Why Your Call Gets Stuck in a Loop #shorts", "description": "Pressed 1 and ended up back at the main menu? Here is one reason it happens, and the fix: always design a way out of a failed routing step.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps."},
+    "tiktok": "Pressed 1 and you're back at the main menu? Here's why. #customerservice #callcenter #ivr #contactcenter #ai"
+  }
+}

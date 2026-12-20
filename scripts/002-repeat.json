@@ -1,0 +1,98 @@
+{
+ "id": "002-repeat",
+ "title": "Why you repeat your account number",
+ "scenes": [
+  {
+   "say": "They already have it.",
+   "show": {
+    "big": "Again?",
+    "sub": "“Can I have your account number?”"
+   }
+  },
+  {
+   "say": "You typed your account number into the phone menu.",
+   "caption": "You typed your account number into the *phone menu*.",
+   "show": {
+    "nodes": [
+     "Caller",
+     "IVR: account number",
+     "Transfer",
+     "Agent desktop"
+    ],
+    "active": 1
+   }
+  },
+  {
+   "say": "Then an agent asks for it again.",
+   "caption": "Then an agent asks for it *again*.",
+   "show": {
+    "nodes": [
+     "Caller",
+     "IVR: account number",
+     "Transfer",
+     "Agent desktop"
+    ],
+    "active": 3,
+    "fail": 3
+   }
+  },
+  {
+   "say": "The number was collected. It was just never passed along.",
+   "caption": "It was collected. It was *never passed along*.",
+   "show": {
+    "nodes": [
+     "Caller",
+     "IVR: account number",
+     "Transfer",
+     "Agent desktop"
+    ],
+    "active": 2,
+    "fail": 2
+   }
+  },
+  {
+   "say": "During the transfer, the data stayed in the menu and the agent screen opened empty.",
+   "caption": "The data stayed in the menu. The agent screen *opened empty*.",
+   "show": {
+    "nodes": [
+     "Caller",
+     "IVR: account number",
+     "Transfer: no data",
+     "Agent desktop: empty"
+    ],
+    "active": 2,
+    "fail": 2
+   }
+  },
+  {
+   "say": "The fix is not more A I. Attach what the caller entered to the call, and show it to the agent.",
+   "caption": "The fix: *attach the data to the call* and show it to the agent.",
+   "show": {
+    "nodes": [
+     "Caller",
+     "IVR: account number",
+     "Transfer",
+     "Agent desktop"
+    ],
+    "active": 2,
+    "fix": "Call attributes"
+   }
+  },
+  {
+   "say": "Follow Call Path Notes for more.",
+   "caption": "Follow *Call Path Notes* for more.",
+   "show": {
+    "big": "Call Path Notes",
+    "sub": "Inside the contact center. Beyond the AI hype."
+   }
+  }
+ ],
+ "post": {
+  "linkedin": "Why do customers repeat their account number?\n\nUsually the IVR did collect it. It was simply never attached to the call, so the agent desktop opens empty after the transfer.\n\nThe fix is plumbing, not more AI: carry the caller's input as call attributes and surface it to the agent.\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #CustomerExperience #IVR",
+  "youtube": {
+   "title": "Why You Repeat Your Account Number #shorts",
+   "description": "You typed it into the phone menu, and the agent asks again. Here is what happens during the transfer, and the fix.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps."
+  },
+  "tiktok": "You typed your account number. The agent asks again. Here's why. #customerservice #callcenter #ivr #contactcenter"
+ }
+}

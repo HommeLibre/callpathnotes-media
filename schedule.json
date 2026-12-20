@@ -1,0 +1,8 @@
+[
+ {"date": "2026-12-25", "id": "001-loop", "status": "ready"},
+ {"date": "2026-12-27", "id": "002-repeat", "status": "ready"},
+ {"date": "2026-12-29", "id": "003-menu", "status": "ready"},
+ {"date": "2026-12-31", "id": "004-bot", "status": "ready"},
+ {"date": "2027-01-03", "id": "005-disconnect", "status": "ready"},
+ {"date": "2027-01-05", "id": "006-journey", "status": "ready"}
+]

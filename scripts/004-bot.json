@@ -1,0 +1,101 @@
+{
+ "id": "004-bot",
+ "title": "The bot that refused to transfer me",
+ "scenes": [
+  {
+   "say": "I need a human!",
+   "show": {
+    "big": "“Agent!”",
+    "sub": "“Sorry, I didn't get that.”"
+   }
+  },
+  {
+   "say": "You ask the bot for a person.",
+   "caption": "You ask the bot for *a person*.",
+   "show": {
+    "nodes": [
+     "Customer",
+     "Chatbot",
+     "Did not understand",
+     "Human agent"
+    ],
+    "active": 1
+   }
+  },
+  {
+   "say": "It answers: sorry, I didn't get that. And asks again.",
+   "caption": "“Sorry, I didn't get that.” And it *asks again*.",
+   "show": {
+    "nodes": [
+     "Customer",
+     "Chatbot",
+     "Did not understand",
+     "Human agent"
+    ],
+    "active": 2,
+    "fail": 2,
+    "loopTo": 1
+   }
+  },
+  {
+   "say": "Here is one possible reason. Every failed turn goes back to the same question.",
+   "caption": "Every failed turn goes back to *the same question*.",
+   "show": {
+    "nodes": [
+     "Customer",
+     "Chatbot",
+     "Did not understand",
+     "Human agent"
+    ],
+    "active": 2,
+    "fail": 2,
+    "loopTo": 1
+   }
+  },
+  {
+   "say": "Nobody designed the exit. The path to a human simply does not exist.",
+   "caption": "Nobody designed *the exit*.",
+   "show": {
+    "nodes": [
+     "Customer",
+     "Chatbot",
+     "Did not understand",
+     "No path to a human"
+    ],
+    "active": 3,
+    "fail": 3
+   }
+  },
+  {
+   "say": "The fix is simple. After two failed turns, hand over to a person, with the conversation attached.",
+   "caption": "After two failed turns: *hand over to a person*.",
+   "show": {
+    "nodes": [
+     "Customer",
+     "Chatbot",
+     "Did not understand",
+     "Human agent"
+    ],
+    "active": 2,
+    "fail": 2,
+    "fix": "Human handoff"
+   }
+  },
+  {
+   "say": "Follow Call Path Notes for more.",
+   "caption": "Follow *Call Path Notes* for more.",
+   "show": {
+    "big": "Call Path Notes",
+    "sub": "Inside the contact center. Beyond the AI hype."
+   }
+  }
+ ],
+ "post": {
+  "linkedin": "\"Sorry, I didn't get that.\"\n\nWhen a bot refuses to transfer you, the cause is often simple: every failed turn routes back to the same question, and nobody designed the exit.\n\nA basic rule fixes most of it: after two failed turns, hand over to a person, with the conversation attached.\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #CustomerExperience #IVR",
+  "youtube": {
+   "title": "The Bot That Refused to Transfer Me #shorts",
+   "description": "You ask for a human. The bot asks again. Here is why it happens, and the two-turn rule that fixes it.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps."
+  },
+  "tiktok": "You ask for a human. The bot says sorry, I didn't get that. Here's why. #customerservice #chatbot #ai #callcenter"
+ }
+}

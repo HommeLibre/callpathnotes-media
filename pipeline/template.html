@@ -1,0 +1,47 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1080px;height:1920px;background:#0b1730;overflow:hidden;font-family:"Segoe UI","DejaVu Sans",Arial,Helvetica,sans-serif;color:#fff}
+#brand{position:absolute;left:70px;top:70px;font-size:40px;font-weight:700;letter-spacing:.5px}
+#brand span{color:#22d3ee}
+#title{position:absolute;left:70px;right:70px;top:150px;font-size:66px;font-weight:800;line-height:1.12}
+#stage{position:absolute;left:0;top:380px;width:1080px;height:980px}
+#cap{position:absolute;left:70px;right:70px;top:1400px;height:330px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:68px;font-weight:800;line-height:1.16}
+#cap b{color:#22d3ee;font-weight:800}
+#foot{position:absolute;left:70px;right:70px;bottom:70px;font-size:30px;color:#94a3b8;display:flex;justify-content:space-between}
+#bar{position:absolute;left:0;bottom:0;height:12px;background:#22d3ee}
+</style></head><body>
+<div id="brand">Call Path <span>Notes</span></div><div id="title"></div>
+<svg id="stage" viewBox="0 0 1080 980"></svg>
+<div id="cap"><div id="capi"></div></div>
+<div id="foot"><span>Simulated example. No real customer data.</span><span>@callpathnotes</span></div><div id="bar"></div>
+<script>
+const NS='http://www.w3.org/2000/svg';let T=null;
+const C={line:'#22d3ee',dim:'#334155',fail:'#fb923c',ok:'#4ade80',box:'#13233f',txt:'#e2e8f0'};
+function el(n,a,t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e}
+const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+function layout(n){const top=70,bot=910,x=540;const gap=n>1?(bot-top)/(n-1):0;return Array.from({length:n},(_,i)=>({x,y:top+i*Math.min(gap,250)}))}
+window.setup=function(tl){T=tl;document.getElementById('title').textContent=tl.title;return true}
+window.setTime=function(t){
+  const sc=T.scenes;let k=sc.findIndex(s=>t<s.end);if(k<0)k=sc.length-1;const s=sc[k];const p=ease((t-s.start)/Math.min(0.9,s.end-s.start));
+  const st=document.getElementById('stage');st.innerHTML='';const sh=s.show||{};const nodes=sh.nodes||[];const P=layout(nodes.length);
+  const prev=k>0&&sc[k-1].show&&JSON.stringify(sc[k-1].show.nodes)===JSON.stringify(nodes)?sc[k-1].show:null;
+  const act=sh.active==null?-1:sh.active;const from=prev&&prev.active!=null?prev.active:Math.max(0,act);
+  for(let i=0;i<nodes.length-1;i++){const lit=i<Math.max(act,0)&&act>=0;st.appendChild(el('line',{x1:P[i].x,y1:P[i].y+52,x2:P[i+1].x,y2:P[i+1].y-52,stroke:lit?C.line:C.dim,'stroke-width':8,'stroke-linecap':'round'}))}
+  const lp=prev&&prev.loopTo===sh.loopTo?1:p;if(sh.loopTo!=null&&act>=0){const a=P[act],b=P[sh.loopTo];const d=`M ${a.x-250} ${a.y} H 120 Q 90 ${a.y} 90 ${a.y-30} V ${b.y+30} Q 90 ${b.y} 120 ${b.y} H ${b.x-262}`;
+    const path=el('path',{d,fill:'none',stroke:C.fail,'stroke-width':8,'stroke-linecap':'round','stroke-dasharray':'2000','stroke-dashoffset':String(2000*(1-lp))});st.appendChild(path);
+    if(lp>0.95)st.appendChild(el('path',{d:`M ${b.x-262} ${b.y} l -26 -18 v 36 z`,fill:C.fail}))}
+  if(sh.fix!=null&&act>=0){const a=P[sh.fixFrom!=null?sh.fixFrom:act];const w=prev&&prev.fix===sh.fix?1:p;st.appendChild(el('line',{x1:a.x+250,y1:a.y,x2:a.x+250+ (0)*w,y2:a.y,stroke:C.ok,'stroke-width':8}));
+    const g=el('g',{opacity:String(w),transform:`translate(${(1-w)*40},0)`});g.appendChild(el('rect',{x:a.x+258,y:a.y+70,width:250,height:96,rx:22,fill:'#0f2a22',stroke:C.ok,'stroke-width':5}));
+    g.appendChild(el('path',{d:`M ${a.x+250} ${a.y} H ${a.x+383} V ${a.y+70}`,fill:'none',stroke:C.ok,'stroke-width':8,'stroke-linecap':'round'}));
+    g.appendChild(el('text',{x:a.x+383,y:a.y+130,'text-anchor':'middle','font-size':32,'font-weight':700,fill:C.ok},sh.fix));st.appendChild(g)}
+  nodes.forEach((label,i)=>{const isA=i===act,isF=sh.fail===i;const pulse=isF?1+0.04*Math.sin(t*9):1;const col=isF?C.fail:isA?C.line:(i<act?C.line:C.dim);
+    const g=el('g',{transform:`translate(${P[i].x},${P[i].y}) scale(${pulse})`});
+    g.appendChild(el('rect',{x:-250,y:-52,width:500,height:104,rx:26,fill:isF?'#3a1f0c':C.box,stroke:col,'stroke-width':isA||isF?7:4}));
+    g.appendChild(el('text',{x:0,y:13,'text-anchor':'middle','font-size':Math.min(38,Math.floor(840/label.length)),'font-weight':700,fill:isF?C.fail:C.txt},label));st.appendChild(g)});
+  if(act>=0&&nodes.length){const y=P[from].y+(P[act].y-P[from].y)*p;st.appendChild(el('circle',{cx:P[act].x-290,cy:y,r:20,fill:sh.fail===act?C.fail:C.line}))}
+  if(sh.big){const g=el('g',{opacity:String(p)});g.appendChild(el('text',{x:540,y:470,'text-anchor':'middle','font-size':Math.min(230,Math.floor(1750/sh.big.length)),'font-weight':800,fill:sh.bigColor==='fail'?C.fail:C.line},sh.big));
+    if(sh.sub)g.appendChild(el('text',{x:540,y:590,'text-anchor':'middle','font-size':48,'font-weight':600,fill:'#cbd5e1'},sh.sub));st.appendChild(g)}
+  const cap=document.getElementById('capi');cap.innerHTML=(s.caption||s.say).replace(/\*(.+?)\*/g,'<b>$1</b>');
+  const a=Math.min(1,(t-s.start)/0.18);cap.style.opacity=a;cap.style.transform=`translateY(${(1-a)*24}px)`;
+  document.getElementById('bar').style.width=(1080*t/T.duration)+'px';
+}
+</script></body></html>
