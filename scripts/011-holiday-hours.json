@@ -1,0 +1,169 @@
+{
+  "id": "011-holiday-hours",
+  "title": "Closed again on Monday?",
+  "series": "Let the business change it safely",
+  "episode": "Let the business change it safely · 1",
+  "scenes": [
+    {
+      "say": "Closed again on Monday?",
+      "caption": "*Closed* again on Monday?",
+      "show": {
+        "big": "Monday",
+        "sub": "2 PM • Closed",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Your team closed early on Friday. Now it's Monday afternoon, agents are ready, and callers still hear the closed message.",
+      "caption": "Agents are ready. Callers hear *closed*.",
+      "show": {
+        "nodes": [
+          "Monday call",
+          "Weekday hours",
+          "Closed"
+        ],
+        "active": 0
+      }
+    },
+    {
+      "say": "One possible reason is that someone changed the regular weekday schedule to cover a single holiday.",
+      "caption": "One holiday may have changed *every weekday*.",
+      "show": {
+        "nodes": [
+          "Monday call",
+          "Weekday hours",
+          "Closed"
+        ],
+        "active": 1,
+        "fail": 1
+      }
+    },
+    {
+      "say": "In this simulated example, weekdays normally run from nine in the morning until five in the afternoon.",
+      "caption": "Simulated example. Normal hours: *9 AM to 5 PM*.",
+      "show": {
+        "big": "8 hours",
+        "sub": "Normal weekday"
+      }
+    },
+    {
+      "say": "Changing every weekday to close at noon cuts Monday from eight hours to three. Five hours disappear from the phone schedule.",
+      "caption": "Simulated example. *Five hours lost* on Monday.",
+      "show": {
+        "bars": [
+          [
+            "Usual",
+            8
+          ],
+          [
+            "Edit",
+            3
+          ]
+        ],
+        "label": "Monday opening hours",
+        "unit": "h",
+        "hi": 1
+      }
+    },
+    {
+      "say": "Keep the normal week intact. Give the business team a dated exception with an automatic end.",
+      "caption": "Use a *dated exception* that expires.",
+      "show": {
+        "before": {
+          "head": "Weekly",
+          "lines": [
+            "Noon close",
+            "Every weekday"
+          ]
+        },
+        "after": {
+          "head": "One day",
+          "lines": [
+            "Friday noon",
+            "Monday 5 PM"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, select the exact day and the phone line that needs the early closure.",
+      "caption": "1. Choose *one date and line*.",
+      "show": {
+        "head": "Holiday check",
+        "list": [
+          "Exact date and line",
+          "Local time zone",
+          "Boundary and next day"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, confirm the local time zone. Ask someone on that team to read back the closing time.",
+      "caption": "2. Confirm *local noon*.",
+      "show": {
+        "head": "Holiday check",
+        "list": [
+          "Exact date and line",
+          "Local time zone",
+          "Boundary and next day"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, test Friday just before noon and at noon. Then test Monday afternoon. You should hear open, closed, open.",
+      "caption": "3. Fri 11:59 open • 12:00 closed • *Mon 14:00 open*.",
+      "show": {
+        "head": "Holiday check",
+        "list": [
+          "Exact date and line",
+          "Local time zone",
+          "Boundary and next day"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this holiday check. Next time, what does noon mean when two offices share a number?",
+      "caption": "*Save this check.* Next: two time zones.",
+      "show": {
+        "big": "Whose noon?",
+        "sub": "Two offices, one number"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why is the phone line closed on Monday?\n\nA holiday edit may have changed every weekday.\n\n1. Limit the exception to one date and line.\n2. Confirm the local time zone.\n3. Test before closing, at closing and next working day.\n\nLet the business change it safely · 1\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #Operations #IVR",
+    "youtube": {
+      "title": "Why Friday Holiday Hours Closed the Line on Monday #shorts",
+      "description": "Why is the phone line closed after a holiday? A one day change may have replaced recurring business hours.\n\nThe practice: Use a dated exception with a time zone and check the next working day.\n\nEpisode 1 of the series Let the business change it safely.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #Operations #IVR #Shorts",
+      "tags": [
+        "holiday phone hours",
+        "closed on Monday",
+        "holiday routing",
+        "early closure",
+        "opening hours",
+        "business hours",
+        "holiday schedule",
+        "time zone",
+        "IVR hours",
+        "after hours routing",
+        "call flow testing",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Friday closed early. Save the holiday check for Monday. #businesshours #ivr #contactcenter #callcenter"
+  }
+}

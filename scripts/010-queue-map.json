@@ -1,0 +1,172 @@
+{
+  "id": "010-queue-map",
+  "title": "Why sales calls hit billing",
+  "series": "From test to production",
+  "episode": "From test to production · 1",
+  "scenes": [
+    {
+      "say": "Billing answers sales calls.",
+      "caption": "*Billing* answers sales calls.",
+      "show": {
+        "big": "Wrong team",
+        "sub": "Sales → Billing",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "You press one for sales, hear the sales greeting, and reach someone who can only discuss invoices.",
+      "caption": "The *sales greeting* sounds right.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Sales option",
+          "Sales greeting",
+          "Billing queue"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "say": "One possible reason is a queue mapping error. The greeting and the final destination are separate parts of this path.",
+      "caption": "Possible cause: *wrong queue mapping*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Sales option",
+          "Sales greeting",
+          "Billing queue"
+        ],
+        "active": 3,
+        "fail": 3
+      }
+    },
+    {
+      "say": "Imagine moving the menu into a new environment. The sales option now points to the billing queue.",
+      "caption": "A move can change the *destination*.",
+      "show": {
+        "big": "Sales → B1",
+        "sub": "Expected queue: S1",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "In this simulated example, both greetings pass. Only one of the two test calls reaches the expected team.",
+      "caption": "Simulated example. *One wrong destination*.",
+      "show": {
+        "bars": [
+          [
+            "Audio",
+            2
+          ],
+          [
+            "Queue",
+            1
+          ]
+        ],
+        "label": "Checks passed out of 2",
+        "hi": 1
+      }
+    },
+    {
+      "say": "A better test follows the call all the way to its destination. Here's a simple sheet you can copy.",
+      "caption": "Follow the call to the *actual queue*.",
+      "show": {
+        "before": {
+          "head": "Audio only",
+          "lines": [
+            "Sales heard",
+            "Pass"
+          ]
+        },
+        "after": {
+          "head": "Full path",
+          "lines": [
+            "Expected S1",
+            "Reached B1",
+            "Hold release"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, write down the menu choice, including the language if that changes the route.",
+      "caption": "1. Record the *choice*.",
+      "show": {
+        "head": "Routing test",
+        "list": [
+          "Menu choice",
+          "Expected queue ID",
+          "Actual queue ID"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, enter the expected queue identifier from the approved plan for the target environment.",
+      "caption": "2. Use the *approved mapping*.",
+      "show": {
+        "head": "Routing test",
+        "list": [
+          "Menu choice",
+          "Expected queue ID",
+          "Actual queue ID"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, record the actual destination from the test trace. If they disagree, hold the release and check the mapping.",
+      "caption": "3. *Hold the release* on mismatch.",
+      "show": {
+        "head": "Routing test",
+        "list": [
+          "Menu choice",
+          "Expected queue ID",
+          "Actual queue ID"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save these three columns for your next release. Next time, what happens when nobody presses a key?",
+      "caption": "*Save these columns.* Next: no input.",
+      "show": {
+        "big": "Silence",
+        "sub": "What if nobody presses a key?"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why does billing answer sales calls?\n\nA queue mapping can point to the wrong team. Copy these test columns.\n\n1. Menu choice and language.\n2. Expected queue ID from the target plan.\n3. Actual queue ID from the trace. Hold on mismatch.\n\nFrom test to production · 1\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #CallRouting #Testing",
+    "youtube": {
+      "title": "Why Sales Calls Reach Billing After a Release #shorts",
+      "description": "Why do sales calls reach billing after a release? A menu choice may point to the wrong queue.\n\nThe practice: Test each choice against the approved destination and hold the release on a mismatch.\n\nEpisode 1 of the series From test to production.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #CallRouting #Testing #Shorts",
+      "tags": [
+        "sales calls to billing",
+        "wrong queue",
+        "misrouted calls",
+        "queue mapping",
+        "queue ID",
+        "IVR testing",
+        "call flow testing",
+        "release testing",
+        "call transfer",
+        "call routing",
+        "phone menu",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Right greeting, wrong queue. Save the three-column routing test. #ivr #routing #callcenter #contactcenter"
+  }
+}

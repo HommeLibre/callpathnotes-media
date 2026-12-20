@@ -1,0 +1,170 @@
+{
+  "id": "009-shared-greeting",
+  "title": "Test a greeting safely",
+  "series": "Change without breaking",
+  "episode": "Change without breaking · 2",
+  "scenes": [
+    {
+      "say": "Three lines. One bad greeting.",
+      "caption": "*Three lines.* One bad greeting.",
+      "show": {
+        "big": "3 lines",
+        "sub": "1 greeting edit",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "You record an early closing message for billing. Suddenly, sales and support say they're closed too.",
+      "caption": "Sales and support now say *closed* too.",
+      "show": {
+        "nodes": [
+          "Sales",
+          "Sales menu",
+          "Shared audio",
+          "Closed"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "One possible reason is a shared recording. Three different menus can all play the same file.",
+      "caption": "One possible cause: *shared audio*.",
+      "show": {
+        "nodes": [
+          "Sales",
+          "Sales menu",
+          "Shared audio",
+          "Closed"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "How do you catch that without touching a live number? Start with an isolated copy and fake calls.",
+      "caption": "Use an *isolated copy* with test calls.",
+      "show": {
+        "big": "Test only",
+        "sub": "No live destinations"
+      }
+    },
+    {
+      "say": "In this simulated example, one line should change. Three lines change in the test. That's two unexpected changes.",
+      "caption": "Simulated example. *Two unexpected changes*.",
+      "show": {
+        "bars": [
+          [
+            "Plan",
+            1
+          ],
+          [
+            "Test",
+            3
+          ]
+        ],
+        "label": "Lines changed",
+        "hi": 1
+      }
+    },
+    {
+      "say": "Instead of replacing the shared file, give billing its own recording in the test environment.",
+      "caption": "Give *billing* a separate recording.",
+      "show": {
+        "before": {
+          "head": "Shared",
+          "lines": [
+            "One file",
+            "All three lines"
+          ]
+        },
+        "after": {
+          "head": "Isolated",
+          "lines": [
+            "Billing only",
+            "Others unchanged"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, trace every menu that plays the original message. Write down what each caller should hear.",
+      "caption": "1. List each *expected greeting*.",
+      "show": {
+        "head": "Greeting test",
+        "list": [
+          "Trace every use",
+          "Isolate test resources",
+          "Listen to all three"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, check that the copy uses test recordings and test destinations. Disconnect any links to live services.",
+      "caption": "2. Check for *live links*.",
+      "show": {
+        "head": "Greeting test",
+        "list": [
+          "Trace every use",
+          "Isolate test resources",
+          "Listen to all three"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, call each test line. Billing should announce the closure. Sales and support should sound exactly as before.",
+      "caption": "3. Verify the *unchanged* lines too.",
+      "show": {
+        "head": "Greeting test",
+        "list": [
+          "Trace every use",
+          "Isolate test resources",
+          "Listen to all three"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this three step test for your next recording change. Next time, how do you find out who changed a greeting?",
+      "caption": "*Save this test.* Next: who changed the greeting?",
+      "show": {
+        "big": "Who edited it?",
+        "sub": "Read the change log"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Could one greeting close three lines?\n\nA shared recording can spread a local change. Test it away from live callers.\n\n1. List every use and expected greeting.\n2. Isolate test recordings and destinations.\n3. Verify billing changed and the other lines did not.\n\nChange without breaking · 2\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #IVR #ChangeManagement",
+    "youtube": {
+      "title": "Why One Greeting Changed Three Phone Lines #shorts",
+      "description": "Why did sales announce a billing closure? Several phone lines may share one recording.\n\nThe practice: List every use, isolate billing and test all three greetings.\n\nEpisode 2 of the series Change without breaking.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #IVR #ChangeManagement #Shorts",
+      "tags": [
+        "shared greeting",
+        "wrong phone message",
+        "holiday greeting",
+        "phone recording",
+        "shared prompt",
+        "IVR prompt",
+        "call flow testing",
+        "change review",
+        "phone menu",
+        "call routing",
+        "contact center operations",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "One edit. Two wrong greetings. Save the three-step isolation test. #ivr #callcenter #contactcenter #customerservice"
+  }
+}

@@ -6,7 +6,7 @@ One JSON file per video in `scripts/<id>.json`. `id` is the next number from `py
 
 Every video must be worth saving: it names a problem people in or around contact centers really have, explains why it happens, and leaves the viewer with something they can apply on Monday (a checklist, a rule, a test). It prepares the audience for the problems the founder's product solves, never by advertising it: no product name in the video, no feature names, no dates, no customers.
 
-- English, plain words, calm voice. 45 to 90 seconds, 120 to 220 spoken words, 8 to 14 scenes.
+- English, plain words, calm voice. Target 50 to 70 seconds: **155 to 190 spoken words** (the voice reads about 3 to 3.8 words a second), 10 to 12 scenes; 90 seconds and 220 words only for a cost calculation. One idea per sentence, short sentences, concrete words.
 - Structure: hook the viewer recognises in two seconds (a time, a number, a failure) → the call path or system involved → the root cause (one plausible cause, "one possible reason") → how it shows up in the figures (a `bars` scene, marked "Simulated example" in the caption) → before/after → the saveable checklist, revealed one item per scene (`list` with `upto` 1, 2, 3…) → "Save this…" and a teaser for the next episode of the series → follow.
 - Series. Every script belongs to one series and carries `"series"` and `"episode": "<series> · <n>"` (the next number in that series, from the existing scripts). Rotate series across the day so the five daily videos are different. Series:
   - **Change without breaking**: versioning, review before publish, test calls, rollback, change journals.
@@ -17,6 +17,16 @@ Every video must be worth saving: it names a problem people in or around contact
   - **Broken customer journeys**: the everyday frustrations (loops, repeating your number, wrong team, hold time lies), each tied to an ops practice.
 - Vendor neutral (Amazon Connect and Genesys Cloud may be named as examples, equally). Say "one possible reason", never "the reason". Numbers are simulated and said so. No real company, no real customer, no promise.
 - Last scene, always: say "Follow Call Path Notes for the whole series.", show `{"big": "Call Path Notes", "sub": "Inside the contact center. Beyond the AI hype."}`.
+
+## Hook, proof, voice (Astra study v2, 20/12/2026)
+
+- **First scene = the whole problem in a screenshot.** A viewer who sees only the first frame can say what goes wrong. Good: "One edit. Three broken lines.", "Everything is green. Nobody can call.", "Cheaper calls. Costlier fixes.", "Who closed the office on Monday?". Never: "Welcome back", "Today we discuss", "Contact centers are complex", "Did you know".
+- **Simulated proof, four layers.** The voice says "In this simulated example…", the caption of every invented figure starts with "Simulated example.", the footer stays, the post texts say it. Each number keeps its unit and scope: 100 calls × 30 extra seconds = 50 minutes of caller time, not 50 minutes of salary. Check every calculation and make spoken and shown numbers match.
+- **Say it, show it.** `say` writes "five in the afternoon", "one hundred calls", "twenty five cents", "three out of ten", "the queue identifier"; the caption or visual shows "5 PM", "100 calls", "$0.25", "3 / 10", "Queue ID".
+- Use: "One possible reason is…", "Imagine this situation.", "Here's what to check.", "Compare these two numbers.", "Save this checklist.", "Next time…". Avoid: "always", "every contact center", "saves millions", "guarantees", "the algorithm", "you won't believe".
+- **Graphics.** A path has 4 boxes (5 only if the extra box is the mechanism). A bar chart answers one question, one unit, names the period and population in `label`, orange = the problem. Before/after shows a decision ("Weekly hours changed" → "Dated exception"). A checklist has 3 items (4 or 5 for a release procedure), each starting with a verb: Check, Test, Record, Verify, Confirm. Colours: cyan attention, orange error, green fixed.
+- **Saveable.** Each video leaves one reusable thing: a checklist, a formula, a table template, a decision rule, a control test (before / at / after), an audit question or a three-step procedure. The "Save this…" line names its future use ("Save this check for your next holiday change"), never "Save this video". The complete checklist must stay readable for at least three seconds: the scene that ticks the last item has a spoken line of at least 12 words.
+- **Next episode.** The teaser names the next subject of the same series from `ops/BACKLOG.md`.
 
 ## Scenes
 
@@ -36,3 +46,8 @@ Every video must be worth saving: it names a problem people in or around contact
 ## Post texts
 
 `post.linkedin` (hook question, cause, practice, the line "Simulated example. Voice-over is AI-generated.", 3 to 5 hashtags), `post.youtube.title` (under 70 characters, ends with ` #shorts`), `post.youtube.description` (two sentences with the words people search for, then the same disclaimer as the existing scripts), `post.tiktok` (one line that promises the saveable part, and 4 or 5 hashtags). The LinkedIn text carries the checklist itself as a numbered list and names the series episode. `post.youtube.tags`: 15 to 18 search keywords, under 500 characters in total, from the specific (the problem in the words people type) to the general (`contact center`, `call center`, `customer service`), ending with `Call Path Notes`. The YouTube description is long on purpose: the question, the cause, the practice, the channel line, the disclaimer, then 3 or 4 hashtags ending with `#Shorts`. Copy the structure of the most recent script in `scripts/`, including any field it has that is not described here.
+
+- YouTube titles use the words people search for: "Why [problem] Happens", "How to Test [operation]", "Before You Change [object]", "The Hidden Cost of [failure]", "Three Checks for [task]".
+- TikTok: one short sentence with the problem and what to save, then specific hashtags (#callcenter #ivr #contactcenter #customerservice), never generic virality hashtags.
+- LinkedIn: question, likely cause, "Before the next …:" and the numbered checklist, one question to the reader ("Which of these checks is easiest to overlook?"), the series line, "Simulated example. Voice-over is AI-generated.", 3 hashtags. It must make sense without playing the video.
+- Never imitate an identifiable real customer or a real company incident.

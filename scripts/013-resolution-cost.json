@@ -1,0 +1,170 @@
+{
+  "id": "013-resolution-cost",
+  "title": "Cheaper calls, costlier fixes",
+  "series": "What a call really costs",
+  "episode": "What a call really costs · 1",
+  "scenes": [
+    {
+      "say": "Cheaper calls. Costlier fixes.",
+      "caption": "*Cheaper calls.* Costlier fixes.",
+      "show": {
+        "big": "Cost per fix",
+        "sub": "Which way did it go?"
+      }
+    },
+    {
+      "say": "You spend less to handle each call. Can the cost of solving a customer's problem still go up?",
+      "caption": "What does *solving one issue* cost?",
+      "show": {
+        "big": "Calls ≠ cases",
+        "sub": "Count both"
+      }
+    },
+    {
+      "say": "Yes. One possible reason is repeat calls about the same issue. Let's check the numbers.",
+      "caption": "Repeat calls can change the picture.",
+      "show": {
+        "nodes": [
+          "One issue",
+          "First call",
+          "Repeat call"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "say": "In this simulated example, the first period costs one hundred dollars. One hundred calls resolve eighty distinct cases.",
+      "caption": "Simulated example. *$100* for the first period.",
+      "show": {
+        "big": "$100",
+        "sub": "100 calls • 80 resolved cases"
+      }
+    },
+    {
+      "say": "That's one dollar per call. Divide by eighty resolved cases instead, and you get a dollar and twenty five cents.",
+      "caption": "Simulated example. $1 per call. *$1.25 per resolution*.",
+      "show": {
+        "big": "$1.25",
+        "sub": "$100 ÷ 80 resolved cases"
+      }
+    },
+    {
+      "say": "The next period costs ninety dollars for the same number of calls. This time, only sixty cases are resolved.",
+      "caption": "Simulated example. Same calls, *fewer resolutions*.",
+      "show": {
+        "bars": [
+          [
+            "First",
+            80
+          ],
+          [
+            "Next",
+            60
+          ]
+        ],
+        "label": "Cases resolved per 100 calls",
+        "hi": 1
+      }
+    },
+    {
+      "say": "Each call now costs ninety cents. Each resolution costs a dollar and fifty cents. The figures alone can't tell us why.",
+      "caption": "Simulated example. *$0.90 per call. $1.50 per resolution*.",
+      "show": {
+        "before": {
+          "head": "Calls only",
+          "lines": [
+            "$1.00 → $0.90",
+            "Looks cheaper"
+          ]
+        },
+        "after": {
+          "head": "Also track",
+          "lines": [
+            "Cost per fix",
+            "$1.25 → $1.50"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, include the same cost categories in both periods. Use equal reporting windows.",
+      "caption": "1. Match *scope and periods*.",
+      "show": {
+        "head": "Unit cost check",
+        "list": [
+          "Same cost scope",
+          "Cost ÷ calls handled",
+          "Cost ÷ resolved cases"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, divide each period's cost by the number of calls handled in that period.",
+      "caption": "2. Divide by *calls handled*.",
+      "show": {
+        "head": "Unit cost check",
+        "list": [
+          "Same cost scope",
+          "Cost ÷ calls handled",
+          "Cost ÷ resolved cases"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, divide that same cost by distinct resolved cases. Use the same definition of resolved each time.",
+      "caption": "3. Count *distinct resolved cases*.",
+      "show": {
+        "head": "Unit cost check",
+        "list": [
+          "Same cost scope",
+          "Cost ÷ calls handled",
+          "Cost ÷ resolved cases"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save both formulas for your next review. Next time, how should you count a case that reopens?",
+      "caption": "*Save both formulas.* Next: reopened cases.",
+      "show": {
+        "big": "Reopened?",
+        "sub": "Check the counting rule"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Can calls get cheaper while resolutions cost more?\n\nRepeat contacts can distort the picture.\n\n1. Match cost scope and reporting periods.\n2. Divide cost by calls handled.\n3. Divide the same cost by distinct resolved cases.\n\nWhat a call really costs · 1\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #FinOps #CustomerService",
+    "youtube": {
+      "title": "Cost per Call Fell. Cost per Resolution Rose. #shorts",
+      "description": "Why can cost per call fall while cost per resolution rises? Repeat calls can change how many issues a team resolves.\n\nThe practice: Compare both ratios using the same cost scope and a consistent definition of resolution.\n\nEpisode 1 of the series What a call really costs.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #FinOps #CustomerService #Shorts",
+      "tags": [
+        "cost per resolution",
+        "cost per call",
+        "repeat contacts",
+        "repeat calls",
+        "resolved cases",
+        "unit economics",
+        "service costs",
+        "cloud costs",
+        "FinOps",
+        "contact center metrics",
+        "call center reporting",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Cheaper calls can hide costlier fixes. Save both formulas. #finops #callcenter #contactcenter #customerservice"
+  }
+}

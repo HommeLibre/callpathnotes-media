@@ -1,0 +1,163 @@
+{
+  "id": "012-callback-window",
+  "title": "Which callback is due first?",
+  "series": "See it before the customer does",
+  "episode": "See it before the customer does · 1",
+  "scenes": [
+    {
+      "say": "Which callback is due first?",
+      "caption": "Which callback is *due first*?",
+      "show": {
+        "big": "A or B?",
+        "sub": "A arrived first"
+      }
+    },
+    {
+      "say": "Request A arrived first. Request B came later. You've got time to review one. Which would you check?",
+      "caption": "You can review *one* request first.",
+      "show": {
+        "big": "A first?",
+        "sub": "Check both deadlines"
+      }
+    },
+    {
+      "say": "One possible reason to check the newer request first is that the callers chose different windows.",
+      "caption": "Callers may choose *different windows*.",
+      "show": {
+        "nodes": [
+          "Request",
+          "Window",
+          "Deadline"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "In this simulated example, it's ten ten in the morning. Both callback windows are open.",
+      "caption": "Simulated example. *Both windows are open*.",
+      "show": {
+        "big": "10:10 AM",
+        "sub": "A ends 11:00 • B ends 10:15"
+      }
+    },
+    {
+      "say": "The first window ends at eleven. The second ends at ten fifteen. That leaves fifty minutes for the first caller and five for the second.",
+      "caption": "Simulated example. *Five minutes left* for B.",
+      "show": {
+        "bars": [
+          [
+            "A",
+            50
+          ],
+          [
+            "B",
+            5
+          ]
+        ],
+        "label": "Minutes remaining",
+        "unit": "m",
+        "hi": 1
+      }
+    },
+    {
+      "say": "A list sorted by arrival hides that difference. Show the remaining time alongside the age of each request.",
+      "caption": "Show *time left* alongside age.",
+      "show": {
+        "before": {
+          "head": "Arrival",
+          "lines": [
+            "A first",
+            "B second"
+          ]
+        },
+        "after": {
+          "head": "Time left",
+          "lines": [
+            "B • 5 min",
+            "A • 50 min"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, check that the window has started and the request is still eligible.",
+      "caption": "1. Is the window *open*?",
+      "show": {
+        "head": "Deadline check",
+        "list": [
+          "Check eligibility",
+          "Window end minus now",
+          "Flag the short margin"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, subtract the current time from the end of the window. Use the same time zone for both.",
+      "caption": "2. Use the *same time zone*.",
+      "show": {
+        "head": "Deadline check",
+        "list": [
+          "Check eligibility",
+          "Window end minus now",
+          "Flag the short margin"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, flag the shorter margin for review under your team's priority rules. Keep the other request visible.",
+      "caption": "3. Flag for review. *Keep both visible*.",
+      "show": {
+        "head": "Deadline check",
+        "list": [
+          "Check eligibility",
+          "Window end minus now",
+          "Flag the short margin"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this deadline check. Next time, how many callback attempts belong to just one request?",
+      "caption": "*Save this check.* Next: repeat attempts.",
+      "show": {
+        "big": "One request",
+        "sub": "How many attempts?"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Which callback needs attention first?\n\nDifferent windows can hide an urgent request.\n\n1. Check eligibility and window start.\n2. Subtract now from each deadline.\n3. Flag the shorter margin for review and keep both visible.\n\nSee it before the customer does · 1\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #Callback #WorkforceManagement",
+    "youtube": {
+      "title": "Which Callback Is Due First? Check the Window #shorts",
+      "description": "Which queued callback needs attention first? The oldest request may have a later deadline.\n\nThe practice: Check the window start and compare time left before each deadline.\n\nEpisode 1 of the series See it before the customer does.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #Callback #WorkforceManagement #Shorts",
+      "tags": [
+        "callback window",
+        "callback deadline",
+        "callback queue",
+        "scheduled callback",
+        "late callback",
+        "queued callback",
+        "callback monitoring",
+        "virtual hold",
+        "queue management",
+        "service level",
+        "workforce management",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Older or more urgent? Save the callback deadline check. #callback #contactcenter #callcenter #operations"
+  }
+}
