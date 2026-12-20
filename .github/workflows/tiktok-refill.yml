@@ -1,0 +1,63 @@
+name: TikTok refill
+
+# Keeps the TikTok queue of Buffer topped up from direct/tiktok-queue.json.
+# Buffer's free plan holds 10 scheduled posts per channel at a time; every
+# post that goes out frees a place, and this job fills it. Runs every 30
+# minutes, or on demand (GitHub mobile app > Actions > TikTok refill).
+
+on:
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+    inputs:
+      check:
+        description: "Only check the Buffer key and show the TikTok queue"
+        type: boolean
+        default: false
+      dry_run:
+        description: "Dry run (schedule nothing)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tiktok-refill
+  cancel-in-progress: false
+
+jobs:
+  refill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      IN_CHECK: ${{ inputs.check }}
+      IN_DRY: ${{ inputs.dry_run }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Refill
+        run: |
+          if [ -z "$BUFFER_API_KEY" ]; then echo "BUFFER_API_KEY not set yet: nothing to do"; exit 0; fi
+          if [ "${IN_CHECK:-false}" = "true" ]; then
+            python3 direct/tiktok_buffer.py check
+          elif [ "${IN_DRY:-false}" = "true" ]; then
+            python3 direct/tiktok_buffer.py fill --dry-run
+          else
+            python3 direct/tiktok_buffer.py fill
+          fi
+
+      - name: Record what was scheduled
+        if: always()
+        run: |
+          git add direct/tiktok-published.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git config user.name "callpathnotes-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "TikTok refill: record"
+            for i in 1 2 3; do
+              git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+              sleep 5
+            done
+          fi

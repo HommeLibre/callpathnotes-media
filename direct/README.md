@@ -27,3 +27,16 @@ A second way out, next to Buffer: `publish.py` sends a video straight to YouTube
 `LINKEDIN_ACCESS_TOKEN`: token of a LinkedIn developer app with the products *Share on LinkedIn* and *Sign in with LinkedIn using OpenID Connect* (scopes `openid profile w_member_social`). Renew every 60 days.
 
 Run the workflow with *Only check the credentials* to verify both.
+
+## TikTok without limit (through Buffer)
+
+TikTok's own API only lets personal tools post private videos. Buffer is an audited TikTok partner, and its free plan holds 10 scheduled posts **per channel at a time**: each post that goes out frees a place. `tiktok_buffer.py`, run every 30 minutes by `.github/workflows/tiktok-refill.yml`, fills the free places of the TikTok channel from `direct/tiktok-queue.json`. Over time there is no limit on the number of videos (TikTok itself caps a creator at about 15 posts a day).
+
+```json
+[{"id": "008-example", "date": "2027-01-12", "time": "18:00"}, {"id": "009-example"}]
+```
+
+- An entry with a date is scheduled at that time (Europe/Paris, 18:00 if no time); without a date it takes the next slot of the Buffer posting schedule.
+- 2 places are always left free for the holiday task and for manual posts (`BUFFER_RESERVE`).
+- Ids already in `schedule.json` are skipped: that task schedules them itself. `direct/tiktok-published.json` records what was scheduled, so nothing goes out twice.
+- Secret: `BUFFER_API_KEY`, created at publish.buffer.com/settings/api (free plan: 1,000 API requests per channel every 30 days, about 6 per video).
