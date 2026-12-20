@@ -1,0 +1,27 @@
+name: Update metadata
+
+# Copies the title, description and tags of the scripts onto the videos already
+# on YouTube. On demand only. Does not touch the video file or its visibility.
+
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Video ids separated by spaces (e.g. 001-loop 002-repeat). Empty = every video online"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      YT_CREDENTIALS: ${{ secrets.YT_CREDENTIALS }}
+      IN_IDS: ${{ inputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update
+        run: python3 ops/metadata.py $IN_IDS

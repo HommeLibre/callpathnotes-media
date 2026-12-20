@@ -60,6 +60,9 @@ def check(path):
         errors.append("post.youtube.title is missing or longer than 100 characters")
     if not str(yt.get("description", "")).strip():
         errors.append("post.youtube.description is missing")
+    tags = yt.get("tags", [])
+    if not isinstance(tags, list) or sum(len(str(t)) + 1 for t in tags) > 500:
+        errors.append("post.youtube.tags must be a list of keywords, under 500 characters in total")
     return errors
 
 
