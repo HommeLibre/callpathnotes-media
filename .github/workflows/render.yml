@@ -1,0 +1,125 @@
+name: Render
+
+# Builds videos/<id>.mp4 for every script that has no video yet, whenever a
+# script is pushed, and on demand for one id (GitHub mobile app > Actions >
+# Render > Run workflow). The voice model is cached between runs.
+
+on:
+  push:
+    branches: [media]
+    paths: ["scripts/**"]
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "Video id to render again (e.g. 007-example). Empty = every script without a video"
+        required: false
+        default: ""
+      commit:
+        description: "Commit the video to the repository (untick for a trial: the file is only attached to the run)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      IN_ID: ${{ inputs.id }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Work out what to render
+        id: todo
+        run: |
+          todo=""
+          if [ -n "${IN_ID:-}" ]; then
+            [ -f "scripts/${IN_ID}.json" ] || { echo "no script scripts/${IN_ID}.json"; exit 1; }
+            todo="$IN_ID"
+          else
+            for f in scripts/*.json; do
+              id="$(basename "$f" .json)"
+              [ -f "videos/$id.mp4" ] || todo="$todo $id"
+            done
+          fi
+          todo="$(echo $todo)"
+          echo "list=$todo" >> "$GITHUB_OUTPUT"
+          echo "to render: ${todo:-nothing}"
+
+      - name: Check the scripts
+        if: steps.todo.outputs.list != ''
+        run: |
+          for id in ${{ steps.todo.outputs.list }}; do python3 ops/validate.py "scripts/$id.json"; done
+
+      - name: Voice model cache
+        if: steps.todo.outputs.list != ''
+        uses: actions/cache@v4
+        with:
+          path: pipeline/models
+          key: kokoro-multi-lang-v1_0
+
+      - uses: actions/setup-node@v4
+        if: steps.todo.outputs.list != ''
+        with:
+          node-version: 22
+
+      - name: Install the renderer
+        if: steps.todo.outputs.list != ''
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          bash pipeline/setup.sh
+          npm install --no-save --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+
+      - name: Render
+        if: steps.todo.outputs.list != ''
+        run: |
+          set -e
+          for id in ${{ steps.todo.outputs.list }}; do
+            node pipeline/render.mjs "scripts/$id.json"
+            info="$(ffprobe -v error -show_entries stream=codec_name,width,height -show_entries format=duration -of json "videos/$id.mp4")"
+            echo "$info" | python3 -c '
+          import json, sys
+          d = json.load(sys.stdin)
+          v = [s for s in d["streams"] if s["codec_name"] == "h264"]
+          a = [s for s in d["streams"] if s["codec_name"] == "aac"]
+          dur = float(d["format"]["duration"])
+          assert v and (v[0]["width"], v[0]["height"]) == (1080, 1920), "video stream is not 1080x1920 h264"
+          assert a, "no audio stream"
+          assert 15 <= dur <= 59, f"duration {dur:.1f} s is outside 15 to 59 s"
+          print(f"ok {dur:.1f} s")
+          '
+            # A silent file means the voice model did not load: never publish that.
+            vol="$(ffmpeg -v info -i "videos/$id.mp4" -af volumedetect -vn -f null - 2>&1 | sed -n 's/.*mean_volume: \(-\?[0-9.]*\) dB.*/\1/p')"
+            echo "mean volume: $vol dB"
+            python3 -c "import sys; sys.exit(0 if float('$vol') > -45 else 'the voice-over is silent')"
+          done
+
+      - name: Attach the videos to the run (trial)
+        if: steps.todo.outputs.list != '' && github.event_name == 'workflow_dispatch' && !inputs.commit
+        uses: actions/upload-artifact@v4
+        with:
+          name: videos
+          path: videos/*.mp4
+          retention-days: 3
+
+      - name: Commit the videos
+        if: steps.todo.outputs.list != '' && (github.event_name != 'workflow_dispatch' || inputs.commit)
+        run: |
+          git add videos
+          if ! git diff --cached --quiet; then
+            git config user.name "callpathnotes-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Render: ${{ steps.todo.outputs.list }}"
+            for i in 1 2 3; do
+              git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+              sleep 5
+            done
+          fi

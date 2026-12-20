@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Checks a video script before it is rendered, so a bad file fails in seconds
+and not after a five-minute render.
+
+  validate.py scripts/007-example.json [more.json ...]
+
+Standard library only.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ID = re.compile(r"^\d{3}-[a-z0-9]+(?:-[a-z0-9]+)*$")
+MAX_WORDS = 95          # about 40 seconds of voice-over
+MIN_SCENES, MAX_SCENES = 5, 10
+
+
+def check(path):
+    errors = []
+    try:
+        s = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        return [f"unreadable: {e}"]
+    if not ID.match(str(s.get("id", ""))):
+        errors.append("id must look like 007-short-name")
+    elif Path(path).stem != s["id"]:
+        errors.append(f"file name must be {s['id']}.json")
+    if not str(s.get("title", "")).strip():
+        errors.append("title is missing")
+    scenes = s.get("scenes")
+    if not isinstance(scenes, list) or not MIN_SCENES <= len(scenes) <= MAX_SCENES:
+        errors.append(f"scenes: {MIN_SCENES} to {MAX_SCENES} expected")
+        scenes = []
+    words = 0
+    for i, sc in enumerate(scenes):
+        say = str(sc.get("say", "")).strip() if isinstance(sc, dict) else ""
+        if not say:
+            errors.append(f"scene {i}: say is missing")
+            continue
+        words += len(say.split())
+        show = sc.get("show") or {}
+        nodes = show.get("nodes") or []
+        if not nodes and not show.get("big"):
+            errors.append(f"scene {i}: show needs nodes or big")
+        if len(nodes) > 5:
+            errors.append(f"scene {i}: at most 5 nodes fit the screen")
+        for key in ("active", "fail", "loopTo", "fixFrom"):
+            if key in show and not (isinstance(show[key], int) and 0 <= show[key] < max(len(nodes), 1)):
+                errors.append(f"scene {i}: show.{key} is not a node index")
+        if len(str(sc.get("caption", say))) > 95:
+            errors.append(f"scene {i}: caption longer than 95 characters does not fit")
+    if words > MAX_WORDS:
+        errors.append(f"{words} spoken words, the limit is {MAX_WORDS}")
+    post = s.get("post") or {}
+    yt = post.get("youtube") or {}
+    if not str(post.get("linkedin", "")).strip():
+        errors.append("post.linkedin is missing")
+    if not str(yt.get("title", "")).strip() or len(yt.get("title", "")) > 100:
+        errors.append("post.youtube.title is missing or longer than 100 characters")
+    if not str(yt.get("description", "")).strip():
+        errors.append("post.youtube.description is missing")
+    return errors
+
+
+def main():
+    bad = 0
+    for path in sys.argv[1:]:
+        errors = check(path)
+        if errors:
+            bad += 1
+            print(f"{path}: INVALID")
+            for e in errors:
+                print(f"  - {e}")
+        else:
+            print(f"{path}: ok")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
