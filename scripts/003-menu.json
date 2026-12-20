@@ -1,80 +1,99 @@
 {
- "id": "003-menu",
- "title": "The most expensive phone menu",
- "scenes": [
-  {
-   "say": "Press one. Again.",
-   "show": {
-    "big": "9 options",
-    "sub": "“Please listen carefully…”"
-   }
-  },
-  {
-   "say": "This phone menu has nine options, on three levels.",
-   "caption": "Nine options. *Three levels.*",
-   "show": {
-    "nodes": [
-     "Main menu: 9 options",
-     "Billing: 5 options",
-     "Payments: 4 options",
-     "Queue"
-    ],
-    "active": 2
-   }
-  },
-  {
-   "say": "In this example, callers spend twenty extra seconds just listening.",
-   "caption": "Callers spend *20 extra seconds* just listening.",
-   "show": {
-    "big": "+20 s",
-    "bigColor": "fail",
-    "sub": "per call, in this example"
-   }
-  },
-  {
-   "say": "At ten thousand calls a day, that is two hundred thousand seconds.",
-   "caption": "At 10,000 calls a day: *200,000 seconds*.",
-   "show": {
-    "big": "200,000 s",
-    "bigColor": "fail",
-    "sub": "every day"
-   }
-  },
-  {
-   "say": "More than fifty-five hours of customer time. Every single day.",
-   "caption": "More than *55 hours* of customer time. Every day.",
-   "show": {
-    "big": "55 h",
-    "bigColor": "fail",
-    "sub": "of customer time, every day"
-   }
-  },
-  {
-   "say": "Before adding another feature, measure where your menu loses time. Then cut a level.",
-   "caption": "Measure where the menu loses time. Then *cut a level*.",
-   "show": {
-    "nodes": [
-     "Main menu: 4 options",
-     "Queue"
-    ],
-    "active": 1
-   }
-  },
-  {
-   "say": "Follow Call Path Notes for more.",
-   "caption": "Follow *Call Path Notes* for more.",
-   "show": {
-    "big": "Call Path Notes",
-    "sub": "Inside the contact center. Beyond the AI hype."
-   }
+  "id": "003-menu",
+  "title": "The most expensive phone menu",
+  "scenes": [
+    {
+      "say": "Press one. Again.",
+      "show": {
+        "big": "9 options",
+        "sub": "“Please listen carefully…”"
+      }
+    },
+    {
+      "say": "This phone menu has nine options, on three levels.",
+      "caption": "Nine options. *Three levels.*",
+      "show": {
+        "nodes": [
+          "Main menu: 9 options",
+          "Billing: 5 options",
+          "Payments: 4 options",
+          "Queue"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "say": "In this example, callers spend twenty extra seconds just listening.",
+      "caption": "Callers spend *20 extra seconds* just listening.",
+      "show": {
+        "big": "+20 s",
+        "bigColor": "fail",
+        "sub": "per call, in this example"
+      }
+    },
+    {
+      "say": "At ten thousand calls a day, that is two hundred thousand seconds.",
+      "caption": "At 10,000 calls a day: *200,000 seconds*.",
+      "show": {
+        "big": "200,000 s",
+        "bigColor": "fail",
+        "sub": "every day"
+      }
+    },
+    {
+      "say": "More than fifty-five hours of customer time. Every single day.",
+      "caption": "More than *55 hours* of customer time. Every day.",
+      "show": {
+        "big": "55 h",
+        "bigColor": "fail",
+        "sub": "of customer time, every day"
+      }
+    },
+    {
+      "say": "Before adding another feature, measure where your menu loses time. Then cut a level.",
+      "caption": "Measure where the menu loses time. Then *cut a level*.",
+      "show": {
+        "nodes": [
+          "Main menu: 4 options",
+          "Queue"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for more.",
+      "caption": "Follow *Call Path Notes* for more.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "How expensive is a long phone menu?\n\nIn this simulated example: 9 options on 3 levels add 20 seconds of listening per call.\n\nAt 10,000 calls a day, that is 200,000 seconds, more than 55 hours of customer time. Every day.\n\nBefore adding another AI feature, measure where callers lose time. Then cut a level.\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #CustomerExperience #IVR",
+    "youtube": {
+      "title": "The Most Expensive Phone Menu #shorts",
+      "description": "How much does a long phone menu cost? In this simulated example, an IVR with nine options on three levels adds twenty seconds of listening per call. At ten thousand calls a day, that is more than fifty-five hours of customer time, every day.\n\nThe practice: measure where callers lose time in the menu before adding another feature, then cut a level.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#IVR #CustomerExperience #ContactCenter #Shorts",
+      "tags": [
+        "phone menu",
+        "IVR menu design",
+        "IVR best practices",
+        "long IVR",
+        "menu options",
+        "average handle time",
+        "customer effort",
+        "IVR optimization",
+        "call containment",
+        "contact center",
+        "call center",
+        "customer service",
+        "customer experience",
+        "IVR",
+        "contact center AI",
+        "call routing",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "9 menu options. 20 wasted seconds. 55 hours a day. #customerservice #callcenter #ivr #contactcenter"
   }
- ],
- "post": {
-  "linkedin": "How expensive is a long phone menu?\n\nIn this simulated example: 9 options on 3 levels add 20 seconds of listening per call.\n\nAt 10,000 calls a day, that is 200,000 seconds, more than 55 hours of customer time. Every day.\n\nBefore adding another AI feature, measure where callers lose time. Then cut a level.\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #CustomerExperience #IVR",
-  "youtube": {
-   "title": "The Most Expensive Phone Menu #shorts",
-   "description": "Nine options, three levels, twenty wasted seconds per call. Here is what that adds up to, in a simulated example.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps."
-  },
-  "tiktok": "9 menu options. 20 wasted seconds. 55 hours a day. #customerservice #callcenter #ivr #contactcenter"
- }
 }

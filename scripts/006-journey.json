@@ -1,99 +1,119 @@
 {
- "id": "006-journey",
- "title": "What happens when you dial support?",
- "scenes": [
-  {
-   "say": "Your call takes a journey.",
-   "show": {
-    "big": "Dialing…",
-    "sub": "what happens next?"
-   }
-  },
-  {
-   "say": "First, your phone carrier hands the call to the company's contact center platform.",
-   "caption": "Your carrier hands the call to the *contact center platform*.",
-   "show": {
-    "nodes": [
-     "You dial",
-     "Carrier",
-     "Contact flow",
-     "Queue",
-     "Agent"
-    ],
-    "active": 1
-   }
-  },
-  {
-   "say": "A contact flow picks it up. It is a script that decides everything you hear.",
-   "caption": "A *contact flow* decides everything you hear.",
-   "show": {
-    "nodes": [
-     "You dial",
-     "Carrier",
-     "Contact flow",
-     "Queue",
-     "Agent"
-    ],
-    "active": 2
-   }
-  },
-  {
-   "say": "It checks opening hours, plays the menu, and may look you up in a customer system.",
-   "caption": "Opening hours. The menu. *A customer lookup.*",
-   "show": {
-    "nodes": [
-     "You dial",
-     "Carrier",
-     "Hours · Menu · Lookup",
-     "Queue",
-     "Agent"
-    ],
-    "active": 2
-   }
-  },
-  {
-   "say": "Then it puts you in a queue, and routing picks the best available agent.",
-   "caption": "Then a queue, and routing picks *the best available agent*.",
-   "show": {
-    "nodes": [
-     "You dial",
-     "Carrier",
-     "Contact flow",
-     "Queue",
-     "Agent"
-    ],
-    "active": 3
-   }
-  },
-  {
-   "say": "Five steps, in a few seconds. When one of them fails, you feel it.",
-   "caption": "Five steps. When one fails, *you feel it*.",
-   "show": {
-    "nodes": [
-     "You dial",
-     "Carrier",
-     "Contact flow",
-     "Queue",
-     "Agent"
-    ],
-    "active": 4
-   }
-  },
-  {
-   "say": "Follow Call Path Notes for more.",
-   "caption": "Follow *Call Path Notes* for more.",
-   "show": {
-    "big": "Call Path Notes",
-    "sub": "Inside the contact center. Beyond the AI hype."
-   }
+  "id": "006-journey",
+  "title": "What happens when you dial support?",
+  "scenes": [
+    {
+      "say": "Your call takes a journey.",
+      "show": {
+        "big": "Dialing…",
+        "sub": "what happens next?"
+      }
+    },
+    {
+      "say": "First, your phone carrier hands the call to the company's contact center platform.",
+      "caption": "Your carrier hands the call to the *contact center platform*.",
+      "show": {
+        "nodes": [
+          "You dial",
+          "Carrier",
+          "Contact flow",
+          "Queue",
+          "Agent"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "A contact flow picks it up. It is a script that decides everything you hear.",
+      "caption": "A *contact flow* decides everything you hear.",
+      "show": {
+        "nodes": [
+          "You dial",
+          "Carrier",
+          "Contact flow",
+          "Queue",
+          "Agent"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "say": "It checks opening hours, plays the menu, and may look you up in a customer system.",
+      "caption": "Opening hours. The menu. *A customer lookup.*",
+      "show": {
+        "nodes": [
+          "You dial",
+          "Carrier",
+          "Hours · Menu · Lookup",
+          "Queue",
+          "Agent"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "say": "Then it puts you in a queue, and routing picks the best available agent.",
+      "caption": "Then a queue, and routing picks *the best available agent*.",
+      "show": {
+        "nodes": [
+          "You dial",
+          "Carrier",
+          "Contact flow",
+          "Queue",
+          "Agent"
+        ],
+        "active": 3
+      }
+    },
+    {
+      "say": "Five steps, in a few seconds. When one of them fails, you feel it.",
+      "caption": "Five steps. When one fails, *you feel it*.",
+      "show": {
+        "nodes": [
+          "You dial",
+          "Carrier",
+          "Contact flow",
+          "Queue",
+          "Agent"
+        ],
+        "active": 4
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for more.",
+      "caption": "Follow *Call Path Notes* for more.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "What actually happens when you dial a support number?\n\n1. Your carrier hands the call to the contact center platform.\n2. A contact flow picks it up: a script that decides everything you hear.\n3. It checks opening hours, plays the menu, may look you up.\n4. It places you in a queue.\n5. Routing picks the best available agent.\n\nFive steps in a few seconds. When one fails, the customer feels it.\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #CustomerExperience #IVR",
+    "youtube": {
+      "title": "What Happens When You Dial Support? #shorts",
+      "description": "What happens when you dial a customer support number? The journey of a call in thirty seconds: your carrier hands the call to the contact center platform, a contact flow picks it up, checks opening hours, plays the menu and may look you up, then places you in a queue, and routing picks the best available agent.\n\nFive steps in a few seconds. When one of them fails, the customer feels it.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #CallCenter #CustomerService #Shorts",
+      "tags": [
+        "how a call center works",
+        "call journey",
+        "contact flow",
+        "ACD",
+        "queue",
+        "skills based routing",
+        "contact center platform",
+        "CCaaS",
+        "telephony",
+        "how IVR works",
+        "contact center",
+        "call center",
+        "customer service",
+        "customer experience",
+        "IVR",
+        "contact center AI",
+        "call routing",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "What really happens when you call customer support. #customerservice #callcenter #tech #contactcenter"
   }
- ],
- "post": {
-  "linkedin": "What actually happens when you dial a support number?\n\n1. Your carrier hands the call to the contact center platform.\n2. A contact flow picks it up: a script that decides everything you hear.\n3. It checks opening hours, plays the menu, may look you up.\n4. It places you in a queue.\n5. Routing picks the best available agent.\n\nFive steps in a few seconds. When one fails, the customer feels it.\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #CustomerExperience #IVR",
-  "youtube": {
-   "title": "What Happens When You Dial Support? #shorts",
-   "description": "Carrier, contact flow, menu, queue, routing, agent: the journey of a support call in 30 seconds.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps."
-  },
-  "tiktok": "What really happens when you call customer support. #customerservice #callcenter #tech #contactcenter"
- }
 }

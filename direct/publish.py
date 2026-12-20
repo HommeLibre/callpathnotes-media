@@ -117,6 +117,7 @@ def youtube_metadata(post, privacy, publish_at):
             "title": yt["title"][:100],
             "description": yt["description"][:5000],
             "categoryId": "28",
+            "tags": [str(t) for t in yt.get("tags", [])][:30],
             "defaultLanguage": "en",
             "defaultAudioLanguage": "en",
         },

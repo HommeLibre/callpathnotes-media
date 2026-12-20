@@ -1,95 +1,115 @@
 {
- "id": "005-disconnect",
- "title": "Why your call suddenly disconnects",
- "scenes": [
-  {
-   "say": "Nobody hung up.",
-   "show": {
-    "big": "Call ended",
-    "bigColor": "fail",
-    "sub": "after 12 minutes on hold"
-   }
-  },
-  {
-   "say": "Your call was moving through the system normally.",
-   "caption": "Your call was moving through the system *normally*.",
-   "show": {
-    "nodes": [
-     "Caller",
-     "Contact flow",
-     "Back-end lookup",
-     "Queue"
-    ],
-    "active": 1
-   }
-  },
-  {
-   "say": "Then one step failed. For example, a back-end lookup that timed out.",
-   "caption": "Then one step failed: a lookup that *timed out*.",
-   "show": {
-    "nodes": [
-     "Caller",
-     "Contact flow",
-     "Back-end lookup",
-     "Queue"
-    ],
-    "active": 2,
-    "fail": 2
-   }
-  },
-  {
-   "say": "Every step has an error branch. Here, nobody connected it to anything.",
-   "caption": "Every step has an *error branch*. This one led nowhere.",
-   "show": {
-    "nodes": [
-     "Caller",
-     "Contact flow",
-     "Lookup: timeout",
-     "Error branch: disconnect"
-    ],
-    "active": 3,
-    "fail": 3
-   }
-  },
-  {
-   "say": "So the system did exactly what it was told. It ended the call.",
-   "caption": "The system did what it was told. *It ended the call.*",
-   "show": {
-    "big": "Disconnect",
-    "bigColor": "fail",
-    "sub": "the default when nobody designs the failure"
-   }
-  },
-  {
-   "say": "Test the failure paths too. Every error branch should lead to a message and a fallback queue.",
-   "caption": "Every error branch needs *a message and a fallback queue*.",
-   "show": {
-    "nodes": [
-     "Caller",
-     "Contact flow",
-     "Lookup: timeout",
-     "Queue"
-    ],
-    "active": 2,
-    "fail": 2,
-    "fix": "Fallback queue"
-   }
-  },
-  {
-   "say": "Follow Call Path Notes for more.",
-   "caption": "Follow *Call Path Notes* for more.",
-   "show": {
-    "big": "Call Path Notes",
-    "sub": "Inside the contact center. Beyond the AI hype."
-   }
+  "id": "005-disconnect",
+  "title": "Why your call suddenly disconnects",
+  "scenes": [
+    {
+      "say": "Nobody hung up.",
+      "show": {
+        "big": "Call ended",
+        "bigColor": "fail",
+        "sub": "after 12 minutes on hold"
+      }
+    },
+    {
+      "say": "Your call was moving through the system normally.",
+      "caption": "Your call was moving through the system *normally*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Contact flow",
+          "Back-end lookup",
+          "Queue"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "Then one step failed. For example, a back-end lookup that timed out.",
+      "caption": "Then one step failed: a lookup that *timed out*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Contact flow",
+          "Back-end lookup",
+          "Queue"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "Every step has an error branch. Here, nobody connected it to anything.",
+      "caption": "Every step has an *error branch*. This one led nowhere.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Contact flow",
+          "Lookup: timeout",
+          "Error branch: disconnect"
+        ],
+        "active": 3,
+        "fail": 3
+      }
+    },
+    {
+      "say": "So the system did exactly what it was told. It ended the call.",
+      "caption": "The system did what it was told. *It ended the call.*",
+      "show": {
+        "big": "Disconnect",
+        "bigColor": "fail",
+        "sub": "the default when nobody designs the failure"
+      }
+    },
+    {
+      "say": "Test the failure paths too. Every error branch should lead to a message and a fallback queue.",
+      "caption": "Every error branch needs *a message and a fallback queue*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Contact flow",
+          "Lookup: timeout",
+          "Queue"
+        ],
+        "active": 2,
+        "fail": 2,
+        "fix": "Fallback queue"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for more.",
+      "caption": "Follow *Call Path Notes* for more.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Nobody hung up on you. The system did.\n\nOne common cause of a sudden disconnect: a step fails (for example a back-end lookup times out) and its error branch is connected to nothing, or straight to a disconnect.\n\nA successful deployment tells you nothing about the failure paths. Test them. Every error branch should lead to a message and a fallback queue.\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #CustomerExperience #IVR",
+    "youtube": {
+      "title": "Why Your Call Suddenly Disconnects #shorts",
+      "description": "Why does your call suddenly disconnect after a long wait? Nobody hung up. One possible reason: a step of the call flow failed, for example a back-end lookup that timed out, and its error branch was connected to nothing, so the system ended the call.\n\nThe practice: test the failure paths too. Every error branch should lead to a message and a fallback queue.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #IVR #CustomerService #Shorts",
+      "tags": [
+        "dropped call",
+        "call disconnected",
+        "call flow error",
+        "error branch",
+        "contact flow",
+        "timeout",
+        "fallback queue",
+        "IVR testing",
+        "Amazon Connect",
+        "Genesys Cloud",
+        "contact center",
+        "call center",
+        "customer service",
+        "customer experience",
+        "IVR",
+        "contact center AI",
+        "call routing",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Your call dropped after 12 minutes on hold. Nobody hung up. Here's what happened. #customerservice #callcenter #ivr #contactcenter"
   }
- ],
- "post": {
-  "linkedin": "Nobody hung up on you. The system did.\n\nOne common cause of a sudden disconnect: a step fails (for example a back-end lookup times out) and its error branch is connected to nothing, or straight to a disconnect.\n\nA successful deployment tells you nothing about the failure paths. Test them. Every error branch should lead to a message and a fallback queue.\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #CustomerExperience #IVR",
-  "youtube": {
-   "title": "Why Your Call Suddenly Disconnects #shorts",
-   "description": "Nobody hung up. One step failed and its error branch led nowhere. Here is what happens inside the call flow.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps."
-  },
-  "tiktok": "Your call dropped after 12 minutes on hold. Nobody hung up. Here's what happened. #customerservice #callcenter #ivr #contactcenter"
- }
 }
