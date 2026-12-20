@@ -1,13 +1,61 @@
 {
- "collected_at": "2026-12-20T13:05:24+01:00",
+ "collected_at": "2026-12-20T21:36:35+01:00",
  "channel": {
   "id": "UC8ZPdptQ0vMn690rjvIcy9Q",
   "title": "Call Path Notes",
-  "subscribers": 0,
+  "subscribers": 1,
   "views": 0,
-  "videos": 1
+  "videos": 3
  },
  "videos": [
+  {
+   "id": "004-bot",
+   "video_id": "58RaiS_kmI8",
+   "url": "https://www.youtube.com/shorts/58RaiS_kmI8",
+   "title": "The Bot That Refused to Transfer Me #shorts",
+   "published_at": "2026-12-20T20:15:45Z",
+   "privacy": "private",
+   "publish_at": "2026-12-21T10:00:00Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "003-menu",
+   "video_id": "4FU-RKd5ryE",
+   "url": "https://www.youtube.com/shorts/4FU-RKd5ryE",
+   "title": "The Most Expensive Phone Menu #shorts",
+   "published_at": "2026-12-20T20:15:43Z",
+   "privacy": "private",
+   "publish_at": "2026-12-21T07:30:00Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "008-friday-change",
+   "video_id": "RpfzFucyQGw",
+   "url": "https://www.youtube.com/shorts/RpfzFucyQGw",
+   "title": "One Small Change Took the Whole Phone Line Down #shorts",
+   "published_at": "2026-12-20T19:19:16Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 2,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "002-repeat",
+   "video_id": "pyZlrub6OQI",
+   "url": "https://www.youtube.com/shorts/pyZlrub6OQI",
+   "title": "Why You Repeat Your Account Number #shorts",
+   "published_at": "2026-12-20T12:11:55Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 41,
+   "likes": 0,
+   "comments": 0
+  },
   {
    "id": "001-loop",
    "video_id": "ucdfvZCj0Bc",
@@ -16,7 +64,7 @@
    "published_at": "2026-12-20T11:52:48Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 5,
+   "views": 126,
    "likes": 0,
    "comments": 0
   }
