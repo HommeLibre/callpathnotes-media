@@ -40,3 +40,5 @@ TikTok's own API only lets personal tools post private videos. Buffer is an audi
 - 2 places are always left free for the holiday task and for manual posts (`BUFFER_RESERVE`).
 - Ids already in `schedule.json` are skipped: that task schedules them itself. `direct/tiktok-published.json` records what was scheduled, so nothing goes out twice.
 - Secret: `BUFFER_API_KEY`, created at publish.buffer.com/settings/api (free plan: 1,000 API requests per channel every 30 days, about 6 per video).
+
+The same refill also runs **without any API key** as a daily Claude cloud task through the Buffer connector, following `direct/TIKTOK-REFILL.md`. The GitHub job stays inert until a `BUFFER_API_KEY` secret exists; keep only one of the two active.
