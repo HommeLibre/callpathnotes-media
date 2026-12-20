@@ -3,5 +3,6 @@
   {"date": "2026-12-25", "id": "003-menu", "mode": "publish"},
   {"date": "2026-12-27", "id": "004-bot", "mode": "publish"},
   {"date": "2026-12-29", "id": "005-disconnect", "mode": "publish"},
-  {"date": "2026-12-31", "id": "006-journey", "mode": "publish"}
+  {"date": "2026-12-31", "id": "006-journey", "mode": "publish"},
+  {"date": "2027-01-02", "id": "007-callback", "mode": "publish"}
 ]
