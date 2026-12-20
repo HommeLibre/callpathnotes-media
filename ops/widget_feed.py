@@ -5,7 +5,7 @@
                  --alert "one French sentence, or nothing"
 
 YouTube figures and the upcoming plan come from the repository itself
-(stats/youtube.json, schedule.json, direct/queue.json). Nothing private goes in:
+(stats/youtube.json, buffer-plan.json, direct/queue.json). Nothing private goes in:
 the repository is public. Standard library only.
 """
 import argparse
@@ -44,7 +44,11 @@ def main():
     for e in plan.load(plan.ROOT / "ops" / "catchup.json", []):
         upcoming.append({"id": e["id"], "title": scripts.get(e["id"], {}).get("title", e["id"]),
                          "date": e["date"], "time": e.get("time", "17:00"), "networks": e["networks"]})
-    upcoming.sort(key=lambda u: (u["date"], u["time"]))
+    merged = {}
+    for u in upcoming:   # one row per video and slot, networks of both routes together
+        m = merged.setdefault((u["id"], u["date"], u["time"]), dict(u, networks=[]))
+        m["networks"] += [n for n in u["networks"] if n not in m["networks"]]
+    upcoming = sorted(merged.values(), key=lambda u: (u["date"], u["time"]))
     today = dt.datetime.now(plan.PARIS).date().isoformat()
     upcoming = [u for u in upcoming if u["date"] >= today][:8]
 

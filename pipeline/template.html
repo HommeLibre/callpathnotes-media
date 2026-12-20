@@ -7,9 +7,10 @@ html,body{margin:0;width:1080px;height:1920px;background:#0b1730;overflow:hidden
 #cap{position:absolute;left:70px;right:70px;top:1400px;height:330px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:68px;font-weight:800;line-height:1.16}
 #cap b{color:#22d3ee;font-weight:800}
 #foot{position:absolute;left:70px;right:70px;bottom:70px;font-size:30px;color:#94a3b8;display:flex;justify-content:space-between}
+#ep{position:absolute;right:70px;top:78px;font-size:30px;font-weight:700;color:#0b1730;background:#22d3ee;border-radius:24px;padding:4px 20px;display:none}
 #bar{position:absolute;left:0;bottom:0;height:12px;background:#22d3ee}
 </style></head><body>
-<div id="brand">Call Path <span>Notes</span></div><div id="title"></div>
+<div id="brand">Call Path <span>Notes</span></div><div id="ep"></div><div id="title"></div>
 <svg id="stage" viewBox="0 0 1080 980"></svg>
 <div id="cap"><div id="capi"></div></div>
 <div id="foot"><span>Simulated example. No real customer data.</span><span>@callpathnotes</span></div><div id="bar"></div>
@@ -19,7 +20,31 @@ const C={line:'#22d3ee',dim:'#334155',fail:'#fb923c',ok:'#4ade80',box:'#13233f',
 function el(n,a,t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e}
 const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
 function layout(n){const top=70,bot=910,x=540;const gap=n>1?(bot-top)/(n-1):0;return Array.from({length:n},(_,i)=>({x,y:top+i*Math.min(gap,250)}))}
-window.setup=function(tl){T=tl;document.getElementById('title').textContent=tl.title;return true}
+window.setup=function(tl){T=tl;document.getElementById('title').textContent=tl.title;const ep=document.getElementById('ep');if(tl.episode){ep.textContent=tl.episode;ep.style.display='block'}return true}
+// Wrap a line of text into lines of at most n characters.
+function wrap(txt,n){const w=String(txt).split(' ');const out=[];let cur='';for(const x of w){if((cur+' '+x).trim().length>n&&cur){out.push(cur);cur=x}else cur=(cur+' '+x).trim()}if(cur)out.push(cur);return out}
+function lines(st,x,y,txt,n,size,fill,anchor,weight){wrap(txt,n).forEach((l,i)=>st.appendChild(el('text',{x,y:y+i*size*1.18,'text-anchor':anchor||'start','font-size':size,'font-weight':weight||700,fill},l)));return wrap(txt,n).length}
+// Extra scene types: a checklist, a bar chart, a before/after comparison.
+function extra(st,sh,p,prev,t){
+  if(sh.list){const items=sh.list,upto=sh.upto==null?items.length:sh.upto;const was=prev&&prev.list&&JSON.stringify(prev.list)===JSON.stringify(items)?(prev.upto==null?items.length:prev.upto):0;
+    if(sh.head)st.appendChild(el('text',{x:90,y:60,'font-size':48,'font-weight':800,fill:C.line},sh.head));
+    let y=170;items.forEach((it,i)=>{const on=i<upto,fresh=on&&i>=was;const a=on?(fresh?p:1):0.35;const g=el('g',{opacity:String(a),transform:`translate(${fresh?(1-p)*40:0},0)`});
+      g.appendChild(el('rect',{x:70,y:y-58,width:940,height:Math.max(1,wrap(it,30).length)*52+50,rx:24,fill:on?'#0f2a22':C.box,stroke:on?C.ok:C.dim,'stroke-width':4}));
+      g.appendChild(el('circle',{cx:130,cy:y-8,r:30,fill:on?C.ok:'none',stroke:on?C.ok:C.dim,'stroke-width':5}));
+      if(on)g.appendChild(el('path',{d:`M ${115} ${y-8} l 11 12 l 22 -24`,fill:'none',stroke:'#0b1730','stroke-width':8,'stroke-linecap':'round','stroke-linejoin':'round'}));
+      const n=lines(g,190,y+6,it,30,44,on?C.txt:'#94a3b8');st.appendChild(g);y+=n*52+80});}
+  if(sh.bars){const b=sh.bars,max=Math.max(...b.map(x=>x[1]),1),w=Math.min(150,860/b.length-24),base=820;
+    if(sh.label)st.appendChild(el('text',{x:540,y:60,'text-anchor':'middle','font-size':46,'font-weight':800,fill:C.txt},sh.label));
+    st.appendChild(el('line',{x1:90,y1:base,x2:990,y2:base,stroke:C.dim,'stroke-width':4}));
+    b.forEach(([lab,v],i)=>{const x=110+i*(860/b.length)+(860/b.length-w)/2;const grow=prev&&prev.bars&&JSON.stringify(prev.bars)===JSON.stringify(b)?1:p;const h=(v/max)*620*grow;const hot=sh.hi===i;
+      st.appendChild(el('rect',{x,y:base-h,width:w,height:h,rx:14,fill:hot?C.fail:C.line}));
+      st.appendChild(el('text',{x:x+w/2,y:base+60,'text-anchor':'middle','font-size':36,'font-weight':600,fill:'#cbd5e1'},lab));
+      if(grow>0.9)st.appendChild(el('text',{x:x+w/2,y:base-h-20,'text-anchor':'middle','font-size':40,'font-weight':800,fill:hot?C.fail:C.txt},String(v)+(sh.unit||'')))});}
+  if(sh.before&&sh.after){[[sh.before,70,C.fail,'#3a1f0c'],[sh.after,560,C.ok,'#0f2a22']].forEach(([c,x,col,bg],k)=>{const a=k===0?1:(prev&&prev.after&&JSON.stringify(prev.after)===JSON.stringify(sh.after)?1:p);
+      const g=el('g',{opacity:String(a)});const box=el('rect',{x,y:20,width:450,height:900,rx:30,fill:bg,stroke:col,'stroke-width':5});g.appendChild(box);
+      g.appendChild(el('text',{x:x+225,y:100,'text-anchor':'middle','font-size':50,'font-weight':800,fill:col},c.head));
+      let y=200;(c.lines||[]).forEach(l=>{const n=lines(g,x+225,y,l,16,38,C.txt,'middle',600);y+=n*45+50});box.setAttribute('height',String(Math.max(420,y-40)));st.appendChild(g)});}
+}
 window.setTime=function(t){
   const sc=T.scenes;let k=sc.findIndex(s=>t<s.end);if(k<0)k=sc.length-1;const s=sc[k];const p=ease((t-s.start)/Math.min(0.9,s.end-s.start));
   const st=document.getElementById('stage');st.innerHTML='';const sh=s.show||{};const nodes=sh.nodes||[];const P=layout(nodes.length);
@@ -40,6 +65,7 @@ window.setTime=function(t){
   if(act>=0&&nodes.length){const y=P[from].y+(P[act].y-P[from].y)*p;st.appendChild(el('circle',{cx:P[act].x-290,cy:y,r:20,fill:sh.fail===act?C.fail:C.line}))}
   if(sh.big){const g=el('g',{opacity:String(p)});g.appendChild(el('text',{x:540,y:470,'text-anchor':'middle','font-size':Math.min(230,Math.floor(1750/sh.big.length)),'font-weight':800,fill:sh.bigColor==='fail'?C.fail:C.line},sh.big));
     if(sh.sub)g.appendChild(el('text',{x:540,y:590,'text-anchor':'middle','font-size':Math.min(48,Math.floor(2050/sh.sub.length)),'font-weight':600,fill:'#cbd5e1'},sh.sub));st.appendChild(g)}
+  extra(st,sh,p,k>0?(sc[k-1].show||{}):null,t);
   const cap=document.getElementById('capi');cap.innerHTML=(s.caption||s.say).replace(/\*(.+?)\*/g,'<b>$1</b>');
   const a=Math.min(1,(t-s.start)/0.18);cap.style.opacity=a;cap.style.transform=`translateY(${(1-a)*24}px)`;
   document.getElementById('bar').style.width=(1080*t/T.duration)+'px';

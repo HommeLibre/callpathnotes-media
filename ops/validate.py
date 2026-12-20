@@ -12,8 +12,8 @@ import sys
 from pathlib import Path
 
 ID = re.compile(r"^\d{3}-[a-z0-9]+(?:-[a-z0-9]+)*$")
-MAX_WORDS = 95          # about 40 seconds of voice-over
-MIN_SCENES, MAX_SCENES = 5, 10
+MAX_WORDS = 240         # about 100 seconds of voice-over (series format)
+MIN_SCENES, MAX_SCENES = 5, 16
 
 
 def check(path):
@@ -41,8 +41,23 @@ def check(path):
         words += len(say.split())
         show = sc.get("show") or {}
         nodes = show.get("nodes") or []
-        if not nodes and not show.get("big"):
-            errors.append(f"scene {i}: show needs nodes or big")
+        kinds = [k for k in ("nodes", "big", "list", "bars", "before") if show.get(k)]
+        if len(kinds) != 1:
+            errors.append(f"scene {i}: show needs exactly one of nodes, big, list, bars, before+after")
+        if show.get("before") and not show.get("after"):
+            errors.append(f"scene {i}: before needs after")
+        for item in show.get("list") or []:
+            if len(str(item)) > 60:
+                errors.append(f"scene {i}: list item longer than 60 characters")
+        if len(show.get("list") or []) > 5:
+            errors.append(f"scene {i}: at most 5 list items fit")
+        bars = show.get("bars") or []
+        if bars and (len(bars) > 7 or not all(isinstance(b, list) and len(b) == 2 and isinstance(b[1], (int, float)) for b in bars)):
+            errors.append(f"scene {i}: bars must be up to 7 [label, number] pairs")
+        for side in ("before", "after"):
+            c = show.get(side)
+            if c and (len(c.get("lines", [])) > 5 or any(len(str(l)) > 48 for l in c.get("lines", []))):
+                errors.append(f"scene {i}: {side} has more than 5 lines or a line over 48 characters")
         if len(nodes) > 5:
             errors.append(f"scene {i}: at most 5 nodes fit the screen")
         for key in ("active", "fail", "loopTo", "fixFrom"):

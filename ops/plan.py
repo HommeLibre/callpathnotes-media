@@ -3,7 +3,9 @@
 only has to write scripts and copy figures.
 
   plan.py next-id               number for the next script (e.g. 007)
-  plan.py schedule --cadence 2  give every finished, unscheduled video the next free date
+  plan.py schedule --per-day 5  give every finished, unscheduled video the next free slot
+                                (5 a day at the --times; YouTube direct, LinkedIn+TikTok Buffer)
+  plan.py schedule --cadence 2  older mode: one video every 2 days, all networks by Buffer
                                 (every <cadence> days until --weekdays-from, then every
                                 working day Monday to Friday, always at 17:00 Paris)
   plan.py snapshot              JSON picture of the channel for the phone dashboard
@@ -19,7 +21,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
-SCHEDULE = ROOT / "schedule.json"
+SCHEDULE = ROOT / "buffer-plan.json"   # LinkedIn + TikTok posts (07:03 task); schedule.json is kept empty for the retired task
 PARIS = ZoneInfo("Europe/Paris")
 # Rhythm agreed with the owner on 20/12/2026: one video every two days until
 # 6 January 2027, then one per working day.
@@ -52,7 +54,7 @@ def published_ids():
 
 
 def plan_entries():
-    """Publication plan from both routes: schedule.json (Buffer) and direct/queue.json."""
+    """Publication plan from both routes: buffer-plan.json (Buffer) and direct/queue.json."""
     entries = [dict(e, route="buffer") for e in load(SCHEDULE, []) if e.get("mode", "publish") == "publish"]
     entries += [dict(e, route="direct") for e in load(ROOT / "direct" / "queue.json", [])]
     return entries
@@ -74,7 +76,14 @@ def next_slot(last, cadence, weekdays_from, earliest):
     return day
 
 
+def write_list(path, entries):
+    lines = ",\n".join("  " + json.dumps(e, ensure_ascii=False) for e in entries)
+    path.write_text("[\n" + lines + "\n]\n", encoding="utf-8")
+
+
 def cmd_schedule(opts):
+    if opts.per_day:
+        return schedule_slots(opts)
     schedule = load(SCHEDULE, [])
     today = dt.datetime.now(PARIS).date()
     planned = {e["id"] for e in plan_entries()}
@@ -93,8 +102,42 @@ def cmd_schedule(opts):
         last = day
     if added:
         schedule.sort(key=lambda e: (e["date"], e["id"]))
-        lines = ",\n".join("  " + json.dumps(e, ensure_ascii=False) for e in schedule)
-        SCHEDULE.write_text("[\n" + lines + "\n]\n", encoding="utf-8")
+        write_list(SCHEDULE, schedule)
+    print(json.dumps({"added": added}, ensure_ascii=False))
+
+
+def schedule_slots(opts):
+    """Several videos a day: each finished, unplanned video takes the first free
+    slot from tomorrow on. YouTube goes by the direct route (direct/queue.json,
+    released by YouTube at the slot time), LinkedIn and TikTok by Buffer
+    (buffer-plan.json, posts created by the 06:55 task on the day itself)."""
+    times = [t.strip() for t in opts.times.split(",") if t.strip()][:opts.per_day]
+    schedule = load(SCHEDULE, [])
+    queue_path = ROOT / "direct" / "queue.json"
+    queue = load(queue_path, [])
+    today = dt.datetime.now(PARIS).date()
+    planned = {e["id"] for e in plan_entries()}
+    done = published_ids()
+    taken = {(e["date"], e.get("time", "17:00")) for e in plan_entries()}
+    day, added = today + dt.timedelta(days=1), []
+    for vid in sorted(scripts()):
+        if vid in planned or vid in done or not (ROOT / "videos" / f"{vid}.mp4").exists():
+            continue
+        while True:
+            free = [t for t in times if (day.isoformat(), t) not in taken]
+            if free:
+                break
+            day += dt.timedelta(days=1)
+        slot = (day.isoformat(), free[0])
+        taken.add(slot)
+        schedule.append({"date": slot[0], "time": slot[1], "id": vid, "mode": "publish", "networks": ["linkedin", "tiktok"]})
+        queue.append({"id": vid, "date": slot[0], "time": slot[1], "networks": ["youtube"]})
+        added.append({"id": vid, "date": slot[0], "time": slot[1]})
+    if added:
+        schedule.sort(key=lambda e: (e["date"], e.get("time", "17:00"), e["id"]))
+        queue.sort(key=lambda e: (e["date"], e.get("time", "17:00"), e["id"]))
+        write_list(SCHEDULE, schedule)
+        write_list(queue_path, queue)
     print(json.dumps({"added": added}, ensure_ascii=False))
 
 
@@ -148,6 +191,10 @@ def main():
     sub.add_parser("next-id").set_defaults(fn=cmd_next_id)
     s = sub.add_parser("schedule")
     s.add_argument("--cadence", type=int, default=2, choices=(1, 2, 3, 7))
+    s.add_argument("--per-day", type=int, default=0, choices=range(0, 7),
+                   help="videos a day (0: one every --cadence days, Buffer only)")
+    s.add_argument("--times", default="08:30,11:00,13:30,17:00,19:30",
+                   help="slot times, Paris; YouTube uploads them at the 06:21 run, so keep them before 20:00")
     s.add_argument("--weekdays-from", default=WEEKDAYS_FROM,
                    help="from this date on, one video per working day (empty string to disable)")
     s.set_defaults(fn=cmd_schedule)

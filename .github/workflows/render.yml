@@ -29,7 +29,7 @@ concurrency:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 150
     env:
       IN_ID: ${{ inputs.id }}
     steps:
@@ -105,7 +105,7 @@ jobs:
           dur = float(d["format"]["duration"])
           assert v and (v[0]["width"], v[0]["height"]) == (1080, 1920), "video stream is not 1080x1920 h264"
           assert a, "no audio stream"
-          assert 15 <= dur <= 59, f"duration {dur:.1f} s is outside 15 to 59 s"
+          assert 15 <= dur <= 175, f"duration {dur:.1f} s is outside 15 to 175 s"
           print(f"ok {dur:.1f} s")
           '
             # A silent file means the voice model did not load: never publish that.
@@ -130,6 +130,14 @@ jobs:
             git config user.name "callpathnotes-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "Render: ${{ steps.todo.outputs.list }}"
+            # Give the new videos their publication slots right away (ops/settings.json).
+            per_day="$(python3 -c 'import json;print(json.load(open("ops/settings.json")).get("perDay",0))')"
+            times="$(python3 -c 'import json;print(",".join(json.load(open("ops/settings.json")).get("times",[])))')"
+            if [ "$per_day" -gt 0 ]; then
+              python3 ops/plan.py schedule --per-day "$per_day" --times "$times"
+              git add buffer-plan.json direct/queue.json
+              git diff --cached --quiet || git commit -m "Plan: slots for ${{ steps.todo.outputs.list }}"
+            fi
             for i in 1 2 3; do
               git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
               sleep 5

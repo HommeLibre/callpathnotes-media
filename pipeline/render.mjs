@@ -19,7 +19,7 @@ try { ({ chromium } = require('playwright')); } catch { ({ chromium } = require(
 const browser = await chromium.launch(launch);
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
 await page.goto(pathToFileURL(path.join(here, 'template.html')).href);
-await page.evaluate(tl => window.setup(tl), { title: script.title, scenes, duration });
+await page.evaluate(tl => window.setup(tl), { title: script.title, episode: script.episode || "", scenes, duration });
 const n = Math.ceil(duration * FPS);
 for (let i = 0; i < n; i++) { await page.evaluate(x => window.setTime(x), i / FPS); await page.screenshot({ path: path.join(frames, `${String(i).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 92 }); }
 await browser.close();

@@ -1,1 +1,8 @@
-[{"id": "002-repeat", "date": "2026-12-20", "time": "12:55", "networks": ["youtube"]}]
+[
+  {"id": "002-repeat", "date": "2026-12-20", "time": "12:55", "networks": ["youtube"]},
+  {"id": "003-menu", "date": "2026-12-21", "time": "08:30", "networks": ["youtube"]},
+  {"id": "004-bot", "date": "2026-12-21", "time": "11:00", "networks": ["youtube"]},
+  {"id": "005-disconnect", "date": "2026-12-21", "time": "13:30", "networks": ["youtube"]},
+  {"id": "006-journey", "date": "2026-12-21", "time": "17:00", "networks": ["youtube"]},
+  {"id": "007-callback", "date": "2026-12-21", "time": "19:30", "networks": ["youtube"]}
+]

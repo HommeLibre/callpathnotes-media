@@ -1,0 +1,73 @@
+{
+  "id": "008-friday-change",
+  "title": "One small change took the phone line down",
+  "series": "Change without breaking",
+  "episode": "Change without breaking · 1",
+  "scenes": [
+    {
+      "say": "Friday, five p.m. Someone edits one menu in the contact center. By five fifteen, nobody can reach an agent.",
+      "caption": "Friday, 5 p.m. One menu edit. By 5:15, *nobody reaches an agent*.",
+      "show": {"big": "5:15 p.m.", "sub": "the phone line is down", "bigColor": "fail"}
+    },
+    {
+      "say": "Here is the path every call follows. Caller, welcome message, main menu, the queue, and an agent.",
+      "caption": "Every call follows this *path*.",
+      "show": {"nodes": ["Caller", "Welcome message", "Main menu", "Queue", "Agent"], "active": 1}
+    },
+    {
+      "say": "The edit renamed one queue. The menu still points to the old name, so every call that reaches it fails.",
+      "caption": "The menu still points to a queue that *no longer exists*.",
+      "show": {"nodes": ["Caller", "Welcome message", "Main menu", "Queue", "Agent"], "active": 3, "fail": 3}
+    },
+    {
+      "say": "Nobody notices at first, because the change looked tiny and nobody tested it. Then the abandoned calls pile up.",
+      "caption": "Abandoned calls per quarter hour. *Simulated example*.",
+      "show": {"bars": [["4:30", 3], ["4:45", 4], ["5:00", 3], ["5:15", 41], ["5:30", 58]], "label": "Abandoned calls", "hi": 4}
+    },
+    {
+      "say": "It is not a people problem. It is a process problem: changes go live with no review, no test, and no way back.",
+      "caption": "Not a people problem. A *process* problem.",
+      "show": {"before": {"head": "Today", "lines": ["Edit in production", "No second pair of eyes", "No test call", "Fix it live, in a panic"]},
+               "after": {"head": "Better", "lines": ["Every change versioned", "Reviewed before publish", "Test call on a copy", "Rollback in one click"]}}
+    },
+    {
+      "say": "Here is the checklist teams use. One. Every flow change gets a version and a short reason.",
+      "caption": "1. Every change gets a *version* and a reason.",
+      "show": {"head": "Before you publish", "list": ["Version and reason for every change", "A second person reviews the diff", "A test call on a copy of production", "A one-click rollback is ready"], "upto": 1}
+    },
+    {
+      "say": "Two. A second person reviews what actually changed, not the whole flow.",
+      "caption": "2. Someone else *reviews the diff*.",
+      "show": {"head": "Before you publish", "list": ["Version and reason for every change", "A second person reviews the diff", "A test call on a copy of production", "A one-click rollback is ready"], "upto": 2}
+    },
+    {
+      "say": "Three. Place a real test call on a copy of production before customers do.",
+      "caption": "3. A *test call* before customers make one.",
+      "show": {"head": "Before you publish", "list": ["Version and reason for every change", "A second person reviews the diff", "A test call on a copy of production", "A one-click rollback is ready"], "upto": 3}
+    },
+    {
+      "say": "Four. Keep the previous version one click away, so a bad Friday lasts two minutes, not two hours.",
+      "caption": "4. *Rollback* in one click. Two minutes, not two hours.",
+      "show": {"head": "Before you publish", "list": ["Version and reason for every change", "A second person reviews the diff", "A test call on a copy of production", "A one-click rollback is ready"], "upto": 4}
+    },
+    {
+      "say": "Save this checklist for your next change. Next episode: how to test a contact center change without touching production.",
+      "caption": "*Save this* for your next change. Next: testing without touching production.",
+      "show": {"big": "Next episode", "sub": "test without touching production"}
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {"big": "Call Path Notes", "sub": "Inside the contact center. Beyond the AI hype."}
+    }
+  ],
+  "post": {
+    "linkedin": "One menu edit on a Friday at 5 p.m. By 5:15, nobody could reach an agent.\n\nThe edit renamed a queue. The menu still pointed to the old name, so every call that reached it failed. Nobody had reviewed it, nobody had placed a test call, and there was no quick way back.\n\nThe checklist that prevents it:\n1. Every flow change gets a version and a short reason.\n2. A second person reviews the diff, not the whole flow.\n3. A test call on a copy of production before customers make one.\n4. The previous version stays one click away.\n\nEpisode 1 of \"Change without breaking\". Save it for your next change.\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #ChangeManagement #AmazonConnect #GenesysCloud #CustomerExperience",
+    "youtube": {
+      "title": "One Small Change Took the Whole Phone Line Down #shorts",
+      "description": "Why did one small menu change take a contact center phone line down on a Friday evening? The edit renamed a queue that the IVR menu still pointed to, and nobody reviewed or tested the change before it went live.\n\nThe four-step checklist before you publish any contact flow change: version every change with a reason, have a second person review the diff, place a test call on a copy of production, and keep a one-click rollback ready.\n\nEpisode 1 of the series Change without breaking.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #ChangeManagement #IVR #Shorts",
+      "tags": ["contact flow change broke calls", "IVR change management", "contact center change checklist", "rollback contact flow", "test IVR before publish", "Amazon Connect flow versioning", "Genesys Cloud architect publish", "queue renamed calls failing", "contact center outage", "change review", "abandoned calls spike", "contact center operations", "IVR", "contact center", "call center", "customer service", "Call Path Notes"]
+    },
+    "tiktok": "One menu edit on Friday at 5 p.m. took the whole phone line down. Save this 4-step checklist. #contactcenter #callcenter #customerservice #techtok #ivr"
+  }
+}

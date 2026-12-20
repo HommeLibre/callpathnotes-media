@@ -1,0 +1,7 @@
+[
+  {"date": "2026-12-21", "time": "08:30", "id": "003-menu", "mode": "publish", "networks": ["linkedin", "tiktok"]},
+  {"date": "2026-12-21", "time": "11:00", "id": "004-bot", "mode": "publish", "networks": ["linkedin", "tiktok"]},
+  {"date": "2026-12-21", "time": "13:30", "id": "005-disconnect", "mode": "publish", "networks": ["linkedin", "tiktok"]},
+  {"date": "2026-12-21", "time": "17:00", "id": "006-journey", "mode": "publish", "networks": ["linkedin", "tiktok"]},
+  {"date": "2026-12-21", "time": "19:30", "id": "007-callback", "mode": "publish", "networks": ["linkedin", "tiktok"]}
+]

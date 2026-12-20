@@ -4,8 +4,8 @@ Same job as `tiktok_buffer.py`, done by the daily Claude cloud task through the 
 
 Constants: Buffer organization `6b27a8bb2fad368696ae3ec0`, TikTok channel `6b27cb4f01be4a856c86d46d`, queue limit 10, reserve 2, time zone Europe/Paris, default time 18:00. Video address: `https://raw.githubusercontent.com/HommeLibre/callpathnotes-media/media/videos/<id>.mp4`.
 
-1. Read `direct/tiktok-queue.json`, `direct/tiktok-published.json` and `schedule.json`.
-2. Candidates: queue entries, in file order, whose `id` is not a key of `tiktok-published.json` and not an `id` of `schedule.json`, and whose `scripts/<id>.json` and `videos/<id>.mp4` both exist. None: stop, report nothing.
+1. Read `direct/tiktok-queue.json`, `direct/tiktok-published.json` , `schedule.json` and `buffer-plan.json`.
+2. Candidates: queue entries, in file order, whose `id` is not a key of `tiktok-published.json` and not an `id` of `schedule.json` or `buffer-plan.json`, and whose `scripts/<id>.json` and `videos/<id>.mp4` both exist. None: stop, report nothing.
 3. `list_posts` with the organization, `channelIds` = the TikTok channel, `status` = `["scheduled"]`. Free places = 10 − 2 − that count. Zero or less: stop, report nothing.
 4. For each candidate while free places remain:
    - Check once more with `list_posts` (scheduled, TikTok channel) that no scheduled post already has the same text; if one does, record it and skip.
