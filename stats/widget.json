@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-20T14:02:13+01:00",
+ "updatedAt": "2026-12-20T18:37:31+01:00",
  "youtube": {
   "subscribers": 0,
   "views": 0,
@@ -17,11 +17,28 @@
   {
    "id": "001-loop",
    "title": "Why your call gets stuck in a loop",
+   "date": "2026-12-20",
+   "time": "18:37",
+   "networks": [
+    "tiktok"
+   ]
+  },
+  {
+   "id": "002-repeat",
+   "title": "Why you repeat your account number",
+   "date": "2026-12-20",
+   "time": "20:30",
+   "networks": [
+    "tiktok"
+   ]
+  },
+  {
+   "id": "001-loop",
+   "title": "Why your call gets stuck in a loop",
    "date": "2026-12-21",
    "time": "17:00",
    "networks": [
-    "linkedin",
-    "tiktok"
+    "linkedin"
    ]
   },
   {
@@ -30,8 +47,7 @@
    "date": "2026-12-23",
    "time": "17:00",
    "networks": [
-    "linkedin",
-    "tiktok"
+    "linkedin"
    ]
   },
   {
@@ -71,17 +87,6 @@
    "id": "006-journey",
    "title": "What happens when you dial support?",
    "date": "2026-12-31",
-   "time": "17:00",
-   "networks": [
-    "youtube",
-    "linkedin",
-    "tiktok"
-   ]
-  },
-  {
-   "id": "007-callback",
-   "title": "Why the promised callback never comes",
-   "date": "2027-01-02",
    "time": "17:00",
    "networks": [
     "youtube",
