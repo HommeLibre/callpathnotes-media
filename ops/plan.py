@@ -23,6 +23,8 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent.parent
 SCHEDULE = ROOT / "buffer-plan.json"   # LinkedIn + TikTok posts (07:03 task); schedule.json is kept empty for the retired task
 PARIS = ZoneInfo("Europe/Paris")
+_SETTINGS = json.loads((ROOT / "ops" / "settings.json").read_text(encoding="utf-8")) if (ROOT / "ops" / "settings.json").exists() else {}
+LINKEDIN_TIMES = set(_SETTINGS.get("linkedinTimes", ["08:30"]))
 # Rhythm agreed with the owner on 20/12/2026: one video every two days until
 # 6 January 2027, then one per working day.
 WEEKDAYS_FROM = "2027-01-07"
@@ -151,7 +153,9 @@ def schedule_slots(opts):
             day += dt.timedelta(days=1)
         slot = (day.isoformat(), free[0])
         taken.add(slot)
-        schedule.append({"date": slot[0], "time": slot[1], "id": vid, "mode": "publish", "networks": ["linkedin", "tiktok"]})
+        # LinkedIn: one post a day at most (profile with no network, limits hit on 21/12).
+        nets = ["linkedin", "tiktok"] if slot[1] in LINKEDIN_TIMES else ["tiktok"]
+        schedule.append({"date": slot[0], "time": slot[1], "id": vid, "mode": "publish", "networks": nets})
         queue.append({"id": vid, "date": slot[0], "time": slot[1], "networks": ["youtube"]})
         added.append({"id": vid, "date": slot[0], "time": slot[1]})
     if added:
