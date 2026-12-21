@@ -1,9 +1,9 @@
 {
- "updatedAt": "2026-12-20T18:55:09+01:00",
+ "updatedAt": "2026-12-21T06:25:36+01:00",
  "youtube": {
-  "subscribers": 0,
+  "subscribers": 1,
   "views": 0,
-  "videoViews": 5
+  "videoViews": 203
  },
  "tiktok": {
   "views": 0
@@ -15,41 +15,13 @@
  "ideasPending": 3,
  "upcoming": [
   {
-   "id": "001-loop",
-   "title": "Why your call gets stuck in a loop",
-   "date": "2026-12-20",
-   "time": "18:37",
-   "networks": [
-    "tiktok"
-   ]
-  },
-  {
-   "id": "001-loop",
-   "title": "Why your call gets stuck in a loop",
-   "date": "2026-12-20",
-   "time": "20:00",
-   "networks": [
-    "linkedin"
-   ]
-  },
-  {
-   "id": "002-repeat",
-   "title": "Why you repeat your account number",
-   "date": "2026-12-20",
-   "time": "20:30",
-   "networks": [
-    "tiktok"
-   ]
-  },
-  {
    "id": "003-menu",
    "title": "The most expensive phone menu",
    "date": "2026-12-21",
    "time": "08:30",
    "networks": [
     "linkedin",
-    "tiktok",
-    "youtube"
+    "tiktok"
    ]
   },
   {
@@ -59,8 +31,7 @@
    "time": "11:00",
    "networks": [
     "linkedin",
-    "tiktok",
-    "youtube"
+    "tiktok"
    ]
   },
   {
@@ -70,8 +41,7 @@
    "time": "13:30",
    "networks": [
     "linkedin",
-    "tiktok",
-    "youtube"
+    "tiktok"
    ]
   },
   {
@@ -81,8 +51,7 @@
    "time": "17:00",
    "networks": [
     "linkedin",
-    "tiktok",
-    "youtube"
+    "tiktok"
    ]
   },
   {
@@ -92,10 +61,39 @@
    "time": "19:30",
    "networks": [
     "linkedin",
+    "tiktok"
+   ]
+  },
+  {
+   "id": "002-repeat",
+   "title": "Why you repeat your account number",
+   "date": "2026-12-21",
+   "time": "20:15",
+   "networks": [
+    "linkedin"
+   ]
+  },
+  {
+   "id": "008-friday-change",
+   "title": "One small change took the phone line down",
+   "date": "2026-12-22",
+   "time": "08:30",
+   "networks": [
+    "linkedin",
+    "tiktok"
+   ]
+  },
+  {
+   "id": "009-shared-greeting",
+   "title": "Test a greeting safely",
+   "date": "2026-12-22",
+   "time": "11:00",
+   "networks": [
+    "linkedin",
     "tiktok",
     "youtube"
    ]
   }
  ],
- "alert": null
+ "alert": "Moins de 4 jours de vidéos programmées et aucune idée validée : validez des idées dans le tableau de bord."
 }
