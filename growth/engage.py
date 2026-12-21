@@ -20,10 +20,14 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "growth" / "engage.json"
 SEEN = ROOT / "growth" / "engage-seen.json"
 API = "https://www.googleapis.com/youtube/v3"
-TOPICS = ["contact center", "call center AI", "Amazon Connect", "IVR design", "customer service AI agent",
-          "Genesys Cloud", "customer experience CX", "contact center workforce management", "conversational AI voice bot",
-          "contact center quality assurance", "CCaaS", "call center agent tips"]
-PICKS = 3
+TOPICS = ['"contact center"', '"call center" AI', '"Amazon Connect"', '"IVR"', '"customer service" "AI agent"',
+          '"Genesys Cloud"', '"customer experience" "contact center"', '"workforce management" "contact center"',
+          '"voice bot" "customer service"', '"call center" "quality assurance"', '"CCaaS" "contact center"',
+          '"call center" "customer experience"']
+TERMS = ("contact center", "contact centre", "call center", "call centre", "ivr", "amazon connect", "genesys",
+         "customer service", "customer experience", "cx ", "ccaas", "agent assist", "voice bot", "voicebot",
+         "chatbot", "workforce management", "wfm", "routing", "queue", "five9", "nice cxone", "talkdesk", "twilio flex")
+PICKS = 8  # candidates; the morning task keeps the 3 best
 
 
 def get(token, path, params):
@@ -38,7 +42,7 @@ def main():
     seen = json.loads(SEEN.read_text(encoding="utf-8")) if SEEN.exists() else []
     token = youtube_token()
     me = get(token, "channels", {"part": "id", "mine": "true"})["items"][0]["id"]
-    after = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=10)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    after = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=21)).strftime("%Y-%m-%dT%H:%M:%SZ")
     found = {}
     for q in topics:
         r = get(token, "search", {"part": "snippet", "q": q, "type": "video", "order": "relevance",
@@ -61,12 +65,16 @@ def main():
         age_days = max((now - dt.datetime.fromisoformat(sn["publishedAt"].replace("Z", "+00:00"))).total_seconds() / 86400, 0.5)
         if views < 300 or sn.get("defaultAudioLanguage", "en")[:2] not in ("en", ""):
             continue
+        text = f"{sn['title']} {sn.get('description', '')[:1500]}".lower()
+        hits = sum(1 for t in TERMS if t in text)
+        if hits < 2:
+            continue
         cands.append({
             "video_id": v["id"], "url": f"https://www.youtube.com/watch?v={v['id']}",
             "title": sn["title"], "channel": sn["channelTitle"], "topic": found[v["id"]],
             "published": sn["publishedAt"][:10], "views": views, "comments": int(s.get("commentCount", 0)),
             "description": sn.get("description", "")[:600],
-            "score": views / age_days + 20 * int(s.get("commentCount", 0)) / age_days,
+            "score": (views / age_days + 20 * int(s.get("commentCount", 0)) / age_days) * min(hits, 5),
         })
     cands.sort(key=lambda c: -c["score"])
     picks = cands[:PICKS]
