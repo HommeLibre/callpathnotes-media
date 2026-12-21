@@ -1,0 +1,43 @@
+name: Videos to comment
+
+# Every morning, picks 3 recent videos of the contact center trade worth a
+# genuine comment and writes growth/engage.json. Read-only on YouTube: it
+# never comments, likes or subscribes. A person posts the comments by hand.
+
+on:
+  schedule:
+    - cron: "15 8 * * *"
+  workflow_dispatch:
+  push:
+    branches: [media]
+    paths: ["growth/engage.py"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: engage
+  cancel-in-progress: false
+
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      YT_CREDENTIALS: ${{ secrets.YT_CREDENTIALS }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pick videos
+        run: python3 growth/engage.py
+      - name: Record
+        run: |
+          git add growth/engage.json growth/engage-seen.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git config user.name "callpathnotes-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Videos to comment: $(date -u +%F)"
+            for i in 1 2 3; do
+              git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+              sleep 5
+            done
+          fi
