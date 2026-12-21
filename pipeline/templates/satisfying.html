@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+*{box-sizing:border-box}
+body{margin:0;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,#123458,#0b1730 68%,#071126);color:#f3f8ff;font-family:"Segoe UI",sans-serif}
+header,footer{position:absolute;left:68px;right:68px;display:flex;align-items:center;justify-content:space-between}
+header{top:84px;font-size:38px;font-weight:700}
+b{color:#22d3ee}
+small{font-size:26px;color:#b5cbe2;font-weight:600}
+footer{bottom:80px;color:#a6bad1;font-size:29px}
+#caption{position:absolute;top:1440px;height:235px;left:104px;right:104px;display:grid;place-items:center;text-align:center;text-wrap:balance;font-size:58px;font-weight:700;line-height:1.16}
+#bar{position:absolute;bottom:0;height:10px;background:#22d3ee}
+svg{display:block;text-anchor:middle;font-weight:700}
+</style>
+<header><div>Call Path <b>Notes</b></div><small></small></header>
+<svg width="1080" height="1440" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <pattern id="grid" width="50" height="50" patternTransform="translate(40 40)" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="2.8" fill="#709aca" opacity=".34"/></pattern>
+ <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#213e60"/><stop offset="1" stop-color="#10223f"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#fff"/><stop offset=".25" stop-color="#61fff4"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x="50" y="315" width="980" height="1080" fill="url(#grid)"/>
+<g id="frame"></g>
+</svg>
+<div id="caption"><div></div></div>
+<footer><span>Simulated example. No real customer data.</span><span>@callpathnotes</span></footer>
+<div id="bar"></div>
+<script>
+const cyan='#22d3ee', orange='#fb923c', green='#4ade80';
+const clamp=x=>Math.max(0,Math.min(1,x));
+const ease=x=>clamp(x)**2*(3-2*clamp(x));
+const mix=(a,b,p)=>a+(b-a)*p;
+const cards=[
+ // label, initial position and angle, scene, icon
+ ['Greeting',370,447,-10,1,'M-24 0h1m10-14v28M0-24v48M13-14v28M24 0h1'],
+ ['Main menu',697,636,9,2,'M-22-17h1m13 0h30M-22 0h1m13 0h30M-22 17h1m13 0h30'],
+ ['Billing option',415,850,-8,3,'M-20-24h40v48l-10-6-10 6-10-6-10 6ZM-8-10H8M-8 2H4'],
+ ['Billing queue',690,1062,11,5,'M-22-22h44v8h-44ZM-22-4h44v8h-44ZM-22 14h44v8h-44Z'],
+ ['Billing agent',360,1260,-7,6,'M-22 6v-7a22 22 0 0 1 44 0v16q0 9-20 9M-22 0h8v14h-8ZM22 0h-8v14h8Z']
+];
+let timeline;
+window.setup=tl=>{
+ timeline=tl;
+ document.querySelector('small').textContent=tl.episode;
+ window.setTime(0);
+};
+function spark(x,y,u,c){
+ if(u<=0||u>=1)return '';
+ return Array.from({length:8},(_,j)=>`<path transform="translate(${x} ${y}) rotate(${45*j})" d="M${18+42*u} 0h${24*(1-u)}" stroke="${c}" stroke-width="6" stroke-linecap="round" opacity="${1-u*u}"/>`).join('');
+}
+window.setTime=t=>{
+ const scenes=timeline.scenes;
+ const index=scenes.findIndex(s=>t<s.end);
+ const k=index<0?scenes.length-1:index, scene=scenes[k];
+ const phase=i=>clamp((t-scenes[i].start)/(scenes[i].end-scenes[i].start));
+ const reveal=ease(phase(9)*5), travel=phase(7)/.91;
+ const repair=ease((phase(5)-.55)*5);
+ const branch=`rgb(${mix(251,74,repair)},${mix(146,222,repair)},${mix(60,128,repair)})`;
+ const nodes=cards.map(([label,x,y,a,i,icon],j)=>{
+   const u=phase(i), p=ease(u/.62), bounce=Math.sin(Math.PI*clamp((u-.62)/.28));
+   return {label,icon,x:mix(x,540,p)+(540-x)*.045*bounce,y:mix(y,450+200*j,p),
+     angle:a*(1-p), scale:1+.04*bounce,p,u};
+ });
+ let art=`<g opacity="${1-reveal}"><text x="540" y="260" font-size="76" fill="#f3f8ff">${k<5?timeline.title:k<7?'Reconnect billing':k===7?'Test the route':'Route verified'}</text>`;
+ // Each cable straightens as its destination snaps onto the grid.
+ nodes.slice(1).forEach((b,j)=>{
+   const a=nodes[j], bend=(1-b.p)*(j%2?-1:1)*480;
+   const c=j===2?branch:cyan;
+   const reach=mix(245,90,b.p);
+   const d=`M${a.x} ${a.y+55} C${a.x+bend} ${a.y+reach} ${b.x-bend} ${b.y-reach} ${b.x} ${b.y-55}`;
+   art+=`<path d="${d}" fill="none" stroke="#091830" stroke-width="19"/><path d="${d}" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round" ${j===2&&repair<1?`stroke-dasharray="14 ${18*(1-repair)}"`:''}/>
+   <path d="M-14-10L0 4 14-10" transform="translate(${b.x} ${b.y-78})" stroke="${c}" stroke-linejoin="round" stroke-linecap="round" stroke-width="8" fill="none"/>`;
+ });
+ const loop=1-ease(phase(4)/.85), m=nodes[1], b=nodes[2];
+ if(loop>0){
+   const d=`M${b.x-205} ${b.y} H168 Q98 ${b.y} 98 ${b.y-70} V${m.y+70} Q98 ${m.y} 168 ${m.y} H${m.x-209}`;
+   const length=b.x-205-168+m.x-209-168+b.y-m.y-140+227;
+   art+=`<path d="${d}" stroke="${orange}" stroke-dasharray="${length*loop} 1600" stroke-width="11" stroke-linecap="round" fill="none"/>
+   <path d="${d}" stroke="#fff3c9" stroke-dasharray="30 1600" stroke-dashoffset="${-((t*340)%length)}" stroke-width="9" stroke-linecap="round" fill="none" opacity="${clamp(5*loop-4)}"/>
+   <path d="M-26-19L0 0-26 19" transform="translate(${m.x-240} ${m.y})" fill="none" stroke="${orange}" stroke-width="10" opacity="${loop}" />`;
+ }
+ nodes.forEach(({label,icon,x,y,angle,scale,p,u},j)=>{
+   const passed=phase(7)>0&&travel*4>=j;
+   const c=passed?green:j===2||j===3?branch:cyan;
+   art+=`<g transform="translate(${x} ${y}) rotate(${angle}) scale(${scale})">
+   <rect x="-230" y="-50" width="460" height="120" rx="29" fill="#061026" opacity=".65"/>
+   <rect x="-230" y="-60" width="460" height="120" rx="29" fill="url(#glass)" stroke="${c}" stroke-width="4"/>
+   <rect x="-210" y="-40" width="80" height="80" rx="20" fill="${c}" opacity=".13"/>
+   <path transform="translate(-170 0)" d="${icon}" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+   <text x="-105" y="15" text-anchor="start" fill="white" font-size="42">${label}</text>
+   <circle cx="196" cy="0" r="10" fill="${c}" opacity="${.35+.65*p}"/>
+   ${spark(223,-53,(u-.58)/.4,c)}</g>`;
+ });
+ const fx=(b.x+nodes[3].x)/2,fy=(b.y+nodes[3].y)/2;
+ art+=`<g transform="translate(${fx} ${fy}) scale(${1-ease(phase(7)*6)})"><circle r="26" fill="#0b1730" stroke="${branch}" stroke-width="5"/>
+ <path d="${repair<.5?'M-9-9L9 9M9-9L-9 9':'M-12 0l8 9 17-19'}" stroke="${branch}" fill="none" stroke-width="6" stroke-linecap="round"/></g>`;
+ if(travel>0){
+   const y=450+800*clamp(travel);
+   art+=`<g opacity="${ease(travel*24)*(1-ease((travel-1)*11))}">`;
+   for(let i=8;i>=0;i--)art+=`<circle cx="540" cy="${Math.max(450,y-i*10)}" r="${18-i*2}" fill="${cyan}" opacity="${1-i/9}"/>`;
+   art+=`<circle cx="540" cy="${y}" r="62" fill="url(#halo)"/><circle cx="540" cy="${y}" r="18" fill="white"/></g>`;
+   nodes.forEach(n=>art+=spark(540,n.y,(y-n.y)/90,green));
+ }
+ art+='</g>';
+ if(reveal){
+   const end=scenes[9].show;
+   art+=`<g opacity="${reveal}" transform="translate(540 ${860+50*(1-reveal)})">
+   <path d="M-115-177H0v-68h115" stroke="${cyan}" stroke-linejoin="round" stroke-width="10" fill="none"/>
+   <circle cx="-115" cy="-177" r="19" fill="${cyan}"/><circle cx="115" cy="-245" r="19" fill="${green}"/>
+   <text y="-10" font-size="106" fill="white">${end.big.split(' Notes')[0]}<tspan fill="${cyan}"> Notes</tspan></text>
+   <text y="90" font-size="48" fill="#c6d9ef" font-weight="500">${end.sub.replace('. ','.</text><text y="155" font-size="48" fill="#c6d9ef" font-weight="500">')}</text></g>`;
+ }
+ document.querySelector('#frame').innerHTML=art;
+ const cap=document.querySelector('#caption div');
+ cap.innerHTML=scene.caption.replace(/\*(.+?)\*/g,'<b>$1</b>');
+ cap.style.transform=`translateY(${14*(1-ease((t-scene.start)/.18))}px)`;
+ document.querySelector('#bar').style.width=1080*clamp(t/timeline.duration)+'px';
+};
+</script></html>

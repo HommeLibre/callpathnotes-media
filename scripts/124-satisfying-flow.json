@@ -1,0 +1,60 @@
+{
+  "id": "124-satisfying-flow",
+  "title": "Stuck in the menu?",
+  "series": "Broken customer journeys",
+  "episode": "Broken customer journeys · 13",
+  "template": "satisfying.html",
+  "oneOff": true,
+  "scenes": [
+    {
+      "say": "Messy call flow. Watch it sort itself out.",
+      "caption": "*Messy call flow.* Watch it sort itself out."
+    },
+    {
+      "say": "In this simulated example, every call starts with a greeting.",
+      "caption": "Simulated example. Start with the *greeting*."
+    },
+    {
+      "say": "The caller picks billing, then hears the same menu again.",
+      "caption": "Pick *billing*. Hear the menu again."
+    },
+    {
+      "say": "One possible reason is a hidden loop in the billing option.",
+      "caption": "One possible reason is a *hidden loop*."
+    },
+    {
+      "say": "Remove the link that sends callers back to the main menu.",
+      "caption": "Remove the *return link*."
+    },
+    {
+      "say": "Connect the billing option to the billing queue instead.",
+      "caption": "Connect billing to the *right queue*."
+    },
+    {
+      "say": "Now check which team answers calls from that queue.",
+      "caption": "Check *who answers* the call."
+    },
+    {
+      "say": "Make a test call and follow it all the way to a billing agent.",
+      "caption": "Trace a *test call* from greeting to agent."
+    },
+    {
+      "say": "Save this rule. Trace every exit and check for hidden loops.",
+      "caption": "Trace *every exit*. Check for hidden loops."
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {"big": "Call Path Notes", "sub": "Inside the contact center. Beyond the AI hype."}
+    }
+  ],
+  "post": {
+    "linkedin": "Why do callers hear the main menu again after choosing billing?\n\nOne possible reason is a link that sends them straight back to the menu. A tidy diagram can still hide that loop.\n\nBefore the next menu change, try this check.\n\n1. Trace each option to its destination.\n2. Check for unintended links back to the menu.\n3. Make a test call and confirm which team answers.\n\nWhich option would you test first?\n\nBroken customer journeys · 13\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #IVR #CallRouting",
+    "youtube": {
+      "title": "Why Your Phone Menu Keeps Repeating #shorts",
+      "description": "Why does the phone menu repeat when a caller chooses billing? Watch a tangled IVR call flow fall into place and reveal a link back to the main menu.\n\nTrace each exit, check for hidden loops and make a test call to confirm the right team answers.\n\nBroken customer journeys · 13\n\nCall Path Notes explains what happens inside a contact center, one call path at a time.\n\nSimulated example. Voice-over is AI-generated. Call Path Notes is an independent publication.\n\n#IVR #CallRouting #ContactCenter #Shorts",
+      "tags": ["phone menu keeps repeating", "stuck in phone menu", "IVR loop", "how to test an IVR", "call flow animation", "call routing test", "billing queue", "phone tree", "interactive voice response", "call flow diagram", "customer journey", "contact center", "call center", "customer service", "Call Path Notes"]
+    },
+    "tiktok": "Stuck in a menu loop? Save this test call check. Simulated example. Voice-over is AI-generated. #callcenter #ivr #contactcenter #customerservice"
+  }
+}
