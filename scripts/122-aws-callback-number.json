@@ -1,0 +1,347 @@
+{
+  "id": "122-aws-callback-number",
+  "title": "A valid number that Connect cannot call",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 35",
+  "diagram": {
+    "caller": {
+      "label": "Caller",
+      "abbr": "Tel",
+      "kind": "people",
+      "c": 1.5,
+      "r": 0
+    },
+    "connect": {
+      "label": "Amazon Connect",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 1.8
+    },
+    "check": {
+      "label": "Set callback number",
+      "abbr": "CB",
+      "kind": "integration",
+      "c": 0,
+      "r": 1.8
+    },
+    "valid": {
+      "label": "Success",
+      "abbr": "OK",
+      "kind": "contact",
+      "c": 0,
+      "r": 3.6
+    },
+    "invalid": {
+      "label": "Invalid",
+      "abbr": "Inv",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 3.6
+    },
+    "blocked": {
+      "label": "Not dialable",
+      "abbr": "No",
+      "kind": "contact",
+      "c": 3,
+      "r": 3.6
+    },
+    "help": {
+      "label": "Help option",
+      "abbr": "H",
+      "kind": "people",
+      "c": 3,
+      "r": 1.8
+    }
+  },
+  "links": [
+    [
+      "caller",
+      "connect"
+    ],
+    [
+      "connect",
+      "check"
+    ],
+    [
+      "check",
+      "valid"
+    ],
+    [
+      "check",
+      "invalid"
+    ],
+    [
+      "check",
+      "blocked"
+    ],
+    [
+      "blocked",
+      "help"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "The phone number is valid. Why can't the contact center call it back?",
+      "caption": "Valid number. *Callback blocked.*",
+      "show": {
+        "big": "Valid. Blocked.",
+        "sub": "Why can't Connect call this number?",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "A customer asks for a callback. Amazon Connect receives the number and runs a Set callback number block.",
+      "caption": "The flow checks the *callback number*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "check"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "check"
+              ],
+              "n": 2
+            }
+          ],
+          "focus": "check"
+        }
+      }
+    },
+    {
+      "say": "The block has separate outcomes for success, an invalid number and a number the instance cannot dial.",
+      "caption": "Three outcomes. *Three different routes.*",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "check",
+            "valid",
+            "invalid",
+            "blocked"
+          ],
+          "flows": [
+            {
+              "path": [
+                "check",
+                "valid"
+              ],
+              "color": "ok",
+              "n": 1
+            },
+            {
+              "path": [
+                "check",
+                "invalid"
+              ],
+              "color": "data",
+              "n": 1
+            },
+            {
+              "path": [
+                "check",
+                "blocked"
+              ],
+              "color": "fail",
+              "n": 1
+            }
+          ],
+          "focus": "check"
+        }
+      }
+    },
+    {
+      "say": "Imagine a correctly formatted number with a destination prefix that this instance is not authorized to call.",
+      "caption": "This destination is *not dialable*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "check",
+            "valid",
+            "invalid",
+            "blocked",
+            "help"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "check",
+                "blocked",
+                "help"
+              ],
+              "color": "fail",
+              "stopAt": 3,
+              "n": 2
+            }
+          ],
+          "fail": "blocked",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "Asking the customer to repeat the same number may change nothing. Offer an approved alternative or a route to assistance.",
+      "caption": "Offer an *approved alternative*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "check",
+            "valid",
+            "invalid",
+            "blocked",
+            "help"
+          ],
+          "flows": [
+            {
+              "path": [
+                "check",
+                "blocked",
+                "help"
+              ],
+              "color": "ok",
+              "n": 2
+            }
+          ],
+          "focus": "help"
+        }
+      }
+    },
+    {
+      "say": "In this simulated example, eight callback numbers passed. One was invalid and one could not be dialed.",
+      "caption": "Simulated example. *2 different failures* in 10 tests.",
+      "show": {
+        "bars": [
+          [
+            "Pass",
+            8
+          ],
+          [
+            "Bad",
+            1
+          ],
+          [
+            "Block",
+            1
+          ]
+        ],
+        "label": "Results for ten callback numbers",
+        "hi": 2
+      }
+    },
+    {
+      "say": "Give each failure a useful message that explains what the customer can do next.",
+      "caption": "A different cause needs a *different response*.",
+      "show": {
+        "before": {
+          "head": "Before",
+          "lines": [
+            "Repeat number",
+            "Try again"
+          ]
+        },
+        "after": {
+          "head": "After",
+          "lines": [
+            "Correct digits",
+            "Explain limits",
+            "Offer assistance"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, verify a working number approved for the test.",
+      "caption": "1. *Verify* a working number.",
+      "show": {
+        "head": "Callback number checks",
+        "list": [
+          "Test a permitted number",
+          "Test an invalid number",
+          "Test a restricted destination"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, use an invalid test input and confirm the correction message plays.",
+      "caption": "2. *Test* an invalid number.",
+      "show": {
+        "head": "Callback number checks",
+        "list": [
+          "Test a permitted number",
+          "Test an invalid number",
+          "Test a restricted destination"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, verify the restricted destination branch in a controlled environment without placing an unauthorized call.",
+      "caption": "3. *Verify* the restricted destination path.",
+      "show": {
+        "head": "Callback number checks",
+        "list": [
+          "Test a permitted number",
+          "Test an invalid number",
+          "Test a restricted destination"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this callback test. Next time, why the first Lambda answer disappeared.",
+      "caption": "*Save this test.* Next, a lost Lambda answer.",
+      "show": {
+        "big": "Test all paths",
+        "sub": "Next: the Lambda answer that vanished"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Can a valid phone number still fail your callback process?\n\nAmazon Connect distinguishes an invalid number from a destination that the instance cannot dial. Repeating the number may leave the customer in the same situation.\n\nBefore enabling callbacks, verify these outcomes.\n\n1. Test a permitted number.\n2. Test an invalid number.\n3. Validate the restricted destination path in a controlled environment.\n\nDoes your flow give customers different instructions for these failures?\n\nInside the AWS contact center · 35\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #ContactCenter #CustomerExperience",
+    "youtube": {
+      "title": "Why Amazon Connect Cannot Dial a Valid Callback Number #shorts",
+      "description": "Why can a valid phone number fail an Amazon Connect callback? This animation explains the Success, Invalid number and Not dialable branches of the Set callback number block.\n\nTest permitted numbers, invalid input and restricted destinations in a controlled environment.\n\nEpisode 35 of the series Inside the AWS contact center.\n\nCall Path Notes explains what happens inside a contact center, one call path at a time.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Connect callback number",
+        "not dialable Amazon Connect",
+        "Set callback number",
+        "callback invalid number",
+        "Amazon Connect callback error",
+        "outbound calling permissions",
+        "queued callback",
+        "phone number validation",
+        "callback testing",
+        "AWS architecture",
+        "AWS contact center",
+        "cloud contact center",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "A valid callback number can still be blocked. Save all three checks. Simulated example. AI voice. #amazonconnect #aws #callback #callcenter"
+  }
+}

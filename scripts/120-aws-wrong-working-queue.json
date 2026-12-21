@@ -1,0 +1,314 @@
+{
+  "id": "120-aws-wrong-working-queue",
+  "title": "The queue you selected never got the call",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 33",
+  "diagram": {
+    "caller": {
+      "label": "Caller",
+      "abbr": "Tel",
+      "kind": "people",
+      "c": 1.5,
+      "r": 0
+    },
+    "menu": {
+      "label": "Connect IVR",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 1.8
+    },
+    "set": {
+      "label": "Set queue",
+      "abbr": "Set",
+      "kind": "integration",
+      "c": 0,
+      "r": 1.8
+    },
+    "transfer": {
+      "label": "Transfer",
+      "abbr": "Go",
+      "kind": "contact",
+      "c": 0,
+      "r": 3.6
+    },
+    "billing": {
+      "label": "Billing",
+      "abbr": "Bil",
+      "kind": "people",
+      "c": 1.5,
+      "r": 3.6
+    },
+    "sales": {
+      "label": "Sales",
+      "abbr": "Sal",
+      "kind": "people",
+      "c": 3,
+      "r": 3.6
+    }
+  },
+  "links": [
+    [
+      "caller",
+      "menu"
+    ],
+    [
+      "menu",
+      "set"
+    ],
+    [
+      "set",
+      "transfer"
+    ],
+    [
+      "transfer",
+      "billing"
+    ],
+    [
+      "transfer",
+      "sales"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "You selected billing. A sales agent answers. Where did the call change direction?",
+      "caption": "You chose *billing*. Sales answered.",
+      "show": {
+        "big": "Wrong team",
+        "sub": "Billing selected. Sales answered.",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Inside Amazon Connect, the menu collects the customer selection and follows the branch designed for billing.",
+      "caption": "The customer selects *billing*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "menu"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "menu"
+              ],
+              "n": 2
+            }
+          ],
+          "focus": "menu"
+        }
+      }
+    },
+    {
+      "say": "A Set working queue block specifies the destination. A subsequent Transfer to queue block performs the transfer.",
+      "caption": "*Select* the queue, then *transfer*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "menu",
+            "set",
+            "transfer",
+            "billing"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "menu",
+                "set",
+                "transfer",
+                "billing"
+              ],
+              "n": 2
+            }
+          ],
+          "focus": "set"
+        }
+      }
+    },
+    {
+      "say": "Imagine another block changes the working queue before that transfer. The caller selected billing, but the flow now targets sales.",
+      "caption": "A later selection *changes the destination*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "menu",
+            "set",
+            "transfer",
+            "billing",
+            "sales"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "menu",
+                "set",
+                "transfer",
+                "sales"
+              ],
+              "color": "fail",
+              "n": 2
+            }
+          ],
+          "fail": "set",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "Follow the active route to the final queue selection and correct the destination before transferring the contact.",
+      "caption": "Check the *last queue selection*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "menu",
+            "set",
+            "transfer",
+            "billing",
+            "sales"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "menu",
+                "set",
+                "transfer",
+                "billing"
+              ],
+              "color": "ok",
+              "n": 2
+            }
+          ],
+          "focus": "billing"
+        }
+      }
+    },
+    {
+      "say": "In this simulated example, seven billing tests reached billing. Three reached sales instead.",
+      "caption": "Simulated example. *3 of 10* reached sales.",
+      "show": {
+        "bars": [
+          [
+            "Bill",
+            7
+          ],
+          [
+            "Sales",
+            3
+          ]
+        ],
+        "label": "Destinations of ten billing tests",
+        "hi": 1
+      }
+    },
+    {
+      "say": "A successful menu selection is only part of the test. Verify the destination that receives the contact.",
+      "caption": "Test the *actual destination*.",
+      "show": {
+        "before": {
+          "head": "Before",
+          "lines": [
+            "Menu accepted",
+            "Test finished"
+          ]
+        },
+        "after": {
+          "head": "After",
+          "lines": [
+            "Menu accepted",
+            "Queue checked",
+            "Agent confirmed"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, map each customer choice to the queue your team expects.",
+      "caption": "1. *Map* each choice.",
+      "show": {
+        "head": "Routing checks",
+        "list": [
+          "Map choices to expected queues",
+          "Inspect the last queue selection",
+          "Confirm the receiving team"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, inspect the final working queue chosen along each possible branch.",
+      "caption": "2. *Inspect* the last selection.",
+      "show": {
+        "head": "Routing checks",
+        "list": [
+          "Map choices to expected queues",
+          "Inspect the last queue selection",
+          "Confirm the receiving team"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, complete a test call and ask the receiving team to confirm its destination.",
+      "caption": "3. *Confirm* the receiving team.",
+      "show": {
+        "head": "Routing checks",
+        "list": [
+          "Map choices to expected queues",
+          "Inspect the last queue selection",
+          "Confirm the receiving team"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this routing check. Next time, what happens when that queue is full?",
+      "caption": "*Save this check.* Next, a full queue.",
+      "show": {
+        "big": "Trace the call",
+        "sub": "Next: the queue is full"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "How can a caller select billing and still reach sales?\n\nAmazon Connect uses a working queue when transferring an incoming contact. A later selection along the route can change the intended destination.\n\nBefore publishing a routing change, run these checks.\n\n1. Map each choice to its expected queue.\n2. Inspect the final working queue selection.\n3. Confirm the receiving team with a test call.\n\nWhere does your routing test currently end?\n\nInside the AWS contact center · 33\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
+    "youtube": {
+      "title": "Why Amazon Connect Sends Calls to the Wrong Queue #shorts",
+      "description": "Why does an Amazon Connect call reach the wrong team? This animation explains how Set working queue and Transfer to queue interact inside a contact flow.\n\nTrace the last queue selection and confirm the final destination with a test call.\n\nEpisode 33 of the series Inside the AWS contact center.\n\nCall Path Notes explains what happens inside a contact center, one call path at a time.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication.\n\n#AmazonConnect #AWS #IVR #Shorts",
+      "tags": [
+        "Amazon Connect wrong queue",
+        "Set working queue",
+        "Transfer to queue",
+        "Amazon Connect routing",
+        "IVR wrong department",
+        "call routing error",
+        "queue selection",
+        "contact flow testing",
+        "Amazon Connect queues",
+        "AWS architecture",
+        "AWS contact center",
+        "cloud contact center",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Pressed billing and got sales? Save this routing test. Simulated example. AI voice. #amazonconnect #aws #ivr #callcenter"
+  }
+}

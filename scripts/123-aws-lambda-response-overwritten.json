@@ -1,0 +1,331 @@
+{
+  "id": "123-aws-lambda-response-overwritten",
+  "title": "Why the first Lambda answer disappeared",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 36",
+  "diagram": {
+    "connect": {
+      "label": "Amazon Connect",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 0
+    },
+    "first": {
+      "label": "Lambda A",
+      "abbr": "A",
+      "kind": "compute",
+      "c": 0,
+      "r": 1.8
+    },
+    "external": {
+      "label": "External result",
+      "abbr": "Ext",
+      "kind": "data",
+      "c": 1.5,
+      "r": 1.8
+    },
+    "second": {
+      "label": "Lambda B",
+      "abbr": "B",
+      "kind": "compute",
+      "c": 3,
+      "r": 1.8
+    },
+    "saved": {
+      "label": "Saved field",
+      "abbr": "Att",
+      "kind": "data",
+      "c": 0,
+      "r": 3.6
+    },
+    "route": {
+      "label": "Route check",
+      "abbr": "Q",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 3.6
+    }
+  },
+  "links": [
+    [
+      "connect",
+      "first"
+    ],
+    [
+      "first",
+      "external"
+    ],
+    [
+      "connect",
+      "second"
+    ],
+    [
+      "second",
+      "external"
+    ],
+    [
+      "external",
+      "saved"
+    ],
+    [
+      "external",
+      "route"
+    ],
+    [
+      "saved",
+      "route"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "The first lookup worked. Why did its answer disappear from the flow?",
+      "caption": "The first answer *disappeared*.",
+      "show": {
+        "big": "Data vanished",
+        "sub": "Both Lambda functions succeeded",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Amazon Connect calls a Lambda function to retrieve a customer category used later for routing.",
+      "caption": "Lambda A returns a *customer category*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "connect",
+            "first",
+            "external"
+          ],
+          "flows": [
+            {
+              "path": [
+                "connect",
+                "first",
+                "external"
+              ],
+              "color": "data",
+              "n": 2
+            }
+          ],
+          "focus": "external"
+        }
+      }
+    },
+    {
+      "say": "The flow reads that answer through an external reference. Then another Lambda function runs to check something different.",
+      "caption": "A second function returns *new data*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "connect",
+            "first",
+            "external",
+            "second"
+          ],
+          "flows": [
+            {
+              "path": [
+                "connect",
+                "second",
+                "external"
+              ],
+              "color": "data",
+              "n": 2
+            }
+          ],
+          "focus": "second"
+        }
+      }
+    },
+    {
+      "say": "That external reference now points to the most recent function response. The earlier customer category may be missing.",
+      "caption": "External now points to *Lambda B*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "connect",
+            "first",
+            "external",
+            "second",
+            "route"
+          ],
+          "flows": [
+            {
+              "path": [
+                "second",
+                "external",
+                "route"
+              ],
+              "color": "fail",
+              "stopAt": 1,
+              "n": 2
+            }
+          ],
+          "fail": "external",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "Store the needed category as a contact attribute immediately after the first lookup. Use that saved field for the later decision.",
+      "caption": "*Save the field* before the next lookup.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "connect",
+            "first",
+            "external",
+            "second",
+            "saved",
+            "route"
+          ],
+          "flows": [
+            {
+              "path": [
+                "first",
+                "external",
+                "saved",
+                "route"
+              ],
+              "color": "ok",
+              "n": 2
+            },
+            {
+              "path": [
+                "connect",
+                "second",
+                "external"
+              ],
+              "color": "data",
+              "n": 1,
+              "speed": 300
+            }
+          ],
+          "focus": "saved"
+        }
+      }
+    },
+    {
+      "say": "In this simulated example, four of ten routing tests lost the category before the correction. None did afterward.",
+      "caption": "Simulated example. Missing categories fell from *4 to 0*.",
+      "show": {
+        "bars": [
+          [
+            "Bef",
+            4
+          ],
+          [
+            "After",
+            0
+          ]
+        ],
+        "label": "Missing fields per ten routing tests",
+        "hi": 0
+      }
+    },
+    {
+      "say": "Choose which information must survive another lookup. Remember that stored contact attributes can appear in contact records.",
+      "caption": "Store only *necessary information*.",
+      "show": {
+        "before": {
+          "head": "Before",
+          "lines": [
+            "Read external",
+            "Run next lookup",
+            "Field missing"
+          ]
+        },
+        "after": {
+          "head": "After",
+          "lines": [
+            "Read response",
+            "Save needed field",
+            "Route safely"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, identify which function produces each required field.",
+      "caption": "1. *Identify* the field owner.",
+      "show": {
+        "head": "Lambda response checks",
+        "list": [
+          "Identify the field owner",
+          "Save required values promptly",
+          "Test consecutive lookups"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, save necessary values before another function replaces the external response.",
+      "caption": "2. *Save* required values promptly.",
+      "show": {
+        "head": "Lambda response checks",
+        "list": [
+          "Identify the field owner",
+          "Save required values promptly",
+          "Test consecutive lookups"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, run both lookups together and confirm that the final routing decision uses the intended field.",
+      "caption": "3. *Test* consecutive lookups.",
+      "show": {
+        "head": "Lambda response checks",
+        "list": [
+          "Identify the field owner",
+          "Save required values promptly",
+          "Test consecutive lookups"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this attribute check. Next time, a correct answer in the wrong format.",
+      "caption": "*Save this check.* Next, response formats.",
+      "show": {
+        "big": "Save the field",
+        "sub": "Next: the wrong response format"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Both Lambda functions succeeded. Why is the routing field missing?\n\nAn external reference in Amazon Connect points to the most recent Lambda response. A second lookup can therefore change what the flow sees.\n\nBefore combining integrations, review how fields are preserved.\n\n1. Identify which function owns each field.\n2. Save required values before the next invocation.\n3. Test consecutive lookups and the final routing decision.\n\nRemember that stored contact attributes can appear in contact records. Keep only the information you need.\n\nHow does your team document attribute ownership?\n\nInside the AWS contact center · 36\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWSLambda #CloudEngineering",
+    "youtube": {
+      "title": "Why Amazon Connect Loses Your First Lambda Response #shorts",
+      "description": "Why can an Amazon Connect flow lose a value returned by AWS Lambda? This animation shows how the external reference changes after another Lambda invocation and how a contact attribute can preserve a required value.\n\nIdentify field ownership, save necessary values and test consecutive lookups.\n\nEpisode 36 of the series Inside the AWS contact center.\n\nCall Path Notes explains what happens inside a contact center, one call path at a time.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication.\n\n#AmazonConnect #AWSLambda #AWS #Shorts",
+      "tags": [
+        "Amazon Connect Lambda response",
+        "Amazon Connect external attributes",
+        "Set contact attributes",
+        "Lambda response overwritten",
+        "Amazon Connect JSONPath",
+        "AWS Lambda integration",
+        "contact attributes",
+        "Amazon Connect routing",
+        "Lambda function response",
+        "AWS architecture",
+        "AWS contact center",
+        "cloud contact center",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Both lookups worked but the first answer vanished. Save this attribute check. Simulated example. AI voice. #amazonconnect #awslambda #aws #cloudengineering"
+  }
+}

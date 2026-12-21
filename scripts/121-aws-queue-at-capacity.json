@@ -1,0 +1,321 @@
+{
+  "id": "121-aws-queue-at-capacity",
+  "title": "Where calls go when a queue is full",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 34",
+  "diagram": {
+    "caller": {
+      "label": "New calls",
+      "abbr": "Tel",
+      "kind": "people",
+      "c": 1.5,
+      "r": 0
+    },
+    "transfer": {
+      "label": "Connect transfer",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 1.8
+    },
+    "queue": {
+      "label": "Main queue",
+      "abbr": "Q",
+      "kind": "contact",
+      "c": 0,
+      "r": 3.6
+    },
+    "agent": {
+      "label": "Agents",
+      "abbr": "Ag",
+      "kind": "people",
+      "c": 0,
+      "r": 1.8
+    },
+    "overflow": {
+      "label": "Overflow",
+      "abbr": "Alt",
+      "kind": "integration",
+      "c": 1.5,
+      "r": 3.6
+    },
+    "help": {
+      "label": "Help option",
+      "abbr": "H",
+      "kind": "contact",
+      "c": 3,
+      "r": 3.6
+    }
+  },
+  "links": [
+    [
+      "caller",
+      "transfer"
+    ],
+    [
+      "transfer",
+      "queue"
+    ],
+    [
+      "queue",
+      "agent"
+    ],
+    [
+      "transfer",
+      "overflow"
+    ],
+    [
+      "overflow",
+      "help"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "The queue is full. What happens to the next caller?",
+      "caption": "*Queue full.* Where does the next call go?",
+      "show": {
+        "big": "Queue full",
+        "sub": "Another customer is calling",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Incoming calls reach Amazon Connect. The flow tries to transfer each customer into the selected queue.",
+      "caption": "New calls reach the *queue transfer*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "transfer",
+            "queue"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "transfer",
+                "queue"
+              ],
+              "n": 4,
+              "speed": 330
+            }
+          ],
+          "focus": "queue"
+        }
+      }
+    },
+    {
+      "say": "When agents become available, eligible calls can leave the queue. Imagine new calls arriving faster than agents can answer.",
+      "caption": "More calls arrive than agents can answer.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "transfer",
+            "queue",
+            "agent"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "transfer",
+                "queue"
+              ],
+              "n": 5,
+              "speed": 360
+            },
+            {
+              "path": [
+                "queue",
+                "agent"
+              ],
+              "n": 1,
+              "speed": 180
+            }
+          ],
+          "focus": "queue"
+        }
+      }
+    },
+    {
+      "say": "For this incoming transfer, a queue that cannot accept another contact can send the flow down its capacity branch.",
+      "caption": "The transfer reaches *At capacity*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "transfer",
+            "queue",
+            "agent",
+            "overflow"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "transfer",
+                "queue",
+                "agent"
+              ],
+              "color": "fail",
+              "stopAt": 2,
+              "n": 3
+            }
+          ],
+          "fail": "queue",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "Use that branch to offer a suitable alternative. Handle other transfer errors separately because they may need different action.",
+      "caption": "Give capacity failures an *alternative*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "transfer",
+            "queue",
+            "agent",
+            "overflow",
+            "help"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "transfer",
+                "overflow",
+                "help"
+              ],
+              "color": "ok",
+              "n": 3
+            }
+          ],
+          "focus": "overflow"
+        }
+      }
+    },
+    {
+      "say": "In this simulated example, sixteen incoming calls entered the queue. Four reached the overflow path.",
+      "caption": "Simulated example. *4 of 20* used overflow.",
+      "show": {
+        "bars": [
+          [
+            "Queue",
+            16
+          ],
+          [
+            "Other",
+            4
+          ]
+        ],
+        "label": "Routes for twenty incoming calls",
+        "hi": 1
+      }
+    },
+    {
+      "say": "Give each failure condition a defined response and explain the available options to the caller.",
+      "caption": "Separate *capacity* from other errors.",
+      "show": {
+        "before": {
+          "head": "Before",
+          "lines": [
+            "One error path",
+            "No clear option"
+          ]
+        },
+        "after": {
+          "head": "After",
+          "lines": [
+            "Capacity route",
+            "Technical error",
+            "Clear message"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, check the configured limit on the destination queue.",
+      "caption": "1. *Check* the queue limit.",
+      "show": {
+        "head": "Queue overflow checks",
+        "list": [
+          "Check the queue limit",
+          "Test the capacity branch",
+          "Verify the alternative route"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, reproduce a capacity failure safely in a controlled test environment.",
+      "caption": "2. *Test* the capacity branch.",
+      "show": {
+        "head": "Queue overflow checks",
+        "list": [
+          "Check the queue limit",
+          "Test the capacity branch",
+          "Verify the alternative route"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, follow the alternative route and confirm that the customer receives a useful next step.",
+      "caption": "3. *Verify* the alternative route.",
+      "show": {
+        "head": "Queue overflow checks",
+        "list": [
+          "Check the queue limit",
+          "Test the capacity branch",
+          "Verify the alternative route"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this overflow checklist. Next time, a valid callback number that Connect cannot call.",
+      "caption": "*Save this checklist.* Next, an uncallable number.",
+      "show": {
+        "big": "Plan overflow",
+        "sub": "Next: the number Connect can't call"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "What happens to the next incoming caller when a queue reaches capacity?\n\nAmazon Connect provides a capacity branch for the incoming queue transfer shown here. Other transfer failures can follow a separate error path.\n\nBefore your next peak period, check the behavior.\n\n1. Verify the queue limit.\n2. Test the capacity branch in a controlled environment.\n3. Confirm that the alternative route gives the caller a useful option.\n\nWhat does your overflow path offer today?\n\nInside the AWS contact center · 34\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #ContactCenter #CloudOperations",
+    "youtube": {
+      "title": "What Happens When an Amazon Connect Queue Is Full #shorts",
+      "description": "Where does an incoming call go when an Amazon Connect queue cannot accept another contact? Follow the Transfer to queue block and its capacity branch in this simulated contact center.\n\nCheck the queue limit, test the capacity branch and verify your alternative route.\n\nEpisode 34 of the series Inside the AWS contact center.\n\nCall Path Notes explains what happens inside a contact center, one call path at a time.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Connect queue full",
+        "queue at capacity",
+        "Amazon Connect overflow",
+        "transfer to queue error",
+        "queue capacity testing",
+        "call center overflow",
+        "Amazon Connect flow",
+        "contact center routing",
+        "Amazon Connect queues",
+        "AWS architecture",
+        "AWS contact center",
+        "cloud contact center",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Queue full? Save the three checks for your next peak. Simulated example. AI voice. #amazonconnect #callcenter #aws #contactcenter"
+  }
+}

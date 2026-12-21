@@ -135,7 +135,7 @@
       }
     },
     {
-      "say": "When recording is on, Connect stores the conversation in an S3 bucket, encrypted with a key from AWS KMS.",
+      "say": "When recording is on, Connect stores the conversation in an S3 bucket, encrypted with a key managed in AWS KMS.",
       "caption": "Recordings land in *S3*, encrypted with *KMS*.",
       "show": {
         "arch": {
@@ -158,13 +158,12 @@
             {
               "path": [
                 "connect",
-                "s3",
-                "kms"
+                "s3"
               ],
               "color": "data"
             }
           ],
-          "focus": "s3"
+          "focus": "kms"
         }
       }
     },

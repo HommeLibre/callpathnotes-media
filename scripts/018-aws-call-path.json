@@ -61,8 +61,8 @@
       "r": 3.6
     },
     "kinesis": {
-      "label": "Kinesis",
-      "abbr": "KD",
+      "label": "Data Firehose",
+      "abbr": "FH",
       "kind": "stream",
       "c": 1.5,
       "r": 5
@@ -277,7 +277,7 @@
       }
     },
     {
-      "say": "When the call ends, its contact record streams through Kinesis into S3, ready for reporting.",
+      "say": "When the call ends, its contact record streams through Amazon Data Firehose into S3, ready for reporting.",
       "caption": "Every contact leaves a *record* in S3.",
       "show": {
         "arch": {
@@ -397,10 +397,10 @@
     }
   ],
   "post": {
-    "linkedin": "What happens inside AWS when a customer calls you?\n\nIn this simulated architecture, one call touches seven services: Amazon Connect runs the contact flow, Amazon Lex understands the request, AWS Lambda looks the caller up in DynamoDB, routing picks the agent, Contact Lens transcribes, and the contact record streams through Kinesis into S3.\n\nBefore go-live:\n\n1. Map every service a call touches.\n2. Give each Lambda a timeout and an error branch.\n3. Alarm on errors before customers notice.\n\nWhich service in this path would you check first?\n\nInside the AWS contact center · 1\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
+    "linkedin": "What happens inside AWS when a customer calls you?\n\nIn this simulated architecture, one call touches seven services: Amazon Connect runs the contact flow, Amazon Lex understands the request, AWS Lambda looks the caller up in DynamoDB, routing picks the agent, Contact Lens transcribes, and the contact record streams through Amazon Data Firehose into S3.\n\nBefore go-live:\n\n1. Map every service a call touches.\n2. Give each Lambda a timeout and an error branch.\n3. Alarm on errors before customers notice.\n\nWhich service in this path would you check first?\n\nInside the AWS contact center · 1\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
     "youtube": {
       "title": "What Happens Inside AWS When You Call a Contact Center #shorts",
-      "description": "What happens inside AWS when a customer calls an Amazon Connect contact center? One call can touch Amazon Connect, Amazon Lex, AWS Lambda, DynamoDB, Contact Lens, Kinesis and Amazon S3.\n\nThe practice: Map every service a call touches, give each Lambda a timeout and an error branch, and alarm on errors before customers notice.\n\nEpisode 1 of the series Inside the AWS contact center.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "description": "What happens inside AWS when a customer calls an Amazon Connect contact center? One call can touch Amazon Connect, Amazon Lex, AWS Lambda, DynamoDB, Contact Lens, Amazon Data Firehose and Amazon S3.\n\nThe practice: Map every service a call touches, give each Lambda a timeout and an error branch, and alarm on errors before customers notice.\n\nEpisode 1 of the series Inside the AWS contact center.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
       "tags": [
         "Amazon Connect architecture",
         "Amazon Connect",
@@ -409,7 +409,7 @@
         "AWS Lambda",
         "DynamoDB",
         "Contact Lens",
-        "Kinesis",
+        "Amazon Data Firehose",
         "Amazon S3",
         "contact flow",
         "call flow architecture",
