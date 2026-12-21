@@ -1,0 +1,186 @@
+{
+  "id": "014-hold-estimate",
+  "title": "Two minutes, they said",
+  "series": "Broken customer journeys",
+  "episode": "Broken customer journeys · 1",
+  "scenes": [
+    {
+      "say": "Two minutes, they said. You waited twenty.",
+      "caption": "*Two minutes* announced. *Twenty* waited.",
+      "show": {
+        "big": "2 → 20 min",
+        "sub": "The wait estimate was wrong",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. The recording promises a short wait. Then the music plays on and on.",
+      "caption": "The message promises a *short wait*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Main menu",
+          "Wait message",
+          "Queue"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "say": "One possible reason is an estimate built on a daily average. Averages hide the peaks and the agents on break.",
+      "caption": "One possible reason: a *daily average* hides the peaks.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Main menu",
+          "Wait message",
+          "Queue"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "In this simulated example, callers told two minutes waited two to four minutes in the morning. At noon, they waited twenty.",
+      "caption": "Simulated example. At *noon*, two minutes became *twenty*.",
+      "show": {
+        "bars": [
+          [
+            "9am",
+            3
+          ],
+          [
+            "10am",
+            4
+          ],
+          [
+            "11am",
+            2
+          ],
+          [
+            "12pm",
+            20
+          ],
+          [
+            "1pm",
+            12
+          ]
+        ],
+        "label": "Simulated example. Real wait when 2 min was announced, by hour",
+        "unit": "min",
+        "hi": 3
+      }
+    },
+    {
+      "say": "The gap is not random. It grows when fewer agents are available and calls pile up.",
+      "caption": "The gap grows when *staffing drops*.",
+      "show": {
+        "big": "Lunch peak",
+        "sub": "Fewer agents, more calls"
+      }
+    },
+    {
+      "say": "A better practice: announce a range or the caller's place in line, and offer a callback when the wait grows.",
+      "caption": "Announce a *range or position*. Offer a *callback*.",
+      "show": {
+        "before": {
+          "head": "Today",
+          "lines": [
+            "Fixed average",
+            "\"About 2 minutes\"",
+            "No way out"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "Range or position",
+            "Updated while waiting",
+            "Callback offered"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, record what each caller was told and how long they really waited.",
+      "caption": "1. Record *announced and real* wait.",
+      "show": {
+        "head": "Wait estimate check",
+        "list": [
+          "Record announced and real wait",
+          "Check the gap hour by hour",
+          "Offer a callback past a limit"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, check the gap hour by hour, not as one daily average.",
+      "caption": "2. Check the gap *hour by hour*.",
+      "show": {
+        "head": "Wait estimate check",
+        "list": [
+          "Record announced and real wait",
+          "Check the gap hour by hour",
+          "Offer a callback past a limit"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, offer a callback when the real wait passes the limit you can honestly promise.",
+      "caption": "3. Offer a *callback* past your limit.",
+      "show": {
+        "head": "Wait estimate check",
+        "list": [
+          "Record announced and real wait",
+          "Check the gap hour by hour",
+          "Offer a callback past a limit"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this check for your next queue review. Next time, why do transfers make you tell your story again?",
+      "caption": "*Save this check.* Next: transfers that lose your story.",
+      "show": {
+        "big": "Start again?",
+        "sub": "Next: transfers that lose context"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why does \"about two minutes\" turn into twenty?\n\nOne possible cause: the wait estimate comes from a daily average that hides the lunch peak and agents on break.\n\nBefore the next queue review:\n1. Record what each caller was told and how long they really waited.\n2. Check the gap hour by hour, not as one daily average.\n3. Offer a callback when the real wait passes the limit you can promise.\n\nWhich of these checks is easiest to overlook?\n\nBroken customer journeys · 1\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #CustomerExperience #CustomerService",
+    "youtube": {
+      "title": "Why the Estimated Wait Time Is Wrong #shorts",
+      "description": "Why does the estimated hold time say two minutes when you wait twenty? One possible reason is a wait estimate built on a daily average that hides peaks and agents on break.\n\nThe practice: Compare announced and real waits hour by hour, announce a range or queue position, and offer a callback past a limit.\n\nEpisode 1 of the series Broken customer journeys.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #CallCenter #CustomerService #Shorts",
+      "tags": [
+        "estimated wait time wrong",
+        "hold time estimate",
+        "expected wait time",
+        "call queue wait",
+        "on hold too long",
+        "queue position announcement",
+        "callback offer",
+        "average wait time",
+        "IVR wait message",
+        "queue management",
+        "contact center metrics",
+        "customer experience",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Two minutes, they said. Save this 3-step check for honest wait times. #callcenter #contactcenter #customerservice #ivr"
+  }
+}

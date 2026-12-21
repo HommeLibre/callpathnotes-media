@@ -1,0 +1,193 @@
+{
+  "id": "015-no-input",
+  "title": "Why you reach the wrong team",
+  "series": "From test to production",
+  "episode": "From test to production · 2",
+  "scenes": [
+    {
+      "say": "You never pressed a key. Billing still picked up.",
+      "caption": "*No key pressed.* Billing picked up.",
+      "show": {
+        "big": "Wrong team",
+        "sub": "Nobody pressed a key",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. A caller hesitates at the menu, or says something the menu doesn't understand.",
+      "caption": "The caller *hesitates* at the menu.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Main menu",
+          "Default branch",
+          "Billing"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "One possible reason: every silence or unrecognised answer falls into a default branch. Nobody ever tested that branch.",
+      "caption": "One possible reason: an *untested default branch*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Main menu",
+          "Default branch",
+          "Billing"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "In this simulated example, one hundred calls reached billing. Only fifty eight of them chose it.",
+      "caption": "Simulated example. 100 calls reached Billing. Only *58* chose it.",
+      "show": {
+        "bars": [
+          [
+            "Key 2",
+            58
+          ],
+          [
+            "None",
+            24
+          ],
+          [
+            "Wrong",
+            18
+          ]
+        ],
+        "label": "Simulated example. 100 calls reaching Billing, by menu input",
+        "unit": "calls",
+        "hi": 1
+      }
+    },
+    {
+      "say": "Twenty four pressed nothing. Eighteen gave an answer the menu didn't recognise. That's forty two calls in the wrong place.",
+      "caption": "Simulated example. *42 of 100* never asked for Billing.",
+      "show": {
+        "bars": [
+          [
+            "Key 2",
+            58
+          ],
+          [
+            "None",
+            24
+          ],
+          [
+            "Wrong",
+            18
+          ]
+        ],
+        "label": "Simulated example. 100 calls reaching Billing, by menu input",
+        "unit": "calls",
+        "hi": 1
+      }
+    },
+    {
+      "say": "Most teams test the keys that work. Also test silence, invalid answers and callers who hang up halfway.",
+      "caption": "Test the *paths nobody chooses*.",
+      "show": {
+        "before": {
+          "head": "Tested today",
+          "lines": [
+            "Key 1",
+            "Key 2",
+            "Key 3"
+          ]
+        },
+        "after": {
+          "head": "Also test",
+          "lines": [
+            "Silence",
+            "Invalid answer",
+            "Hang-up mid-menu"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, test silence on every menu, and note where the call ends up.",
+      "caption": "1. Test *silence* on every menu.",
+      "show": {
+        "head": "Menu input test",
+        "list": [
+          "Test silence on every menu",
+          "Test an invalid key or answer",
+          "Check where each branch ends"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, test an invalid key, or a word the menu can't understand.",
+      "caption": "2. Test an *invalid* key or answer.",
+      "show": {
+        "head": "Menu input test",
+        "list": [
+          "Test silence on every menu",
+          "Test an invalid key or answer",
+          "Check where each branch ends"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, check that each of these branches ends at a destination someone chose on purpose.",
+      "caption": "3. Check where *each branch ends*.",
+      "show": {
+        "head": "Menu input test",
+        "list": [
+          "Test silence on every menu",
+          "Test an invalid key or answer",
+          "Check where each branch ends"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this test for your next menu release. Next time: the same queue name, but a different destination.",
+      "caption": "*Save this test.* Next: same name, different queue.",
+      "show": {
+        "big": "Same name?",
+        "sub": "Next: wrong destination"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why do calls reach a team the caller never asked for?\n\nOne possible cause: silence and unrecognised answers fall into a default branch that was never tested.\n\nBefore the next menu release:\n1. Test silence on every menu.\n2. Test an invalid key or an answer the menu can't understand.\n3. Check that each branch ends at a destination someone chose on purpose.\n\nWhich of these branches does your test plan skip?\n\nFrom test to production · 2\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #IVR #CustomerService",
+    "youtube": {
+      "title": "Why Your Call Goes to the Wrong Department #shorts",
+      "description": "Why does your call go to the wrong department when you press nothing? One possible reason is an IVR default branch for silence and invalid input that nobody tested.\n\nThe practice: Test silence, invalid keys and unrecognised answers on every menu, and check where each branch really ends.\n\nEpisode 2 of the series From test to production.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#IVR #ContactCenter #CallCenter #Shorts",
+      "tags": [
+        "call transferred to wrong department",
+        "wrong department call",
+        "IVR no input",
+        "IVR default branch",
+        "IVR testing",
+        "phone menu testing",
+        "invalid input IVR",
+        "no match no input",
+        "call routing error",
+        "IVR test plan",
+        "Amazon Connect",
+        "Genesys Cloud",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Pressed nothing, reached billing? Save this 3-step menu test. #ivr #callcenter #contactcenter #customerservice"
+  }
+}

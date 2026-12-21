@@ -1,0 +1,186 @@
+{
+  "id": "016-time-zone",
+  "title": "Open, but the message says closed",
+  "series": "Let the business change it safely",
+  "episode": "Let the business change it safely · 2",
+  "scenes": [
+    {
+      "say": "The office is open. The message says closed.",
+      "caption": "The office is *open*. The message says *closed*.",
+      "show": {
+        "big": "Closed?",
+        "sub": "9 AM, team ready",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. The team starts at nine. Callers hear the closed message until ten.",
+      "caption": "Team ready at *9 AM*. Callers hear *closed*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Hours check",
+          "Closed message",
+          "Hang-up"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "One possible reason: the opening hours rule reads the time in a different time zone than the office.",
+      "caption": "One possible reason: the rule runs on *another time zone*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Hours check",
+          "Closed message",
+          "Hang-up"
+        ],
+        "active": 1,
+        "fail": 1
+      }
+    },
+    {
+      "say": "In this simulated example, the rule says nine to six, but it runs one hour behind the office.",
+      "caption": "Simulated example. *Nine* for the office, *eight* for the rule.",
+      "show": {
+        "big": "9 ≠ 9",
+        "sub": "Office time vs rule time"
+      }
+    },
+    {
+      "say": "Thirty four callers heard closed between nine and ten. After six, calls waited in a queue with no agents.",
+      "caption": "Simulated example. *34* told closed. *21* waiting for nobody.",
+      "show": {
+        "bars": [
+          [
+            "9am",
+            34
+          ],
+          [
+            "10am",
+            0
+          ],
+          [
+            "11am",
+            0
+          ],
+          [
+            "5pm",
+            0
+          ],
+          [
+            "6pm",
+            21
+          ]
+        ],
+        "label": "Simulated example. Calls handled wrongly, by hour, one day",
+        "unit": "calls",
+        "hi": 0
+      }
+    },
+    {
+      "say": "A better practice: write the time zone into every hours rule, right next to the hours themselves.",
+      "caption": "Write the *time zone* next to the hours.",
+      "show": {
+        "before": {
+          "head": "Rule today",
+          "lines": [
+            "Hours: 9 to 6",
+            "Zone: not set",
+            "Uses system time"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "Hours: 9 to 6",
+            "Zone: office local",
+            "Tested at each edge"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, record the time zone of each rule, not just the hours.",
+      "caption": "1. Record the *time zone* of each rule.",
+      "show": {
+        "head": "Opening hours check",
+        "list": [
+          "Record the zone of each rule",
+          "Test just before and after opening",
+          "Check again when clocks change"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, test a call just before and just after opening, then the same at closing.",
+      "caption": "2. Test *before and after* each edge.",
+      "show": {
+        "head": "Opening hours check",
+        "list": [
+          "Record the zone of each rule",
+          "Test just before and after opening",
+          "Check again when clocks change"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, check every rule again when the clocks change for summer or winter time.",
+      "caption": "3. Check again when *clocks change*.",
+      "show": {
+        "head": "Opening hours check",
+        "list": [
+          "Record the zone of each rule",
+          "Test just before and after opening",
+          "Check again when clocks change"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this check for your next hours update. Next time: the emergency message that never ended.",
+      "caption": "*Save this check.* Next: the message that never ended.",
+      "show": {
+        "big": "Still playing?",
+        "sub": "Next: messages that never expire"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why does the line say \"closed\" while the team is ready?\n\nOne possible cause: the opening hours rule reads the time in another time zone than the office.\n\nBefore the next hours update:\n1. Record the time zone of each rule, not just the hours.\n2. Test a call just before and after opening, and the same at closing.\n3. Check every rule again when the clocks change.\n\nWho owns the time zone of your hours rules?\n\nLet the business change it safely · 2\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #CustomerService #IVR",
+    "youtube": {
+      "title": "Why the Phone Line Says Closed When You're Open #shorts",
+      "description": "Why does your phone line play the closed message while the office is open? One possible reason is an opening hours rule that runs on a different time zone.\n\nThe practice: Record the time zone of each hours rule, test calls at each opening and closing edge, and check again when the clocks change.\n\nEpisode 2 of the series Let the business change it safely.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #CallCenter #CustomerService #Shorts",
+      "tags": [
+        "phone line says closed",
+        "closed message during business hours",
+        "opening hours time zone",
+        "business hours routing",
+        "hours of operation",
+        "IVR closed message",
+        "daylight saving time",
+        "time zone routing",
+        "contact center hours",
+        "holiday hours",
+        "Amazon Connect hours of operation",
+        "Genesys Cloud schedules",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Open, but the line says closed? Save this hours check. #callcenter #contactcenter #ivr #customerservice"
+  }
+}

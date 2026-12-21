@@ -10,7 +10,7 @@ Series letters: A Change without breaking (A01 = 008-friday-change), B From test
 | Ref | Title | Hook (first 2 s) | Problem | Solution | Saveable | Script |
 |---|---|---|---|---|---|---|
 | A02 | How to Test a Shared Greeting Safely | Three lines. One bad greeting. | Message utilisé par plusieurs parcours | Isoler la copie et vérifier tous les consommateurs | Checklist de test en trois étapes | 009-shared-greeting |
-| A03 | Who Changed the Greeting? | Nobody remembers the edit. | Modification sans origine identifiable | Journaliser auteur, heure, objet et différence | Modèle de journal à quatre champs |  |
+| A03 | Who Changed the Greeting? | Nobody remembers the edit. | Modification sans origine identifiable | Journaliser auteur, heure, objet et différence | Modèle de journal à quatre champs | 017-greeting-log |
 | A04 | Review the Change, Not the Whole Flow | Spot the difference. | Revue trop longue et superficielle | Comparer les versions et les branches modifiées | Grille de revue des différences |  |
 | A05 | The Hidden Dependencies of One Queue | One queue. Five dependencies. | Impact indirect d'une suppression | Recenser les parcours consommateurs | Carte des dépendances |  |
 | A06 | Could You Roll Back This Change? | Your rollback fails. | Retour arrière non préparé | Conserver et tester la version précédente | Checklist de retour arrière |  |
@@ -25,7 +25,7 @@ Series letters: A Change without breaking (A01 = 008-friday-change), B From test
 | Ref | Title | Hook (first 2 s) | Problem | Solution | Saveable | Script |
 |---|---|---|---|---|---|---|
 | B01 | Why Sales Calls Reach Billing | Billing answers sales calls. | Mauvaise correspondance de file | Vérifier les destinations réelles | Tableau choix, attendu, obtenu | 010-queue-map |
-| B02 | What Happens When Nobody Presses a Key? | Nobody pressed anything. | Branche d'absence de saisie oubliée | Tester silence, erreur et abandon | Matrice des entrées |  |
+| B02 | What Happens When Nobody Presses a Key? | Nobody pressed anything. | Branche d'absence de saisie oubliée | Tester silence, erreur et abandon | Matrice des entrées | 015-no-input |
 | B03 | Same Queue Name, Different Destination | Same name. Wrong queue. | Homonymes entre environnements | Maintenir les correspondances approuvées | Tableau des identifiants |  |
 | B04 | The Missing File That Breaks a Menu | The greeting is silent. | Ressource absente à l'import | Vérifier chaque dépendance avant promotion | Inventaire des ressources |  |
 | B05 | Your Test Called a Real Customer | That was a real number. | Destination réelle accessible en test | Remplacer les destinations par des ressources isolées | Checklist d'isolation |  |
@@ -40,7 +40,7 @@ Series letters: A Change without breaking (A01 = 008-friday-change), B From test
 | Ref | Title | Hook (first 2 s) | Problem | Solution | Saveable | Script |
 |---|---|---|---|---|---|---|
 | C01 | Why Friday Closed the Line on Monday | Closed again on Monday? | Modification récurrente involontaire | Employer une exception datée | Test avant, pendant, après | 011-holiday-hours |
-| C02 | Whose Noon Is It? | Two offices. One noon. | Fuseaux horaires confondus | Définir le fuseau de chaque règle | Tableau heure locale et référence |  |
+| C02 | Whose Noon Is It? | Two offices. One noon. | Fuseaux horaires confondus | Définir le fuseau de chaque règle | Tableau heure locale et référence | 016-time-zone |
 | C03 | The Emergency Message That Never Ended | Yesterday's warning is playing. | Annonce temporaire persistante | Prévoir une date d'expiration | Checklist de durée de validité |  |
 | C04 | Listen Before You Publish | Did you hear that mistake? | Prononciation ou contenu incorrect | Préécouter et faire confirmer le message | Grille de validation audio |  |
 | C05 | Who Should Change Opening Hours? | Everyone has admin access. | Droits excessifs | Limiter les objets et actions par rôle | Matrice rôle et autorisation |  |
@@ -84,7 +84,7 @@ Series letters: A Change without breaking (A01 = 008-friday-change), B From test
 
 | Ref | Title | Hook (first 2 s) | Problem | Solution | Saveable | Script |
 |---|---|---|---|---|---|---|
-| F01 | Your Two-Minute Wait Took Twenty | Two minutes? Really? | Estimation d'attente imprécise | Comparer annonces et attentes observées | Tableau d'écart d'estimation |  |
+| F01 | Your Two-Minute Wait Took Twenty | Two minutes? Really? | Estimation d'attente imprécise | Comparer annonces et attentes observées | Tableau d'écart d'estimation | 014-hold-estimate |
 | F02 | Why Transfers Lose Your Story | Start again, please. | Contexte perdu entre conseillers | Vérifier les champs transmis | Checklist de transfert |  |
 | F03 | Why Did the Bot Change Languages? | Wrong language. Again. | Préférence linguistique perdue | Suivre la valeur à chaque étape | Test de persistance de langue |  |
 | F04 | One Missing Word Changed the Meaning | It missed one word. | Erreur critique de transcription | Comparer les mots sensibles à l'audio autorisé | Grille de vérification sémantique |  |

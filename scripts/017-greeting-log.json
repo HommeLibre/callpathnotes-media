@@ -1,0 +1,191 @@
+{
+  "id": "017-greeting-log",
+  "title": "Who changed the greeting?",
+  "series": "Change without breaking",
+  "episode": "Change without breaking · 3",
+  "scenes": [
+    {
+      "say": "The greeting changed overnight. Nobody remembers the edit.",
+      "caption": "The greeting changed. *Nobody remembers.*",
+      "show": {
+        "big": "Who did this?",
+        "sub": "The greeting changed overnight",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. Callers hear an old promotion. Three admins can edit messages. Each one says it wasn't them.",
+      "caption": "Three admins. *One mystery edit.*",
+      "show": {
+        "nodes": [
+          "Admin",
+          "Greeting",
+          "Main line",
+          "Caller"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "One possible reason: the platform saves the new version, but nobody records who changed it and why.",
+      "caption": "One possible reason: *no change journal*.",
+      "show": {
+        "nodes": [
+          "Admin",
+          "Greeting",
+          "Main line",
+          "Caller"
+        ],
+        "active": 1,
+        "fail": 1
+      }
+    },
+    {
+      "say": "In this simulated example, a change with a journal entry takes five minutes to trace. Without one, ninety minutes.",
+      "caption": "Simulated example. *5 minutes* with a journal, *90* without.",
+      "show": {
+        "bars": [
+          [
+            "Log",
+            5
+          ],
+          [
+            "None",
+            90
+          ]
+        ],
+        "label": "Simulated example. Minutes to find who changed what",
+        "unit": "min",
+        "hi": 1
+      }
+    },
+    {
+      "say": "The fix is small. Four fields for every change, written at the moment it is published.",
+      "caption": "The fix: *four fields* per change.",
+      "show": {
+        "big": "4 fields",
+        "sub": "Who · When · What · Why"
+      }
+    },
+    {
+      "say": "Before, an edit leaves no trace. After, each publish adds one short line to a shared journal.",
+      "caption": "One *short line* per publish.",
+      "show": {
+        "before": {
+          "head": "Today",
+          "lines": [
+            "Edit",
+            "Publish",
+            "Guess later"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "Edit",
+            "Fill four fields",
+            "Publish"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, record who made the change, with a named person, not a shared account.",
+      "caption": "1. Record *who*.",
+      "show": {
+        "head": "Change journal",
+        "list": [
+          "Record who made the change",
+          "Record when it went live",
+          "Record which object changed",
+          "Record why, in one sentence"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, record the exact time it went live.",
+      "caption": "2. Record *when*.",
+      "show": {
+        "head": "Change journal",
+        "list": [
+          "Record who made the change",
+          "Record when it went live",
+          "Record which object changed",
+          "Record why, in one sentence"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, record which object changed: the greeting, the queue or the hours rule.",
+      "caption": "3. Record *what*.",
+      "show": {
+        "head": "Change journal",
+        "list": [
+          "Record who made the change",
+          "Record when it went live",
+          "Record which object changed",
+          "Record why, in one sentence"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Fourth, record why, in one sentence anyone on the team will understand later.",
+      "caption": "4. Record *why*, in one sentence.",
+      "show": {
+        "head": "Change journal",
+        "list": [
+          "Record who made the change",
+          "Record when it went live",
+          "Record which object changed",
+          "Record why, in one sentence"
+        ],
+        "upto": 4
+      }
+    },
+    {
+      "say": "Save these four fields for your next change. Next time: review the change, not the whole flow.",
+      "caption": "*Save these four fields.* Next: review only the change.",
+      "show": {
+        "big": "Spot the diff",
+        "sub": "Next: review the change only"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Who changed the greeting, and why?\n\nOne possible cause of the mystery: the platform keeps the new version, but nobody records who changed it or why.\n\nBefore the next change, write four fields:\n1. Who made the change (a named person, not a shared account).\n2. When it went live.\n3. Which object changed.\n4. Why, in one sentence.\n\nWhich field is most often missing in your team?\n\nChange without breaking · 3\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #ChangeManagement #CustomerService",
+    "youtube": {
+      "title": "Who Changed the IVR Greeting? Keep a Change Log #shorts",
+      "description": "Who changed the IVR greeting overnight? One possible reason nobody knows is that changes are published without a change journal.\n\nThe practice: Record four fields for every change: who, when, which object and why, at the moment it is published.\n\nEpisode 3 of the series Change without breaking.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #ChangeManagement #CallCenter #Shorts",
+      "tags": [
+        "who changed the greeting",
+        "IVR greeting change",
+        "change log template",
+        "change journal",
+        "audit trail",
+        "configuration change tracking",
+        "contact flow changes",
+        "change management",
+        "admin audit log",
+        "shared admin account",
+        "Amazon Connect",
+        "Genesys Cloud",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Nobody remembers the edit? Save this 4-field change journal. #callcenter #contactcenter #ivr #customerservice"
+  }
+}
