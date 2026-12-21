@@ -1,0 +1,75 @@
+{
+  "id": "125-satisfying-sort",
+  "title": "100 calls. One queue.",
+  "series": "See it before the customer does",
+  "template": "marbles.html",
+  "oneOff": true,
+  "fps": 60,
+  "seconds": 30,
+  "data": {
+    "question": "Why are you calling?"
+  },
+  "scenes": [
+    {
+      "at": 0.35,
+      "say": "One hundred calls. One queue. Everyone waits.",
+      "caption": "100 calls.|*One queue.*",
+      "note": "Everyone waits."
+    },
+    {
+      "at": 3.7,
+      "say": "So ask one question first. Why are you calling?",
+      "caption": "Ask *one question*|first."
+    },
+    {
+      "at": 7.0,
+      "say": "Now watch.",
+      "caption": "Watch them|*sort themselves.*"
+    },
+    {
+      "at": 18.4,
+      "say": "In this simulated example, forty calls were about billing.",
+      "caption": "Now you see it:|*40 were billing.*"
+    },
+    {
+      "at": 22.3,
+      "say": "Save this rule. Reason first, queue second.",
+      "caption": "*Reason first.*|Queue second."
+    },
+    {
+      "at": 26.3,
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow for the *whole series*",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "100 calls. One queue. Which team needs help first?\n\nWhen every caller waits in the same line, the queue only shows how many people are waiting. It does not show why.\n\nBefore the next staffing discussion, try this:\n\n1. Ask one question first: why are you calling?\n2. Route each reason to its own queue.\n3. Compare the queues, then send help to the tallest one.\n\nIn this simulated example, 40 calls out of 100 were about billing.\n\nWhat is the tallest stack in your contact center?\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #CallRouting #CustomerService",
+    "youtube": {
+      "title": "100 Calls, One Queue: Watch Them Sort Themselves #shorts",
+      "description": "100 calls wait in one queue. One question sorts them by reason: billing, support, orders and account. Watch every call land in the right queue.\n\nOne shared queue shows how many people are waiting, not why. Ask the reason first, route each reason to its own queue, then send help to the tallest one.\n\nCall Path Notes explains what happens inside a contact center, one call path at a time.\n\nSimulated example. Voice-over is AI-generated. Call Path Notes is an independent publication.\n\n#CallRouting #ContactCenter #Satisfying #Shorts",
+      "tags": [
+        "satisfying marble sort",
+        "satisfying animation",
+        "color sorting",
+        "marble run animation",
+        "call routing",
+        "call queue",
+        "how call routing works",
+        "IVR",
+        "skills based routing",
+        "call center queue",
+        "queue management",
+        "contact reason",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "100 calls, one queue. Watch them sort themselves, then save the rule: reason first, queue second. Simulated example. Voice-over is AI-generated. #satisfying #callcenter #contactcenter #customerservice"
+  }
+}
