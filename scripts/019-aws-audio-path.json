@@ -1,0 +1,362 @@
+{
+  "id": "019-aws-audio-path",
+  "title": "Where the audio of a call goes",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 2",
+  "diagram": {
+    "caller": {
+      "label": "Caller",
+      "abbr": "Tel",
+      "kind": "people",
+      "c": 1.5,
+      "r": 0
+    },
+    "connect": {
+      "label": "Amazon Connect",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 2
+    },
+    "agent": {
+      "label": "Agent",
+      "abbr": "Ag",
+      "kind": "people",
+      "c": 0,
+      "r": 2
+    },
+    "s3": {
+      "label": "Amazon S3",
+      "abbr": "S3",
+      "kind": "storage",
+      "c": 1.5,
+      "r": 3.6
+    },
+    "kms": {
+      "label": "AWS KMS",
+      "abbr": "KMS",
+      "kind": "security",
+      "c": 1.5,
+      "r": 5
+    },
+    "lens": {
+      "label": "Contact Lens",
+      "abbr": "CL",
+      "kind": "ai",
+      "c": 0,
+      "r": 3.6
+    },
+    "kvs": {
+      "label": "Kinesis Video",
+      "abbr": "KV",
+      "kind": "stream",
+      "c": 3,
+      "r": 2
+    },
+    "transcribe": {
+      "label": "Amazon Transcribe",
+      "abbr": "Tr",
+      "kind": "ai",
+      "c": 3,
+      "r": 3.6
+    }
+  },
+  "links": [
+    [
+      "caller",
+      "connect"
+    ],
+    [
+      "connect",
+      "agent"
+    ],
+    [
+      "connect",
+      "s3"
+    ],
+    [
+      "s3",
+      "kms"
+    ],
+    [
+      "connect",
+      "lens"
+    ],
+    [
+      "connect",
+      "kvs"
+    ],
+    [
+      "kvs",
+      "transcribe"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "Who else hears your customer's call? Follow the audio.",
+      "caption": "Who else *hears* this call?",
+      "show": {
+        "big": "Who hears it?",
+        "sub": "Follow the audio of one call"
+      }
+    },
+    {
+      "say": "A customer talks to an agent. The audio flows through Amazon Connect, in both directions, the whole time.",
+      "caption": "Audio flows through *Amazon Connect*, both ways.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "agent"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "agent"
+              ],
+              "n": 3
+            },
+            {
+              "path": [
+                "agent",
+                "connect",
+                "caller"
+              ],
+              "color": "ok",
+              "n": 2,
+              "speed": 380
+            }
+          ],
+          "focus": "connect"
+        }
+      }
+    },
+    {
+      "say": "When recording is on, Connect stores the conversation in an S3 bucket, encrypted with a key from AWS KMS.",
+      "caption": "Recordings land in *S3*, encrypted with *KMS*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "agent",
+            "s3",
+            "kms"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "agent"
+              ],
+              "n": 3
+            },
+            {
+              "path": [
+                "connect",
+                "s3",
+                "kms"
+              ],
+              "color": "data"
+            }
+          ],
+          "focus": "s3"
+        }
+      }
+    },
+    {
+      "say": "Contact Lens analyzes the same conversation. It transcribes, detects sentiment, and can redact sensitive data.",
+      "caption": "*Contact Lens* transcribes and redacts.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "agent",
+            "s3",
+            "kms",
+            "lens"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "agent"
+              ],
+              "n": 3
+            },
+            {
+              "path": [
+                "connect",
+                "lens"
+              ],
+              "color": "ai"
+            }
+          ],
+          "focus": "lens"
+        }
+      }
+    },
+    {
+      "say": "For your own tools, the flow can stream live audio to Kinesis Video Streams, and your app can send it to Amazon Transcribe.",
+      "caption": "Live audio streams to *Kinesis Video Streams*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "agent",
+            "s3",
+            "kms",
+            "lens",
+            "kvs",
+            "transcribe"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "agent"
+              ],
+              "n": 3
+            },
+            {
+              "path": [
+                "connect",
+                "kvs",
+                "transcribe"
+              ],
+              "color": "ai"
+            }
+          ],
+          "focus": "kvs"
+        }
+      }
+    },
+    {
+      "say": "Now imagine the recording block sits after the transfer to the queue. The agent answers, and nothing is saved.",
+      "caption": "Recording set too late. *Nothing is saved.*",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "agent",
+            "s3",
+            "kms",
+            "lens",
+            "kvs",
+            "transcribe"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "agent"
+              ]
+            },
+            {
+              "path": [
+                "caller",
+                "connect",
+                "s3"
+              ],
+              "color": "fail",
+              "stopAt": 1
+            }
+          ],
+          "fail": "s3",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "First, set the recording behavior before the call is transferred to the queue.",
+      "caption": "1. Set recording *before* the transfer.",
+      "show": {
+        "head": "Audio checklist",
+        "list": [
+          "Set recording before the queue transfer",
+          "Encrypt recordings with your own KMS key",
+          "Check that a test call lands in S3"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, encrypt recordings with a KMS key your team controls, and know who can use it.",
+      "caption": "2. *Your own KMS key*, known users.",
+      "show": {
+        "head": "Audio checklist",
+        "list": [
+          "Set recording before the queue transfer",
+          "Encrypt recordings with your own KMS key",
+          "Check that a test call lands in S3"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, after every flow change, place a test call and check that its recording appears in S3.",
+      "caption": "3. *Test call*, then check S3.",
+      "show": {
+        "head": "Audio checklist",
+        "list": [
+          "Set recording before the queue transfer",
+          "Encrypt recordings with your own KMS key",
+          "Check that a test call lands in S3"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this audio map for your next security review. Next time, how a bot hands a call to a human.",
+      "caption": "*Save this map.* Next: bot to human handoff.",
+      "show": {
+        "big": "Save the map",
+        "sub": "Next: from bot to agent"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Who else hears your customer's call?\n\nIn an Amazon Connect contact center, the audio can go to several places: call recordings stored in Amazon S3 and encrypted with AWS KMS, Contact Lens for transcription, sentiment and redaction, and live media streaming to Kinesis Video Streams for your own tools.\n\nBefore your next security review:\n\n1. Set recording before the queue transfer.\n2. Encrypt recordings with your own KMS key.\n3. Check that a test call lands in S3.\n\nWhich of these destinations is missing from your data map?\n\nInside the AWS contact center · 2\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
+    "youtube": {
+      "title": "Where the Audio of an Amazon Connect Call Goes #shorts",
+      "description": "Where does the audio of an Amazon Connect call go? Recordings can be stored in Amazon S3 and encrypted with AWS KMS, Contact Lens can transcribe and redact them, and live media streaming can send audio to Kinesis Video Streams.\n\nThe practice: Set recording before the queue transfer, encrypt with your own KMS key and check that a test call lands in S3.\n\nEpisode 2 of the series Inside the AWS contact center.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Connect call recording",
+        "Amazon Connect architecture",
+        "call recording S3",
+        "AWS KMS encryption",
+        "Contact Lens",
+        "Kinesis Video Streams",
+        "live media streaming",
+        "Amazon Transcribe",
+        "contact center security",
+        "contact center data",
+        "AWS contact center",
+        "cloud contact center",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Your call audio goes to more places than you think. Save this map. #amazonconnect #aws #contactcenter #callcenter"
+  }
+}

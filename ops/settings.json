@@ -1,1 +1,1 @@
-{"perDay": 5, "times": ["08:30", "11:00", "13:30", "17:00", "19:30"]}
+{"perDay": 5, "times": ["08:30", "11:00", "13:30", "17:00", "19:30"], "archPerDay": 2, "archTimes": ["15:30", "21:30"], "archSeries": "Inside the AWS contact center"}

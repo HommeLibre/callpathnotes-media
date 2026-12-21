@@ -66,7 +66,7 @@ jobs:
           elif [ -n "${IN_ID:-}" ]; then
             python3 direct/publish.py one --id "$IN_ID" --networks "$IN_NETWORKS" --privacy "$IN_PRIVACY" "${args[@]}"
           else
-            python3 direct/publish.py due --ahead-hours 14 "${args[@]}"
+            python3 direct/publish.py due --ahead-hours 16 "${args[@]}"
           fi
 
       - name: Record what was published

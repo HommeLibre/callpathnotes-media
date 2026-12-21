@@ -112,6 +112,8 @@ def schedule_slots(opts):
     released by YouTube at the slot time), LinkedIn and TikTok by Buffer
     (buffer-plan.json, posts created by the 06:55 task on the day itself)."""
     times = [t.strip() for t in opts.times.split(",") if t.strip()][:opts.per_day]
+    arch_times = [t.strip() for t in opts.arch_times.split(",") if t.strip()]
+    arch_series = opts.arch_series.strip()
     schedule = load(SCHEDULE, [])
     queue_path = ROOT / "direct" / "queue.json"
     queue = load(queue_path, [])
@@ -120,11 +122,15 @@ def schedule_slots(opts):
     done = published_ids()
     taken = {(e["date"], e.get("time", "17:00")) for e in plan_entries()}
     day, added = today + dt.timedelta(days=1), []
-    for vid in sorted(scripts()):
+    start = day
+    for vid, script in sorted(scripts().items()):
         if vid in planned or vid in done or not (ROOT / "videos" / f"{vid}.mp4").exists():
             continue
+        # Architecture episodes have their own daily slots, on top of the others.
+        pool = arch_times if arch_series and arch_times and script.get("series") == arch_series else times
+        day = start
         while True:
-            free = [t for t in times if (day.isoformat(), t) not in taken]
+            free = [t for t in pool if (day.isoformat(), t) not in taken]
             if free:
                 break
             day += dt.timedelta(days=1)
@@ -194,7 +200,9 @@ def main():
     s.add_argument("--per-day", type=int, default=0, choices=range(0, 7),
                    help="videos a day (0: one every --cadence days, Buffer only)")
     s.add_argument("--times", default="08:30,11:00,13:30,17:00,19:30",
-                   help="slot times, Paris; YouTube uploads them at the 06:21 run, so keep them before 20:00")
+                   help="slot times, Paris; YouTube uploads them at the 06:21 run, so keep them before 22:00")
+    s.add_argument("--arch-times", default="", help="extra slot times for the architecture series")
+    s.add_argument("--arch-series", default="", help="series name that goes to --arch-times")
     s.add_argument("--weekdays-from", default=WEEKDAYS_FROM,
                    help="from this date on, one video per working day (empty string to disable)")
     s.set_defaults(fn=cmd_schedule)

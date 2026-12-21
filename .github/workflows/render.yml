@@ -134,7 +134,9 @@ jobs:
             per_day="$(python3 -c 'import json;print(json.load(open("ops/settings.json")).get("perDay",0))')"
             times="$(python3 -c 'import json;print(",".join(json.load(open("ops/settings.json")).get("times",[])))')"
             if [ "$per_day" -gt 0 ]; then
-              python3 ops/plan.py schedule --per-day "$per_day" --times "$times"
+              arch_times="$(python3 -c 'import json;print(",".join(json.load(open("ops/settings.json")).get("archTimes",[])))')"
+              arch_series="$(python3 -c 'import json;print(json.load(open("ops/settings.json")).get("archSeries",""))')"
+              python3 ops/plan.py schedule --per-day "$per_day" --times "$times" --arch-times "$arch_times" --arch-series "$arch_series"
               git add buffer-plan.json direct/queue.json
               git diff --cached --quiet || git commit -m "Plan: slots for ${{ steps.todo.outputs.list }}"
             fi
