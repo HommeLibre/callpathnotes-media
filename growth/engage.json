@@ -1,43 +1,92 @@
 {
  "date": "2026-12-21",
  "topics": [
-  "\"call center\" \"quality assurance\"",
-  "\"CCaaS\" \"contact center\"",
-  "\"call center\" \"customer experience\""
+  "\"contact center\"",
+  "\"call center\" AI",
+  "\"Amazon Connect\"",
+  "\"IVR\"",
+  "\"customer service\" \"AI agent\"",
+  "\"Genesys Cloud\"",
+  "\"customer experience\" \"contact center\"",
+  "\"workforce management\" \"contact center\""
  ],
  "videos": [
   {
-   "video_id": "3KDSMbByuww",
-   "url": "https://www.youtube.com/watch?v=3KDSMbByuww",
-   "title": "2026 ZKast #212 - Is CCaaS Dead? Talkdesk’s Big Bet on Customer Experience Automation (CXA)",
-   "channel": "Zeus Kerravala",
-   "topic": "\"CCaaS\" \"contact center\"",
-   "published": "2026-12-04",
-   "views": 6183,
-   "comments": 0,
-   "description": "n this special on-location episode of What’s New in CX, Zeus Kerravala (ZK Research) and Juanita Coley (Solid Rock Consulting) report live from the Talkdesk Analyst Summit to unpack Talkdesk’s aggressive pivot from a traditional CCaaS vendor to a Customer Experience Automation (CXA) platform.\n\nZeus and Juanita dive into the tough questions asked during the summit, evaluating whether Talkdesk can successfully build a \"category of one\" and what it takes to sell transformational AI to the C-suite.\n\nKey Topics Discussed:\n\nWhy Customers Leave (and Come Back): Insights from Jen McDonald on customer "
+   "video_id": "6FpIX1GLt0o",
+   "url": "https://www.youtube.com/watch?v=6FpIX1GLt0o",
+   "title": "Digital Agents Are Transforming Contact Center Staffing",
+   "channel": "Kramer&Co",
+   "topic": "\"contact center\"",
+   "published": "2026-12-17",
+   "views": 1111,
+   "comments": 1,
+   "description": "Human agents and digital agents are about to become one and the same.\n\nRingCentral's John Finch tells Shelly Kramer what that means for contact center staffing. As digital agents get better, you may need fewer people answering phones. But contact center workers know more about your customers than almost anyone in the company, so put them to work in white-glove roles across the organization.\n\nWhere would your best agents add the most value?\n\n#DigitalAgents #ContactCenter #FutureOfWork #CX #RingCentral"
   },
   {
-   "video_id": "0hivLJgKK5k",
-   "url": "https://www.youtube.com/watch?v=0hivLJgKK5k",
-   "title": "What Is CCaaS? The Future of Cloud Contact Centers",
-   "channel": "Teckinfo Solutions Pvt. Ltd.",
-   "topic": "\"CCaaS\" \"contact center\"",
-   "published": "2026-12-01",
-   "views": 1219,
-   "comments": 0,
-   "description": "CCaaS is a cloud-based contact center solution that helps businesses manage customer interactions without depending on traditional telephony infrastructure. It brings multiple communication channels, including voice, email, live chat, WhatsApp and other digital platforms, into one unified environment.\n\nWith intelligent call routing, CRM integration and AI-powered capabilities, CCaaS enables businesses to improve customer engagement and streamline contact center operations. Features such as real-time agent assist, conversation intelligence, automated quality monitoring and AI-powered self-servi"
+   "video_id": "405Jk45kzSY",
+   "url": "https://www.youtube.com/watch?v=405Jk45kzSY",
+   "title": "Amazon Connect Now Has Built-In Voicemail (Step-by-Step Setup)",
+   "channel": "Tech With Kobina",
+   "topic": "\"Amazon Connect\"",
+   "published": "2026-12-18",
+   "views": 129,
+   "comments": 2,
+   "description": "Amazon Connect now has built-in voicemail — no Lambda functions or custom code needed!\n\nIn this step-by-step tutorial, I'll show you how to configure native voicemail in Amazon Connect, deliver voicemail messages to agents as tasks, and test the complete experience with a real phone call.\n\n🎯 WHAT YOU'LL LEARN\n\n✅ Enable and configure voicemail\n✅ Configure voicemail permissions\n✅ Set up S3 CORS for audio playback\n✅ Configure queues and routing profiles\n✅ Build the voicemail task flow\n✅ Use the new Transfer to voicemail block\n✅ Test voicemail with a real call\n✅ Access voicemail as an agent or sup"
   },
   {
-   "video_id": "-iMg6mTGeVM",
-   "url": "https://www.youtube.com/watch?v=-iMg6mTGeVM",
-   "title": "Are CCaaS Giants About to Get Wiped Out by AI?",
-   "channel": "Shalima Bhalla",
-   "topic": "\"CCaaS\" \"contact center\"",
-   "published": "2026-12-08",
-   "views": 530,
+   "video_id": "3xiSWZtrIgs",
+   "url": "https://www.youtube.com/watch?v=3xiSWZtrIgs",
+   "title": "How Citizens Bank reimagined CX with Amazon Connect Customer & GenAI",
+   "channel": "AWS Events",
+   "topic": "\"Amazon Connect\"",
+   "published": "2026-12-13",
+   "views": 269,
    "comments": 0,
-   "description": "The contact center software market is facing a massive shake-up. Industry leaders pulling in $1B to $2B in revenue are suddenly finding themselves in the crosshairs of tech giants like Google, Microsoft, Amazon, Salesforce, ServiceNow, and OpenAI.\n\nAnd those tech giants have about 10x the money, scale, and resources.\n\nCan standalone CCaaS platforms survive, or will Big Tech take over the whole market? Drop your thoughts below! 👇\n\n#AI #CCaaS #CustomerExperience #TechTrends #EnterpriseTech #CustomerSignal #Shorts #ShalimaBhalla"
+   "description": "Citizens Financial Group is transforming its customer service ecosystem using Amazon Connect Customer, Amazon Lex, and generative AI. In this session, learn how Citizens migrated legacy IVR and contact center infrastructure to Amazon Connect Customer, deployed conversational AI across voice and digital channels, and integrated generative AI-powered agent assist and real-time conversation intelligence. We cover the solution architecture spanning Amazon Connect Customer, Amazon Lex, Amazon Bedrock, AWS Lambda, and Amazon EventBridge, along with measurable outcomes in containment rates, handle ti"
+  },
+  {
+   "video_id": "8Q1FoeWQ3fs",
+   "url": "https://www.youtube.com/watch?v=8Q1FoeWQ3fs",
+   "title": "Agentforce Voice: From Zero to Hero | Part 1: Set Up Salesforce Voice with Amazon Connect",
+   "channel": "Code With Sally",
+   "topic": "\"Amazon Connect\"",
+   "published": "2026-12-06",
+   "views": 416,
+   "comments": 3,
+   "description": "How do you set up Salesforce Voice with Amazon Connect from zero? Daniel Gonzalez Torres, Technical Architect at NeuraFlash, starts Agentforce Voice: From Zero to Hero by building the call center a person answers, live.\n⠀\nDaniel has 15+ years in the Salesforce ecosystem and is building this series with our community step by step. By the end of the series, an Agentforce voice agent answers the phone first, and escalates to a human representative, or creates a case outside business hours, when it can't help. Part 1 lays the foundation: Salesforce Voice, Amazon Connect and a real call answered by"
+  },
+  {
+   "video_id": "zC3SJNG4bW8",
+   "url": "https://www.youtube.com/watch?v=zC3SJNG4bW8",
+   "title": "Call Center Jobs Are Moving to AI. That Job Is Gone.",
+   "channel": "DataXplorerr",
+   "topic": "\"call center\" AI",
+   "published": "2026-12-07",
+   "views": 580,
+   "comments": 0,
+   "description": "His prediction: at least a couple million jobs will be lost and not retrained. Call center work is moving to AI, and he expects we'll be more satisfied with that interaction than with a human who can't access all the information available. That job is gone, which is why he says to stop talking about the macro: it disguises the problem, and it can't be fixed at a macro level.\n\nWould you rather talk to an AI or a human when you call customer service?\nIf this was worth your time, a 👍 and a subscribe would mean a lot. New AI & careers Shorts every day 💛\n\n#shorts #ai #callcenter #customerservice #j"
+  },
+  {
+   "video_id": "5136xOhIgKI",
+   "url": "https://www.youtube.com/watch?v=5136xOhIgKI",
+   "title": "Reimagining the contact center for the next era of banking (sponsored by Capgemini)",
+   "channel": "AWS Events",
+   "topic": "\"contact center\"",
+   "published": "2026-12-10",
+   "views": 360,
+   "comments": 0,
+   "description": "Explore how Barclays is reinventing Contact Centers with AI to drive growth—improving customer satisfaction, accelerating cross- and up-sell, lowering operating costs, and delivering superior agent and customer experiences. Learn how AI-powered agents, explainable workflows, and governed human-in-the-loop processes are driving operational efficiency, enhancing regulatory confidence, improving audit readiness, and laying the foundation for autonomous contact center operations. This presentation is brought to you by Capgemini, an AWS Partner."
+  },
+  {
+   "video_id": "JMOajJcfK1E",
+   "url": "https://www.youtube.com/watch?v=JMOajJcfK1E",
+   "title": "What If AI Replaced ALL Call Center Agents? 🤖 Is Your Job Safe? #shorts  #ai  #bpo  #callcenter",
+   "channel": "Hugo's Shorts ",
+   "topic": "\"call center\" AI",
+   "published": "2026-12-05",
+   "views": 119,
+   "comments": 0,
+   "description": "Would you rather speak to an AI or a human customer service agent? Comment AI 🤖 or HUMAN 👤 below!"
   }
  ]
 }
