@@ -42,7 +42,7 @@ def check(path):
         show = sc.get("show") or {}
         nodes = show.get("nodes") or []
         kinds = [k for k in ("nodes", "big", "list", "bars", "before", "arch") if show.get(k)]
-        if len(kinds) != 1:
+        if len(kinds) != 1 and not s.get("template"):  # a custom template draws its own scenes
             errors.append(f"scene {i}: show needs exactly one of nodes, big, list, bars, before+after, arch")
         if show.get("before") and not show.get("after"):
             errors.append(f"scene {i}: before needs after")

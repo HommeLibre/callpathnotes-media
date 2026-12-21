@@ -141,7 +141,8 @@ def schedule_slots(opts):
     day, added = today + dt.timedelta(days=1), []
     start = day
     for vid, script in sorted(scripts().items(), key=rotation_key):
-        if vid in planned or vid in done or not (ROOT / "videos" / f"{vid}.mp4").exists():
+        # oneOff: published at once by hand or by Astra, never given a slot.
+        if script.get("oneOff") or vid in planned or vid in done or not (ROOT / "videos" / f"{vid}.mp4").exists():
             continue
         # Architecture episodes have their own daily slots, on top of the others.
         pool = arch_times if arch_series and arch_times and script.get("series") == arch_series else times

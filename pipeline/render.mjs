@@ -18,8 +18,11 @@ let chromium, launch = {};
 try { ({ chromium } = require('playwright')); } catch { ({ chromium } = require('playwright-core')); launch = { channel: 'msedge' }; }
 const browser = await chromium.launch(launch);
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
-await page.goto(pathToFileURL(path.join(here, 'template.html')).href);
-await page.evaluate(tl => window.setup(tl), { title: script.title, episode: script.episode || "", diagram: script.diagram || {}, links: script.links || [], scenes, duration });
+// A one-off video may bring its own animation page: pipeline/templates/<name>.html (same setup/setTime contract).
+const tpl = script.template ? path.join(here, 'templates', path.basename(String(script.template))) : path.join(here, 'template.html');
+if (!fs.existsSync(tpl)) throw new Error(`template not found: ${tpl}`);
+await page.goto(pathToFileURL(tpl).href);
+await page.evaluate(tl => window.setup(tl), { title: script.title, episode: script.episode || "", diagram: script.diagram || {}, links: script.links || [], data: script.data || {}, scenes, duration });
 const n = Math.ceil(duration * FPS);
 for (let i = 0; i < n; i++) { await page.evaluate(x => window.setTime(x), i / FPS); await page.screenshot({ path: path.join(frames, `${String(i).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 92 }); }
 await browser.close();
