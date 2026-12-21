@@ -60,6 +60,21 @@ def plan_entries():
     return entries
 
 
+def rotation_key(item):
+    """Interleave series: episode 1 of every series, then episode 2, and so on."""
+    vid, script = item
+    ep = str(script.get("episode", ""))
+    num = ep.rsplit(" ", 1)[-1]
+    return (int(num) if num.isdigit() else 0, script.get("series", ""), vid)
+
+
+def cmd_render_order(opts):
+    todo = [(v, s) for v, s in scripts().items() if not (ROOT / "videos" / f"{v}.mp4").exists()]
+    todo.sort(key=rotation_key)
+    print(" ".join(v for v, _ in todo[:opts.max]))
+    print(len(todo), file=sys.stderr)
+
+
 def cmd_next_id(_):
     nums = [int(i[:3]) for i in scripts() if i[:3].isdigit()]
     print(f"{max(nums, default=0) + 1:03d}")
@@ -123,7 +138,7 @@ def schedule_slots(opts):
     taken = {(e["date"], e.get("time", "17:00")) for e in plan_entries()}
     day, added = today + dt.timedelta(days=1), []
     start = day
-    for vid, script in sorted(scripts().items()):
+    for vid, script in sorted(scripts().items(), key=rotation_key):
         if vid in planned or vid in done or not (ROOT / "videos" / f"{vid}.mp4").exists():
             continue
         # Architecture episodes have their own daily slots, on top of the others.
@@ -195,6 +210,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="command", required=True)
     sub.add_parser("next-id").set_defaults(fn=cmd_next_id)
+    r = sub.add_parser("render-order", help="scripts without a video, series interleaved")
+    r.add_argument("--max", type=int, default=25)
+    r.set_defaults(fn=cmd_render_order)
     s = sub.add_parser("schedule")
     s.add_argument("--cadence", type=int, default=2, choices=(1, 2, 3, 7))
     s.add_argument("--per-day", type=int, default=0, choices=range(0, 7),
