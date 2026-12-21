@@ -23,7 +23,8 @@ API = "https://www.googleapis.com/youtube/v3"
 TOPICS = ['"contact center"', '"call center" AI', '"Amazon Connect"', '"IVR"', '"customer service" "AI agent"',
           '"Genesys Cloud"', '"customer experience" "contact center"', '"workforce management" "contact center"',
           '"voice bot" "customer service"', '"call center" "quality assurance"', '"CCaaS" "contact center"',
-          '"call center" "customer experience"']
+          '"call center" "customer experience"', '"contact center" shorts', '"call center" tips',
+          '"agent assist"', '"Five9" OR "NICE CXone" OR "Talkdesk"', '"customer support" "AI"', '"Salesforce" "contact center"']
 TERMS = ("contact center", "contact centre", "call center", "call centre", "ivr", "amazon connect", "genesys",
          "customer service", "customer experience", "cx ", "ccaas", "agent assist", "voice bot", "voicebot",
          "chatbot", "workforce management", "wfm", "routing", "queue", "five9", "nice cxone", "talkdesk", "twilio flex")
@@ -42,7 +43,7 @@ def main():
     seen = json.loads(SEEN.read_text(encoding="utf-8")) if SEEN.exists() else []
     token = youtube_token()
     me = get(token, "channels", {"part": "id", "mine": "true"})["items"][0]["id"]
-    after = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=21)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    after = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
     found = {}
     for q in topics:
         r = get(token, "search", {"part": "snippet", "q": q, "type": "video", "order": "relevance",
@@ -66,11 +67,12 @@ def main():
             continue
         views = int(s.get("viewCount", 0))
         age_days = max((now - dt.datetime.fromisoformat(sn["publishedAt"].replace("Z", "+00:00"))).total_seconds() / 86400, 0.5)
-        if views < 100 or sn.get("defaultAudioLanguage", "en")[:2] not in ("en", ""):
+        if views < 50 or sn.get("defaultAudioLanguage", "en")[:2] not in ("en", ""):
             continue
         text = f"{sn['title']} {sn.get('description', '')[:1500]}".lower()
         hits = sum(1 for t in TERMS if t in text)
-        if hits < 2:
+        strong = any(t in sn["title"].lower() for t in TERMS[:9])
+        if hits < 2 and not strong:
             continue
         cands.append({
             "video_id": v["id"], "url": f"https://www.youtube.com/watch?v={v['id']}",
