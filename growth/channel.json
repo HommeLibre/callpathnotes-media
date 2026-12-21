@@ -1,0 +1,15 @@
+{
+ "description": "Call Path Notes explains what really happens inside a contact center, one call path at a time.\n\nShort, vendor-neutral videos on IVR and phone menus, call routing, queues, callbacks, chatbots and voicebots, transfers, the agent desktop, quality, reporting and costs, and on how Amazon Connect and other contact center platforms work in practice. Beyond the AI hype: one problem the customer feels, one possible cause, one good practice.\n\nNew Shorts every day, in series: Broken customer journeys, What a call really costs, See it before the customer does, Change without breaking, From test to production, Let the business change it safely, Inside the AWS contact center.\n\nFor contact center managers, CX leaders, IVR designers, workforce and quality teams, and the engineers who run Amazon Connect, Genesys Cloud and other CCaaS platforms.\n\nExamples are simulated and the voice-over is AI-generated. Call Path Notes is an independent publication by the founder of ConnectOps.",
+ "keywords": ["contact center", "call center", "customer experience", "CX", "IVR", "IVR design", "contact center AI", "conversational AI", "call routing", "customer service", "CCaaS", "Amazon Connect", "Genesys Cloud", "contact center operations", "workforce management"],
+ "defaultLanguage": "en",
+ "playlists": {
+  "": {"title": "Why your call goes wrong", "description": "The first Call Path Notes shorts: loops, repeated questions, long menus, bots that will not transfer, dropped calls, callbacks that never come. One problem, one possible cause, one good practice."},
+  "Broken customer journeys": {"title": "Broken customer journeys", "description": "Shorts on the customer journeys that break inside a contact center, and the design fix behind each one."},
+  "What a call really costs": {"title": "What a call really costs", "description": "Shorts on the real cost of a call: minutes, transfers, repeat calls, recordings and transcription, and how to read the bill."},
+  "See it before the customer does": {"title": "See it before the customer does", "description": "Shorts on contact center monitoring and alerting: queues, callbacks, agents and incidents seen before the customer feels them."},
+  "Change without breaking": {"title": "Change without breaking", "description": "Shorts on changing contact flows, queues and prompts safely: reviews, rollbacks, freezes, versions and drift."},
+  "From test to production": {"title": "From test to production", "description": "Shorts on testing contact center changes and releasing them: test copies, smoke tests, first calls and go/no-go."},
+  "Let the business change it safely": {"title": "Let the business change it safely", "description": "Shorts on letting business teams update hours, messages and routing tables without breaking the contact center."},
+  "Inside the AWS contact center": {"title": "Inside the AWS contact center (Amazon Connect)", "description": "Shorts on how Amazon Connect works inside: call path, audio, routing profiles, Lambda, Lex bots, callbacks, contact records, security and cost."}
+ }
+}
