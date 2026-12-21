@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T06:25:36+01:00",
+ "updatedAt": "2026-12-21T08:49:10+01:00",
  "youtube": {
   "subscribers": 1,
   "views": 0,
@@ -95,5 +95,5 @@
    ]
   }
  ],
- "alert": "Moins de 4 jours de vidéos programmées et aucune idée validée : validez des idées dans le tableau de bord."
+ "alert": null
 }
