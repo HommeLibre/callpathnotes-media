@@ -10,6 +10,7 @@
   {"id": "018-aws-call-path", "date": "2026-12-22", "time": "15:30", "networks": ["youtube"]},
   {"id": "011-holiday-hours", "date": "2026-12-22", "time": "17:00", "networks": ["youtube"]},
   {"id": "012-callback-window", "date": "2026-12-22", "time": "19:30", "networks": ["youtube"]},
+  {"id": "019-aws-audio-path", "date": "2026-12-22", "time": "21:30", "networks": ["youtube"]},
   {"id": "013-resolution-cost", "date": "2026-12-23", "time": "08:30", "networks": ["youtube"]},
   {"id": "014-hold-estimate", "date": "2026-12-23", "time": "11:00", "networks": ["youtube"]},
   {"id": "015-no-input", "date": "2026-12-23", "time": "13:30", "networks": ["youtube"]},
