@@ -110,20 +110,30 @@ jobs:
             git config user.name "callpathnotes-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "Render: ${{ steps.todo.outputs.list }}"
-            # Give the new videos their publication slots right away (ops/settings.json).
-            per_day="$(python3 -c 'import json;print(json.load(open("ops/settings.json")).get("perDay",0))')"
-            times="$(python3 -c 'import json;print(",".join(json.load(open("ops/settings.json")).get("times",[])))')"
-            if [ "$per_day" -gt 0 ]; then
-              arch_times="$(python3 -c 'import json;print(",".join(json.load(open("ops/settings.json")).get("archTimes",[])))')"
-              arch_series="$(python3 -c 'import json;print(json.load(open("ops/settings.json")).get("archSeries",""))')"
-              python3 ops/plan.py schedule --per-day "$per_day" --times "$times" --arch-times "$arch_times" --arch-series "$arch_series"
-              git add buffer-plan.json direct/queue.json
-              git diff --cached --quiet || git commit -m "Plan: slots for ${{ steps.todo.outputs.list }}"
-            fi
-            for i in 1 2 3; do
-              git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
-              sleep 5
+            # 1) Videos first: they never conflict with other pushes.
+            ok=""
+            for i in 1 2 3 4 5; do
+              if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then ok=1; break; fi
+              git rebase --abort 2>/dev/null || true
+              sleep 7
             done
+            [ -n "$ok" ] || { echo "could not push the videos"; exit 1; }
+            # 2) Slots: recomputed on the latest plan files each try, so a concurrent edit never loses them.
+            per_day="$(python3 -c 'import json;print(json.load(open("ops/settings.json")).get("perDay",0))')"
+            if [ "$per_day" -gt 0 ]; then
+              for i in 1 2 3 4 5; do
+                git fetch -q origin "${GITHUB_REF_NAME}" && git reset -q --hard "origin/${GITHUB_REF_NAME}"
+                times="$(python3 -c 'import json;print(",".join(json.load(open("ops/settings.json")).get("times",[])))')"
+                arch_times="$(python3 -c 'import json;print(",".join(json.load(open("ops/settings.json")).get("archTimes",[])))')"
+                arch_series="$(python3 -c 'import json;print(json.load(open("ops/settings.json")).get("archSeries",""))')"
+                python3 ops/plan.py schedule --per-day "$per_day" --times "$times" --arch-times "$arch_times" --arch-series "$arch_series"
+                git add buffer-plan.json direct/queue.json
+                git diff --cached --quiet && break
+                git commit -q -m "Plan: slots for ${{ steps.todo.outputs.list }}"
+                git push origin "HEAD:${GITHUB_REF_NAME}" && break
+                sleep 7
+              done
+            fi
           fi
 
       - name: Start the next batch
