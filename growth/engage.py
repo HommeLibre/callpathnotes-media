@@ -4,7 +4,7 @@ genuine comment from the Call Path Notes account. Writes growth/engage.json;
 a person reads it, writes the comment and posts it by hand. Nothing is ever
 posted, liked or subscribed from here.
 
-Read-only on YouTube: 3 searches (100 quota units each) and one videos.list.
+Read-only on YouTube: 8 searches (100 quota units each) and two videos.list.
 Runs on GitHub Actions with the YT_CREDENTIALS secret. Standard library only.
 """
 import datetime as dt
@@ -27,7 +27,7 @@ TOPICS = ['"contact center"', '"call center" AI', '"Amazon Connect"', '"IVR"', '
 TERMS = ("contact center", "contact centre", "call center", "call centre", "ivr", "amazon connect", "genesys",
          "customer service", "customer experience", "cx ", "ccaas", "agent assist", "voice bot", "voicebot",
          "chatbot", "workforce management", "wfm", "routing", "queue", "five9", "nice cxone", "talkdesk", "twilio flex")
-PICKS = 8  # candidates; the morning task keeps the 3 best
+PICKS = 30  # candidates; the morning task keeps the 20 best
 
 
 def get(token, path, params):
@@ -37,8 +37,8 @@ def get(token, path, params):
 
 def main():
     today = dt.date.today()
-    start = (today.toordinal() * 3) % len(TOPICS)
-    topics = [TOPICS[(start + i) % len(TOPICS)] for i in range(3)]
+    start = (today.toordinal() * 8) % len(TOPICS)
+    topics = [TOPICS[(start + i) % len(TOPICS)] for i in range(8)]  # 8 searches = 800 quota units
     seen = json.loads(SEEN.read_text(encoding="utf-8")) if SEEN.exists() else []
     token = youtube_token()
     me = get(token, "channels", {"part": "id", "mine": "true"})["items"][0]["id"]
@@ -46,7 +46,7 @@ def main():
     found = {}
     for q in topics:
         r = get(token, "search", {"part": "snippet", "q": q, "type": "video", "order": "relevance",
-                                   "publishedAfter": after, "relevanceLanguage": "en", "maxResults": 15})
+                                   "publishedAfter": after, "relevanceLanguage": "en", "maxResults": 25})
         for it in r.get("items", []):
             vid = it["id"]["videoId"]
             if it["snippet"]["channelId"] != me and vid not in seen:
@@ -55,6 +55,9 @@ def main():
         print("no candidate")
         return 0
     stats = get(token, "videos", {"part": "snippet,statistics,contentDetails", "id": ",".join(list(found)[:50])})
+    if len(found) > 50:
+        more = get(token, "videos", {"part": "snippet,statistics,contentDetails", "id": ",".join(list(found)[50:100])})
+        stats.setdefault("items", []).extend(more.get("items", []))
     cands = []
     now = dt.datetime.now(dt.timezone.utc)
     for v in stats.get("items", []):
@@ -63,7 +66,7 @@ def main():
             continue
         views = int(s.get("viewCount", 0))
         age_days = max((now - dt.datetime.fromisoformat(sn["publishedAt"].replace("Z", "+00:00"))).total_seconds() / 86400, 0.5)
-        if views < 300 or sn.get("defaultAudioLanguage", "en")[:2] not in ("en", ""):
+        if views < 100 or sn.get("defaultAudioLanguage", "en")[:2] not in ("en", ""):
             continue
         text = f"{sn['title']} {sn.get('description', '')[:1500]}".lower()
         hits = sum(1 for t in TERMS if t in text)
