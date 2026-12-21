@@ -1,0 +1,425 @@
+{
+  "id": "018-aws-call-path",
+  "title": "One call, seven AWS services",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 1",
+  "diagram": {
+    "caller": {
+      "label": "Caller",
+      "abbr": "Tel",
+      "kind": "people",
+      "c": 1.5,
+      "r": 0
+    },
+    "connect": {
+      "label": "Amazon Connect",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 2
+    },
+    "lex": {
+      "label": "Amazon Lex",
+      "abbr": "Lx",
+      "kind": "ai",
+      "c": 0,
+      "r": 2
+    },
+    "lambda": {
+      "label": "AWS Lambda",
+      "abbr": "λ",
+      "kind": "compute",
+      "c": 3,
+      "r": 2
+    },
+    "dynamo": {
+      "label": "DynamoDB",
+      "abbr": "DB",
+      "kind": "data",
+      "c": 3,
+      "r": 3.6
+    },
+    "agentA": {
+      "label": "Agent billing",
+      "abbr": "A1",
+      "kind": "people",
+      "c": 1,
+      "r": 3.6
+    },
+    "agentB": {
+      "label": "Agent sales",
+      "abbr": "A2",
+      "kind": "people",
+      "c": 2,
+      "r": 3.6
+    },
+    "lens": {
+      "label": "Contact Lens",
+      "abbr": "CL",
+      "kind": "ai",
+      "c": 0,
+      "r": 3.6
+    },
+    "kinesis": {
+      "label": "Kinesis",
+      "abbr": "KD",
+      "kind": "stream",
+      "c": 1.5,
+      "r": 5
+    },
+    "s3": {
+      "label": "Amazon S3",
+      "abbr": "S3",
+      "kind": "storage",
+      "c": 3,
+      "r": 5
+    }
+  },
+  "links": [
+    [
+      "caller",
+      "connect"
+    ],
+    [
+      "connect",
+      "lex"
+    ],
+    [
+      "connect",
+      "lambda"
+    ],
+    [
+      "lambda",
+      "dynamo"
+    ],
+    [
+      "connect",
+      "agentA"
+    ],
+    [
+      "connect",
+      "agentB"
+    ],
+    [
+      "connect",
+      "lens"
+    ],
+    [
+      "connect",
+      "kinesis"
+    ],
+    [
+      "kinesis",
+      "s3"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "One phone call. Seven AWS services. Here's the path.",
+      "caption": "*One call.* Seven AWS services.",
+      "show": {
+        "big": "1 call",
+        "sub": "7 AWS services, in seconds"
+      }
+    },
+    {
+      "say": "A customer dials your number. The phone network hands the call to Amazon Connect, which runs a contact flow.",
+      "caption": "The call lands in *Amazon Connect*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect"
+              ]
+            }
+          ],
+          "focus": "connect"
+        }
+      }
+    },
+    {
+      "say": "The flow passes the conversation to Amazon Lex, a bot that understands what the caller says.",
+      "caption": "*Amazon Lex* understands the request.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lex"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect"
+              ]
+            },
+            {
+              "path": [
+                "connect",
+                "lex"
+              ],
+              "color": "ai"
+            }
+          ],
+          "focus": "lex"
+        }
+      }
+    },
+    {
+      "say": "Then the flow calls a Lambda function, which looks the customer up in DynamoDB. That round trip should take well under a second.",
+      "caption": "*Lambda* looks the caller up in *DynamoDB*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lex",
+            "lambda",
+            "dynamo"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect"
+              ]
+            },
+            {
+              "path": [
+                "connect",
+                "lambda",
+                "dynamo"
+              ],
+              "color": "data"
+            }
+          ],
+          "focus": "lambda"
+        }
+      }
+    },
+    {
+      "say": "Now Connect queues the call, and routing sends each caller to an agent with the right skill.",
+      "caption": "Routing *distributes* calls to the right agent.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lex",
+            "lambda",
+            "dynamo",
+            "agentA",
+            "agentB"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "agentA"
+              ],
+              "n": 3
+            },
+            {
+              "path": [
+                "caller",
+                "connect",
+                "agentB"
+              ],
+              "n": 2,
+              "speed": 360
+            }
+          ],
+          "focus": "connect"
+        }
+      }
+    },
+    {
+      "say": "While they talk, Contact Lens transcribes the call and flags the customer's sentiment.",
+      "caption": "*Contact Lens* transcribes and scores the call.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lex",
+            "lambda",
+            "dynamo",
+            "agentA",
+            "agentB",
+            "lens"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "agentA"
+              ]
+            },
+            {
+              "path": [
+                "connect",
+                "lens"
+              ],
+              "color": "ai"
+            }
+          ],
+          "focus": "lens"
+        }
+      }
+    },
+    {
+      "say": "When the call ends, its contact record streams through Kinesis into S3, ready for reporting.",
+      "caption": "Every contact leaves a *record* in S3.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lex",
+            "lambda",
+            "dynamo",
+            "agentA",
+            "agentB",
+            "lens",
+            "kinesis",
+            "s3"
+          ],
+          "flows": [
+            {
+              "path": [
+                "connect",
+                "kinesis",
+                "s3"
+              ],
+              "color": "ok"
+            }
+          ],
+          "focus": "s3"
+        }
+      }
+    },
+    {
+      "say": "Now imagine the Lambda function times out. If the flow has no error branch, the caller simply hears silence.",
+      "caption": "Lambda times out. *No error branch.*",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lex",
+            "lambda",
+            "dynamo",
+            "agentA",
+            "agentB",
+            "lens",
+            "kinesis",
+            "s3"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "lambda"
+              ],
+              "color": "fail",
+              "stopAt": 2
+            }
+          ],
+          "fail": "lambda",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "First, map every service a call touches, from the phone number to storage.",
+      "caption": "1. *Map* every service a call touches.",
+      "show": {
+        "head": "Before go-live",
+        "list": [
+          "Map every service a call touches",
+          "Give each Lambda a timeout and an error branch",
+          "Alarm on errors before customers notice"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, give each Lambda call a short timeout and an error branch that plays a message.",
+      "caption": "2. Every Lambda gets a *timeout and error branch*.",
+      "show": {
+        "head": "Before go-live",
+        "list": [
+          "Map every service a call touches",
+          "Give each Lambda a timeout and an error branch",
+          "Alarm on errors before customers notice"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, set alarms on those errors, so your team sees the failure before your customers do.",
+      "caption": "3. *Alarm* before customers notice.",
+      "show": {
+        "head": "Before go-live",
+        "list": [
+          "Map every service a call touches",
+          "Give each Lambda a timeout and an error branch",
+          "Alarm on errors before customers notice"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this map for your next design review. Next time, where the audio of a call really goes.",
+      "caption": "*Save this map.* Next: where the audio goes.",
+      "show": {
+        "big": "Save the map",
+        "sub": "Next: where the audio goes"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "What happens inside AWS when a customer calls you?\n\nIn this simulated architecture, one call touches seven services: Amazon Connect runs the contact flow, Amazon Lex understands the request, AWS Lambda looks the caller up in DynamoDB, routing picks the agent, Contact Lens transcribes, and the contact record streams through Kinesis into S3.\n\nBefore go-live:\n\n1. Map every service a call touches.\n2. Give each Lambda a timeout and an error branch.\n3. Alarm on errors before customers notice.\n\nWhich service in this path would you check first?\n\nInside the AWS contact center · 1\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
+    "youtube": {
+      "title": "What Happens Inside AWS When You Call a Contact Center #shorts",
+      "description": "What happens inside AWS when a customer calls an Amazon Connect contact center? One call can touch Amazon Connect, Amazon Lex, AWS Lambda, DynamoDB, Contact Lens, Kinesis and Amazon S3.\n\nThe practice: Map every service a call touches, give each Lambda a timeout and an error branch, and alarm on errors before customers notice.\n\nEpisode 1 of the series Inside the AWS contact center.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Connect architecture",
+        "Amazon Connect",
+        "AWS contact center",
+        "Amazon Lex",
+        "AWS Lambda",
+        "DynamoDB",
+        "Contact Lens",
+        "Kinesis",
+        "Amazon S3",
+        "contact flow",
+        "call flow architecture",
+        "cloud contact center",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "One phone call, seven AWS services. Save this map. #amazonconnect #aws #contactcenter #callcenter"
+  }
+}

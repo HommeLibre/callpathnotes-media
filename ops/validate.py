@@ -41,9 +41,9 @@ def check(path):
         words += len(say.split())
         show = sc.get("show") or {}
         nodes = show.get("nodes") or []
-        kinds = [k for k in ("nodes", "big", "list", "bars", "before") if show.get(k)]
+        kinds = [k for k in ("nodes", "big", "list", "bars", "before", "arch") if show.get(k)]
         if len(kinds) != 1:
-            errors.append(f"scene {i}: show needs exactly one of nodes, big, list, bars, before+after")
+            errors.append(f"scene {i}: show needs exactly one of nodes, big, list, bars, before+after, arch")
         if show.get("before") and not show.get("after"):
             errors.append(f"scene {i}: before needs after")
         for item in show.get("list") or []:
@@ -58,6 +58,25 @@ def check(path):
             c = show.get(side)
             if c and (len(c.get("lines", [])) > 5 or any(len(str(l)) > 48 for l in c.get("lines", []))):
                 errors.append(f"scene {i}: {side} has more than 5 lines or a line over 48 characters")
+        ar = show.get("arch")
+        if ar:
+            diagram = s.get("diagram") or {}
+            vis = ar.get("nodes") or list(diagram)
+            for n in vis:
+                d = diagram.get(n)
+                if not d:
+                    errors.append(f"scene {i}: arch node {n} is not in diagram")
+                elif not (0 <= d.get("c", -1) <= 3 and 0 <= d.get("r", -1) <= 5) or len(str(d.get("label", ""))) > 28 or len(str(d.get("abbr", ""))) > 3:
+                    errors.append(f"scene {i}: diagram node {n} needs c 0-3, r 0-5, a label up to 28 and abbr up to 3 characters")
+            links = {(a, b) for a, b, *_ in s.get("links") or []}
+            for f in ar.get("flows") or []:
+                path = f.get("path") or []
+                for a, b in zip(path, path[1:]):
+                    if a not in vis or b not in vis or ((a, b) not in links and (b, a) not in links):
+                        errors.append(f"scene {i}: flow step {a} -> {b} has no visible link")
+            for key in ("focus", "fail"):
+                if ar.get(key) and ar[key] not in vis:
+                    errors.append(f"scene {i}: arch.{key} is not a visible node")
         if len(nodes) > 5:
             errors.append(f"scene {i}: at most 5 nodes fit the screen")
         for key in ("active", "fail", "loopTo", "fixFrom"):
