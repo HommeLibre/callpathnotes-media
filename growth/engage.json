@@ -1,43 +1,43 @@
 {
  "date": "2026-12-21",
  "topics": [
-  "contact center quality assurance",
-  "CCaaS",
-  "call center agent tips"
+  "\"call center\" \"quality assurance\"",
+  "\"CCaaS\" \"contact center\"",
+  "\"call center\" \"customer experience\""
  ],
  "videos": [
   {
-   "video_id": "GHp1pHCTuVA",
-   "url": "https://www.youtube.com/watch?v=GHp1pHCTuVA",
-   "title": "Railway Group D CCAAs RTI Reply🧐 CCAAs Absent Group D Result CCAAs Cutoff Non CCAAs Candidates #ccaa",
-   "channel": "Bhartiya Railway Academy, 🚂",
-   "topic": "CCaaS",
-   "published": "2026-12-11",
-   "views": 4157,
-   "comments": 13,
-   "description": ""
+   "video_id": "3KDSMbByuww",
+   "url": "https://www.youtube.com/watch?v=3KDSMbByuww",
+   "title": "2026 ZKast #212 - Is CCaaS Dead? Talkdesk’s Big Bet on Customer Experience Automation (CXA)",
+   "channel": "Zeus Kerravala",
+   "topic": "\"CCaaS\" \"contact center\"",
+   "published": "2026-12-04",
+   "views": 6183,
+   "comments": 0,
+   "description": "n this special on-location episode of What’s New in CX, Zeus Kerravala (ZK Research) and Juanita Coley (Solid Rock Consulting) report live from the Talkdesk Analyst Summit to unpack Talkdesk’s aggressive pivot from a traditional CCaaS vendor to a Customer Experience Automation (CXA) platform.\n\nZeus and Juanita dive into the tough questions asked during the summit, evaluating whether Talkdesk can successfully build a \"category of one\" and what it takes to sell transformational AI to the C-suite.\n\nKey Topics Discussed:\n\nWhy Customers Leave (and Come Back): Insights from Jen McDonald on customer "
   },
   {
-   "video_id": "w1ekfghAhC0",
-   "url": "https://www.youtube.com/watch?v=w1ekfghAhC0",
-   "title": "15 December 2026",
-   "channel": "Process Improvements",
-   "topic": "contact center quality assurance",
-   "published": "2026-12-15",
-   "views": 1127,
+   "video_id": "0hivLJgKK5k",
+   "url": "https://www.youtube.com/watch?v=0hivLJgKK5k",
+   "title": "What Is CCaaS? The Future of Cloud Contact Centers",
+   "channel": "Teckinfo Solutions Pvt. Ltd.",
+   "topic": "\"CCaaS\" \"contact center\"",
+   "published": "2026-12-01",
+   "views": 1219,
    "comments": 0,
-   "description": ""
+   "description": "CCaaS is a cloud-based contact center solution that helps businesses manage customer interactions without depending on traditional telephony infrastructure. It brings multiple communication channels, including voice, email, live chat, WhatsApp and other digital platforms, into one unified environment.\n\nWith intelligent call routing, CRM integration and AI-powered capabilities, CCaaS enables businesses to improve customer engagement and streamline contact center operations. Features such as real-time agent assist, conversation intelligence, automated quality monitoring and AI-powered self-servi"
   },
   {
-   "video_id": "NMJPhdawFjo",
-   "url": "https://www.youtube.com/watch?v=NMJPhdawFjo",
-   "title": "Tough test, tough headset 💪It survives our durability test with zero damage!",
-   "channel": "Inbertec Headsets",
-   "topic": "contact center quality assurance",
-   "published": "2026-12-18",
-   "views": 326,
+   "video_id": "-iMg6mTGeVM",
+   "url": "https://www.youtube.com/watch?v=-iMg6mTGeVM",
+   "title": "Are CCaaS Giants About to Get Wiped Out by AI?",
+   "channel": "Shalima Bhalla",
+   "topic": "\"CCaaS\" \"contact center\"",
+   "published": "2026-12-08",
+   "views": 530,
    "comments": 0,
-   "description": "#HeadsetReliability #CallCenterGear #DurabilityTest #OfficeTech #BusinessAudio #HeadsetsForWork"
+   "description": "The contact center software market is facing a massive shake-up. Industry leaders pulling in $1B to $2B in revenue are suddenly finding themselves in the crosshairs of tech giants like Google, Microsoft, Amazon, Salesforce, ServiceNow, and OpenAI.\n\nAnd those tech giants have about 10x the money, scale, and resources.\n\nCan standalone CCaaS platforms survive, or will Big Tech take over the whole market? Drop your thoughts below! 👇\n\n#AI #CCaaS #CustomerExperience #TechTrends #EnterpriseTech #CustomerSignal #Shorts #ShalimaBhalla"
   }
  ]
 }
