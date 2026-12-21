@@ -1,0 +1,174 @@
+{
+  "id": "022-rollback-test",
+  "title": "Could you roll back this change?",
+  "series": "Change without breaking",
+  "episode": "Change without breaking · 6",
+  "scenes": [
+    {
+      "say": "Your change went wrong. You click rollback. The old version fails too.",
+      "caption": "Rollback clicked. *Still broken.*",
+      "show": {
+        "big": "Rollback failed",
+        "sub": "the old version breaks too",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. A new welcome message goes live. Callers complain, so the team restores the previous flow.",
+      "caption": "New message. Complaints. *Restore the old flow.*",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Welcome message",
+          "Main menu",
+          "Queue"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "One possible reason it fails: the change also deleted the old audio file. The previous version still points to it.",
+      "caption": "One possible reason: the old version needs a *deleted file*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Welcome message",
+          "Main menu",
+          "Queue"
+        ],
+        "active": 1,
+        "fail": 1
+      }
+    },
+    {
+      "say": "In this simulated example, a prepared rollback takes three minutes. An unprepared one takes seventy five, while callers hear silence.",
+      "caption": "Simulated example. *3 minutes* prepared, *75* unprepared.",
+      "show": {
+        "bars": [
+          [
+            "Ready",
+            3
+          ],
+          [
+            "None",
+            75
+          ]
+        ],
+        "label": "Simulated example. Minutes to restore service",
+        "unit": "min",
+        "hi": 1
+      }
+    },
+    {
+      "say": "A rollback is a change too. Prepare it and test it, before you need it.",
+      "caption": "A rollback is *a change too*.",
+      "show": {
+        "big": "Rollback test",
+        "sub": "before you need it"
+      }
+    },
+    {
+      "say": "Before, the team hopes the old version still works. After, the team knows, because it already tried.",
+      "caption": "From hoping to *knowing*.",
+      "show": {
+        "before": {
+          "head": "Today",
+          "lines": [
+            "Publish",
+            "Hope for the best",
+            "Improvise a rollback"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "Record the live version",
+            "Keep its dependencies",
+            "Test the rollback"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, record the exact version that is live before you publish.",
+      "caption": "1. *Record* the live version.",
+      "show": {
+        "head": "Rollback check",
+        "list": [
+          "Record the live version first",
+          "Keep every object it depends on",
+          "Test the rollback on a copy"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, keep every object it depends on: audio files, queues, hours, functions and scripts.",
+      "caption": "2. *Keep* every object it depends on.",
+      "show": {
+        "head": "Rollback check",
+        "list": [
+          "Record the live version first",
+          "Keep every object it depends on",
+          "Test the rollback on a copy"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, test the rollback on a copy, and place a call to hear the old version working again.",
+      "caption": "3. *Test* the rollback on a copy.",
+      "show": {
+        "head": "Rollback check",
+        "list": [
+          "Record the live version first",
+          "Keep every object it depends on",
+          "Test the rollback on a copy"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this rollback check for your next publish. Next time: your backup exists. But will it actually restore?",
+      "caption": "*Save this check.* Next: will your backup restore?",
+      "show": {
+        "big": "Backup?",
+        "sub": "Next: prove it restores"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Your change went wrong, you clicked rollback, and the old version failed too. Why?\n\nOne possible cause: the change deleted something the previous version still needed, such as an audio file.\n\nBefore the next publish:\n1. Record the exact version that is live.\n2. Keep every object it depends on.\n3. Test the rollback on a copy and place a call.\n\nHas your team ever tested a rollback before needing it?\n\nChange without breaking · 6\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #ChangeManagement #CustomerService",
+    "youtube": {
+      "title": "Could You Roll Back This Contact Flow Change? #shorts",
+      "description": "Why does rolling back a contact flow change sometimes fail? One possible reason is that the change deleted an object the previous version still depends on, such as an audio file.\n\nThe practice: Record the live version before publishing, keep every object it depends on, and test the rollback on a copy before you need it.\n\nEpisode 6 of the series Change without breaking.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #ChangeManagement #IVR #Shorts",
+      "tags": [
+        "rollback contact flow",
+        "rollback failed",
+        "how to roll back IVR change",
+        "rollback checklist",
+        "previous version",
+        "deleted audio prompt",
+        "contact flow versioning",
+        "test rollback",
+        "change management",
+        "incident recovery",
+        "Amazon Connect",
+        "Genesys Cloud",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Rollback clicked, still broken? Save this 3-step rollback check. #contactcenter #callcenter #ivr #customerservice"
+  }
+}

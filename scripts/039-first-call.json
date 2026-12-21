@@ -1,0 +1,200 @@
+{
+  "id": "039-first-call",
+  "title": "Who makes the first call?",
+  "series": "From test to production",
+  "episode": "From test to production · 10",
+  "scenes": [
+    {
+      "say": "Who makes the first call after a release?",
+      "caption": "Who makes the *first call*?",
+      "show": {
+        "big": "First call?",
+        "sub": "After every release"
+      }
+    },
+    {
+      "say": "Imagine this situation. A release goes live in the evening. The team closes the change and goes home.",
+      "caption": "The change is *closed*. Everyone leaves.",
+      "show": {
+        "nodes": [
+          "Deployment",
+          "Nobody calls",
+          "First customer",
+          "Complaint"
+        ],
+        "active": 0
+      }
+    },
+    {
+      "say": "One possible reason problems last for hours: nobody is asked to call the line after deployment.",
+      "caption": "Possible cause: *no check* after deployment.",
+      "show": {
+        "nodes": [
+          "Deployment",
+          "Nobody calls",
+          "First customer",
+          "Complaint"
+        ],
+        "active": 1,
+        "fail": 1
+      }
+    },
+    {
+      "say": "So the first real test is a customer, and the first report is a complaint.",
+      "caption": "The first tester is a *customer*.",
+      "show": {
+        "nodes": [
+          "Deployment",
+          "Nobody calls",
+          "First customer",
+          "Complaint"
+        ],
+        "active": 3,
+        "fail": 3
+      }
+    },
+    {
+      "say": "In this simulated example, a broken option goes live at eight in the evening. With a planned first call, it is noticed in five minutes. Without one, the first complaint arrives two hours and ten minutes later.",
+      "caption": "Simulated example. *5 minutes* vs *130 minutes* to notice.",
+      "show": {
+        "bars": [
+          [
+            "Test",
+            5
+          ],
+          [
+            "None",
+            130
+          ]
+        ],
+        "label": "Simulated example. Minutes until one broken option is noticed",
+        "unit": "minutes",
+        "hi": 1
+      }
+    },
+    {
+      "say": "Compare these two numbers. One phone call is the difference.",
+      "caption": "Simulated example. *One call* makes the difference.",
+      "show": {
+        "bars": [
+          [
+            "Test",
+            5
+          ],
+          [
+            "None",
+            130
+          ]
+        ],
+        "label": "Simulated example. Minutes until one broken option is noticed",
+        "unit": "minutes",
+        "hi": 1
+      }
+    },
+    {
+      "say": "The change is finished when the first call has passed.",
+      "caption": "Closed *after* the first call.",
+      "show": {
+        "before": {
+          "head": "Released",
+          "lines": [
+            "Deploy",
+            "Go home",
+            "Wait for complaints"
+          ]
+        },
+        "after": {
+          "head": "Released and checked",
+          "lines": [
+            "Deploy",
+            "Authorised test call",
+            "Check the record",
+            "Close the change"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, make one authorised test call through the changed path.",
+      "caption": "1. Make one *authorised* test call.",
+      "show": {
+        "head": "First call check",
+        "list": [
+          "Make one authorised test call",
+          "Check the route, message and queue",
+          "Record the result before closing"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, check the route, the message heard and the queue reached.",
+      "caption": "2. Check *route, message and queue*.",
+      "show": {
+        "head": "First call check",
+        "list": [
+          "Make one authorised test call",
+          "Check the route, message and queue",
+          "Record the result before closing"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, record the result with the time before you close the change, so anyone can see it passed.",
+      "caption": "3. *Record* the result before closing.",
+      "show": {
+        "head": "First call check",
+        "list": [
+          "Make one authorised test call",
+          "Check the route, message and queue",
+          "Record the result before closing"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this check for your next deployment. Next time: testing on a copy of production that is months old.",
+      "caption": "*Save this check.* Next: the old copy.",
+      "show": {
+        "big": "Old copy",
+        "sub": "Next: months behind"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Who makes the first call after your contact center release?\n\nOne possible cause of long outages: nobody is asked to call, so the first tester is a customer.\n\nBefore you close the next change:\n1. Make one authorised test call\n2. Check the route, message and queue\n3. Record the result before closing\n\nWho makes the first call after your releases today?\n\nFrom test to production · 10\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #Testing #ReleaseManagement",
+    "youtube": {
+      "title": "The First Call After Deployment: Who Makes It? #shorts",
+      "description": "How do you check a contact center release right after deployment? One possible approach is a planned first call: one authorised test call through the changed path, checked and recorded before the change is closed.\n\nThe practice: Make one authorised test call, check the route, message and queue, and record the result before closing the change.\n\nEpisode 10 of the series From test to production.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #Testing #ReleaseManagement #Shorts",
+      "tags": [
+        "post deployment test call",
+        "first call after release",
+        "release verification",
+        "post release check",
+        "acceptance test call",
+        "test call checklist",
+        "change closure",
+        "deployment validation",
+        "test to production",
+        "release checklist",
+        "IVR testing",
+        "Amazon Connect",
+        "Genesys Cloud",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Who calls first after a release? Save this 3-step first-call check. #callcenter #ivr #contactcenter #customerservice"
+  }
+}

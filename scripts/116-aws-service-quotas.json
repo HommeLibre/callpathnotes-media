@@ -1,0 +1,338 @@
+{
+  "id": "116-aws-service-quotas",
+  "title": "The quota that turns callers away",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 29",
+  "diagram": {
+    "caller": {
+      "label": "Callers",
+      "abbr": "Tel",
+      "kind": "people",
+      "c": 1.5,
+      "r": 0
+    },
+    "connect": {
+      "label": "Amazon Connect",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 2
+    },
+    "agents": {
+      "label": "Agents",
+      "abbr": "Ag",
+      "kind": "people",
+      "c": 0,
+      "r": 3.6
+    },
+    "cw": {
+      "label": "CloudWatch",
+      "abbr": "CW",
+      "kind": "integration",
+      "c": 3,
+      "r": 2
+    },
+    "sq": {
+      "label": "Service Quotas",
+      "abbr": "SQ",
+      "kind": "security",
+      "c": 1.5,
+      "r": 5
+    },
+    "team": {
+      "label": "Ops team",
+      "abbr": "Ops",
+      "kind": "people",
+      "c": 3,
+      "r": 5
+    }
+  },
+  "links": [
+    [
+      "caller",
+      "connect"
+    ],
+    [
+      "connect",
+      "agents"
+    ],
+    [
+      "connect",
+      "cw"
+    ],
+    [
+      "cw",
+      "team"
+    ],
+    [
+      "sq",
+      "team"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "Agents are free. The queue is short. Callers still cannot get through.",
+      "caption": "Agents free. Queue short. *Calls not getting in.*",
+      "show": {
+        "big": "Agents waiting",
+        "sub": "Callers still can't get in",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Amazon Connect answers calls and sends them to agents. Like every AWS service, it runs within quotas, limits set per account, Region or instance.",
+      "caption": "Every service runs within *quotas*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "agents"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "agents"
+              ],
+              "n": 3
+            }
+          ],
+          "focus": "connect"
+        }
+      }
+    },
+    {
+      "say": "One of them is the number of concurrent active calls per instance. New calls beyond it can be rejected.",
+      "caption": "*Concurrent calls* per instance have a limit.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "agents"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "agents"
+              ],
+              "n": 4,
+              "speed": 380
+            }
+          ],
+          "focus": "connect"
+        }
+      }
+    },
+    {
+      "say": "Connect reports concurrent calls to CloudWatch, as a count, as a percentage of the quota, and the calls that breached it.",
+      "caption": "*CloudWatch* shows calls versus quota.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "agents",
+            "cw"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "agents"
+              ]
+            },
+            {
+              "path": [
+                "connect",
+                "cw"
+              ],
+              "color": "data",
+              "n": 2
+            }
+          ],
+          "focus": "cw"
+        }
+      }
+    },
+    {
+      "say": "The Service Quotas console shows the current value, and lets your team request an increase.",
+      "caption": "*Service Quotas* shows and raises the limit.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "agents",
+            "cw",
+            "sq",
+            "team"
+          ],
+          "flows": [
+            {
+              "path": [
+                "connect",
+                "cw",
+                "team"
+              ],
+              "color": "data"
+            },
+            {
+              "path": [
+                "sq",
+                "team"
+              ],
+              "color": "ok"
+            }
+          ],
+          "focus": "sq"
+        }
+      }
+    },
+    {
+      "say": "In this simulated example, the quota is one hundred calls. A marketing email lands, and one hundred thirty people call at once. Thirty are turned away.",
+      "caption": "Simulated example. *130 callers*, room for 100.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "agents",
+            "cw",
+            "sq",
+            "team"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "agents"
+              ],
+              "n": 3
+            },
+            {
+              "path": [
+                "caller",
+                "connect"
+              ],
+              "color": "fail",
+              "stopAt": 1
+            }
+          ],
+          "fail": "connect",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "Compare the peak with the quota. One hundred thirty callers, one hundred accepted, thirty rejected.",
+      "caption": "Simulated example. *30 calls* over the quota.",
+      "show": {
+        "bars": [
+          [
+            "Peak",
+            130
+          ],
+          [
+            "Quota",
+            100
+          ],
+          [
+            "Over",
+            30
+          ]
+        ],
+        "label": "Simulated example. Concurrent calls, peak minute",
+        "unit": "",
+        "hi": 2
+      }
+    },
+    {
+      "say": "First, list the quotas your next peak will hit: calls, chats, and the services behind them.",
+      "caption": "1. *List* the quotas your peak will hit.",
+      "show": {
+        "head": "Before a peak",
+        "list": [
+          "List the quotas your peak will hit",
+          "Alarm at 80 percent of each quota",
+          "Request increases weeks in advance"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, alarm at eighty percent of each quota.",
+      "caption": "2. *Alarm* at 80% of each quota.",
+      "show": {
+        "head": "Before a peak",
+        "list": [
+          "List the quotas your peak will hit",
+          "Alarm at 80 percent of each quota",
+          "Request increases weeks in advance"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, request increases weeks before the peak, because a quota change can take time to approve.",
+      "caption": "3. *Request* increases weeks in advance.",
+      "show": {
+        "head": "Before a peak",
+        "list": [
+          "List the quotas your peak will hit",
+          "Alarm at 80 percent of each quota",
+          "Request increases weeks in advance"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this checklist for your next campaign or seasonal peak. Next time, what a second AWS Region really needs.",
+      "caption": "*Save this checklist.* Next: a second Region.",
+      "show": {
+        "big": "Save the list",
+        "sub": "Next: a second Region"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Can callers be turned away while agents are free?\n\nAmazon Connect, like every AWS service, runs within quotas. One of them is the number of concurrent active calls per instance. Connect reports concurrent calls to CloudWatch, as a count and as a percentage of the quota. In this simulated example: a quota of 100, a spike of 130 callers, 30 turned away.\n\nBefore your next peak:\n\n1. List the quotas your peak will hit.\n2. Alarm at 80 percent of each quota.\n3. Request increases weeks in advance.\n\nWhich quota would your next peak hit first?\n\nInside the AWS contact center · 29\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
+    "youtube": {
+      "title": "Amazon Connect Concurrent Call Quota Explained #shorts",
+      "description": "Why can callers fail to reach an Amazon Connect contact center when agents are free? One possible reason is the quota of concurrent active calls per instance; Connect reports concurrent calls and calls breaching the quota in CloudWatch, and increases are requested in Service Quotas.\n\nThe practice: List the quotas your peak will hit, alarm at 80 percent of each quota and request increases weeks in advance.\n\nEpisode 29 of the series Inside the AWS contact center.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Connect quotas",
+        "concurrent calls quota",
+        "Service Quotas",
+        "AWS service limits",
+        "calls breaching concurrency quota",
+        "CloudWatch alarm",
+        "contact center peak planning",
+        "call spike",
+        "capacity planning contact center",
+        "Amazon Connect architecture",
+        "AWS contact center",
+        "cloud contact center",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Agents free, callers rejected. Save this quota checklist before your peak. #amazonconnect #aws #contactcenter #callcenter"
+  }
+}

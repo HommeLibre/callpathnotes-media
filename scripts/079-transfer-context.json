@@ -1,0 +1,174 @@
+{
+  "id": "079-transfer-context",
+  "title": "Start again, please",
+  "series": "Broken customer journeys",
+  "episode": "Broken customer journeys · 2",
+  "scenes": [
+    {
+      "say": "Start again, please. You already told the whole story once.",
+      "caption": "*Start again*, please. You already told it once.",
+      "show": {
+        "big": "Start again",
+        "sub": "The transfer lost your story",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. You explain your problem to the first agent. Then you are transferred to a specialist.",
+      "caption": "You explain everything to the *first agent*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "First agent",
+          "Transfer",
+          "Specialist"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "One possible reason: the transfer moves the call, but not the notes. The specialist's screen opens with your name and nothing else.",
+      "caption": "One possible reason: the call moves, *the notes don't*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "First agent",
+          "Transfer",
+          "Specialist"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "In this simulated example, callers are asked to repeat their reason in seven transfers out of ten when no note travels. With a short note attached, it drops to two out of ten.",
+      "caption": "Simulated example. *7 / 10* repeat without a note, *2 / 10* with one.",
+      "show": {
+        "bars": [
+          [
+            "None",
+            7
+          ],
+          [
+            "Note",
+            2
+          ]
+        ],
+        "label": "Simulated example. Callers asked to repeat, per 10 transfers",
+        "unit": "/10",
+        "hi": 0
+      }
+    },
+    {
+      "say": "Each repeat makes the call longer, and the caller starts to doubt anyone is listening.",
+      "caption": "Longer calls. *Less trust.*",
+      "show": {
+        "big": "Told twice",
+        "sub": "Longer call, less trust"
+      }
+    },
+    {
+      "say": "A better practice: decide the few fields that must travel with every transfer, and check that they arrive.",
+      "caption": "Decide the fields that *travel with every transfer*.",
+      "show": {
+        "before": {
+          "head": "Today",
+          "lines": [
+            "Cold transfer",
+            "Notes stay behind",
+            "Caller repeats"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "Required transfer fields",
+            "Shown on arrival",
+            "Caller only confirms"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, list the fields each transfer must carry: the reason, the steps already tried, and anything promised.",
+      "caption": "1. *List the fields* each transfer carries.",
+      "show": {
+        "head": "Transfer check",
+        "list": [
+          "List the fields each transfer carries",
+          "Test a transfer, read the new screen",
+          "Record how often callers repeat"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, test a transfer yourself and read what the receiving agent actually sees.",
+      "caption": "2. *Test a transfer* and read the new screen.",
+      "show": {
+        "head": "Transfer check",
+        "list": [
+          "List the fields each transfer carries",
+          "Test a transfer, read the new screen",
+          "Record how often callers repeat"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, record how often callers are asked to repeat themselves, and review that number every week.",
+      "caption": "3. *Record* how often callers repeat.",
+      "show": {
+        "head": "Transfer check",
+        "list": [
+          "List the fields each transfer carries",
+          "Test a transfer, read the new screen",
+          "Record how often callers repeat"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this checklist for your next transfer review. Next time, why did the bot suddenly change languages?",
+      "caption": "*Save this checklist.* Next: the bot that changed languages.",
+      "show": {
+        "big": "Wrong language",
+        "sub": "Next: a lost language choice"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why do callers have to tell their story again after a transfer?\n\nOne possible cause: the transfer moves the call, but the first agent's notes stay behind, so the specialist's screen opens almost empty.\n\nBefore the next transfer review:\n1. List the fields each transfer must carry: reason, steps tried, anything promised.\n2. Test a transfer yourself and read what the receiving agent sees.\n3. Record how often callers are asked to repeat, and review it weekly.\n\nWhich of these checks is easiest to overlook?\n\nBroken customer journeys · 2\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #CustomerExperience #CustomerService",
+    "youtube": {
+      "title": "Why Call Transfers Make You Repeat Yourself #shorts",
+      "description": "Why do you have to explain your problem again after a call transfer? One possible reason is a transfer that moves the call but leaves the first agent's notes behind.\n\nThe practice: Define the fields every transfer must carry, test what the receiving agent sees, and track how often callers repeat themselves.\n\nEpisode 2 of the series Broken customer journeys.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #CallCenter #CustomerService #Shorts",
+      "tags": [
+        "call transfer repeat yourself",
+        "lost context on transfer",
+        "warm transfer",
+        "cold transfer",
+        "transfer notes",
+        "agent handoff",
+        "repeat caller information",
+        "agent desktop",
+        "contact center transfer",
+        "customer effort",
+        "call routing",
+        "customer experience",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Transferred and asked to start again? Save this 3-step transfer checklist. #callcenter #contactcenter #customerservice #customerexperience"
+  }
+}

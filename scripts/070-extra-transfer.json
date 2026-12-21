@@ -1,0 +1,172 @@
+{
+  "id": "070-extra-transfer",
+  "title": "Another transfer, another wait",
+  "series": "What a call really costs",
+  "episode": "What a call really costs · 4",
+  "scenes": [
+    {
+      "say": "Another transfer. Another wait.",
+      "caption": "Another transfer. *Another wait.*",
+      "show": {
+        "big": "Transfer",
+        "sub": "Who pays the minutes?"
+      }
+    },
+    {
+      "say": "A caller reaches the wrong team and gets transferred. What does that one transfer really add?",
+      "caption": "What does *one transfer* add?",
+      "show": {
+        "big": "+1 transfer",
+        "sub": "Split the time"
+      }
+    },
+    {
+      "say": "One possible reason it stays hidden: the call counts once, but its time is spread over two queues.",
+      "caption": "One call. *Two queues.*",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Agent A",
+          "Second queue",
+          "Agent B"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "say": "In this simulated example, each transfer adds two minutes of waiting in the second queue, and three minutes of retelling the story.",
+      "caption": "Simulated example. *2 min* wait + *3 min* retelling.",
+      "show": {
+        "big": "+5 minutes",
+        "sub": "2 min wait + 3 min retelling"
+      }
+    },
+    {
+      "say": "The team transfers four hundred calls a week. Waiting adds eight hundred minutes. Retelling adds twelve hundred.",
+      "caption": "Simulated example. 400 transfers. *800* + *1,200* minutes.",
+      "show": {
+        "bars": [
+          [
+            "Wait",
+            800
+          ],
+          [
+            "Retel",
+            1200
+          ]
+        ],
+        "label": "Simulated week, 400 transfers: added caller minutes",
+        "hi": 1
+      }
+    },
+    {
+      "say": "That's two thousand minutes of caller time a week, just from transfers.",
+      "caption": "Simulated example. *2,000 caller minutes* a week.",
+      "show": {
+        "big": "2,000 min",
+        "sub": "caller time per week"
+      }
+    },
+    {
+      "say": "The twelve hundred retelling minutes are agent time too. That's twenty hours of a second agent's time every week.",
+      "caption": "Simulated example. 1,200 agent minutes = *20 hours* a week.",
+      "show": {
+        "before": {
+          "head": "One call",
+          "lines": [
+            "Counted once",
+            "Split over 2 queues"
+          ]
+        },
+        "after": {
+          "head": "Per transfer",
+          "lines": [
+            "2 min wait (caller)",
+            "3 min retelling (both)"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, record how long callers wait in the second queue after a transfer.",
+      "caption": "1. Record the *wait* after transfer.",
+      "show": {
+        "head": "Transfer cost table",
+        "list": [
+          "Record queue wait after transfer",
+          "Record repeat handling time",
+          "Multiply each part by transfers"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, record the handling time the second agent spends hearing the story again.",
+      "caption": "2. Record the *repeat handling* time.",
+      "show": {
+        "head": "Transfer cost table",
+        "list": [
+          "Record queue wait after transfer",
+          "Record repeat handling time",
+          "Multiply each part by transfers"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, multiply each part by the number of transfers, and keep caller and agent minutes in separate columns.",
+      "caption": "3. *Multiply* each part by transfers.",
+      "show": {
+        "head": "Transfer cost table",
+        "list": [
+          "Record queue wait after transfer",
+          "Record repeat handling time",
+          "Multiply each part by transfers"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this table for your next routing review. Next time: the price of calling twice about the same issue.",
+      "caption": "*Save this table.* Next: calling twice.",
+      "show": {
+        "big": "2 calls",
+        "sub": "Same issue"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "What does one extra transfer really cost?\n\nOne possible reason it stays hidden: the call counts once, but its time is split between two queues and two agents.\n\nBefore your next routing review:\n\n1. Record queue wait after transfer\n2. Record repeat handling time\n3. Multiply each part by transfers\n\nDo your reports show the wait that starts after a transfer?\n\nWhat a call really costs · 4\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #FinOps #CustomerService",
+    "youtube": {
+      "title": "The Hidden Cost of One Extra Call Transfer #shorts",
+      "description": "What does one extra call transfer cost in a contact center? The call counts once, but its time is split over two queues: waiting again, then retelling the story.\n\nThe practice: Record the wait after transfer and the repeat handling time, then multiply each part by the number of transfers.\n\nEpisode 4 of the series What a call really costs.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #FinOps #CustomerService #Shorts",
+      "tags": [
+        "call transfer cost",
+        "call transfers",
+        "transfer rate",
+        "wait after transfer",
+        "repeat handling time",
+        "warm transfer",
+        "cold transfer",
+        "agent time",
+        "caller time",
+        "FinOps",
+        "contact center metrics",
+        "call center reporting",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "One transfer, two waits. Save the transfer cost table. #finops #callcenter #contactcenter #customerservice"
+  }
+}

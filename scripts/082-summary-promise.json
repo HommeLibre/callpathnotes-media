@@ -1,0 +1,178 @@
+{
+  "id": "082-summary-promise",
+  "title": "The summary forgot the promise",
+  "series": "Broken customer journeys",
+  "episode": "Broken customer journeys · 5",
+  "scenes": [
+    {
+      "say": "You were promised a refund. The call summary doesn't mention it.",
+      "caption": "A refund was *promised*. The summary *forgot it*.",
+      "show": {
+        "big": "Refund?",
+        "sub": "Promised on the call, not in the summary",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. The agent promises a refund within five days. After the call, a summary is written for the next person.",
+      "caption": "A *summary* is written for the next person.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Agent",
+          "Call summary",
+          "Next agent"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "say": "One possible reason: the summary records why you called, not what was promised during the call.",
+      "caption": "One possible reason: the summary keeps the *reason*, not the *promise*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Agent",
+          "Call summary",
+          "Next agent"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "In this simulated example, out of fifty calls with a promise, the summary named the action in forty, an owner in twenty five, and a deadline in only ten.",
+      "caption": "Simulated example. Only *10 / 50* summaries name a *deadline*.",
+      "show": {
+        "bars": [
+          [
+            "Act.",
+            40
+          ],
+          [
+            "Owner",
+            25
+          ],
+          [
+            "Due",
+            10
+          ]
+        ],
+        "label": "Simulated example. Summaries naming each part, of 50 calls with a promise",
+        "unit": "",
+        "hi": 2
+      }
+    },
+    {
+      "say": "A promise without an owner and a deadline is the one nobody keeps. And the customer calls back to ask.",
+      "caption": "No owner, no deadline: *nobody keeps it*.",
+      "show": {
+        "big": "No owner",
+        "sub": "No deadline, no follow up"
+      }
+    },
+    {
+      "say": "A better practice: give every promise its own line in the summary, with the action, the owner and the deadline.",
+      "caption": "Every promise gets *its own line*.",
+      "show": {
+        "before": {
+          "head": "Today",
+          "lines": [
+            "Free text summary",
+            "Reason only",
+            "Promise buried"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "Promise line",
+            "Action, owner, deadline",
+            "Read by next agent"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, record the action promised, in the words the caller heard.",
+      "caption": "1. *Record the action* promised.",
+      "show": {
+        "head": "Summary promise check",
+        "list": [
+          "Record the action promised",
+          "Name the owner of that action",
+          "Confirm the deadline told to the caller"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, name the owner of that action: a person or a team, never just later.",
+      "caption": "2. *Name the owner* of that action.",
+      "show": {
+        "head": "Summary promise check",
+        "list": [
+          "Record the action promised",
+          "Name the owner of that action",
+          "Confirm the deadline told to the caller"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, confirm the deadline told to the caller, and check that it was met before the case is closed.",
+      "caption": "3. *Confirm the deadline* told to the caller.",
+      "show": {
+        "head": "Summary promise check",
+        "list": [
+          "Record the action promised",
+          "Name the owner of that action",
+          "Confirm the deadline told to the caller"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this template for your next summary review. Next time, why do agents score perfectly while customers stay unhappy?",
+      "caption": "*Save this template.* Next: perfect scores, unhappy callers.",
+      "show": {
+        "big": "Perfect score?",
+        "sub": "Next: the quality form that missed it"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why does the promised refund disappear between two calls?\n\nOne possible cause: the call summary records the reason for the call, but not the commitments made during it.\n\nBefore the next summary review:\n1. Record the action promised, in the words the caller heard.\n2. Name the owner of that action: a person or a team.\n3. Confirm the deadline told to the caller, and check it before closing the case.\n\nWhich of these checks is easiest to overlook?\n\nBroken customer journeys · 5\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #CustomerExperience #CustomerService",
+    "youtube": {
+      "title": "Why the Call Summary Forgets the Promise #shorts",
+      "description": "Why does nobody know about the refund an agent promised on the last call? One possible reason is a call summary template that records the reason for the call but not the commitments made.\n\nThe practice: Give every promise its own line in the summary with the action, the owner and the deadline, and check it before closing.\n\nEpisode 5 of the series Broken customer journeys.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #CallCenter #CustomerService #Shorts",
+      "tags": [
+        "call summary missing promise",
+        "promised refund not processed",
+        "call notes template",
+        "after call work",
+        "agent notes",
+        "call wrap up",
+        "case notes",
+        "customer commitment",
+        "follow up action",
+        "AI call summary",
+        "repeat calls",
+        "customer experience",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "The refund was promised, the summary forgot. Save this 3-line promise template. #callcenter #contactcenter #customerservice #customerexperience"
+  }
+}

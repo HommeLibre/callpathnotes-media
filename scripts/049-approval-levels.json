@@ -1,0 +1,176 @@
+{
+  "id": "049-approval-levels",
+  "title": "A typo waits. A routing change skips.",
+  "series": "Let the business change it safely",
+  "episode": "Let the business change it safely · 8",
+  "scenes": [
+    {
+      "say": "A typo fix waits for days. A routing change skips the queue.",
+      "caption": "A *typo* waits for days. A *routing change* skips the queue.",
+      "show": {
+        "big": "Approval?",
+        "sub": "Typo waits, routing skips",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. Every business change goes through the same approval queue, whatever it touches.",
+      "caption": "Every change, the *same approval queue*.",
+      "show": {
+        "nodes": [
+          "Request",
+          "Approval queue",
+          "Approver",
+          "Live line"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "One possible reason it fails: small fixes wait for days, so people learn to skip the queue, even for risky changes.",
+      "caption": "One possible reason: slow approvals teach people to *skip them*.",
+      "show": {
+        "nodes": [
+          "Request",
+          "Approval queue",
+          "Approver",
+          "Live line"
+        ],
+        "active": 1,
+        "fail": 1
+      }
+    },
+    {
+      "say": "In this simulated example, a spelling fix waits three days for the same review as a routing change.",
+      "caption": "Simulated example. A spelling fix waits *3 days*.",
+      "show": {
+        "big": "3 days",
+        "sub": "For a spelling fix"
+      }
+    },
+    {
+      "say": "In one month, eighteen changes skipped the approval queue. Five of them changed routing.",
+      "caption": "Simulated example. *18* skipped approval. *5* changed routing.",
+      "show": {
+        "bars": [
+          [
+            "Text",
+            13
+          ],
+          [
+            "Route",
+            5
+          ]
+        ],
+        "label": "Simulated example. Changes that skipped approval, by type, one month",
+        "unit": "changes",
+        "hi": 1
+      }
+    },
+    {
+      "say": "A better practice: classify changes by impact, so the approval matches the risk.",
+      "caption": "Classify by *impact*. Match approval to *risk*.",
+      "show": {
+        "before": {
+          "head": "One process",
+          "lines": [
+            "Everything waits",
+            "Same approver",
+            "Same delay"
+          ]
+        },
+        "after": {
+          "head": "By impact",
+          "lines": [
+            "Text: preview, publish",
+            "Hours: owner approves",
+            "Routing: two people",
+            "Numbers: change board"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, list the types of change business users make: messages, hours, routing, numbers.",
+      "caption": "1. *List* the types of business change.",
+      "show": {
+        "head": "Approval by risk",
+        "list": [
+          "List the types of business change",
+          "Rate each by what it can break",
+          "Match one approval level to each"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, rate each type by what it can break: one prompt, one line, or all calls.",
+      "caption": "2. *Rate* each by what it can break.",
+      "show": {
+        "head": "Approval by risk",
+        "list": [
+          "List the types of business change",
+          "Rate each by what it can break",
+          "Match one approval level to each"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, match one approval level to each rating, and keep the low risk path fast.",
+      "caption": "3. *Match* one approval level to each.",
+      "show": {
+        "head": "Approval by risk",
+        "list": [
+          "List the types of business change",
+          "Rate each by what it can break",
+          "Match one approval level to each"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this matrix for your next process review. Next time: how to bring back yesterday's version.",
+      "caption": "*Save this matrix.* Next: bring yesterday back.",
+      "show": {
+        "big": "Undo?",
+        "sub": "Next: restoring a change"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Should a typo fix need the same approval as a routing change?\n\nOne possible problem: one approval process for every risk. Small fixes wait for days, so people learn to skip approval, even for risky changes.\n\nBefore the next process review:\n1. List the types of change business users make.\n2. Rate each type by what it can break.\n3. Match one approval level to each rating, and keep the low risk path fast.\n\nWhich of your changes wait too long, and which go live unchecked?\n\nLet the business change it safely · 8\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #Operations #ChangeManagement",
+    "youtube": {
+      "title": "Which Contact Center Changes Need Approval? #shorts",
+      "description": "Which contact center changes should need an approval, and which should not? One possible problem is a single approval process for every change, so small fixes wait for days and people start to skip it.\n\nThe practice: List the types of business change, rate each by what it can break, and match one approval level to each rating.\n\nEpisode 8 of the series Let the business change it safely.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #Operations #CallCenter #Shorts",
+      "tags": [
+        "change approval process",
+        "contact center change management",
+        "approval by risk",
+        "risk based approval",
+        "approval matrix",
+        "business user changes",
+        "IVR change approval",
+        "routing change approval",
+        "change advisory board",
+        "low risk changes",
+        "governance contact center",
+        "Amazon Connect change management",
+        "Genesys Cloud change management",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Typo waits, routing skips? Save this approval matrix. #contactcenter #callcenter #ivr #customerservice"
+  }
+}

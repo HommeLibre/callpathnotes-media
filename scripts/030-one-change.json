@@ -1,0 +1,174 @@
+{
+  "id": "030-one-change",
+  "title": "Five changes, one publish",
+  "series": "Change without breaking",
+  "episode": "Change without breaking · 14",
+  "scenes": [
+    {
+      "say": "Five changes. One publish. Something broke. Which one?",
+      "caption": "Five changes. One publish. *Which one broke it?*",
+      "show": {
+        "big": "Which one?",
+        "sub": "five changes, one publish",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. To save time, an admin bundles five edits into one Friday publish.",
+      "caption": "Five edits *bundled* into one publish.",
+      "show": {
+        "nodes": [
+          "Five edits",
+          "One publish",
+          "Caller",
+          "Error"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "Transfers start failing. One possible reason it is hard to fix: any of the five could be the cause, and a rollback removes all five, even the urgent ones.",
+      "caption": "One possible reason: rollback removes *all five*, even the urgent ones.",
+      "show": {
+        "nodes": [
+          "Five edits",
+          "One publish",
+          "Caller",
+          "Error"
+        ],
+        "active": 3,
+        "fail": 3
+      }
+    },
+    {
+      "say": "In this simulated example, finding the cause takes five minutes when one change goes live. With five changes bundled, sixty.",
+      "caption": "Simulated example. *5 minutes* for one change, *60* for five bundled.",
+      "show": {
+        "bars": [
+          [
+            "One",
+            5
+          ],
+          [
+            "Five",
+            60
+          ]
+        ],
+        "label": "Simulated example. Minutes to find the faulty change",
+        "unit": "min",
+        "hi": 1
+      }
+    },
+    {
+      "say": "The practice: one change per publish. Small steps, each one easy to undo.",
+      "caption": "The practice: *one change per publish*.",
+      "show": {
+        "big": "One at a time",
+        "sub": "each easy to undo"
+      }
+    },
+    {
+      "say": "Before, five edits go live together. After, each one goes live, gets tested, then the next.",
+      "caption": "Publish, test, *then* the next one.",
+      "show": {
+        "before": {
+          "head": "Today",
+          "lines": [
+            "Bundle five edits",
+            "Publish once",
+            "Guess the culprit"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "Publish one edit",
+            "Test it",
+            "Then the next"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, publish one change at a time.",
+      "caption": "1. *Publish* one change at a time.",
+      "show": {
+        "head": "One change rule",
+        "list": [
+          "Publish one change at a time",
+          "Test each change before the next",
+          "Record each publish separately"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, test each change with a call before you publish the next one.",
+      "caption": "2. *Test* each change before the next.",
+      "show": {
+        "head": "One change rule",
+        "list": [
+          "Publish one change at a time",
+          "Test each change before the next",
+          "Record each publish separately"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, record each publish separately in the journal, so any rollback removes exactly one change and nothing else.",
+      "caption": "3. *Record* each publish separately.",
+      "show": {
+        "head": "One change rule",
+        "list": [
+          "Publish one change at a time",
+          "Test each change before the next",
+          "Record each publish separately"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this rule for your next busy day. Next time: the menu changed, and agents heard about it from customers.",
+      "caption": "*Save this rule.* Next: agents heard it from customers.",
+      "show": {
+        "big": "Nobody told us",
+        "sub": "Next: announce the change"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Five changes, one publish, and something broke. Which one?\n\nOne possible reason it takes so long to fix: any of the five could be the cause, and a rollback removes all five, even the urgent ones.\n\nBefore the next publish:\n1. Publish one change at a time.\n2. Test each change with a call before the next one.\n3. Record each publish separately in the journal.\n\nHow many changes does your team usually bundle into one publish?\n\nChange without breaking · 14\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #ChangeManagement #CustomerService",
+    "youtube": {
+      "title": "Five Changes, One Publish: Why Small Releases Win #shorts",
+      "description": "Why is it so hard to find what broke after a contact flow publish? One possible reason is that several changes went live together, and a rollback removes all of them.\n\nThe practice: Publish one change at a time, test each one with a call before the next, and record each publish separately.\n\nEpisode 14 of the series Change without breaking.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #ChangeManagement #IVR #Shorts",
+      "tags": [
+        "bundled changes",
+        "one change at a time",
+        "small releases",
+        "which change broke it",
+        "contact flow publish",
+        "rollback removes all changes",
+        "test after each change",
+        "change journal",
+        "change management",
+        "Amazon Connect",
+        "Genesys Cloud",
+        "contact center operations",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Five changes in one publish and something broke? Save this one-change rule. #contactcenter #callcenter #ivr #customerservice"
+  }
+}

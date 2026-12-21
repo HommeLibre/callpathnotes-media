@@ -1,0 +1,174 @@
+{
+  "id": "087-real-resolution",
+  "title": "Was it really solved?",
+  "series": "Broken customer journeys",
+  "episode": "Broken customer journeys · 10",
+  "scenes": [
+    {
+      "say": "Answered fast. Handled in four minutes. Solved? Nobody checked.",
+      "caption": "Handled in *4 min*. Solved? *Nobody checked.*",
+      "show": {
+        "big": "4 min. Solved?",
+        "sub": "Handling is not helping",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. Your call is answered quickly and handled quickly. The dashboard turns green.",
+      "caption": "Fast answer, fast handling: *all green*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Agent",
+          "Dashboard",
+          "Report"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "say": "One possible reason: the figures stop when the call ends. What happens to the customer afterwards is never measured.",
+      "caption": "One possible reason: the figures *stop when the call ends*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Agent",
+          "Dashboard",
+          "Report"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "In this simulated example, ninety percent of calls are answered within target. But only sixty five percent of customers make no new contact about the same issue within seven days.",
+      "caption": "Simulated example. *90%* answered on time. *65%* no new contact.",
+      "show": {
+        "bars": [
+          [
+            "Time",
+            90
+          ],
+          [
+            "Solvd",
+            65
+          ]
+        ],
+        "label": "Simulated example. One month of calls",
+        "unit": "%",
+        "hi": 1
+      }
+    },
+    {
+      "say": "Compare these two numbers. The first shows speed. Only the second comes close to showing help.",
+      "caption": "Speed is not help. *Compare both.*",
+      "show": {
+        "big": "90% vs 65%",
+        "sub": "Speed versus help"
+      }
+    },
+    {
+      "say": "A better practice: follow each issue across calls, chats and emails for a few days after the first contact.",
+      "caption": "Follow the *issue*, not the call, for *a few days*.",
+      "show": {
+        "before": {
+          "head": "Today",
+          "lines": [
+            "Per call metrics",
+            "Ends at hang up",
+            "Channels separate"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "Per issue view",
+            "Seven day window",
+            "All channels linked"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, link the contacts about the same issue, whatever the channel.",
+      "caption": "1. *Link* contacts about the same issue.",
+      "show": {
+        "head": "End to end resolution",
+        "list": [
+          "Link contacts about the same issue",
+          "Check new contacts within 7 days",
+          "Confirm the outcome with customers"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, check for any new contact within seven days of the first one.",
+      "caption": "2. *Check* new contacts within *7 days*.",
+      "show": {
+        "head": "End to end resolution",
+        "list": [
+          "Link contacts about the same issue",
+          "Check new contacts within 7 days",
+          "Confirm the outcome with customers"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, confirm the outcome with a sample of customers, and compare their answers with your own figures.",
+      "caption": "3. *Confirm the outcome* with customers.",
+      "show": {
+        "head": "End to end resolution",
+        "list": [
+          "Link contacts about the same issue",
+          "Check new contacts within 7 days",
+          "Confirm the outcome with customers"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this sheet for your next monthly review. Next time, why do three agents give you three different answers?",
+      "caption": "*Save this sheet.* Next: one question, three answers.",
+      "show": {
+        "big": "3 answers",
+        "sub": "Next: one question, three answers"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Your dashboard is green. Did the customer actually get help?\n\nOne possible cause: the figures stop when the call ends, so what happens to the customer afterwards is never measured.\n\nBefore the next monthly review:\n1. Link the contacts about the same issue, whatever the channel.\n2. Check for any new contact within seven days of the first one.\n3. Confirm the outcome with a sample of customers and compare with your figures.\n\nWhich of these checks is easiest to overlook?\n\nBroken customer journeys · 10\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #CustomerExperience #CustomerService",
+    "youtube": {
+      "title": "How to Measure If Customers Really Got Help #shorts",
+      "description": "How do you know a customer was really helped, not just handled fast? One possible reason for the doubt is metrics that stop when the call ends and never follow the issue afterwards.\n\nThe practice: Link contacts about the same issue across channels, check for new contacts within seven days, and confirm the outcome with customers.\n\nEpisode 10 of the series Broken customer journeys.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #CallCenter #CustomerService #Shorts",
+      "tags": [
+        "first contact resolution",
+        "measure customer resolution",
+        "repeat contact rate",
+        "contact center metrics",
+        "service level vs resolution",
+        "customer effort",
+        "omnichannel contact history",
+        "resolution rate",
+        "call center KPIs",
+        "average handle time",
+        "repeat calls",
+        "customer experience",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Answered fast, but was it solved? Save this end-to-end resolution sheet. #callcenter #contactcenter #customerservice #customerexperience"
+  }
+}

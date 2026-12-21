@@ -1,0 +1,174 @@
+{
+  "id": "026-yesterday-config",
+  "title": "Can you explain yesterday's configuration?",
+  "series": "Change without breaking",
+  "episode": "Change without breaking · 10",
+  "scenes": [
+    {
+      "say": "Calls behave differently since yesterday. What changed? Nobody can say.",
+      "caption": "Since yesterday, calls behave differently. *What changed?*",
+      "show": {
+        "big": "What changed?",
+        "sub": "nobody can say",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. Transfers to billing doubled overnight. The team needs the configuration as it was yesterday morning.",
+      "caption": "Transfers doubled. Need *yesterday's configuration*.",
+      "show": {
+        "nodes": [
+          "Inventory",
+          "Versions",
+          "Journal",
+          "Yesterday"
+        ],
+        "active": 3
+      }
+    },
+    {
+      "say": "One possible reason it takes hours: the object list, the flow versions and the change journal live in three separate places.",
+      "caption": "One possible reason: *three separate places*, never linked.",
+      "show": {
+        "nodes": [
+          "Inventory",
+          "Versions",
+          "Journal",
+          "Yesterday"
+        ],
+        "active": 3,
+        "fail": 3
+      }
+    },
+    {
+      "say": "In this simulated example, rebuilding yesterday from three separate sources takes two hundred forty minutes. With a linked daily comparison, twenty.",
+      "caption": "Simulated example. *240 minutes* apart, *20* linked.",
+      "show": {
+        "bars": [
+          [
+            "Apart",
+            240
+          ],
+          [
+            "Link",
+            20
+          ]
+        ],
+        "label": "Simulated example. Minutes to explain one day of changes",
+        "unit": "min",
+        "hi": 0
+      }
+    },
+    {
+      "say": "The fix: a daily snapshot, compared with the day before, and linked to the journal.",
+      "caption": "The fix: a *daily snapshot*, compared and linked.",
+      "show": {
+        "big": "Daily diff",
+        "sub": "snapshot, compare, link"
+      }
+    },
+    {
+      "say": "Before, the team digs through three tools. After, it opens one comparison of yesterday and today.",
+      "caption": "From three tools to *one comparison*.",
+      "show": {
+        "before": {
+          "head": "Today",
+          "lines": [
+            "Search inventory",
+            "Search versions",
+            "Search journal"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "Daily export",
+            "Compare with yesterday",
+            "Link to journal"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, export the list of objects every day: flows, queues, hours, prompts.",
+      "caption": "1. *Export* the inventory every day.",
+      "show": {
+        "head": "Daily comparison",
+        "list": [
+          "Export the object inventory daily",
+          "Compare today's export with yesterday's",
+          "Link each difference to a journal entry"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, compare today's export with yesterday's.",
+      "caption": "2. *Compare* today with yesterday.",
+      "show": {
+        "head": "Daily comparison",
+        "list": [
+          "Export the object inventory daily",
+          "Compare today's export with yesterday's",
+          "Link each difference to a journal entry"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, link each difference to a journal entry. A difference with no entry is your first suspect.",
+      "caption": "3. *Link* each difference. No entry? First suspect.",
+      "show": {
+        "head": "Daily comparison",
+        "list": [
+          "Export the object inventory daily",
+          "Compare today's export with yesterday's",
+          "Link each difference to a journal entry"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this daily comparison for your next investigation. Next time: the change is published. Is it really finished?",
+      "caption": "*Save this comparison.* Next: when is a change finished?",
+      "show": {
+        "big": "Finished?",
+        "sub": "Next: published is not done"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Calls behave differently since yesterday. Can your team say what the configuration looked like yesterday morning?\n\nOne possible cause of a slow answer: the inventory, the flow versions and the change journal live in three separate places.\n\nBefore the next investigation:\n1. Export the object inventory every day.\n2. Compare today's export with yesterday's.\n3. Link each difference to a journal entry.\n\nHow long would it take your team to explain yesterday?\n\nChange without breaking · 10\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #ChangeManagement #CustomerService",
+    "youtube": {
+      "title": "What Changed Yesterday? Compare Your IVR Configuration #shorts",
+      "description": "Why is it so hard to explain what changed in a contact center configuration yesterday? One possible reason is that the inventory, flow versions and change journal live in separate places.\n\nThe practice: Export the inventory daily, compare it with the day before, and link each difference to a journal entry.\n\nEpisode 10 of the series Change without breaking.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #ChangeManagement #IVR #Shorts",
+      "tags": [
+        "what changed yesterday",
+        "configuration comparison",
+        "daily configuration snapshot",
+        "configuration drift",
+        "contact center inventory",
+        "change journal",
+        "flow versions",
+        "audit trail",
+        "troubleshooting IVR",
+        "change management",
+        "Amazon Connect",
+        "Genesys Cloud",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "What changed yesterday? Save this 3-step daily comparison. #contactcenter #callcenter #ivr #customerservice"
+  }
+}

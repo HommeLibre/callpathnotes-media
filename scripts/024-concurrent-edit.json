@@ -1,0 +1,173 @@
+{
+  "id": "024-concurrent-edit",
+  "title": "When two admins edit the same flow",
+  "series": "Change without breaking",
+  "episode": "Change without breaking · 8",
+  "scenes": [
+    {
+      "say": "Your change just disappeared. Nobody deleted it. Someone else published.",
+      "caption": "Your change *just disappeared*.",
+      "show": {
+        "big": "Change gone",
+        "sub": "someone else published",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. Two admins open the same flow in the morning. Admin B publishes a new option at eleven.",
+      "caption": "Two admins, one flow. *B publishes at 11.*",
+      "show": {
+        "nodes": [
+          "Admin A",
+          "Admin B",
+          "Main flow",
+          "Caller"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "say": "At three, Admin A publishes from her older copy. One possible reason the option vanishes: on many platforms, publishing saves the whole flow, not only your edits.",
+      "caption": "One possible reason: publishing saves the *whole flow*.",
+      "show": {
+        "nodes": [
+          "Admin A",
+          "Admin B",
+          "Main flow",
+          "Caller"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "In this simulated example, a team loses three changes in a month to overwrites. After adding a version check, none.",
+      "caption": "Simulated example. *3* lost changes a month, then *0*.",
+      "show": {
+        "bars": [
+          [
+            "Today",
+            3
+          ],
+          [
+            "Check",
+            0
+          ]
+        ],
+        "label": "Simulated example. Changes lost to overwrites, per month",
+        "hi": 0
+      }
+    },
+    {
+      "say": "The rule is simple: check the version before you publish.",
+      "caption": "The rule: *check the version* before you publish.",
+      "show": {
+        "big": "Check version",
+        "sub": "before every publish"
+      }
+    },
+    {
+      "say": "Before, the last person to publish wins. After, the second person notices and redoes the edit.",
+      "caption": "Not *last one wins*. Check, then publish.",
+      "show": {
+        "before": {
+          "head": "Today",
+          "lines": [
+            "Open in the morning",
+            "Edit for hours",
+            "Publish over others"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "Note the version opened",
+            "Compare before publish",
+            "Reopen if it moved"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, record the version number you opened.",
+      "caption": "1. *Record* the version you opened.",
+      "show": {
+        "head": "Version check",
+        "list": [
+          "Record the version you opened",
+          "Check the live version before publish",
+          "Reopen and redo if they differ"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, check the live version right before you publish.",
+      "caption": "2. *Check* the live version before publishing.",
+      "show": {
+        "head": "Version check",
+        "list": [
+          "Record the version you opened",
+          "Check the live version before publish",
+          "Reopen and redo if they differ"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, if the numbers differ, reopen the latest version and redo your edit on top of it.",
+      "caption": "3. Numbers differ? *Reopen and redo.*",
+      "show": {
+        "head": "Version check",
+        "list": [
+          "Record the version you opened",
+          "Check the live version before publish",
+          "Reopen and redo if they differ"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this version rule for your next edit. Next time: an urgent change at two in the morning, and no record of it.",
+      "caption": "*Save this rule.* Next: the undocumented emergency change.",
+      "show": {
+        "big": "2 a.m. edit",
+        "sub": "Next: no record"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Your change was live at eleven. At three, it was gone. Nobody deleted it.\n\nOne possible cause: another admin published from an older copy, and on many platforms publishing saves the whole flow, not only the edits.\n\nBefore the next publish:\n1. Record the version number you opened.\n2. Check the live version right before publishing.\n3. If they differ, reopen the latest version and redo your edit.\n\nHow does your team avoid two people editing the same flow?\n\nChange without breaking · 8\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #ChangeManagement #CustomerService",
+    "youtube": {
+      "title": "Two Admins, One Flow: Why Your Change Disappeared #shorts",
+      "description": "Why did a published contact flow change disappear? One possible reason is that another admin published from an older copy, overwriting the whole flow.\n\nThe practice: Record the version you opened, check the live version right before publishing, and reopen the latest version if they differ.\n\nEpisode 8 of the series Change without breaking.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #ChangeManagement #IVR #Shorts",
+      "tags": [
+        "contact flow change disappeared",
+        "two admins same flow",
+        "concurrent edit overwrite",
+        "publish overwrote changes",
+        "version check before publish",
+        "flow version number",
+        "lost update",
+        "contact flow versioning",
+        "change management",
+        "Amazon Connect",
+        "Genesys Cloud",
+        "contact center operations",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Your change disappeared? Save this 3-step version check before you publish. #contactcenter #callcenter #ivr #customerservice"
+  }
+}

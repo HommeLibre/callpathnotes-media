@@ -1,0 +1,217 @@
+{
+  "id": "042-go-no-go",
+  "title": "Who said go?",
+  "series": "From test to production",
+  "episode": "From test to production · 13",
+  "scenes": [
+    {
+      "say": "One test failed. The release went live anyway.",
+      "caption": "One test failed. *Released anyway.*",
+      "show": {
+        "big": "Who said go?",
+        "sub": "Nobody said stop",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. Release evening. Most test calls pass. One does not.",
+      "caption": "Most tests pass. *One fails.*",
+      "show": {
+        "nodes": [
+          "Tests run",
+          "One test failed",
+          "No owner",
+          "Released anyway"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "One possible reason it still ships: nobody owns the decision. Everyone assumes someone else said go.",
+      "caption": "Possible cause: *nobody owns* the decision.",
+      "show": {
+        "nodes": [
+          "Tests run",
+          "One test failed",
+          "No owner",
+          "Released anyway"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "So the release goes ahead by default, failed test included.",
+      "caption": "The release goes ahead *by default*.",
+      "show": {
+        "nodes": [
+          "Tests run",
+          "One test failed",
+          "No owner",
+          "Released anyway"
+        ],
+        "active": 3,
+        "fail": 3
+      }
+    },
+    {
+      "say": "In this simulated example, a team reviews ten past releases. In four of them, at least one test had failed when the release went live.",
+      "caption": "Simulated example. *4 of 10* releases went live with a failed test.",
+      "show": {
+        "bars": [
+          [
+            "Clean",
+            6
+          ],
+          [
+            "Fail",
+            4
+          ]
+        ],
+        "label": "Simulated example. 10 past releases, by test status when they went live",
+        "unit": "releases",
+        "hi": 1
+      }
+    },
+    {
+      "say": "Four out of ten. None of those decisions was written down.",
+      "caption": "Simulated example. *4 / 10*, no decision recorded.",
+      "show": {
+        "bars": [
+          [
+            "Clean",
+            6
+          ],
+          [
+            "Fail",
+            4
+          ]
+        ],
+        "label": "Simulated example. 10 past releases, by test status when they went live",
+        "unit": "releases",
+        "hi": 1
+      }
+    },
+    {
+      "say": "A release needs an explicit go, not an absence of stop.",
+      "caption": "Make the go *explicit*.",
+      "show": {
+        "before": {
+          "head": "Implicit go",
+          "lines": [
+            "Tests mostly fine",
+            "Nobody said stop",
+            "Released"
+          ]
+        },
+        "after": {
+          "head": "Explicit go",
+          "lines": [
+            "Criteria written",
+            "One named owner",
+            "Decision recorded"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, confirm that every smoke test passed.",
+      "caption": "1. Confirm every *smoke test* passed.",
+      "show": {
+        "head": "Go / no-go",
+        "list": [
+          "Confirm every smoke test passed",
+          "Verify the rollback version is ready",
+          "Name the person who decides",
+          "Record go or no-go with the reason"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, verify that the rollback version is ready and tested.",
+      "caption": "2. Verify the *rollback* is ready.",
+      "show": {
+        "head": "Go / no-go",
+        "list": [
+          "Confirm every smoke test passed",
+          "Verify the rollback version is ready",
+          "Name the person who decides",
+          "Record go or no-go with the reason"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, name the one person who decides.",
+      "caption": "3. Name the person who *decides*.",
+      "show": {
+        "head": "Go / no-go",
+        "list": [
+          "Confirm every smoke test passed",
+          "Verify the rollback version is ready",
+          "Name the person who decides",
+          "Record go or no-go with the reason"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Fourth, record go or no-go with the reason, so the next team can read why the release went ahead.",
+      "caption": "4. *Record* go or no-go with the reason.",
+      "show": {
+        "head": "Go / no-go",
+        "list": [
+          "Confirm every smoke test passed",
+          "Verify the rollback version is ready",
+          "Name the person who decides",
+          "Record go or no-go with the reason"
+        ],
+        "upto": 4
+      }
+    },
+    {
+      "say": "Save this checklist for your next release evening. Next time: when test and production share one table.",
+      "caption": "*Save this checklist.* Next: one shared table.",
+      "show": {
+        "big": "Shared table",
+        "sub": "Next: test edits production"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why do releases go live with a failed test?\n\nOne possible cause: nobody owns the decision, so the release goes ahead by default.\n\nBefore the next release:\n1. Confirm every smoke test passed\n2. Verify the rollback version is ready\n3. Name the person who decides\n4. Record go or no-go with the reason\n\nWho says go in your team, and is it written down?\n\nFrom test to production · 13\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #ReleaseManagement #Testing",
+    "youtube": {
+      "title": "Go or No-Go: Four Checks Before a Contact Center Release #shorts",
+      "description": "Who decides that a contact center release can go live? One possible reason failed tests reach production is an implicit go: nobody owns the decision, so the release goes ahead by default.\n\nThe practice: Write go criteria, name one decision owner, verify the rollback, and record go or no-go with the reason.\n\nEpisode 13 of the series From test to production.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #ReleaseManagement #Testing #Shorts",
+      "tags": [
+        "go no go decision",
+        "release go no go checklist",
+        "release approval",
+        "failed test before release",
+        "rollback plan",
+        "release owner",
+        "release checklist",
+        "release management",
+        "test to production",
+        "change management",
+        "IVR testing",
+        "Amazon Connect",
+        "Genesys Cloud",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "A failed test, released anyway. Save this 4-step go / no-go checklist. #callcenter #contactcenter #ivr #customerservice"
+  }
+}

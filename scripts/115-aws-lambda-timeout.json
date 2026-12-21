@@ -1,0 +1,331 @@
+{
+  "id": "115-aws-lambda-timeout",
+  "title": "Eight seconds to answer",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 28",
+  "diagram": {
+    "caller": {
+      "label": "Caller",
+      "abbr": "Tel",
+      "kind": "people",
+      "c": 1.5,
+      "r": 0
+    },
+    "connect": {
+      "label": "Amazon Connect",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 2
+    },
+    "lambda": {
+      "label": "AWS Lambda",
+      "abbr": "λ",
+      "kind": "compute",
+      "c": 3,
+      "r": 2
+    },
+    "api": {
+      "label": "Order API",
+      "abbr": "API",
+      "kind": "integration",
+      "c": 3,
+      "r": 3.6
+    },
+    "cache": {
+      "label": "DynamoDB cache",
+      "abbr": "DB",
+      "kind": "data",
+      "c": 1.5,
+      "r": 3.6
+    },
+    "agent": {
+      "label": "Agent",
+      "abbr": "Ag",
+      "kind": "people",
+      "c": 0,
+      "r": 2
+    }
+  },
+  "links": [
+    [
+      "caller",
+      "connect"
+    ],
+    [
+      "connect",
+      "lambda"
+    ],
+    [
+      "lambda",
+      "api"
+    ],
+    [
+      "lambda",
+      "cache"
+    ],
+    [
+      "connect",
+      "agent"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "Your Lambda function is allowed thirty seconds. The call flow waits eight.",
+      "caption": "Lambda allows 30 seconds. *The flow waits 8.*",
+      "show": {
+        "big": "8 seconds",
+        "sub": "then the flow gives up",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "A customer calls Amazon Connect and asks where an order is.",
+      "caption": "A caller asks about an *order*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect"
+              ],
+              "n": 3
+            }
+          ],
+          "focus": "connect"
+        }
+      }
+    },
+    {
+      "say": "The flow invokes a Lambda function, which asks your order API for the status, while the caller waits.",
+      "caption": "*Lambda* asks the order API.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lambda",
+            "api"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "lambda",
+                "api"
+              ],
+              "color": "data",
+              "n": 2
+            }
+          ],
+          "focus": "lambda"
+        }
+      }
+    },
+    {
+      "say": "The Invoke Lambda block waits eight seconds at most. If no answer comes back in time, the flow takes its error branch.",
+      "caption": "The block waits *8 seconds* at most.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lambda",
+            "api"
+          ],
+          "flows": [
+            {
+              "path": [
+                "connect",
+                "lambda",
+                "api"
+              ],
+              "color": "data",
+              "n": 3
+            }
+          ],
+          "focus": "connect"
+        }
+      }
+    },
+    {
+      "say": "In this simulated example, the API answers in three seconds at nine, and in ten seconds at the Monday peak. Every peak call misses the window.",
+      "caption": "Simulated example. *10 seconds* at the peak.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lambda",
+            "api"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "lambda",
+                "api"
+              ],
+              "color": "fail",
+              "stopAt": 2
+            }
+          ],
+          "fail": "api",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "Compare these response times. Three seconds at nine, ten at eleven, nine at noon. Anything above eight fails.",
+      "caption": "Simulated example. Above *8 seconds*, the call fails.",
+      "show": {
+        "bars": [
+          [
+            "9AM",
+            3
+          ],
+          [
+            "10AM",
+            6
+          ],
+          [
+            "11AM",
+            10
+          ],
+          [
+            "12PM",
+            9
+          ]
+        ],
+        "label": "Simulated example. API response, Monday",
+        "unit": "s",
+        "hi": 2
+      }
+    },
+    {
+      "say": "The fix: a function timeout below the block's limit, a DynamoDB cache for recent answers, and an error branch that reaches an agent.",
+      "caption": "*Cache*, shorter timeout, error branch to an *agent*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lambda",
+            "api",
+            "cache",
+            "agent"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "lambda",
+                "cache"
+              ],
+              "color": "ok",
+              "n": 2
+            },
+            {
+              "path": [
+                "caller",
+                "connect",
+                "agent"
+              ],
+              "color": "ok"
+            }
+          ],
+          "focus": "cache"
+        }
+      }
+    },
+    {
+      "say": "First, set the function timeout below the block's timeout.",
+      "caption": "1. *Set* the timeout below the block's.",
+      "show": {
+        "head": "Lambda in a flow",
+        "list": [
+          "Set the function timeout under the block's",
+          "Route the error branch somewhere useful",
+          "Alarm when duration nears the limit"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, route the error branch to an agent or a clear message.",
+      "caption": "2. *Route* the error branch somewhere useful.",
+      "show": {
+        "head": "Lambda in a flow",
+        "list": [
+          "Set the function timeout under the block's",
+          "Route the error branch somewhere useful",
+          "Alarm when duration nears the limit"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, alarm when the function's duration nears the limit, so you act before the peak, not during it.",
+      "caption": "3. *Alarm* when duration nears the limit.",
+      "show": {
+        "head": "Lambda in a flow",
+        "list": [
+          "Set the function timeout under the block's",
+          "Route the error branch somewhere useful",
+          "Alarm when duration nears the limit"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this checklist for your next integration. Next time, the service quota that turns callers away.",
+      "caption": "*Save this checklist.* Next: service quotas.",
+      "show": {
+        "big": "Save the list",
+        "sub": "Next: service quotas"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why does a call fall into the error branch only at peak time?\n\nIn Amazon Connect, the Invoke AWS Lambda function block waits up to eight seconds for a synchronous answer, even if the function itself is allowed thirty. In this simulated example, the order API answers in 3 seconds at 9 AM and in 10 seconds at the Monday peak, so every peak call misses the window.\n\nBefore your next integration goes live:\n\n1. Set the function timeout under the block's.\n2. Route the error branch somewhere useful.\n3. Alarm when duration nears the limit.\n\nDo you know your slowest backend's response time at peak?\n\nInside the AWS contact center · 28\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
+    "youtube": {
+      "title": "Why Amazon Connect Lambda Calls Time Out #shorts",
+      "description": "Why does an Amazon Connect flow take the error branch when Lambda is slow? The Invoke AWS Lambda function block waits up to eight seconds for a synchronous response, whatever the function's own timeout, so a slow backend at peak sends callers down the error branch.\n\nThe practice: Set the function timeout below the block's, route the error branch somewhere useful and alarm when duration nears the limit.\n\nEpisode 28 of the series Inside the AWS contact center.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Connect Lambda timeout",
+        "Invoke AWS Lambda function block",
+        "Lambda timeout contact flow",
+        "error branch",
+        "slow API IVR",
+        "DynamoDB cache",
+        "CloudWatch Lambda duration",
+        "AWS Lambda",
+        "IVR integration",
+        "Amazon Connect architecture",
+        "AWS contact center",
+        "cloud contact center",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Lambda gets 30 seconds, the call flow waits 8. Save this checklist. #amazonconnect #aws #ivr #contactcenter"
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "id": "033-missing-prompt",
+  "title": "The greeting is silent",
+  "series": "From test to production",
+  "episode": "From test to production · 4",
+  "scenes": [
+    {
+      "say": "The greeting is silent.",
+      "caption": "The greeting is *silent*.",
+      "show": {
+        "big": "Silence",
+        "sub": "The menu never speaks",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. A new menu goes live. Callers connect, and hear nothing at all.",
+      "caption": "Callers connect. They hear *nothing*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Main menu",
+          "Greeting file",
+          "Agent"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "One possible reason: the flow was promoted, but the audio file it plays was not.",
+      "caption": "Possible cause: the *audio file* stayed behind.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Main menu",
+          "Greeting file",
+          "Agent"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "On many platforms, a missing file sends the call to an error branch, or the step is simply skipped.",
+      "caption": "A missing file can trigger an *error branch*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Main menu",
+          "Greeting file",
+          "Agent"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "In this simulated example, the menu uses twelve resources: audio files, queues, opening hours and one lookup. Ten exist in production. Two do not.",
+      "caption": "Simulated example. *2 of 12* resources missing in production.",
+      "show": {
+        "bars": [
+          [
+            "Found",
+            10
+          ],
+          [
+            "Miss",
+            2
+          ]
+        ],
+        "label": "Simulated example. 12 resources used by one menu, by status in production",
+        "unit": "resources",
+        "hi": 1
+      }
+    },
+    {
+      "say": "Two missing items are enough. Every caller who reaches those steps gets silence.",
+      "caption": "Simulated example. *2 missing items*, every caller affected.",
+      "show": {
+        "bars": [
+          [
+            "Found",
+            10
+          ],
+          [
+            "Miss",
+            2
+          ]
+        ],
+        "label": "Simulated example. 12 resources used by one menu, by status in production",
+        "unit": "resources",
+        "hi": 1
+      }
+    },
+    {
+      "say": "A better promotion moves the flow and its inventory together.",
+      "caption": "Promote the *inventory*, not just the flow.",
+      "show": {
+        "before": {
+          "head": "Flow only",
+          "lines": [
+            "Flow copied",
+            "Files assumed",
+            "Silence found live"
+          ]
+        },
+        "after": {
+          "head": "Flow plus inventory",
+          "lines": [
+            "Resources listed",
+            "Each one checked",
+            "Each file played"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, list every resource the flow uses: files, queues, hours, lookups.",
+      "caption": "1. List every *resource* the flow uses.",
+      "show": {
+        "head": "Resource inventory",
+        "list": [
+          "List every resource the flow uses",
+          "Check each one exists in the target",
+          "Test the step that plays each file"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, check that each one exists in the target environment before promotion.",
+      "caption": "2. Check each one *exists* in the target.",
+      "show": {
+        "head": "Resource inventory",
+        "list": [
+          "List every resource the flow uses",
+          "Check each one exists in the target",
+          "Test the step that plays each file"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, test every step that plays a file, and listen until the message is heard in full.",
+      "caption": "3. Test every step that *plays a file*.",
+      "show": {
+        "head": "Resource inventory",
+        "list": [
+          "List every resource the flow uses",
+          "Check each one exists in the target",
+          "Test the step that plays each file"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this inventory for your next promotion. Next time: the test call that reached a real customer.",
+      "caption": "*Save this inventory.* Next: a real customer called.",
+      "show": {
+        "big": "Real number?",
+        "sub": "Next: test meets customer"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why is the greeting silent after a release?\n\nOne possible cause: the flow was promoted, but an audio file it plays stayed in the test environment.\n\nBefore the next promotion:\n1. List every resource the flow uses\n2. Check each one exists in the target\n3. Test the step that plays each file\n\nWhich resource is easiest to forget in your releases?\n\nFrom test to production · 4\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #IVR #Testing",
+    "youtube": {
+      "title": "Why the IVR Greeting Is Silent After a Release #shorts",
+      "description": "Why is the IVR greeting silent after a release? One possible reason is an audio prompt or another resource that was not promoted with the contact flow.\n\nThe practice: List every resource the flow uses, check each one exists in the target environment, and test every step that plays a file.\n\nEpisode 4 of the series From test to production.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#IVR #ContactCenter #Testing #Shorts",
+      "tags": [
+        "IVR greeting silent",
+        "no audio after release",
+        "missing audio prompt",
+        "prompt not found",
+        "IVR silence",
+        "contact flow error branch",
+        "resource inventory",
+        "flow promotion",
+        "test to production",
+        "release checklist",
+        "IVR testing",
+        "Amazon Connect",
+        "Genesys Cloud",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Silent greeting after release? Save this 3-step resource inventory. #ivr #callcenter #contactcenter #customerservice"
+  }
+}

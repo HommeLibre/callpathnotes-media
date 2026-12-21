@@ -1,0 +1,180 @@
+{
+  "id": "074-old-recordings",
+  "title": "Still storing last year?",
+  "series": "What a call really costs",
+  "episode": "What a call really costs · 8",
+  "scenes": [
+    {
+      "say": "Still storing last year's calls?",
+      "caption": "*Still storing* last year's calls?",
+      "show": {
+        "big": "Last year",
+        "sub": "Still stored"
+      }
+    },
+    {
+      "say": "Every recorded call adds to storage. Do you know how much you keep, and for how long?",
+      "caption": "How much do you keep, and *how long*?",
+      "show": {
+        "big": "Volume × time",
+        "sub": "Storage grows"
+      }
+    },
+    {
+      "say": "One possible reason the bill creeps up: recordings are kept with no retention rule, so storage only grows.",
+      "caption": "No retention rule, *storage only grows*.",
+      "show": {
+        "nodes": [
+          "Call",
+          "Recording",
+          "Storage",
+          "Never deleted"
+        ],
+        "active": 3
+      }
+    },
+    {
+      "say": "In this simulated example, each month adds five hundred gigabytes of recordings.",
+      "caption": "Simulated example. *+500 GB* of recordings a month.",
+      "show": {
+        "big": "+500 GB",
+        "sub": "per month"
+      }
+    },
+    {
+      "say": "With nothing deleted, after twelve months you store six thousand gigabytes.",
+      "caption": "Simulated example. *6,000 GB* after 12 months.",
+      "show": {
+        "bars": [
+          [
+            "M3",
+            1500
+          ],
+          [
+            "M6",
+            3000
+          ],
+          [
+            "M9",
+            4500
+          ],
+          [
+            "M12",
+            6000
+          ]
+        ],
+        "label": "Simulated: recordings stored, in GB",
+        "hi": 3
+      }
+    },
+    {
+      "say": "At a simulated two cents per gigabyte per month, month one costs ten dollars. Month twelve costs one hundred twenty.",
+      "caption": "Simulated example. *$10* in month 1. *$120* in month 12.",
+      "show": {
+        "big": "$120",
+        "sub": "storage cost in month 12"
+      }
+    },
+    {
+      "say": "If your required retention were six months, storage would level off at three thousand gigabytes, or sixty dollars a month.",
+      "caption": "Simulated example. 6 months kept = *3,000 GB*, $60 a month.",
+      "show": {
+        "before": {
+          "head": "Keep everything",
+          "lines": [
+            "6,000 GB at month 12",
+            "$120 a month, growing"
+          ]
+        },
+        "after": {
+          "head": "6-month rule",
+          "lines": [
+            "3,000 GB, stable",
+            "$60 a month"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, list your recordings by age and size.",
+      "caption": "1. *List* recordings by age and size.",
+      "show": {
+        "head": "Storage inventory",
+        "list": [
+          "List recordings by age and size",
+          "Check required retention per type",
+          "Apply the rule, then verify volume"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, check the retention you are required to keep for each type, with your legal team.",
+      "caption": "2. *Check* required retention per type.",
+      "show": {
+        "head": "Storage inventory",
+        "list": [
+          "List recordings by age and size",
+          "Check required retention per type",
+          "Apply the rule, then verify volume"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, apply the agreed rule, then verify the next month that stored volume really stopped growing.",
+      "caption": "3. *Apply*, then verify the volume.",
+      "show": {
+        "head": "Storage inventory",
+        "list": [
+          "List recordings by age and size",
+          "Check required retention per type",
+          "Apply the rule, then verify volume"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this inventory for your next storage review. Next time: who pays for shared contact center costs?",
+      "caption": "*Save this inventory.* Next: shared costs.",
+      "show": {
+        "big": "Whose bill?",
+        "sub": "Shared costs"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "What are old call recordings costing you?\n\nOne possible reason storage costs keep rising: recordings are kept with no retention rule, so volume only grows.\n\nBefore your next storage review:\n\n1. List recordings by age and size\n2. Check required retention per type\n3. Apply the rule, then verify volume\n\nWho decides how long your recordings are kept?\n\nWhat a call really costs · 8\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #FinOps #CustomerService",
+    "youtube": {
+      "title": "What Are Old Call Recordings Costing You? #shorts",
+      "description": "What do old call recordings cost a contact center? Without a retention rule, stored recordings only grow, and so does the monthly storage cost.\n\nThe practice: List recordings by age and size, check the retention you are required to keep, apply the rule and verify the volume.\n\nEpisode 8 of the series What a call really costs.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #FinOps #CustomerService #Shorts",
+      "tags": [
+        "call recording storage",
+        "recording retention",
+        "data retention policy",
+        "storage costs",
+        "old recordings",
+        "call recordings",
+        "storage lifecycle",
+        "cloud storage",
+        "cloud costs",
+        "FinOps",
+        "contact center compliance",
+        "call center recording",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Recordings with no retention rule only grow. Save the storage inventory. #finops #callcenter #contactcenter #customerservice"
+  }
+}

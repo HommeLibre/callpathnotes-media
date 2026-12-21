@@ -1,0 +1,176 @@
+{
+  "id": "071-calling-twice",
+  "title": "Same issue. Two calls.",
+  "series": "What a call really costs",
+  "episode": "What a call really costs · 5",
+  "scenes": [
+    {
+      "say": "Same issue. Two calls.",
+      "caption": "*Same issue.* Two calls.",
+      "show": {
+        "big": "Called twice",
+        "sub": "Counted as two"
+      }
+    },
+    {
+      "say": "In this simulated example, your report shows one thousand calls this month. Does that mean one thousand customer issues?",
+      "caption": "Simulated example. 1,000 calls. *1,000 issues?*",
+      "show": {
+        "big": "Calls ≠ issues",
+        "sub": "Count both"
+      }
+    },
+    {
+      "say": "One possible reason it doesn't: the same customer calls back about the same problem, and each call looks new.",
+      "caption": "Each repeat call looks *new*.",
+      "show": {
+        "nodes": [
+          "Issue",
+          "First call",
+          "Call back",
+          "Call again"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "say": "Now we group the thousand calls by customer and reason. They become eight hundred distinct issues.",
+      "caption": "Simulated example. 1,000 calls = *800 distinct issues*.",
+      "show": {
+        "big": "800 issues",
+        "sub": "from 1,000 calls"
+      }
+    },
+    {
+      "say": "Six hundred twenty five issues took one call. One hundred fifty took two. Twenty five took three.",
+      "caption": "Simulated example. *175 issues* needed more than one call.",
+      "show": {
+        "bars": [
+          [
+            "1x",
+            625
+          ],
+          [
+            "2x",
+            150
+          ],
+          [
+            "3x",
+            25
+          ]
+        ],
+        "label": "Simulated month: issues by number of calls",
+        "hi": 1
+      }
+    },
+    {
+      "say": "That's two hundred repeat calls. One call in five was about an issue already raised.",
+      "caption": "Simulated example. *200 / 1,000* calls were repeats.",
+      "show": {
+        "big": "1 in 5",
+        "sub": "200 repeat calls / 1,000"
+      }
+    },
+    {
+      "say": "In this simulated example, the month costs four thousand dollars, or four dollars per call on average. The repeats represent eight hundred dollars.",
+      "caption": "Simulated example. 200 repeats × $4 average = *$800*.",
+      "show": {
+        "before": {
+          "head": "Calls only",
+          "lines": [
+            "1,000 calls",
+            "$4 per call"
+          ]
+        },
+        "after": {
+          "head": "Also track",
+          "lines": [
+            "800 issues",
+            "200 repeats = $800"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, group calls by customer and contact reason.",
+      "caption": "1. *Group* by customer and reason.",
+      "show": {
+        "head": "Repeat rate",
+        "list": [
+          "Group calls by customer and reason",
+          "Set a repeat window, like 7 days",
+          "Divide repeat calls by all calls"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, set a repeat window, for example seven days, and keep it fixed.",
+      "caption": "2. Set a *repeat window*.",
+      "show": {
+        "head": "Repeat rate",
+        "list": [
+          "Group calls by customer and reason",
+          "Set a repeat window, like 7 days",
+          "Divide repeat calls by all calls"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, divide repeat calls by all calls in the period, and track that rate every month.",
+      "caption": "3. *Divide* repeat calls by all calls.",
+      "show": {
+        "head": "Repeat rate",
+        "list": [
+          "Group calls by customer and reason",
+          "Set a repeat window, like 7 days",
+          "Divide repeat calls by all calls"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this formula for your next monthly report. Next time: how much does a failed callback cost?",
+      "caption": "*Save this formula.* Next: failed callbacks.",
+      "show": {
+        "big": "No answer",
+        "sub": "What did it cost?"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "How many of your calls are about an issue the customer already raised?\n\nOne possible reason it stays invisible: each repeat call looks like a new contact in the report.\n\nBefore your next monthly report:\n\n1. Group calls by customer and reason\n2. Set a repeat window, like 7 days\n3. Divide repeat calls by all calls\n\nWhich repeat window fits your contact reasons best?\n\nWhat a call really costs · 5\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #FinOps #CustomerService",
+    "youtube": {
+      "title": "The Price of Calling Twice: Measure Repeat Calls #shorts",
+      "description": "How many calls in your contact center are repeat calls about the same issue? Each repeat call looks new in the report, so the volume hides how many distinct issues there really are.\n\nThe practice: Group calls by customer and reason, set a fixed repeat window and divide repeat calls by all calls.\n\nEpisode 5 of the series What a call really costs.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #FinOps #CustomerService #Shorts",
+      "tags": [
+        "repeat calls",
+        "repeat contact rate",
+        "callback rate",
+        "same issue calls",
+        "first contact resolution",
+        "FCR",
+        "contact reasons",
+        "cost per call",
+        "unit economics",
+        "FinOps",
+        "contact center metrics",
+        "call center reporting",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "One call in five can be a repeat. Save the repeat rate formula. #finops #callcenter #contactcenter #customerservice"
+  }
+}

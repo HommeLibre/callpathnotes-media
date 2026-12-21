@@ -1,0 +1,303 @@
+{
+  "id": "099-aws-customer-profiles",
+  "title": "Loyal customer, unknown caller",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 12",
+  "diagram": {
+    "caller": {
+      "label": "Caller",
+      "abbr": "Tel",
+      "kind": "people",
+      "c": 1.5,
+      "r": 0
+    },
+    "connect": {
+      "label": "Amazon Connect",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 2
+    },
+    "agent": {
+      "label": "Agent",
+      "abbr": "Ag",
+      "kind": "people",
+      "c": 0,
+      "r": 2
+    },
+    "profiles": {
+      "label": "Customer Profiles",
+      "abbr": "CP",
+      "kind": "data",
+      "c": 3,
+      "r": 2
+    },
+    "appflow": {
+      "label": "Amazon AppFlow",
+      "abbr": "AF",
+      "kind": "integration",
+      "c": 3,
+      "r": 3.6
+    },
+    "crm": {
+      "label": "CRM",
+      "abbr": "CRM",
+      "kind": "data",
+      "c": 3,
+      "r": 5
+    }
+  },
+  "links": [
+    [
+      "caller",
+      "connect"
+    ],
+    [
+      "connect",
+      "agent"
+    ],
+    [
+      "connect",
+      "profiles"
+    ],
+    [
+      "profiles",
+      "appflow"
+    ],
+    [
+      "appflow",
+      "crm"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "A customer of many years calls. The agent's screen says unknown caller. One possible reason is a phone format.",
+      "caption": "Loyal customer. *Unknown caller.*",
+      "show": {
+        "big": "Who's calling?",
+        "sub": "A loyal customer, seen as new"
+      }
+    },
+    {
+      "say": "A call reaches an agent through Amazon Connect. Before hello, the agent should already know who is calling.",
+      "caption": "Know the caller *before hello*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "agent"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "agent"
+              ],
+              "n": 3
+            }
+          ],
+          "focus": "connect"
+        }
+      }
+    },
+    {
+      "say": "Customer Profiles keeps one profile per customer, with contact history and data from your other systems.",
+      "caption": "*Customer Profiles*: one profile per customer.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "agent",
+            "profiles"
+          ],
+          "flows": [
+            {
+              "path": [
+                "connect",
+                "profiles"
+              ],
+              "color": "data"
+            }
+          ],
+          "focus": "profiles"
+        }
+      }
+    },
+    {
+      "say": "Data from your CRM can flow in through Amazon AppFlow, mapped to profile fields such as the phone number.",
+      "caption": "*AppFlow* brings CRM data into profiles.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "agent",
+            "profiles",
+            "appflow",
+            "crm"
+          ],
+          "flows": [
+            {
+              "path": [
+                "crm",
+                "appflow",
+                "profiles"
+              ],
+              "color": "data",
+              "n": 4
+            }
+          ],
+          "focus": "appflow"
+        }
+      }
+    },
+    {
+      "say": "In the flow, a Customer profiles block searches by the caller's number. The fields it finds feed routing and the agent's screen.",
+      "caption": "The flow *searches by phone number*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "agent",
+            "profiles",
+            "appflow",
+            "crm"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "profiles"
+              ],
+              "color": "data"
+            },
+            {
+              "path": [
+                "profiles",
+                "connect",
+                "agent"
+              ],
+              "color": "ok",
+              "speed": 360
+            }
+          ],
+          "focus": "connect"
+        }
+      }
+    },
+    {
+      "say": "In this simulated example, the CRM stores numbers without the country code. The caller arrives with it, and the search finds nobody.",
+      "caption": "Simulated example. Different number formats. *None found.*",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "agent",
+            "profiles",
+            "appflow",
+            "crm"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "profiles"
+              ],
+              "color": "fail",
+              "stopAt": 2
+            }
+          ],
+          "fail": "profiles",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "First, store phone numbers in one format, with the plus sign and the country code.",
+      "caption": "1. *Store* numbers with the country code.",
+      "show": {
+        "head": "Profile match check",
+        "list": [
+          "Store numbers with the country code",
+          "Handle the None found branch",
+          "Test with a number from each source"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, handle the None found branch with a short identification step, not a dead end.",
+      "caption": "2. *Handle* the None found branch.",
+      "show": {
+        "head": "Profile match check",
+        "list": [
+          "Store numbers with the country code",
+          "Handle the None found branch",
+          "Test with a number from each source"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, test with phone numbers imported from each source, and check that the profile appears.",
+      "caption": "3. *Test* a number from each source.",
+      "show": {
+        "head": "Profile match check",
+        "list": [
+          "Store numbers with the country code",
+          "Handle the None found branch",
+          "Test with a number from each source"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this check for your next data import. Next time, Cases, and why a repeat caller gets a new case every time.",
+      "caption": "*Save this check.* Next: repeat callers and Cases.",
+      "show": {
+        "big": "Save the check",
+        "sub": "Next: one problem, three cases"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why does a long-time customer show up as an unknown caller?\n\nIn Amazon Connect, Customer Profiles keeps one profile per customer, with contact history and data from other systems such as a CRM, brought in through Amazon AppFlow. In the flow, a Customer profiles block searches by the caller's phone number. One possible reason for a miss: the imported numbers and the caller's number are not in the same format.\n\nBefore your next data import:\n\n1. Store numbers with the country code.\n2. Handle the None found branch.\n3. Test with a number from each source.\n\nIn how many formats are phone numbers stored in your systems?\n\nInside the AWS contact center · 12\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
+    "youtube": {
+      "title": "Why a Loyal Customer Shows Up as Unknown Caller #shorts",
+      "description": "Why does Amazon Connect Customer Profiles fail to recognize a known caller? One possible reason is that the CRM stores phone numbers without the country code, so the search by the caller's number finds no profile.\n\nThe practice: Store numbers with the country code, handle the None found branch, and test with a number from each source.\n\nEpisode 12 of the series Inside the AWS contact center.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Connect Customer Profiles",
+        "caller identification",
+        "unknown caller",
+        "phone number format",
+        "E.164 phone number",
+        "Amazon AppFlow",
+        "CRM integration",
+        "Amazon Connect",
+        "AWS contact center",
+        "cloud contact center",
+        "customer data",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Loyal customer, unknown caller. Save this profile match check. #amazonconnect #customerprofiles #contactcenter #callcenter"
+  }
+}

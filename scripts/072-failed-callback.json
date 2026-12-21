@@ -1,0 +1,172 @@
+{
+  "id": "072-failed-callback",
+  "title": "Nobody picked up",
+  "series": "What a call really costs",
+  "episode": "What a call really costs · 6",
+  "scenes": [
+    {
+      "say": "Nobody picked up. It still cost time.",
+      "caption": "*Nobody picked up.* It still cost time.",
+      "show": {
+        "big": "No answer",
+        "sub": "Still a cost"
+      }
+    },
+    {
+      "say": "A customer asks for a callback. The agent calls. Nobody answers. What did that attempt consume?",
+      "caption": "What does a *failed attempt* consume?",
+      "show": {
+        "big": "1 attempt",
+        "sub": "No conversation"
+      }
+    },
+    {
+      "say": "One possible reason it's missed: reports count callback requests, not the attempts behind them.",
+      "caption": "Reports count *requests*, not attempts.",
+      "show": {
+        "nodes": [
+          "Request",
+          "Attempt 1",
+          "Attempt 2",
+          "Attempt 3"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "say": "In this simulated example, a week brings five hundred callback requests. Agents make seven hundred attempts.",
+      "caption": "Simulated example. *500 requests*, 700 attempts.",
+      "show": {
+        "big": "700 attempts",
+        "sub": "for 500 requests"
+      }
+    },
+    {
+      "say": "Four hundred fifty requests are reached. So two hundred fifty attempts end with no conversation.",
+      "caption": "Simulated example. *250 attempts* fail.",
+      "show": {
+        "bars": [
+          [
+            "Ok",
+            450
+          ],
+          [
+            "Fail",
+            250
+          ]
+        ],
+        "label": "Simulated week: callback attempts by outcome",
+        "hi": 1
+      }
+    },
+    {
+      "say": "Each failed attempt takes about thirty seconds of agent time: dialing, ringing, a voicemail. That's one hundred twenty five minutes a week.",
+      "caption": "Simulated example. 250 × 30 s = *125 agent minutes*.",
+      "show": {
+        "big": "125 min",
+        "sub": "agent time, no conversation"
+      }
+    },
+    {
+      "say": "On many platforms, an attempt that reaches voicemail is also billed as an outbound call.",
+      "caption": "On many platforms, *voicemail* is billed too.",
+      "show": {
+        "before": {
+          "head": "Report shows",
+          "lines": [
+            "500 requests",
+            "450 reached"
+          ]
+        },
+        "after": {
+          "head": "Also track",
+          "lines": [
+            "700 attempts",
+            "250 failed, 125 min"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, count every dial attempt, not just the callback requests.",
+      "caption": "1. Count *attempts*, not just requests.",
+      "show": {
+        "head": "Cost per attempt",
+        "list": [
+          "Count attempts, not just requests",
+          "Record the outcome of each attempt",
+          "Measure agent time per failed attempt"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, record the outcome of each attempt: answered, no answer, busy or voicemail.",
+      "caption": "2. Record each attempt's *outcome*.",
+      "show": {
+        "head": "Cost per attempt",
+        "list": [
+          "Count attempts, not just requests",
+          "Record the outcome of each attempt",
+          "Measure agent time per failed attempt"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, measure the agent time spent on failed attempts, and divide it by the number of requests reached.",
+      "caption": "3. Measure *agent time* per failed attempt.",
+      "show": {
+        "head": "Cost per attempt",
+        "list": [
+          "Count attempts, not just requests",
+          "Record the outcome of each attempt",
+          "Measure agent time per failed attempt"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this sheet for your next callback review. Next time: do you need every minute transcribed?",
+      "caption": "*Save this sheet.* Next: transcription volume.",
+      "show": {
+        "big": "Every minute?",
+        "sub": "Transcribed"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "What does a callback attempt cost when nobody answers?\n\nOne possible reason it's missed: reports count callback requests, not the dial attempts behind them.\n\nBefore your next callback review:\n\n1. Count attempts, not just requests\n2. Record the outcome of each attempt\n3. Measure agent time per failed attempt\n\nDo your reports show attempts, or only requests?\n\nWhat a call really costs · 6\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #FinOps #CustomerService",
+    "youtube": {
+      "title": "How Much Does a Failed Callback Cost? #shorts",
+      "description": "How much does a failed callback attempt cost a contact center? Reports often count callback requests, not the dial attempts, so unanswered attempts stay invisible.\n\nThe practice: Count every attempt, record each outcome and measure the agent time spent on failed attempts.\n\nEpisode 6 of the series What a call really costs.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #FinOps #CustomerService #Shorts",
+      "tags": [
+        "failed callback",
+        "callback attempts",
+        "callback cost",
+        "unanswered callback",
+        "voicemail",
+        "outbound calls",
+        "callback requests",
+        "agent time",
+        "dial attempts",
+        "FinOps",
+        "contact center metrics",
+        "call center reporting",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "No answer still costs agent time. Save the attempt sheet. #finops #callcenter #contactcenter #customerservice"
+  }
+}

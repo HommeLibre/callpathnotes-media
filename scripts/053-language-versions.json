@@ -1,0 +1,185 @@
+{
+  "id": "053-language-versions",
+  "title": "Two languages, two opening times",
+  "series": "Let the business change it safely",
+  "episode": "Let the business change it safely · 12",
+  "scenes": [
+    {
+      "say": "In English, we open at nine. In Spanish, at eight.",
+      "caption": "In English, we open at *nine*. In Spanish, at *eight*.",
+      "show": {
+        "big": "9 or 8?",
+        "sub": "Depends on the language",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. Opening hours move from eight to nine. A business user updates the English message.",
+      "caption": "Hours move to *9 AM*. The *English* message is updated.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Language choice",
+          "English: 9 AM",
+          "Spanish: 8 AM"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "say": "One possible reason for the gap: each language is a separate prompt, and nothing links them. The Spanish one still says eight.",
+      "caption": "One possible reason: each language is a *separate prompt*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Language choice",
+          "English: 9 AM",
+          "Spanish: 8 AM"
+        ],
+        "active": 3,
+        "fail": 3
+      }
+    },
+    {
+      "say": "In this simulated example, one caller in five chooses Spanish.",
+      "caption": "Simulated example. *1 in 5* callers choose Spanish.",
+      "show": {
+        "big": "1 in 5",
+        "sub": "Choose Spanish"
+      }
+    },
+    {
+      "say": "Over one week, one hundred and forty Spanish callers rang between eight and nine, and reached a closed line.",
+      "caption": "Simulated example. *140* callers rang at 8 and heard *closed*.",
+      "show": {
+        "bars": [
+          [
+            "Mon",
+            34
+          ],
+          [
+            "Tue",
+            29
+          ],
+          [
+            "Wed",
+            27
+          ],
+          [
+            "Thu",
+            26
+          ],
+          [
+            "Fri",
+            24
+          ]
+        ],
+        "label": "Simulated example. Spanish callers between 8 and 9 AM, one week",
+        "unit": "callers",
+        "hi": 0
+      }
+    },
+    {
+      "say": "A better practice: treat every language version as part of one change, published together.",
+      "caption": "All languages, *one change*, *published together*.",
+      "show": {
+        "before": {
+          "head": "Today",
+          "lines": [
+            "One prompt per language",
+            "Updated one by one"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "One change request",
+            "Every language listed",
+            "Published together"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, list every language version of the message, including the after hours ones.",
+      "caption": "1. List *every language version*.",
+      "show": {
+        "head": "Language check",
+        "list": [
+          "List every language version",
+          "Update all before publishing",
+          "Test one call per language"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, update all of them in the same change, and publish them together.",
+      "caption": "2. Update *all* before publishing.",
+      "show": {
+        "head": "Language check",
+        "list": [
+          "List every language version",
+          "Update all before publishing",
+          "Test one call per language"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, place one test call per language and confirm each one says the same hours.",
+      "caption": "3. Test *one call per language*.",
+      "show": {
+        "head": "Language check",
+        "list": [
+          "List every language version",
+          "Update all before publishing",
+          "Test one call per language"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this check for your next message update. Next time: two holiday exceptions on the same day. Which one wins?",
+      "caption": "*Save this check.* Next: two exceptions, one day.",
+      "show": {
+        "big": "Which wins?",
+        "sub": "Next: overlapping exceptions"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Do your English and Spanish messages give the same opening hours?\n\nOne possible cause: each language is a separate prompt, nothing links them, and only one was updated.\n\nBefore the next message update:\n1. List every language version of the message.\n2. Update all of them in the same change and publish together.\n3. Place one test call per language and compare the hours.\n\nHow do you know all your language versions say the same thing?\n\nLet the business change it safely · 12\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #CustomerExperience #IVR",
+    "youtube": {
+      "title": "Why Your IVR Gives Different Hours in Each Language #shorts",
+      "description": "Why does your IVR give different opening hours in English and Spanish? One possible reason is that each language is a separate prompt, and only one version was updated.\n\nThe practice: List every language version, update and publish them together, and test one call per language.\n\nEpisode 12 of the series Let the business change it safely.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #CallCenter #IVR #Shorts",
+      "tags": [
+        "multilingual IVR",
+        "IVR language versions",
+        "Spanish IVR prompt",
+        "translated prompts",
+        "prompt out of date",
+        "opening hours message",
+        "language menu IVR",
+        "multilingual contact center",
+        "prompt update checklist",
+        "IVR message consistency",
+        "Amazon Connect prompts",
+        "Genesys Cloud prompts",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Nine in English, eight in Spanish? Save this language check. #ivr #callcenter #contactcenter #customerservice"
+  }
+}

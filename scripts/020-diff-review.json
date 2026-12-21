@@ -1,0 +1,173 @@
+{
+  "id": "020-diff-review",
+  "title": "Review the change, not the whole flow",
+  "series": "Change without breaking",
+  "episode": "Change without breaking · 4",
+  "scenes": [
+    {
+      "say": "Spot the difference. The reviewer approved a forty box flow in two minutes, and missed the one edit that mattered.",
+      "caption": "40 boxes. One edit. *Missed.*",
+      "show": {
+        "big": "Spot the diff",
+        "sub": "approved in two minutes",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. One person changes the billing branch of the main menu and asks a colleague to review.",
+      "caption": "One branch changed. *Whole flow* sent for review.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Main menu",
+          "Billing branch",
+          "Queue"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "say": "One possible reason the error slips through: the reviewer gets the whole flow, not the difference, and skims it.",
+      "caption": "One possible reason: the reviewer *skims the whole flow*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Main menu",
+          "Billing branch",
+          "Queue"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "In this simulated example, reviewers looking at the whole flow find four planted errors out of ten. Reviewing only the difference, nine.",
+      "caption": "Simulated example. *4 / 10* errors found in the whole flow, *9 / 10* in the diff.",
+      "show": {
+        "bars": [
+          [
+            "Whole",
+            4
+          ],
+          [
+            "Diff",
+            9
+          ]
+        ],
+        "label": "Simulated example. Planted errors found, out of 10",
+        "hi": 1
+      }
+    },
+    {
+      "say": "The fix: compare the new version with the live one, and review only what moved.",
+      "caption": "The fix: review *only what changed*.",
+      "show": {
+        "big": "Diff first",
+        "sub": "new version vs live version"
+      }
+    },
+    {
+      "say": "Before, the reviewer scrolls the whole flow. After, the reviewer reads a short list of differences.",
+      "caption": "From scrolling to a *short list of differences*.",
+      "show": {
+        "before": {
+          "head": "Today",
+          "lines": [
+            "Send the whole flow",
+            "Scroll and skim",
+            "Approve"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "Compare with live",
+            "List changed branches",
+            "Approve the list"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, compare the new version with the version that is live today.",
+      "caption": "1. *Compare* with the live version.",
+      "show": {
+        "head": "Diff review",
+        "list": [
+          "Compare the new version with live",
+          "Check each changed branch end to end",
+          "Confirm each change matches the request"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, follow each changed branch from the caller to the queue.",
+      "caption": "2. *Check* each changed branch end to end.",
+      "show": {
+        "head": "Diff review",
+        "list": [
+          "Compare the new version with live",
+          "Check each changed branch end to end",
+          "Confirm each change matches the request"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, confirm that every difference matches the request. A difference nobody asked for is a question, not a detail.",
+      "caption": "3. *Confirm* every change was requested.",
+      "show": {
+        "head": "Diff review",
+        "list": [
+          "Compare the new version with live",
+          "Check each changed branch end to end",
+          "Confirm each change matches the request"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this review grid for your next change. Next time: one queue, and the five places that still point to it.",
+      "caption": "*Save this grid.* Next: one queue, five dependencies.",
+      "show": {
+        "big": "1 queue, 5 uses",
+        "sub": "Next: hidden dependencies"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Your reviewer approved a forty-box flow in two minutes. Did they see the one edit that mattered?\n\nOne possible cause: reviewers receive the whole flow instead of the difference, so they skim it.\n\nBefore the next review:\n1. Compare the new version with the version that is live.\n2. Check each changed branch end to end.\n3. Confirm every difference matches the request.\n\nHow does your team show reviewers what actually changed?\n\nChange without breaking · 4\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #ChangeManagement #CustomerService",
+    "youtube": {
+      "title": "Review the Change, Not the Whole IVR Flow #shorts",
+      "description": "Why do contact flow reviews miss the one edit that breaks calls? One possible reason is that reviewers get the whole flow instead of the difference, and skim it.\n\nThe practice: Compare the new version with the live one, check each changed branch end to end, and confirm every difference matches the request.\n\nEpisode 4 of the series Change without breaking.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #ChangeManagement #IVR #Shorts",
+      "tags": [
+        "review contact flow changes",
+        "compare flow versions",
+        "IVR change review",
+        "diff review checklist",
+        "peer review before publish",
+        "contact flow versioning",
+        "change approval",
+        "four eyes principle",
+        "change management",
+        "Amazon Connect",
+        "Genesys Cloud",
+        "contact center operations",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Approved in two minutes, broken in ten. Save this 3-step diff review. #contactcenter #callcenter #ivr #customerservice"
+  }
+}

@@ -1,0 +1,348 @@
+{
+  "id": "105-aws-contact-records",
+  "title": "Where every call leaves a record",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 18",
+  "diagram": {
+    "caller": {
+      "label": "Caller",
+      "abbr": "Tel",
+      "kind": "people",
+      "c": 1.5,
+      "r": 0
+    },
+    "connect": {
+      "label": "Amazon Connect",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 2
+    },
+    "firehose": {
+      "label": "Data Firehose",
+      "abbr": "FH",
+      "kind": "stream",
+      "c": 3,
+      "r": 2
+    },
+    "s3": {
+      "label": "Amazon S3",
+      "abbr": "S3",
+      "kind": "storage",
+      "c": 3,
+      "r": 3.6
+    },
+    "athena": {
+      "label": "Amazon Athena",
+      "abbr": "Ath",
+      "kind": "data",
+      "c": 1.5,
+      "r": 3.6
+    },
+    "qs": {
+      "label": "QuickSight",
+      "abbr": "QS",
+      "kind": "data",
+      "c": 1.5,
+      "r": 5
+    }
+  },
+  "links": [
+    [
+      "caller",
+      "connect"
+    ],
+    [
+      "connect",
+      "firehose"
+    ],
+    [
+      "firehose",
+      "s3"
+    ],
+    [
+      "s3",
+      "athena"
+    ],
+    [
+      "athena",
+      "qs"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "Every call leaves a record behind. Here's where it goes, and how it quietly stops arriving.",
+      "caption": "Every call leaves a *record*. Where does it go?",
+      "show": {
+        "big": "One record",
+        "sub": "per call. Where does it go?"
+      }
+    },
+    {
+      "say": "Amazon Connect is the AWS cloud contact center. A customer calls, a flow answers, and Connect writes a contact record: when, which queue, how long.",
+      "caption": "*Amazon Connect* writes a contact record.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect"
+              ],
+              "n": 3
+            }
+          ],
+          "focus": "connect"
+        }
+      }
+    },
+    {
+      "say": "With data streaming turned on, Connect sends each finished record to Amazon Data Firehose.",
+      "caption": "Records stream to *Data Firehose*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "firehose"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect"
+              ]
+            },
+            {
+              "path": [
+                "connect",
+                "firehose"
+              ],
+              "color": "data"
+            }
+          ],
+          "focus": "firehose"
+        }
+      }
+    },
+    {
+      "say": "Firehose batches the records and writes them into an S3 bucket, in folders by date and hour.",
+      "caption": "Firehose writes batches into *S3*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "firehose",
+            "s3"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect"
+              ]
+            },
+            {
+              "path": [
+                "connect",
+                "firehose",
+                "s3"
+              ],
+              "color": "data",
+              "n": 3
+            }
+          ],
+          "focus": "s3"
+        }
+      }
+    },
+    {
+      "say": "Amazon Athena queries those files with SQL, and QuickSight turns the answers into dashboards.",
+      "caption": "*Athena* queries. *QuickSight* shows.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "firehose",
+            "s3",
+            "athena",
+            "qs"
+          ],
+          "flows": [
+            {
+              "path": [
+                "connect",
+                "firehose",
+                "s3"
+              ],
+              "color": "data"
+            },
+            {
+              "path": [
+                "s3",
+                "athena",
+                "qs"
+              ],
+              "color": "ok",
+              "n": 2
+            }
+          ],
+          "focus": "qs"
+        }
+      }
+    },
+    {
+      "say": "Now imagine someone tightens the bucket policy, and Firehose can no longer write. Calls still work. The dashboard just stops.",
+      "caption": "Bucket policy changed. *Nothing reaches S3.*",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "firehose",
+            "s3",
+            "athena",
+            "qs"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect"
+              ]
+            },
+            {
+              "path": [
+                "connect",
+                "firehose",
+                "s3"
+              ],
+              "color": "fail",
+              "stopAt": 1
+            }
+          ],
+          "fail": "s3",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "In this simulated example, about one thousand records arrive each day, then zero on Thursday. Nobody notices until Monday.",
+      "caption": "Simulated example. Records reach S3, then *zero on Thursday*.",
+      "show": {
+        "bars": [
+          [
+            "Mon",
+            1000
+          ],
+          [
+            "Tue",
+            980
+          ],
+          [
+            "Wed",
+            1020
+          ],
+          [
+            "Thu",
+            0
+          ],
+          [
+            "Fri",
+            0
+          ]
+        ],
+        "label": "Simulated example. Records in S3 per day",
+        "unit": "",
+        "hi": 3
+      }
+    },
+    {
+      "say": "First, enable data streaming for contact records, and write down where they go.",
+      "caption": "1. *Enable* data streaming for contact records.",
+      "show": {
+        "head": "Record pipeline",
+        "list": [
+          "Enable data streaming for contact records",
+          "Alarm on Firehose delivery failures",
+          "Compare daily counts with Connect reports"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, set a CloudWatch alarm on Firehose delivery to S3, so a failure reaches someone.",
+      "caption": "2. *Alarm* on Firehose delivery failures.",
+      "show": {
+        "head": "Record pipeline",
+        "list": [
+          "Enable data streaming for contact records",
+          "Alarm on Firehose delivery failures",
+          "Compare daily counts with Connect reports"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, each morning, compare yesterday's record count in S3 with the contact count in Connect's own reports.",
+      "caption": "3. *Compare* daily counts with Connect reports.",
+      "show": {
+        "head": "Record pipeline",
+        "list": [
+          "Enable data streaming for contact records",
+          "Alarm on Firehose delivery failures",
+          "Compare daily counts with Connect reports"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this pipeline check for your next reporting review. Next time, the agent event stream behind your wallboard.",
+      "caption": "*Save this check.* Next: the agent event stream.",
+      "show": {
+        "big": "Save the check",
+        "sub": "Next: agent events"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Where does the record of each call go?\n\nIn Amazon Connect, every contact produces a contact record. With data streaming, records can flow through Amazon Data Firehose into Amazon S3, where Amazon Athena queries them and QuickSight shows them. One possible reason a dashboard freezes: Firehose can no longer write to the bucket, and calls keep working, so nobody notices.\n\nBefore your next reporting review:\n\n1. Enable data streaming for contact records.\n2. Alarm on Firehose delivery failures.\n3. Compare daily counts with Connect reports.\n\nWho on your team would notice if records stopped arriving?\n\nInside the AWS contact center · 18\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
+    "youtube": {
+      "title": "Where Amazon Connect Contact Records Go #shorts",
+      "description": "Where do Amazon Connect contact records go after a call? With data streaming, they can flow through Amazon Data Firehose into Amazon S3, where Athena queries them and QuickSight turns them into dashboards. One possible reason a dashboard stops updating is a delivery failure between Firehose and S3.\n\nThe practice: Enable data streaming for contact records, alarm on Firehose delivery failures and compare daily counts with Connect reports.\n\nEpisode 18 of the series Inside the AWS contact center.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Connect contact records",
+        "contact trace records",
+        "Amazon Connect data streaming",
+        "Amazon Data Firehose",
+        "Kinesis Data Firehose",
+        "Amazon S3",
+        "Amazon Athena",
+        "Amazon QuickSight",
+        "contact center reporting",
+        "Amazon Connect architecture",
+        "AWS contact center",
+        "cloud contact center",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Every call leaves a record. Save this 3-step check for your reporting pipeline. #amazonconnect #aws #contactcenter #callcenter"
+  }
+}

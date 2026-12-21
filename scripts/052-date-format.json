@@ -1,0 +1,177 @@
+{
+  "id": "052-date-format",
+  "title": "Closed on the wrong day",
+  "series": "Let the business change it safely",
+  "episode": "Let the business change it safely · 11",
+  "scenes": [
+    {
+      "say": "The office closes in April. The line closed in March.",
+      "caption": "The office closes in *April*. The line closed in *March*.",
+      "show": {
+        "big": "03/04",
+        "sub": "March or April?",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. A business user enters a one day closure, typing the date in numbers only.",
+      "caption": "A one day closure, date typed *in numbers only*.",
+      "show": {
+        "nodes": [
+          "Closure form",
+          "Date field",
+          "Exception",
+          "Live line"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "One possible reason: the tool read the day and the month in the other order. Both dates are valid, so nothing warned anyone.",
+      "caption": "One possible reason: *day and month* read in the other order.",
+      "show": {
+        "nodes": [
+          "Closure form",
+          "Date field",
+          "Exception",
+          "Live line"
+        ],
+        "active": 1,
+        "fail": 1
+      }
+    },
+    {
+      "say": "In this simulated example, the office meant the third of April. The system stored the fourth of March.",
+      "caption": "Simulated example. Meant *3 April*. Stored *4 March*.",
+      "show": {
+        "big": "4 Mar ≠ 3 Apr",
+        "sub": "Same digits, two dates"
+      }
+    },
+    {
+      "say": "On that day in March, two hundred and sixty callers heard closed during a normal working day.",
+      "caption": "Simulated example. *260* callers told closed on a working day.",
+      "show": {
+        "bars": [
+          [
+            "3 Mar",
+            0
+          ],
+          [
+            "4 Mar",
+            260
+          ],
+          [
+            "5 Mar",
+            0
+          ]
+        ],
+        "label": "Simulated example. Callers told closed by mistake, by day",
+        "unit": "callers",
+        "hi": 1
+      }
+    },
+    {
+      "say": "A better practice: write the month in letters, and show the weekday back before saving.",
+      "caption": "Month *in letters*. Weekday *shown back* before saving.",
+      "show": {
+        "before": {
+          "head": "Date today",
+          "lines": [
+            "03/04",
+            "Format unknown"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "Month in letters",
+            "Weekday shown back",
+            "Read back, then save"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, write the month in letters, so nobody has to guess the order.",
+      "caption": "1. Write the *month in letters*.",
+      "show": {
+        "head": "Closure date check",
+        "list": [
+          "Write the month in letters",
+          "Confirm the weekday shown back",
+          "Test before, on and after the day"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, confirm the weekday the tool shows back. A wrong weekday reveals a wrong date.",
+      "caption": "2. Confirm the *weekday* shown back.",
+      "show": {
+        "head": "Closure date check",
+        "list": [
+          "Write the month in letters",
+          "Confirm the weekday shown back",
+          "Test before, on and after the day"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, test a call the day before the closure, on the day itself, and the day after.",
+      "caption": "3. Test *before, on and after* the day.",
+      "show": {
+        "head": "Closure date check",
+        "list": [
+          "Write the month in letters",
+          "Confirm the weekday shown back",
+          "Test before, on and after the day"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this check for your next closure. Next time: the English message changed, the Spanish one did not.",
+      "caption": "*Save this check.* Next: two languages, two answers.",
+      "show": {
+        "big": "EN or ES?",
+        "sub": "Next: messages in two languages"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why did the phone line close a month too early?\n\nOne possible cause: a date typed in numbers only, read with the day and the month in the other order. Both dates are valid, so nothing warned anyone.\n\nBefore the next closure:\n1. Write the month in letters.\n2. Confirm the weekday the tool shows back.\n3. Test a call the day before, on the day, and the day after.\n\nWhich date format does your hours tool expect?\n\nLet the business change it safely · 11\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #CustomerService #IVR",
+    "youtube": {
+      "title": "Why the Phone Line Closed on the Wrong Day #shorts",
+      "description": "Why did your phone line close on the wrong day? One possible reason is a closure date typed in numbers only, read with the day and the month swapped.\n\nThe practice: Write the month in letters, confirm the weekday the tool shows back, and test calls before, on and after the closure day.\n\nEpisode 11 of the series Let the business change it safely.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #CallCenter #IVR #Shorts",
+      "tags": [
+        "phone line closed wrong day",
+        "date format error",
+        "day month swapped",
+        "holiday closure date",
+        "closure exception",
+        "business hours exception",
+        "holiday schedule",
+        "IVR closed message",
+        "date format DD/MM",
+        "opening hours mistake",
+        "Amazon Connect hours of operation",
+        "Genesys Cloud schedules",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Closed in March instead of April? Save this date check. #callcenter #contactcenter #ivr #customerservice"
+  }
+}

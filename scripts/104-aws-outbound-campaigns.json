@@ -1,0 +1,322 @@
+{
+  "id": "104-aws-outbound-campaigns",
+  "title": "Agents talking to voicemail all day",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 17",
+  "diagram": {
+    "profiles": {
+      "label": "Customer Profiles",
+      "abbr": "CP",
+      "kind": "data",
+      "c": 0,
+      "r": 0
+    },
+    "campaign": {
+      "label": "Outbound campaigns",
+      "abbr": "OC",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 0
+    },
+    "connect": {
+      "label": "Amazon Connect",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 2
+    },
+    "customer": {
+      "label": "Customer",
+      "abbr": "Tel",
+      "kind": "people",
+      "c": 3,
+      "r": 2
+    },
+    "amd": {
+      "label": "Call progress",
+      "abbr": "AMD",
+      "kind": "ai",
+      "c": 1.5,
+      "r": 3.6
+    },
+    "agent": {
+      "label": "Agent",
+      "abbr": "Ag",
+      "kind": "people",
+      "c": 0,
+      "r": 3.6
+    },
+    "vm": {
+      "label": "Voicemail",
+      "abbr": "VM",
+      "kind": "people",
+      "c": 3,
+      "r": 3.6
+    }
+  },
+  "links": [
+    [
+      "profiles",
+      "campaign"
+    ],
+    [
+      "campaign",
+      "connect"
+    ],
+    [
+      "connect",
+      "customer"
+    ],
+    [
+      "connect",
+      "amd"
+    ],
+    [
+      "amd",
+      "agent"
+    ],
+    [
+      "amd",
+      "vm"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "Your agents spend the morning listening to voicemail greetings. Here's one possible reason.",
+      "caption": "Agents *talking to voicemail*.",
+      "show": {
+        "big": "Hello? Beep.",
+        "sub": "Agents connected to machines"
+      }
+    },
+    {
+      "say": "An outbound campaign in Amazon Connect starts from an audience, for example a Customer Profiles segment.",
+      "caption": "A *segment* feeds the campaign.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "profiles",
+            "campaign",
+            "connect"
+          ],
+          "flows": [
+            {
+              "path": [
+                "profiles",
+                "campaign",
+                "connect"
+              ],
+              "color": "data",
+              "n": 3
+            }
+          ],
+          "focus": "campaign"
+        }
+      }
+    },
+    {
+      "say": "In predictive mode, the dialer paces calls from agent availability. In progressive mode, it dials when an agent is free.",
+      "caption": "*Predictive* or *progressive* dialing.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "profiles",
+            "campaign",
+            "connect",
+            "customer"
+          ],
+          "flows": [
+            {
+              "path": [
+                "campaign",
+                "connect",
+                "customer"
+              ],
+              "n": 4
+            }
+          ],
+          "focus": "connect"
+        }
+      }
+    },
+    {
+      "say": "With answering machine detection, the flow's Check call progress block learns who answered, a person or a machine.",
+      "caption": "*Check call progress*: person or machine?",
+      "show": {
+        "arch": {
+          "nodes": [
+            "profiles",
+            "campaign",
+            "connect",
+            "customer",
+            "amd",
+            "agent",
+            "vm"
+          ],
+          "flows": [
+            {
+              "path": [
+                "customer",
+                "connect",
+                "amd"
+              ],
+              "color": "ai"
+            }
+          ],
+          "focus": "amd"
+        }
+      }
+    },
+    {
+      "say": "A person goes straight to an agent. A voicemail branch can leave a message or hang up.",
+      "caption": "People to *agents*, machines to *voicemail*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "profiles",
+            "campaign",
+            "connect",
+            "customer",
+            "amd",
+            "agent",
+            "vm"
+          ],
+          "flows": [
+            {
+              "path": [
+                "connect",
+                "amd",
+                "agent"
+              ],
+              "color": "ok",
+              "n": 3
+            },
+            {
+              "path": [
+                "connect",
+                "amd",
+                "vm"
+              ],
+              "color": "data",
+              "n": 2,
+              "speed": 360
+            }
+          ],
+          "focus": "amd"
+        }
+      }
+    },
+    {
+      "say": "In this simulated example, detection is off. Every answered call reaches an agent, and agents must handle each voicemail by hand.",
+      "caption": "Simulated example. *Detection off.* Agents get voicemails.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "profiles",
+            "campaign",
+            "connect",
+            "customer",
+            "amd",
+            "agent",
+            "vm"
+          ],
+          "flows": [
+            {
+              "path": [
+                "customer",
+                "connect",
+                "amd",
+                "agent"
+              ],
+              "color": "fail",
+              "n": 4,
+              "stopAt": 3
+            }
+          ],
+          "fail": "amd",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "First, turn on answering machine detection for agent assisted campaigns.",
+      "caption": "1. *Turn on* answering machine detection.",
+      "show": {
+        "head": "Campaign check",
+        "list": [
+          "Turn on answering machine detection",
+          "Route each call progress branch",
+          "Test with a phone that goes to voicemail"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, connect every Check call progress branch, including voicemail and error.",
+      "caption": "2. *Route* every call progress branch.",
+      "show": {
+        "head": "Campaign check",
+        "list": [
+          "Turn on answering machine detection",
+          "Route each call progress branch",
+          "Test with a phone that goes to voicemail"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, add a test number that goes to voicemail, and check what the agent hears.",
+      "caption": "3. *Test* with a voicemail number.",
+      "show": {
+        "head": "Campaign check",
+        "list": [
+          "Turn on answering machine detection",
+          "Route each call progress branch",
+          "Test with a phone that goes to voicemail"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this check for your next campaign launch. Next time, what happens to all this contact data after the call.",
+      "caption": "*Save this check.* Next: the data after the call.",
+      "show": {
+        "big": "Save the check",
+        "sub": "Next: data after the call"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why do outbound agents spend their day listening to voicemail greetings?\n\nAmazon Connect outbound campaigns can start from a Customer Profiles segment and dial in predictive or progressive mode. With answering machine detection, the flow's Check call progress block tells a person from a machine, so people reach agents and voicemails take another branch. One possible reason for the wasted time: detection is off, so every answered call reaches an agent.\n\nBefore your next campaign launch:\n\n1. Turn on answering machine detection.\n2. Route each call progress branch.\n3. Test with a phone that goes to voicemail.\n\nHow do you measure the time agents spend on voicemail?\n\nInside the AWS contact center · 17\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
+    "youtube": {
+      "title": "Why Outbound Agents Keep Reaching Voicemail #shorts",
+      "description": "Why do Amazon Connect outbound campaign agents keep reaching voicemail? One possible reason is a campaign without answering machine detection, so every answered call, person or machine, is connected to an agent.\n\nThe practice: Turn on answering machine detection, route each Check call progress branch, and test with a phone that goes to voicemail.\n\nEpisode 17 of the series Inside the AWS contact center.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Connect outbound campaigns",
+        "answering machine detection",
+        "predictive dialer",
+        "progressive dialer",
+        "outbound calling",
+        "voicemail detection",
+        "Check call progress",
+        "Customer Profiles segments",
+        "Amazon Connect",
+        "AWS contact center",
+        "cloud contact center",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Agents talking to voicemail all day. Save this campaign check. #amazonconnect #outbound #contactcenter #callcenter"
+  }
+}

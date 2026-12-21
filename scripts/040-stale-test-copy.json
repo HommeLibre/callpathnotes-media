@@ -1,0 +1,199 @@
+{
+  "id": "040-stale-test-copy",
+  "title": "Tested on an old copy",
+  "series": "From test to production",
+  "episode": "From test to production · 11",
+  "scenes": [
+    {
+      "say": "Every test passed. On a copy that was months old.",
+      "caption": "Tests passed on a *months-old copy*.",
+      "show": {
+        "big": "Old copy",
+        "sub": "Months behind production",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. The test environment was copied from production a long time ago.",
+      "caption": "Test was copied from production *long ago*.",
+      "show": {
+        "nodes": [
+          "Production",
+          "Old test copy",
+          "Test passed",
+          "Release failed"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "Since then, production kept changing: new queues, new hours, new messages.",
+      "caption": "Production *kept changing*.",
+      "show": {
+        "nodes": [
+          "Production",
+          "Old test copy",
+          "Test passed",
+          "Release failed"
+        ],
+        "active": 0
+      }
+    },
+    {
+      "say": "One possible reason releases fail: tests pass against settings production no longer has.",
+      "caption": "Possible cause: tests run on *outdated settings*.",
+      "show": {
+        "nodes": [
+          "Production",
+          "Old test copy",
+          "Test passed",
+          "Release failed"
+        ],
+        "active": 3,
+        "fail": 3
+      }
+    },
+    {
+      "say": "In this simulated example, a team compares fifty routing settings between its test copy and production. Thirty eight match. Twelve have changed since the copy.",
+      "caption": "Simulated example. *12 of 50* settings differ.",
+      "show": {
+        "bars": [
+          [
+            "Match",
+            38
+          ],
+          [
+            "Diff",
+            12
+          ]
+        ],
+        "label": "Simulated example. 50 routing settings: test copy vs production",
+        "unit": "settings",
+        "hi": 1
+      }
+    },
+    {
+      "say": "Twelve out of fifty. Almost one setting in four was never tested as it runs today.",
+      "caption": "Simulated example. *12 / 50* settings untested as they run today.",
+      "show": {
+        "bars": [
+          [
+            "Match",
+            38
+          ],
+          [
+            "Diff",
+            12
+          ]
+        ],
+        "label": "Simulated example. 50 routing settings: test copy vs production",
+        "unit": "settings",
+        "hi": 1
+      }
+    },
+    {
+      "say": "A test only proves something if the copy looks like production.",
+      "caption": "Test on a copy that *looks like production*.",
+      "show": {
+        "before": {
+          "head": "Copy once",
+          "lines": [
+            "One copy, long ago",
+            "Tests on old settings",
+            "Surprise in production"
+          ]
+        },
+        "after": {
+          "head": "Refresh the copy",
+          "lines": [
+            "Copy date recorded",
+            "Compared first",
+            "Refreshed when needed"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, record the date of each copy of production in your test environment.",
+      "caption": "1. Record the *date* of each copy.",
+      "show": {
+        "head": "Test copy check",
+        "list": [
+          "Record the date of each test copy",
+          "Compare the copy with production first",
+          "Refresh the copy when the gap matters"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, compare the copy with production before an important test campaign.",
+      "caption": "2. *Compare* with production first.",
+      "show": {
+        "head": "Test copy check",
+        "list": [
+          "Record the date of each test copy",
+          "Compare the copy with production first",
+          "Refresh the copy when the gap matters"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, refresh the copy when the gap touches what you test, and mask customer data again.",
+      "caption": "3. *Refresh* when the gap matters.",
+      "show": {
+        "head": "Test copy check",
+        "list": [
+          "Record the date of each test copy",
+          "Compare the copy with production first",
+          "Refresh the copy when the gap matters"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this check for your next test campaign. Next time: the values typed directly into your flows.",
+      "caption": "*Save this check.* Next: typed-in values.",
+      "show": {
+        "big": "Typed in",
+        "sub": "Next: hidden test values"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why does a release fail when every test passed?\n\nOne possible cause: the test environment is an old copy of production, and production kept changing.\n\nBefore the next test campaign:\n1. Record the date of each test copy\n2. Compare the copy with production first\n3. Refresh the copy when the gap matters\n\nHow old is the copy your team tests on?\n\nFrom test to production · 11\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #Testing #ReleaseManagement",
+    "youtube": {
+      "title": "Why Releases Fail When Every Test Passed #shorts",
+      "description": "Why do contact center releases fail when every test passed? One possible reason is a stale test environment: a copy of production taken long ago, so tests run against settings production no longer has.\n\nThe practice: Record the date of each test copy, compare it with production first, and refresh it when the gap touches what you test.\n\nEpisode 11 of the series From test to production.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #Testing #ReleaseManagement #Shorts",
+      "tags": [
+        "tests passed release failed",
+        "stale test environment",
+        "copy of production",
+        "refresh test environment",
+        "environment drift",
+        "test data refresh",
+        "configuration drift",
+        "test environment",
+        "test to production",
+        "release testing",
+        "IVR testing",
+        "Amazon Connect",
+        "Genesys Cloud",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "All tests passed on an old copy. Save this 3-step copy check. #callcenter #contactcenter #testing #customerservice"
+  }
+}

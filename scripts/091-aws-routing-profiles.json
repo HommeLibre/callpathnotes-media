@@ -1,0 +1,358 @@
+{
+  "id": "091-aws-routing-profiles",
+  "title": "Agents free, calls still waiting",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 4",
+  "diagram": {
+    "caller": {
+      "label": "Caller",
+      "abbr": "Tel",
+      "kind": "people",
+      "c": 1.5,
+      "r": 0
+    },
+    "connect": {
+      "label": "Amazon Connect",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 2
+    },
+    "qb": {
+      "label": "Billing queue",
+      "abbr": "Q1",
+      "kind": "contact",
+      "c": 0,
+      "r": 3.6
+    },
+    "qs": {
+      "label": "Sales queue",
+      "abbr": "Q2",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 3.6
+    },
+    "qc": {
+      "label": "Claims queue",
+      "abbr": "Q3",
+      "kind": "contact",
+      "c": 3,
+      "r": 3.6
+    },
+    "rp": {
+      "label": "Routing profile",
+      "abbr": "RP",
+      "kind": "integration",
+      "c": 0.75,
+      "r": 5
+    },
+    "agents": {
+      "label": "Agents",
+      "abbr": "Ag",
+      "kind": "people",
+      "c": 2.25,
+      "r": 5
+    }
+  },
+  "links": [
+    [
+      "caller",
+      "connect"
+    ],
+    [
+      "connect",
+      "qb"
+    ],
+    [
+      "connect",
+      "qs"
+    ],
+    [
+      "connect",
+      "qc"
+    ],
+    [
+      "qb",
+      "rp"
+    ],
+    [
+      "qs",
+      "rp"
+    ],
+    [
+      "rp",
+      "agents"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "Your agents are available. Callers in the new queue keep waiting. Here's one possible reason.",
+      "caption": "Agents free. *Callers still waiting.*",
+      "show": {
+        "big": "Nobody answers",
+        "sub": "Agents free. Calls waiting."
+      }
+    },
+    {
+      "say": "A call reaches Amazon Connect. The contact flow sets a working queue, then transfers the call into it.",
+      "caption": "The flow picks a *working queue*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect"
+              ]
+            }
+          ],
+          "focus": "connect"
+        }
+      }
+    },
+    {
+      "say": "Each queue is a waiting line. Billing, sales and claims calls each land in their own queue.",
+      "caption": "Calls are *distributed* into queues.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "qb",
+            "qs",
+            "qc"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "qb"
+              ],
+              "n": 3
+            },
+            {
+              "path": [
+                "caller",
+                "connect",
+                "qs"
+              ],
+              "n": 2,
+              "speed": 360
+            },
+            {
+              "path": [
+                "caller",
+                "connect",
+                "qc"
+              ],
+              "n": 2,
+              "speed": 300
+            }
+          ],
+          "focus": "connect"
+        }
+      }
+    },
+    {
+      "say": "Agents are not attached to queues directly. Each agent has exactly one routing profile, and the profile lists the queues that agent can take.",
+      "caption": "Each agent has one *routing profile*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "qb",
+            "qs",
+            "qc",
+            "rp",
+            "agents"
+          ],
+          "flows": [
+            {
+              "path": [
+                "qb",
+                "rp",
+                "agents"
+              ]
+            },
+            {
+              "path": [
+                "qs",
+                "rp",
+                "agents"
+              ],
+              "color": "ok",
+              "speed": 360
+            }
+          ],
+          "focus": "rp"
+        }
+      }
+    },
+    {
+      "say": "For each queue, the profile sets a priority and a delay. Connect offers the highest priority contact first, then the one waiting longest.",
+      "caption": "*Priority* first, then the *longest wait*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "qb",
+            "qs",
+            "qc",
+            "rp",
+            "agents"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "qb",
+                "rp",
+                "agents"
+              ],
+              "n": 3
+            },
+            {
+              "path": [
+                "caller",
+                "connect",
+                "qs",
+                "rp",
+                "agents"
+              ],
+              "color": "ok",
+              "n": 2,
+              "speed": 360
+            }
+          ],
+          "focus": "rp"
+        }
+      }
+    },
+    {
+      "say": "In this simulated example, the claims queue was created but added to no routing profile. No agent is ever offered those calls.",
+      "caption": "Simulated example. Claims queue in *no routing profile*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "qb",
+            "qs",
+            "qc",
+            "rp",
+            "agents"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "qc"
+              ],
+              "color": "fail",
+              "stopAt": 2
+            },
+            {
+              "path": [
+                "qs",
+                "rp",
+                "agents"
+              ],
+              "color": "ok"
+            }
+          ],
+          "fail": "qc",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "First, add every new queue to at least one routing profile used by real agents.",
+      "caption": "1. *Add* each queue to a routing profile.",
+      "show": {
+        "head": "New queue checklist",
+        "list": [
+          "Add each new queue to a routing profile",
+          "Check priority and delay per queue",
+          "Test a call with an agent online"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, check the priority and the delay of that queue in each profile.",
+      "caption": "2. *Check* priority and delay.",
+      "show": {
+        "head": "New queue checklist",
+        "list": [
+          "Add each new queue to a routing profile",
+          "Check priority and delay per queue",
+          "Test a call with an agent online"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, put one agent online with that profile, place a test call, and watch it ring.",
+      "caption": "3. *Test* a call with an agent online.",
+      "show": {
+        "head": "New queue checklist",
+        "list": [
+          "Add each new queue to a routing profile",
+          "Check priority and delay per queue",
+          "Test a call with an agent online"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this check for your next new queue. Next time, how agent proficiencies choose the best agent inside one queue.",
+      "caption": "*Save this check.* Next: agent proficiencies.",
+      "show": {
+        "big": "Save the check",
+        "sub": "Next: agent proficiencies"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why do calls wait in a queue while agents are available?\n\nIn Amazon Connect, agents don't belong to queues directly. Each agent has one routing profile, and that profile lists the queues the agent can take, with a priority and a delay for each. One possible reason for the wait: a new queue was created but added to no routing profile, so no agent is ever offered those calls.\n\nBefore you open a new queue:\n\n1. Add each new queue to a routing profile.\n2. Check priority and delay per queue.\n3. Test a call with an agent online.\n\nWhich of these checks is easiest to overlook?\n\nInside the AWS contact center · 4\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
+    "youtube": {
+      "title": "Why Calls Wait While Agents Are Available #shorts",
+      "description": "Why do calls wait in an Amazon Connect queue while agents are available? One possible reason is that the queue is not in any routing profile, so no agent is offered those contacts.\n\nThe practice: Add each new queue to a routing profile, check priority and delay per queue, and test a call with an agent online.\n\nEpisode 4 of the series Inside the AWS contact center.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "tags": [
+        "calls waiting agents available",
+        "Amazon Connect routing profile",
+        "Amazon Connect queues",
+        "queue priority and delay",
+        "call routing",
+        "contact routing",
+        "Amazon Connect",
+        "AWS contact center",
+        "cloud contact center",
+        "queue management",
+        "agent routing",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Agents available, calls still waiting. Save this new queue check. #amazonconnect #callcenter #contactcenter #customerservice"
+  }
+}

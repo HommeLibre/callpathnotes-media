@@ -1,0 +1,357 @@
+{
+  "id": "090-aws-bot-handoff",
+  "title": "Why the agent asks again after the bot",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 3",
+  "diagram": {
+    "caller": {
+      "label": "Caller",
+      "abbr": "Tel",
+      "kind": "people",
+      "c": 1.5,
+      "r": 0
+    },
+    "connect": {
+      "label": "Amazon Connect",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 2
+    },
+    "lex": {
+      "label": "Amazon Lex",
+      "abbr": "Lx",
+      "kind": "ai",
+      "c": 0,
+      "r": 2
+    },
+    "lambda": {
+      "label": "AWS Lambda",
+      "abbr": "λ",
+      "kind": "compute",
+      "c": 3,
+      "r": 2
+    },
+    "attrs": {
+      "label": "Contact attributes",
+      "abbr": "Atr",
+      "kind": "data",
+      "c": 1.5,
+      "r": 3.6
+    },
+    "queue": {
+      "label": "Queue",
+      "abbr": "Q",
+      "kind": "contact",
+      "c": 0.5,
+      "r": 5
+    },
+    "agent": {
+      "label": "Agent",
+      "abbr": "Ag",
+      "kind": "people",
+      "c": 2.5,
+      "r": 5
+    }
+  },
+  "links": [
+    [
+      "caller",
+      "connect"
+    ],
+    [
+      "connect",
+      "lex"
+    ],
+    [
+      "connect",
+      "lambda"
+    ],
+    [
+      "connect",
+      "attrs"
+    ],
+    [
+      "attrs",
+      "queue"
+    ],
+    [
+      "queue",
+      "agent"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "The bot already asked for your account number. Then the agent asks again. Here's one possible reason.",
+      "caption": "The bot knew. *The agent asks again.*",
+      "show": {
+        "big": "Asked twice",
+        "sub": "The bot knew. The agent didn't."
+      }
+    },
+    {
+      "say": "In Amazon Connect, a Get customer input block hands the caller to an Amazon Lex bot.",
+      "caption": "A *Get customer input* block calls *Amazon Lex*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lex"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect"
+              ]
+            },
+            {
+              "path": [
+                "connect",
+                "lex"
+              ],
+              "color": "ai"
+            }
+          ],
+          "focus": "lex"
+        }
+      }
+    },
+    {
+      "say": "Lex recognizes the intent, for example a billing question, and fills slots such as the account number.",
+      "caption": "Lex finds the *intent* and fills the *slots*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lex"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect"
+              ]
+            },
+            {
+              "path": [
+                "connect",
+                "lex"
+              ],
+              "color": "ai",
+              "n": 4
+            }
+          ],
+          "focus": "lex"
+        }
+      }
+    },
+    {
+      "say": "A Lambda function can then check that account.",
+      "caption": "*Lambda* checks the account.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lex",
+            "lambda"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect"
+              ]
+            },
+            {
+              "path": [
+                "connect",
+                "lambda"
+              ],
+              "color": "data"
+            }
+          ],
+          "focus": "lambda"
+        }
+      }
+    },
+    {
+      "say": "Next, a Set contact attributes block copies the intent and the slots into contact attributes. Those values stay with the contact.",
+      "caption": "*Set contact attributes* keeps the bot's answers.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lex",
+            "lambda",
+            "attrs"
+          ],
+          "flows": [
+            {
+              "path": [
+                "connect",
+                "attrs"
+              ],
+              "color": "data"
+            }
+          ],
+          "focus": "attrs"
+        }
+      }
+    },
+    {
+      "say": "Transfer to queue routes the call. When the agent accepts, the agent desktop can display those attributes, so nobody asks twice.",
+      "caption": "The context *travels with the call* to the agent.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lex",
+            "lambda",
+            "attrs",
+            "queue",
+            "agent"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "attrs",
+                "queue",
+                "agent"
+              ],
+              "n": 3
+            },
+            {
+              "path": [
+                "attrs",
+                "queue",
+                "agent"
+              ],
+              "color": "data",
+              "n": 2,
+              "speed": 360
+            }
+          ],
+          "focus": "agent"
+        }
+      }
+    },
+    {
+      "say": "In this simulated example, the flow transfers straight after the bot. The slots were never copied, so the agent starts from zero.",
+      "caption": "Simulated example. Slots never copied. *The agent starts from zero.*",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lex",
+            "lambda",
+            "attrs",
+            "queue",
+            "agent"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "attrs"
+              ],
+              "color": "fail",
+              "stopAt": 1
+            }
+          ],
+          "fail": "attrs",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "First, copy the intent and every useful slot into contact attributes before the transfer.",
+      "caption": "1. *Copy* intent and slots to attributes.",
+      "show": {
+        "head": "Before the handoff",
+        "list": [
+          "Copy the intent and slots to attributes",
+          "Show those attributes to the agent",
+          "Test a handoff and read the agent screen"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, configure the agent desktop to display those attributes when the call arrives.",
+      "caption": "2. *Show* them on the agent screen.",
+      "show": {
+        "head": "Before the handoff",
+        "list": [
+          "Copy the intent and slots to attributes",
+          "Show those attributes to the agent",
+          "Test a handoff and read the agent screen"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, place a test call, talk to the bot, and read what the agent actually sees on screen.",
+      "caption": "3. *Test* a handoff, read the agent screen.",
+      "show": {
+        "head": "Before the handoff",
+        "list": [
+          "Copy the intent and slots to attributes",
+          "Show those attributes to the agent",
+          "Test a handoff and read the agent screen"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this handoff checklist for your next bot release. Next time, how routing profiles decide who answers.",
+      "caption": "*Save this checklist.* Next: routing profiles.",
+      "show": {
+        "big": "Save the map",
+        "sub": "Next: who answers the queue"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why does the agent ask for the account number the bot already collected?\n\nIn this simulated architecture, Amazon Connect hands the caller to an Amazon Lex bot with a Get customer input block, Lex fills slots like the account number, and Transfer to queue sends the call to an agent. One possible reason for the repeated question: the flow never copies the intent and slots into contact attributes, so the context stays with the bot.\n\nBefore your next bot release:\n\n1. Copy the intent and slots to attributes.\n2. Show those attributes to the agent.\n3. Test a handoff and read the agent screen.\n\nWhere does the bot context get lost in your flows?\n\nInside the AWS contact center · 3\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
+    "youtube": {
+      "title": "Why the Agent Asks Again After the Chatbot #shorts",
+      "description": "Why does the agent ask again for information the Amazon Lex bot already collected? One possible reason is that the Amazon Connect flow transfers to the queue without copying the intent and slots into contact attributes.\n\nThe practice: Copy the intent and slots to contact attributes, show those attributes to the agent, and test a handoff while reading the agent screen.\n\nEpisode 3 of the series Inside the AWS contact center.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "tags": [
+        "bot to agent handoff",
+        "Amazon Lex handoff",
+        "chatbot transfer to agent",
+        "Amazon Connect contact attributes",
+        "Amazon Lex slots",
+        "Get customer input block",
+        "Transfer to queue",
+        "Amazon Connect",
+        "Amazon Lex",
+        "AWS contact center",
+        "cloud contact center",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "The bot asked, then the agent asked again. Save this handoff checklist. #amazonconnect #amazonlex #contactcenter #callcenter"
+  }
+}

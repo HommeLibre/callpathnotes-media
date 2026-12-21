@@ -1,0 +1,172 @@
+{
+  "id": "077-queue-minutes",
+  "title": "Waiting still runs the meter",
+  "series": "What a call really costs",
+  "episode": "What a call really costs · 11",
+  "scenes": [
+    {
+      "say": "Nobody answered. The minutes still ran.",
+      "caption": "Nobody answered. *The minutes still ran.*",
+      "show": {
+        "big": "On hold",
+        "sub": "Still connected"
+      }
+    },
+    {
+      "say": "In this simulated example, a caller waits three minutes in the queue before anyone speaks. Is that waiting free?",
+      "caption": "Simulated example. Is a *3-minute* queue wait free?",
+      "show": {
+        "big": "3 min wait",
+        "sub": "Free?"
+      }
+    },
+    {
+      "say": "One possible reason it isn't: on many platforms, telephony is billed for the whole connected call, queue time included.",
+      "caption": "On many platforms, *queue time is billed*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Menu",
+          "Queue",
+          "Agent"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "say": "Now, one thousand calls a day wait three minutes on average. That's three thousand queue minutes.",
+      "caption": "Simulated example. 1,000 × 3 min = *3,000 queue minutes*.",
+      "show": {
+        "big": "3,000 min",
+        "sub": "in queue per day"
+      }
+    },
+    {
+      "say": "The same calls spend five thousand minutes talking to agents. So queue time is more than a third of all billed minutes.",
+      "caption": "Simulated example. 3,000 of 8,000 minutes are *queue time*.",
+      "show": {
+        "bars": [
+          [
+            "Queue",
+            3000
+          ],
+          [
+            "Talk",
+            5000
+          ]
+        ],
+        "label": "Simulated day: billed minutes by stage",
+        "hi": 0
+      }
+    },
+    {
+      "say": "At a simulated one cent per minute, waiting costs thirty dollars a day, before any agent says hello.",
+      "caption": "Simulated example. 3,000 × $0.01 = *$30* a day.",
+      "show": {
+        "big": "$30",
+        "sub": "per day, waiting only"
+      }
+    },
+    {
+      "say": "Cut the average wait to two minutes, and queue time drops to two thousand minutes, or twenty dollars a day.",
+      "caption": "Simulated example. 2-minute wait = *2,000 min*, $20 a day.",
+      "show": {
+        "before": {
+          "head": "3-minute wait",
+          "lines": [
+            "3,000 queue min",
+            "$30 a day"
+          ]
+        },
+        "after": {
+          "head": "2-minute wait",
+          "lines": [
+            "2,000 queue min",
+            "$20 a day"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, split your billed minutes by stage: menu, queue and talk.",
+      "caption": "1. *Split* billed minutes by stage.",
+      "show": {
+        "head": "Queue minute check",
+        "list": [
+          "Split billed minutes by stage",
+          "Record queue minutes per queue",
+          "Price any wait change in minutes"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, record queue minutes for each queue, every day.",
+      "caption": "2. *Record* queue minutes per queue.",
+      "show": {
+        "head": "Queue minute check",
+        "list": [
+          "Split billed minutes by stage",
+          "Record queue minutes per queue",
+          "Price any wait change in minutes"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, when staffing or routing changes the wait, price the difference in minutes before you compare budgets.",
+      "caption": "3. *Price* any wait change in minutes.",
+      "show": {
+        "head": "Queue minute check",
+        "list": [
+          "Split billed minutes by stage",
+          "Record queue minutes per queue",
+          "Price any wait change in minutes"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this check for your next staffing review. Next time: the cost after the caller hangs up.",
+      "caption": "*Save this check.* Next: after the call.",
+      "show": {
+        "big": "After the call",
+        "sub": "The clock still runs"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Is the time callers spend waiting in the queue free?\n\nOne possible reason it isn't: on many platforms, telephony is billed for the whole connected call, queue time included.\n\nBefore your next staffing review:\n\n1. Split billed minutes by stage\n2. Record queue minutes per queue\n3. Price any wait change in minutes\n\nDo your reports separate queue minutes from talk minutes?\n\nWhat a call really costs · 11\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #FinOps #CustomerService",
+    "youtube": {
+      "title": "The Hidden Cost of Queue Time in a Contact Center #shorts",
+      "description": "Does waiting in the queue cost a contact center money? On many platforms telephony is billed for the whole connected call, so queue minutes count before any agent answers.\n\nThe practice: Split billed minutes by stage, record queue minutes per queue and price any wait change in minutes.\n\nEpisode 11 of the series What a call really costs.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #FinOps #CustomerService #Shorts",
+      "tags": [
+        "queue time cost",
+        "hold time cost",
+        "telephony minutes",
+        "billed minutes",
+        "average speed of answer",
+        "queue minutes",
+        "toll free costs",
+        "wait time",
+        "staffing",
+        "FinOps",
+        "contact center metrics",
+        "call center reporting",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Waiting in the queue still runs the meter. Save the check. #finops #callcenter #contactcenter #customerservice"
+  }
+}

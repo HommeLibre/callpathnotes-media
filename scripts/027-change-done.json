@@ -1,0 +1,182 @@
+{
+  "id": "027-change-done",
+  "title": "When is a change really finished?",
+  "series": "Change without breaking",
+  "episode": "Change without breaking · 11",
+  "scenes": [
+    {
+      "say": "Published. Ticket closed. Still broken.",
+      "caption": "Published. Closed. *Still broken.*",
+      "show": {
+        "big": "Still broken",
+        "sub": "the ticket says done",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. A team updates the after-hours menu at four in the afternoon, tests the daytime path and closes the ticket.",
+      "caption": "Updated at 4 PM. Daytime tested. *Ticket closed.*",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Hours check",
+          "After-hours menu",
+          "Voicemail"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "say": "One possible reason the break goes unseen: the changed path only runs after six, when nobody is watching.",
+      "caption": "One possible reason: the changed path runs *after 6 PM*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Hours check",
+          "After-hours menu",
+          "Voicemail"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "In this simulated example, the abandon rate stays near five percent until six, then jumps to twenty two.",
+      "caption": "Simulated example. Abandon rate jumps from *5%* to *22%* after 6 PM.",
+      "show": {
+        "bars": [
+          [
+            "4 PM",
+            4
+          ],
+          [
+            "5 PM",
+            5
+          ],
+          [
+            "6 PM",
+            22
+          ],
+          [
+            "7 PM",
+            25
+          ]
+        ],
+        "label": "Simulated example. Abandon rate by hour, day of the change",
+        "unit": "%",
+        "hi": 2
+      }
+    },
+    {
+      "say": "Publishing is not the end. A change is finished when its path works and its figures hold.",
+      "caption": "Done = *path works* and *figures hold*.",
+      "show": {
+        "big": "Not done yet",
+        "sub": "path works, figures hold"
+      }
+    },
+    {
+      "say": "Before, the ticket closes at publish. After, it closes after a test call and one full cycle.",
+      "caption": "Close after a *test call* and *one full cycle*.",
+      "show": {
+        "before": {
+          "head": "Today",
+          "lines": [
+            "Publish",
+            "Test daytime only",
+            "Close the ticket"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "Publish",
+            "Call the changed path",
+            "Close after one cycle"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, test the path you actually changed, at the hour it runs.",
+      "caption": "1. *Test* the changed path, at its hour.",
+      "show": {
+        "head": "Closure criteria",
+        "list": [
+          "Test the changed path with a real call",
+          "Check the figures after one full cycle",
+          "Confirm with the owner, then close"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, check the figures after one full cycle, a day or a week.",
+      "caption": "2. *Check* the figures after one full cycle.",
+      "show": {
+        "head": "Closure criteria",
+        "list": [
+          "Test the changed path with a real call",
+          "Check the figures after one full cycle",
+          "Confirm with the owner, then close"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, confirm with the owner that the result matches the request, and only then close the ticket.",
+      "caption": "3. *Confirm* with the owner, then close.",
+      "show": {
+        "head": "Closure criteria",
+        "list": [
+          "Test the changed path with a real call",
+          "Check the figures after one full cycle",
+          "Confirm with the owner, then close"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save these closure criteria for your next ticket. Next time: peak week is coming. Should anyone still publish changes?",
+      "caption": "*Save these criteria.* Next: freeze before the peak?",
+      "show": {
+        "big": "Peak week",
+        "sub": "Next: the change freeze"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Published, ticket closed, still broken. When is a change really finished?\n\nOne possible cause: the team tested the daytime path, but the changed path only runs after six, when nobody is watching.\n\nBefore the next ticket closes:\n1. Test the changed path with a real call, at the hour it runs.\n2. Check the figures after one full cycle.\n3. Confirm with the owner, then close.\n\nWhat does done mean for a change in your team?\n\nChange without breaking · 11\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #ChangeManagement #CustomerService",
+    "youtube": {
+      "title": "When Is a Contact Center Change Really Finished? #shorts",
+      "description": "Why is a contact center still broken after a change was published and closed? One possible reason is that the changed path, such as the after-hours menu, was never tested at the hour it runs.\n\nThe practice: Test the changed path with a real call, check the figures after one full cycle, and close only when the owner confirms.\n\nEpisode 11 of the series Change without breaking.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #ChangeManagement #IVR #Shorts",
+      "tags": [
+        "change closure criteria",
+        "definition of done",
+        "after hours menu broken",
+        "post change verification",
+        "test call after publish",
+        "abandon rate spike",
+        "ticket closed too early",
+        "change validation",
+        "change management",
+        "Amazon Connect",
+        "Genesys Cloud",
+        "contact center operations",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Published, closed, still broken? Save these 3 closure criteria. #contactcenter #callcenter #ivr #customerservice"
+  }
+}

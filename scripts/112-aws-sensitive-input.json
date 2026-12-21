@@ -1,0 +1,352 @@
+{
+  "id": "112-aws-sensitive-input",
+  "title": "How card digits reach your logs",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 25",
+  "diagram": {
+    "caller": {
+      "label": "Caller",
+      "abbr": "Tel",
+      "kind": "people",
+      "c": 1.5,
+      "r": 0
+    },
+    "connect": {
+      "label": "Amazon Connect",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 2
+    },
+    "lambda": {
+      "label": "AWS Lambda",
+      "abbr": "λ",
+      "kind": "compute",
+      "c": 3,
+      "r": 2
+    },
+    "secrets": {
+      "label": "Secrets Manager",
+      "abbr": "SM",
+      "kind": "security",
+      "c": 3,
+      "r": 3.6
+    },
+    "logs": {
+      "label": "CloudWatch Logs",
+      "abbr": "CWL",
+      "kind": "integration",
+      "c": 0,
+      "r": 3.6
+    },
+    "firehose": {
+      "label": "Data Firehose",
+      "abbr": "FH",
+      "kind": "stream",
+      "c": 1.5,
+      "r": 3.6
+    },
+    "s3": {
+      "label": "Amazon S3",
+      "abbr": "S3",
+      "kind": "storage",
+      "c": 1.5,
+      "r": 5
+    }
+  },
+  "links": [
+    [
+      "caller",
+      "connect"
+    ],
+    [
+      "connect",
+      "lambda"
+    ],
+    [
+      "lambda",
+      "secrets"
+    ],
+    [
+      "connect",
+      "logs"
+    ],
+    [
+      "connect",
+      "firehose"
+    ],
+    [
+      "firehose",
+      "s3"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "A caller types a card number. Hours later, it's sitting in your logs in plain text.",
+      "caption": "A card number, *in plain text*, in your logs.",
+      "show": {
+        "big": "Digits in logs",
+        "sub": "typed once, stored twice",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "In Amazon Connect, the flow collects the digits with a Store customer input block.",
+      "caption": "The flow *collects the digits*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect"
+              ],
+              "n": 3
+            }
+          ],
+          "focus": "connect"
+        }
+      }
+    },
+    {
+      "say": "A common pattern saves them as a contact attribute, so a Lambda function can process the payment.",
+      "caption": "Digits saved as a *contact attribute*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lambda"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "lambda"
+              ],
+              "color": "data",
+              "n": 2
+            }
+          ],
+          "focus": "lambda"
+        }
+      }
+    },
+    {
+      "say": "But contact attributes travel. Flow logs can record them in CloudWatch Logs, and the contact record carries them through Firehose into S3.",
+      "caption": "Attributes travel to *logs* and *records*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lambda",
+            "logs",
+            "firehose",
+            "s3"
+          ],
+          "flows": [
+            {
+              "path": [
+                "connect",
+                "logs"
+              ],
+              "color": "data",
+              "n": 2
+            },
+            {
+              "path": [
+                "connect",
+                "firehose",
+                "s3"
+              ],
+              "color": "data",
+              "n": 2
+            }
+          ],
+          "focus": "connect"
+        }
+      }
+    },
+    {
+      "say": "In this simulated example, one hundred payments a day leave one hundred card numbers in two places.",
+      "caption": "Simulated example. *100 card numbers*, two places.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lambda",
+            "logs",
+            "firehose",
+            "s3"
+          ],
+          "flows": [
+            {
+              "path": [
+                "connect",
+                "logs"
+              ],
+              "color": "fail",
+              "n": 2
+            },
+            {
+              "path": [
+                "connect",
+                "firehose",
+                "s3"
+              ],
+              "color": "fail",
+              "stopAt": 2
+            }
+          ],
+          "fail": "s3",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "The fix: Store customer input can encrypt the digits with a public key you upload. Only the Lambda function holds the private key, in Secrets Manager.",
+      "caption": "Encrypted input. *Only Lambda* can decrypt.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lambda",
+            "secrets",
+            "logs",
+            "firehose",
+            "s3"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "lambda"
+              ],
+              "color": "ok",
+              "n": 2
+            },
+            {
+              "path": [
+                "lambda",
+                "secrets"
+              ],
+              "color": "data"
+            }
+          ],
+          "focus": "secrets"
+        }
+      }
+    },
+    {
+      "say": "Before, the number sits in clear text in two places. After, only ciphertext travels, and only one function can read it.",
+      "caption": "Clear text versus *ciphertext*.",
+      "show": {
+        "before": {
+          "head": "Plain attribute",
+          "lines": [
+            "Card in flow logs",
+            "Card in S3 records"
+          ]
+        },
+        "after": {
+          "head": "Encrypted input",
+          "lines": [
+            "Ciphertext in logs",
+            "Ciphertext in S3",
+            "Decrypted in Lambda"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, encrypt sensitive input in the flow itself.",
+      "caption": "1. *Encrypt* sensitive input in the flow.",
+      "show": {
+        "head": "Sensitive input",
+        "list": [
+          "Encrypt sensitive input in the flow",
+          "Search logs and records for test digits",
+          "Restrict who can read the private key"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, place a test call with a fake card number, then search logs and records for it.",
+      "caption": "2. *Search* for your test digits.",
+      "show": {
+        "head": "Sensitive input",
+        "list": [
+          "Encrypt sensitive input in the flow",
+          "Search logs and records for test digits",
+          "Restrict who can read the private key"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, restrict who can read the private key, and review that list of people every quarter.",
+      "caption": "3. *Restrict* access to the private key.",
+      "show": {
+        "head": "Sensitive input",
+        "list": [
+          "Encrypt sensitive input in the flow",
+          "Search logs and records for test digits",
+          "Restrict who can read the private key"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this checklist for your next security review. Next time, the Lambda role that could delete everything.",
+      "caption": "*Save this checklist.* Next: least privilege.",
+      "show": {
+        "big": "Save the list",
+        "sub": "Next: least privilege"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Where do the digits go after a caller types a card number?\n\nIn Amazon Connect, a common pattern saves them as a contact attribute for a Lambda function. But attributes travel: flow logs can record them in CloudWatch Logs, and the contact record can carry them into S3. The Store customer input block can encrypt the digits with a public key you upload, so only the function holding the private key can read them.\n\nBefore your next security review:\n\n1. Encrypt sensitive input in the flow.\n2. Search logs and records for test digits.\n3. Restrict who can read the private key.\n\nHave you ever searched your logs for your own test digits?\n\nInside the AWS contact center · 25\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
+    "youtube": {
+      "title": "How Card Numbers End Up in Amazon Connect Logs #shorts",
+      "description": "How can a card number typed on an Amazon Connect call end up in logs? One possible reason is a contact attribute holding the digits: flow logs can record it in CloudWatch Logs and the contact record can carry it into S3. The Store customer input block can encrypt the input with your own key.\n\nThe practice: Encrypt sensitive input in the flow, search logs and records for test digits and restrict who can read the private key.\n\nEpisode 25 of the series Inside the AWS contact center.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Connect PCI",
+        "sensitive data in logs",
+        "Store customer input encryption",
+        "contact attributes",
+        "Amazon Connect flow logs",
+        "card number IVR",
+        "data protection contact center",
+        "AWS Secrets Manager",
+        "AWS Lambda",
+        "Amazon Connect security",
+        "AWS contact center",
+        "cloud contact center",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "A card number typed once, stored twice. Save this checklist. #amazonconnect #aws #ivr #contactcenter"
+  }
+}

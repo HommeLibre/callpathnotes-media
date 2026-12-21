@@ -1,0 +1,307 @@
+{
+  "id": "108-aws-athena-partitions",
+  "title": "The query that read a whole year",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 21",
+  "diagram": {
+    "connect": {
+      "label": "Amazon Connect",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 0
+    },
+    "firehose": {
+      "label": "Data Firehose",
+      "abbr": "FH",
+      "kind": "stream",
+      "c": 1.5,
+      "r": 2
+    },
+    "s3": {
+      "label": "Amazon S3",
+      "abbr": "S3",
+      "kind": "storage",
+      "c": 1.5,
+      "r": 3.6
+    },
+    "glue": {
+      "label": "Glue Catalog",
+      "abbr": "GC",
+      "kind": "data",
+      "c": 3,
+      "r": 3.6
+    },
+    "athena": {
+      "label": "Amazon Athena",
+      "abbr": "Ath",
+      "kind": "data",
+      "c": 1.5,
+      "r": 5
+    },
+    "qs": {
+      "label": "QuickSight",
+      "abbr": "QS",
+      "kind": "data",
+      "c": 0,
+      "r": 5
+    }
+  },
+  "links": [
+    [
+      "connect",
+      "firehose"
+    ],
+    [
+      "firehose",
+      "s3"
+    ],
+    [
+      "s3",
+      "athena"
+    ],
+    [
+      "glue",
+      "athena"
+    ],
+    [
+      "athena",
+      "qs"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "You asked about one day of calls. Athena read the whole year.",
+      "caption": "Ask about *one day*. Read *a whole year*.",
+      "show": {
+        "big": "365x the data",
+        "sub": "for a one-day question",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Amazon Connect streams each contact record through Firehose into S3. By default, Firehose writes files under folders by year, month, day and hour.",
+      "caption": "Records land in S3 under *date folders*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "connect",
+            "firehose",
+            "s3"
+          ],
+          "flows": [
+            {
+              "path": [
+                "connect",
+                "firehose",
+                "s3"
+              ],
+              "color": "data",
+              "n": 3
+            }
+          ],
+          "focus": "s3"
+        }
+      }
+    },
+    {
+      "say": "The AWS Glue Data Catalog describes the table, and Amazon Athena runs SQL directly on the files in S3.",
+      "caption": "*Athena* runs SQL on the files in S3.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "connect",
+            "firehose",
+            "s3",
+            "glue",
+            "athena"
+          ],
+          "flows": [
+            {
+              "path": [
+                "connect",
+                "firehose",
+                "s3"
+              ],
+              "color": "data"
+            },
+            {
+              "path": [
+                "glue",
+                "athena"
+              ],
+              "color": "ai"
+            },
+            {
+              "path": [
+                "s3",
+                "athena"
+              ],
+              "color": "data",
+              "n": 2
+            }
+          ],
+          "focus": "athena"
+        }
+      }
+    },
+    {
+      "say": "QuickSight sends queries to Athena when people refresh the dashboard. Athena bills by the data each query scans.",
+      "caption": "Athena bills by *data scanned*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "connect",
+            "firehose",
+            "s3",
+            "glue",
+            "athena",
+            "qs"
+          ],
+          "flows": [
+            {
+              "path": [
+                "s3",
+                "athena",
+                "qs"
+              ],
+              "color": "data",
+              "n": 3
+            }
+          ],
+          "focus": "qs"
+        }
+      }
+    },
+    {
+      "say": "A filter on the date does not help if the table has no date partitions. Athena reads every file. In this simulated example, three hundred sixty five days at two gigabytes a day.",
+      "caption": "No partitions. *Every file is read.*",
+      "show": {
+        "arch": {
+          "nodes": [
+            "connect",
+            "firehose",
+            "s3",
+            "glue",
+            "athena",
+            "qs"
+          ],
+          "flows": [
+            {
+              "path": [
+                "firehose",
+                "s3",
+                "athena"
+              ],
+              "color": "fail",
+              "n": 5,
+              "stopAt": 2
+            }
+          ],
+          "fail": "athena",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "Compare these two numbers. Seven hundred thirty gigabytes scanned without partitions. Two gigabytes with a date partition.",
+      "caption": "Simulated example. *730 GB* versus 2 GB for one day.",
+      "show": {
+        "bars": [
+          [
+            "None",
+            730
+          ],
+          [
+            "Date",
+            2
+          ]
+        ],
+        "label": "Simulated example. GB scanned, one-day query",
+        "unit": " GB",
+        "hi": 0
+      }
+    },
+    {
+      "say": "First, partition the table by date, matching the folders Firehose already writes.",
+      "caption": "1. *Partition* the table by date.",
+      "show": {
+        "head": "Before the dashboard",
+        "list": [
+          "Partition the table by date",
+          "Filter on the partition in every query",
+          "Set a scan limit per workgroup"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, make every dashboard query filter on the partition columns.",
+      "caption": "2. *Filter* on the partition, every query.",
+      "show": {
+        "head": "Before the dashboard",
+        "list": [
+          "Partition the table by date",
+          "Filter on the partition in every query",
+          "Set a scan limit per workgroup"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, set a per query scan limit on the Athena workgroup, so a runaway query is cancelled before it reads the whole lake.",
+      "caption": "3. *Limit* scans per workgroup.",
+      "show": {
+        "head": "Before the dashboard",
+        "list": [
+          "Partition the table by date",
+          "Filter on the partition in every query",
+          "Set a scan limit per workgroup"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this checklist for your next data lake review. Next time, the CloudWatch alarms that see a failure first.",
+      "caption": "*Save this checklist.* Next: CloudWatch alarms.",
+      "show": {
+        "big": "Save the list",
+        "sub": "Next: CloudWatch alarms"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why would a one-day question read a whole year of call data?\n\nAmazon Connect contact records can stream through Amazon Data Firehose into S3, under date folders. Amazon Athena queries them and bills by the data each query scans. One possible reason for a large scan: the table has no date partitions, so a date filter still reads every file. In this simulated example: 730 GB scanned instead of 2 GB.\n\nBefore your next dashboard goes live:\n\n1. Partition the table by date.\n2. Filter on the partition in every query.\n3. Set a scan limit per workgroup.\n\nDo you know how much data your busiest dashboard scans?\n\nInside the AWS contact center · 21\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
+    "youtube": {
+      "title": "Why One Athena Query Reads Your Whole Data Lake #shorts",
+      "description": "Why does an Amazon Athena query on Amazon Connect contact records scan a whole year of data? Athena bills by the data each query scans, and one possible reason is a table without date partitions, so a filter on one day still reads every file in S3.\n\nThe practice: Partition the table by date, filter on the partition in every query and set a scan limit per Athena workgroup.\n\nEpisode 21 of the series Inside the AWS contact center.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Athena partitions",
+        "Athena cost",
+        "Athena data scanned",
+        "Amazon Connect data lake",
+        "contact records S3",
+        "AWS Glue Data Catalog",
+        "Amazon Data Firehose",
+        "Amazon QuickSight",
+        "Athena workgroup limit",
+        "Amazon Connect reporting",
+        "AWS contact center",
+        "cloud contact center",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "One-day question, one year scanned. Save these 3 data lake checks. #amazonconnect #aws #athena #contactcenter"
+  }
+}

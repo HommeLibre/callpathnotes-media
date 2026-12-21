@@ -1,0 +1,199 @@
+{
+  "id": "035-smoke-test",
+  "title": "Five calls before every release",
+  "series": "From test to production",
+  "episode": "From test to production · 6",
+  "scenes": [
+    {
+      "say": "Can five test calls find the problem before your customers do?",
+      "caption": "Can *five calls* find it first?",
+      "show": {
+        "big": "5 calls",
+        "sub": "Before customers do"
+      }
+    },
+    {
+      "say": "Imagine this situation. A release is ready. Whoever is free makes a few test calls.",
+      "caption": "Whoever is free makes *a few calls*.",
+      "show": {
+        "nodes": [
+          "Release",
+          "Random test calls",
+          "Main menu only",
+          "Defect goes live"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "One possible reason defects slip through: each tester calls what they remember, usually the main menu.",
+      "caption": "Possible cause: *no fixed set* of test calls.",
+      "show": {
+        "nodes": [
+          "Release",
+          "Random test calls",
+          "Main menu only",
+          "Defect goes live"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "The paths nobody tries are where the release breaks.",
+      "caption": "The untested paths *go live*.",
+      "show": {
+        "nodes": [
+          "Release",
+          "Random test calls",
+          "Main menu only",
+          "Defect goes live"
+        ],
+        "active": 3,
+        "fail": 3
+      }
+    },
+    {
+      "say": "In this simulated example, a team replays ten known past defects. Random test calls catch four. A fixed set of five reference calls catches eight.",
+      "caption": "Simulated example. Random calls catch *4 / 10*. A fixed set catches *8 / 10*.",
+      "show": {
+        "bars": [
+          [
+            "Adhoc",
+            4
+          ],
+          [
+            "Set",
+            8
+          ]
+        ],
+        "label": "Simulated example. 10 known past defects, replayed: how many each method catches",
+        "unit": "defects",
+        "hi": 0
+      }
+    },
+    {
+      "say": "Same effort. Twice as many defects found before customers find them.",
+      "caption": "Simulated example. *Twice as many* defects caught.",
+      "show": {
+        "bars": [
+          [
+            "Adhoc",
+            4
+          ],
+          [
+            "Set",
+            8
+          ]
+        ],
+        "label": "Simulated example. 10 known past defects, replayed: how many each method catches",
+        "unit": "defects",
+        "hi": 0
+      }
+    },
+    {
+      "say": "For example: the busiest option, after hours, no input, one transfer and one callback.",
+      "caption": "Five paths, *every release*.",
+      "show": {
+        "before": {
+          "head": "Ad hoc",
+          "lines": [
+            "Whoever is free",
+            "Main menu only",
+            "No record"
+          ]
+        },
+        "after": {
+          "head": "Reference set",
+          "lines": [
+            "Same five paths",
+            "Expected result each",
+            "Result recorded"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, choose five call paths that represent your traffic and your riskiest branches.",
+      "caption": "1. Choose five *representative* paths.",
+      "show": {
+        "head": "Smoke test",
+        "list": [
+          "Choose five representative call paths",
+          "Write the expected result for each",
+          "Record pass or fail after each release"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, write the expected result for each: message, queue and outcome.",
+      "caption": "2. Write the *expected result* for each.",
+      "show": {
+        "head": "Smoke test",
+        "list": [
+          "Choose five representative call paths",
+          "Write the expected result for each",
+          "Record pass or fail after each release"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, record pass or fail after each release, so the next one starts from evidence.",
+      "caption": "3. *Record* pass or fail every release.",
+      "show": {
+        "head": "Smoke test",
+        "list": [
+          "Choose five representative call paths",
+          "Write the expected result for each",
+          "Record pass or fail after each release"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this test set for your next release. Next time: the approved version that was already outdated.",
+      "caption": "*Save this test set.* Next: outdated approval.",
+      "show": {
+        "big": "Outdated",
+        "sub": "Next: drift after approval"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "How do you know a release works before customers call?\n\nOne possible cause of missed defects: each tester calls what they remember, usually the main menu.\n\nBefore the next release:\n1. Choose five representative call paths\n2. Write the expected result for each\n3. Record pass or fail after each release\n\nWhich five paths would you choose for your smoke test?\n\nFrom test to production · 6\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #Testing #IVR",
+    "youtube": {
+      "title": "How to Build a Contact Center Smoke Test #shorts",
+      "description": "How do you test a contact center release quickly? One possible approach is a smoke test: a fixed set of five reference calls replayed after every release, instead of random test calls.\n\nThe practice: Choose five representative call paths, write the expected result for each, and record pass or fail after each release.\n\nEpisode 6 of the series From test to production.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #Testing #IVR #Shorts",
+      "tags": [
+        "contact center smoke test",
+        "IVR smoke test",
+        "test calls before release",
+        "call flow test plan",
+        "reference test calls",
+        "release testing",
+        "regression testing IVR",
+        "IVR testing",
+        "test to production",
+        "release checklist",
+        "call flow testing",
+        "Amazon Connect",
+        "Genesys Cloud",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Five test calls, every release. Save this smoke test. #ivr #callcenter #contactcenter #customerservice"
+  }
+}

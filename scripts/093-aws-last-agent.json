@@ -1,0 +1,339 @@
+{
+  "id": "093-aws-last-agent",
+  "title": "Same agent as last time, until they're away",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 6",
+  "diagram": {
+    "caller": {
+      "label": "Caller",
+      "abbr": "Tel",
+      "kind": "people",
+      "c": 1.5,
+      "r": 0
+    },
+    "connect": {
+      "label": "Amazon Connect",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 2
+    },
+    "profiles": {
+      "label": "Customer Profiles",
+      "abbr": "CP",
+      "kind": "data",
+      "c": 3,
+      "r": 2
+    },
+    "crit": {
+      "label": "Routing criteria",
+      "abbr": "RC",
+      "kind": "integration",
+      "c": 0,
+      "r": 2
+    },
+    "queue": {
+      "label": "Queue",
+      "abbr": "Q",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 3.6
+    },
+    "last": {
+      "label": "Last agent",
+      "abbr": "LA",
+      "kind": "people",
+      "c": 0.5,
+      "r": 5
+    },
+    "other": {
+      "label": "Other agents",
+      "abbr": "OA",
+      "kind": "people",
+      "c": 2.5,
+      "r": 5
+    }
+  },
+  "links": [
+    [
+      "caller",
+      "connect"
+    ],
+    [
+      "connect",
+      "profiles"
+    ],
+    [
+      "connect",
+      "crit"
+    ],
+    [
+      "connect",
+      "queue"
+    ],
+    [
+      "queue",
+      "last"
+    ],
+    [
+      "queue",
+      "other"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "Same customer, same agent as last time. Nice idea, until that agent is on holiday.",
+      "caption": "Same agent as last time. *Until they're away.*",
+      "show": {
+        "big": "Same agent?",
+        "sub": "Until that agent is away"
+      }
+    },
+    {
+      "say": "A known customer calls back. The goal: reach the agent who handled the last contact.",
+      "caption": "A known customer *calls back*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect"
+              ]
+            }
+          ],
+          "focus": "connect"
+        }
+      }
+    },
+    {
+      "say": "A Customer profiles block finds the caller's profile. One of its default calculated attributes is the last agent identifier.",
+      "caption": "*Customer Profiles* knows the last agent.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "profiles"
+          ],
+          "flows": [
+            {
+              "path": [
+                "connect",
+                "profiles"
+              ],
+              "color": "data"
+            },
+            {
+              "path": [
+                "profiles",
+                "connect"
+              ],
+              "color": "data",
+              "speed": 360
+            }
+          ],
+          "focus": "profiles"
+        }
+      }
+    },
+    {
+      "say": "A Set routing criteria block then prefers that agent by user identifier, for a limited time.",
+      "caption": "Routing criteria *prefer that agent*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "profiles",
+            "crit"
+          ],
+          "flows": [
+            {
+              "path": [
+                "connect",
+                "crit"
+              ],
+              "color": "data"
+            }
+          ],
+          "focus": "crit"
+        }
+      }
+    },
+    {
+      "say": "Transfer to queue activates the criteria. If the preferred agent is free, the customer gets a familiar voice.",
+      "caption": "The *familiar agent* answers.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "profiles",
+            "crit",
+            "queue",
+            "last",
+            "other"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "queue",
+                "last"
+              ],
+              "n": 3
+            }
+          ],
+          "focus": "last"
+        }
+      }
+    },
+    {
+      "say": "When the step expires, the contact can go to any other available agent of the queue.",
+      "caption": "Step expires, *any agent* can answer.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "profiles",
+            "crit",
+            "queue",
+            "last",
+            "other"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "queue",
+                "other"
+              ],
+              "color": "ok",
+              "n": 3
+            }
+          ],
+          "focus": "queue"
+        }
+      }
+    },
+    {
+      "say": "In this simulated example, the step has no expiry. The last agent is offline, so the caller waits for someone who never comes.",
+      "caption": "Simulated example. *No expiry.* The agent is offline.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "profiles",
+            "crit",
+            "queue",
+            "last",
+            "other"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "queue",
+                "last"
+              ],
+              "color": "fail",
+              "stopAt": 2
+            }
+          ],
+          "fail": "last",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "First, give the preferred agent step an expiry. Without one, the step never expires.",
+      "caption": "1. Give the step an *expiry*.",
+      "show": {
+        "head": "Preferred agent check",
+        "list": [
+          "Give the preferred agent step an expiry",
+          "Keep that expiry short",
+          "Test with the last agent offline"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, keep that expiry short, because the queue's other agents wait idle meanwhile.",
+      "caption": "2. Keep it *short*.",
+      "show": {
+        "head": "Preferred agent check",
+        "list": [
+          "Give the preferred agent step an expiry",
+          "Keep that expiry short",
+          "Test with the last agent offline"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, test the flow with the last agent offline, and check that another agent answers quickly.",
+      "caption": "3. *Test* with the last agent offline.",
+      "show": {
+        "head": "Preferred agent check",
+        "list": [
+          "Give the preferred agent step an expiry",
+          "Keep that expiry short",
+          "Test with the last agent offline"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this check for your next routing change. Next time, what happens when an agent transfers a call to another queue.",
+      "caption": "*Save this check.* Next: queue to queue transfers.",
+      "show": {
+        "big": "Save the check",
+        "sub": "Next: queue transfers"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Should a returning customer reach the same agent as last time?\n\nIn Amazon Connect, a Customer profiles block can retrieve the last agent identifier, one of the default calculated attributes, and a Set routing criteria block can prefer that agent for a limited time. A preferred agent step without an expiry never expires: if that agent is offline, the caller waits while other agents sit idle.\n\nBefore you route to the last agent:\n\n1. Give the preferred agent step an expiry.\n2. Keep that expiry short.\n3. Test with the last agent offline.\n\nHow long would you hold a caller for a familiar agent?\n\nInside the AWS contact center · 6\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
+    "youtube": {
+      "title": "How to Route a Caller to the Same Agent Safely #shorts",
+      "description": "How do you route a returning caller to the same agent in Amazon Connect? Customer Profiles provides the last agent identifier and routing criteria can prefer that agent, but a step without an expiry never expires.\n\nThe practice: Give the preferred agent step an expiry, keep it short, and test with the last agent offline.\n\nEpisode 6 of the series Inside the AWS contact center.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "tags": [
+        "route to last agent",
+        "preferred agent routing",
+        "Amazon Connect routing criteria",
+        "Customer Profiles last agent",
+        "Amazon Connect Customer Profiles",
+        "agent affinity routing",
+        "Amazon Connect",
+        "AWS contact center",
+        "cloud contact center",
+        "call routing",
+        "customer experience",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Same agent as last time, until that agent is away. Save this check. #amazonconnect #callcenter #contactcenter #customerservice"
+  }
+}

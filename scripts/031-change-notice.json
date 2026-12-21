@@ -1,0 +1,173 @@
+{
+  "id": "031-change-notice",
+  "title": "Agents heard it from customers",
+  "series": "Change without breaking",
+  "episode": "Change without breaking · 15",
+  "scenes": [
+    {
+      "say": "The menu changed this morning. Agents found out from angry callers.",
+      "caption": "The menu changed. *Agents found out from callers.*",
+      "show": {
+        "big": "Nobody told us",
+        "sub": "agents learn from callers",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. A new option sends refund questions to the general team. Nobody tells the agents.",
+      "caption": "Refunds now go to the *general team*. Agents not told.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "New menu",
+          "Agent",
+          "Supervisor"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "One possible reason the day goes badly: agents cannot explain the new menu, so they transfer callers back and forth.",
+      "caption": "One possible reason: agents *can't explain* it, so they transfer.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "New menu",
+          "Agent",
+          "Supervisor"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "In this simulated example, the team handles thirty transfers a day. The day of the silent change, ninety five.",
+      "caption": "Simulated example. *30* transfers a day, then *95*.",
+      "show": {
+        "bars": [
+          [
+            "Usual",
+            30
+          ],
+          [
+            "Day 1",
+            95
+          ]
+        ],
+        "label": "Simulated example. Transfers per day, one team",
+        "hi": 1
+      }
+    },
+    {
+      "say": "A change is not only published. It is announced to the people who answer the calls.",
+      "caption": "Publish *and announce*.",
+      "show": {
+        "big": "Announce it",
+        "sub": "to the people who answer"
+      }
+    },
+    {
+      "say": "Before, the change goes live in silence. After, agents and supervisors know what callers will hear.",
+      "caption": "Agents know *what callers will hear*.",
+      "show": {
+        "before": {
+          "head": "Today",
+          "lines": [
+            "Publish quietly",
+            "Agents surprised",
+            "Transfers pile up"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "Brief supervisors",
+            "Tell agents what changed",
+            "Name a contact"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, brief supervisors before the publish, with the date and the reason.",
+      "caption": "1. *Brief* supervisors before publishing.",
+      "show": {
+        "head": "Change notice",
+        "list": [
+          "Brief supervisors before the publish",
+          "Tell agents what callers will hear",
+          "Share where to report problems"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, tell agents what callers will now hear, in two lines.",
+      "caption": "2. *Tell* agents what callers will hear.",
+      "show": {
+        "head": "Change notice",
+        "list": [
+          "Brief supervisors before the publish",
+          "Tell agents what callers will hear",
+          "Share where to report problems"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, share one place to report problems, so the first strange call reaches the right person within minutes.",
+      "caption": "3. *Share* where to report problems.",
+      "show": {
+        "head": "Change notice",
+        "list": [
+          "Brief supervisors before the publish",
+          "Tell agents what callers will hear",
+          "Share where to report problems"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this notice for your next change. Next time: which changes need the full process, and which can go faster?",
+      "caption": "*Save this notice.* Next: which changes need full review?",
+      "show": {
+        "big": "Fast or full?",
+        "sub": "Next: sort changes by risk"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "The menu changed this morning. Agents found out from angry callers.\n\nOne possible cause of the transfers that followed: agents could not explain the new menu, so they sent callers back and forth.\n\nBefore the next change:\n1. Brief supervisors before the publish.\n2. Tell agents what callers will now hear.\n3. Share one place to report problems.\n\nWho tells your agents when a menu changes?\n\nChange without breaking · 15\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #ChangeManagement #AgentExperience",
+    "youtube": {
+      "title": "Agents Heard About the IVR Change From Customers #shorts",
+      "description": "Why do transfers spike after an IVR menu change? One possible reason is that agents were not told what callers now hear, so they cannot explain the new menu.\n\nThe practice: Brief supervisors before the publish, tell agents what callers will hear, and share one place to report problems.\n\nEpisode 15 of the series Change without breaking.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #ChangeManagement #AgentExperience #Shorts",
+      "tags": [
+        "IVR change communication",
+        "agents not informed",
+        "change announcement",
+        "transfers spike after change",
+        "menu change agents",
+        "supervisor briefing",
+        "change notice template",
+        "agent experience",
+        "change management",
+        "Amazon Connect",
+        "Genesys Cloud",
+        "contact center operations",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Agents heard about the menu change from callers? Save this 3-step change notice. #contactcenter #callcenter #ivr #customerservice"
+  }
+}

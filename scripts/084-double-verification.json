@@ -1,0 +1,178 @@
+{
+  "id": "084-double-verification",
+  "title": "I already did that",
+  "series": "Broken customer journeys",
+  "episode": "Broken customer journeys · 7",
+  "scenes": [
+    {
+      "say": "You entered your security code. The agent asks for your date of birth.",
+      "caption": "*Code entered.* Then: *date of birth?*",
+      "show": {
+        "big": "Verify again?",
+        "sub": "A second check, no reason given",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. You verify yourself in the phone menu. Then you reach an agent, who starts a brand new check.",
+      "caption": "You verify in the *menu*. The agent *starts again*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Menu check",
+          "Transfer",
+          "Agent"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "One possible reason: the agent can't see that the first check passed. Or the request needs a stronger check, and nobody says why.",
+      "caption": "One possible reason: the *result is invisible*, or a *stronger check* is unexplained.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Menu check",
+          "Transfer",
+          "Agent"
+        ],
+        "active": 3,
+        "fail": 3
+      }
+    },
+    {
+      "say": "In this simulated example, forty out of one hundred verified callers are asked again. Only ten had a request that needed a stronger check. Thirty did not.",
+      "caption": "Simulated example. *30* of *40* repeat checks were not needed.",
+      "show": {
+        "bars": [
+          [
+            "Again",
+            40
+          ],
+          [
+            "Need",
+            10
+          ],
+          [
+            "Extra",
+            30
+          ]
+        ],
+        "label": "Simulated example. Callers asked to verify again, per 100 verified",
+        "unit": "",
+        "hi": 2
+      }
+    },
+    {
+      "say": "A second check is not always wrong. Changing an address can need more. The problem is the repeat nobody explains.",
+      "caption": "Not always wrong. The problem: *no explanation*.",
+      "show": {
+        "big": "Explain it",
+        "sub": "A stronger check needs a reason"
+      }
+    },
+    {
+      "say": "A better practice: pass the verification result to the agent, and say why when a stronger check is needed.",
+      "caption": "Pass the *result*. Explain any *extra check*.",
+      "show": {
+        "before": {
+          "head": "Today",
+          "lines": [
+            "Result not passed",
+            "Agent starts again",
+            "No reason given"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "Result shown to agent",
+            "Extra check by request",
+            "Reason explained"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, record each identity check, and the point of the journey where it happens.",
+      "caption": "1. *Record each check* and where it happens.",
+      "show": {
+        "head": "Verification map",
+        "list": [
+          "Record each check and where it happens",
+          "Verify the result reaches the agent",
+          "Confirm which requests need more"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, verify that the result of the first check reaches the agent screen.",
+      "caption": "2. *Verify* the result reaches the agent.",
+      "show": {
+        "head": "Verification map",
+        "list": [
+          "Record each check and where it happens",
+          "Verify the result reaches the agent",
+          "Confirm which requests need more"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, confirm which requests need a stronger check, and give agents one sentence to explain why.",
+      "caption": "3. *Confirm* which requests need more.",
+      "show": {
+        "head": "Verification map",
+        "list": [
+          "Record each check and where it happens",
+          "Verify the result reaches the agent",
+          "Confirm which requests need more"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this map for your next security review. Next time, how did your complaint become a sales request?",
+      "caption": "*Save this map.* Next: the complaint filed as sales.",
+      "show": {
+        "big": "Filed as sales",
+        "sub": "Next: the wrong reason code"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why do callers verify their identity twice in the same call?\n\nOne possible cause: the agent can't see that the first check passed, or the request needs a stronger check and nobody explains why.\n\nBefore the next security review:\n1. Record each identity check and the point of the journey where it happens.\n2. Verify that the result of the first check reaches the agent screen.\n3. Confirm which requests need a stronger check, and give agents one sentence to explain why.\n\nWhich of these checks is easiest to overlook?\n\nBroken customer journeys · 7\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #CustomerExperience #CustomerService",
+    "youtube": {
+      "title": "Why You Verify Your Identity Twice on One Call #shorts",
+      "description": "Why does the agent ask for your date of birth after you already entered your security code? One possible reason is a verification result that never reaches the agent, or a stronger check nobody explains.\n\nThe practice: Map every identity check, pass the result to the agent, and explain when a request needs a stronger check.\n\nEpisode 7 of the series Broken customer journeys.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #CallCenter #CustomerService #Shorts",
+      "tags": [
+        "verify identity twice",
+        "caller authentication",
+        "identity verification call center",
+        "security questions",
+        "IVR authentication",
+        "agent verification",
+        "customer authentication",
+        "step up authentication",
+        "verification result",
+        "customer effort",
+        "call routing",
+        "customer experience",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Verified in the menu, asked again by the agent? Save this verification map. #callcenter #ivr #contactcenter #customerservice"
+  }
+}

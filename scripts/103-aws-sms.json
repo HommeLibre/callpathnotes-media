@@ -1,0 +1,307 @@
+{
+  "id": "103-aws-sms",
+  "title": "Agents reply, customers get nothing",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 16",
+  "diagram": {
+    "phone": {
+      "label": "Mobile phone",
+      "abbr": "Tel",
+      "kind": "people",
+      "c": 1.5,
+      "r": 0
+    },
+    "eum": {
+      "label": "End User Messaging",
+      "abbr": "EUM",
+      "kind": "integration",
+      "c": 1.5,
+      "r": 2
+    },
+    "opt": {
+      "label": "Opt-out list",
+      "abbr": "OL",
+      "kind": "security",
+      "c": 3,
+      "r": 2
+    },
+    "connect": {
+      "label": "Amazon Connect",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 3.6
+    },
+    "lex": {
+      "label": "Amazon Lex",
+      "abbr": "Lx",
+      "kind": "ai",
+      "c": 0,
+      "r": 3.6
+    },
+    "agent": {
+      "label": "Agent",
+      "abbr": "Ag",
+      "kind": "people",
+      "c": 3,
+      "r": 3.6
+    }
+  },
+  "links": [
+    [
+      "phone",
+      "eum"
+    ],
+    [
+      "eum",
+      "opt"
+    ],
+    [
+      "eum",
+      "connect"
+    ],
+    [
+      "connect",
+      "lex"
+    ],
+    [
+      "connect",
+      "agent"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "Customers text your number. Agents reply. The customers never get the answers. Here's one possible reason.",
+      "caption": "Agents reply. *Customers get nothing.*",
+      "show": {
+        "big": "No reply",
+        "sub": "Sent, but never received"
+      }
+    },
+    {
+      "say": "For text messages, Amazon Connect relies on AWS End User Messaging SMS. You get a number there and enable two way messaging, with Amazon Connect as the destination.",
+      "caption": "Two-way SMS through *AWS End User Messaging*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "phone",
+            "eum",
+            "connect"
+          ],
+          "flows": [
+            {
+              "path": [
+                "phone",
+                "eum",
+                "connect"
+              ],
+              "n": 3
+            }
+          ],
+          "focus": "eum"
+        }
+      }
+    },
+    {
+      "say": "Opt-out words like stop are handled by the messaging service and never reach the agent. Opted out customers stop receiving messages.",
+      "caption": "*Stop* goes to the opt-out list.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "phone",
+            "eum",
+            "connect",
+            "opt"
+          ],
+          "flows": [
+            {
+              "path": [
+                "phone",
+                "eum",
+                "opt"
+              ],
+              "color": "data"
+            }
+          ],
+          "focus": "opt"
+        }
+      }
+    },
+    {
+      "say": "Each text becomes a contact in the flow assigned to that number. An Amazon Lex bot can answer simple questions.",
+      "caption": "*Amazon Lex* answers simple texts.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "phone",
+            "eum",
+            "connect",
+            "opt",
+            "lex"
+          ],
+          "flows": [
+            {
+              "path": [
+                "phone",
+                "eum",
+                "connect",
+                "lex"
+              ],
+              "color": "ai"
+            }
+          ],
+          "focus": "lex"
+        }
+      }
+    },
+    {
+      "say": "For the rest, the flow routes the conversation to an agent, who replies from the same workspace as chats.",
+      "caption": "An *agent* answers the rest.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "phone",
+            "eum",
+            "connect",
+            "opt",
+            "lex",
+            "agent"
+          ],
+          "flows": [
+            {
+              "path": [
+                "phone",
+                "eum",
+                "connect",
+                "agent"
+              ],
+              "n": 3
+            },
+            {
+              "path": [
+                "agent",
+                "connect",
+                "eum",
+                "phone"
+              ],
+              "color": "ok",
+              "n": 2,
+              "speed": 360
+            }
+          ],
+          "focus": "agent"
+        }
+      }
+    },
+    {
+      "say": "In this simulated example, the account is still in the SMS sandbox. Messages go only to verified test numbers, so real customers never get the replies.",
+      "caption": "Simulated example. *Still in the sandbox.* Replies blocked.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "phone",
+            "eum",
+            "connect",
+            "opt",
+            "lex",
+            "agent"
+          ],
+          "flows": [
+            {
+              "path": [
+                "agent",
+                "connect",
+                "eum",
+                "phone"
+              ],
+              "color": "fail",
+              "stopAt": 2
+            }
+          ],
+          "fail": "eum",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "First, move the account out of the SMS sandbox before launch.",
+      "caption": "1. *Leave* the SMS sandbox.",
+      "show": {
+        "head": "SMS go-live check",
+        "list": [
+          "Move the SMS account out of the sandbox",
+          "Complete the number registration",
+          "Test from a phone outside the team"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, complete the number registration the destination country requires, early, because it can take weeks.",
+      "caption": "2. *Complete* the number registration.",
+      "show": {
+        "head": "SMS go-live check",
+        "list": [
+          "Move the SMS account out of the sandbox",
+          "Complete the number registration",
+          "Test from a phone outside the team"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, send a test text from a phone outside the team, and wait for the agent's reply.",
+      "caption": "3. *Test* from an outside phone.",
+      "show": {
+        "head": "SMS go-live check",
+        "list": [
+          "Move the SMS account out of the sandbox",
+          "Complete the number registration",
+          "Test from a phone outside the team"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this check for your next SMS launch. Next time, outbound campaigns, and agents talking to voicemail.",
+      "caption": "*Save this check.* Next: outbound campaigns.",
+      "show": {
+        "big": "Save the check",
+        "sub": "Next: outbound campaigns"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why do customers never receive the agent's text replies?\n\nIn Amazon Connect, two-way SMS relies on a number from AWS End User Messaging SMS with two-way messaging enabled and Amazon Connect as the destination. Opt-out keywords are handled by the messaging service. Each text runs the flow assigned to the number, where an Amazon Lex bot or an agent can answer. One possible reason for missing replies: the account is still in the SMS sandbox, which only delivers to verified numbers.\n\nBefore your SMS launch:\n\n1. Move the SMS account out of the sandbox.\n2. Complete the number registration.\n3. Test from a phone outside the team.\n\nWho on your team owns the SMS go-live steps?\n\nInside the AWS contact center · 16\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
+    "youtube": {
+      "title": "Why Customers Never Get Your SMS Replies #shorts",
+      "description": "Why do customers never receive SMS replies sent from Amazon Connect? One possible reason is an account still in the AWS End User Messaging SMS sandbox, which only delivers messages to verified destination numbers.\n\nThe practice: Move the SMS account out of the sandbox, complete the number registration, and test from a phone outside the team.\n\nEpisode 16 of the series Inside the AWS contact center.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Connect SMS",
+        "two-way SMS",
+        "AWS End User Messaging SMS",
+        "SMS sandbox",
+        "SMS not delivered",
+        "SMS opt-out",
+        "text messaging contact center",
+        "Amazon Connect",
+        "AWS contact center",
+        "cloud contact center",
+        "Amazon Lex",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Agents reply, customers get nothing. Save this SMS go-live check. #amazonconnect #sms #contactcenter #customerservice"
+  }
+}

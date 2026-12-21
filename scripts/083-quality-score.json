@@ -1,0 +1,174 @@
+{
+  "id": "083-quality-score",
+  "title": "Perfect score, unhappy callers",
+  "series": "Broken customer journeys",
+  "episode": "Broken customer journeys · 6",
+  "scenes": [
+    {
+      "say": "Perfect quality score. The customer still called back twice.",
+      "caption": "*Perfect score.* The customer called back *twice*.",
+      "show": {
+        "big": "Score: 100%",
+        "sub": "The customer called back twice",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. A reviewer scores a call with a quality form. Greeting, empathy, closing: everything is ticked.",
+      "caption": "Greeting, empathy, closing: *all ticked*.",
+      "show": {
+        "nodes": [
+          "Call",
+          "Quality form",
+          "Score",
+          "Coaching"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "One possible reason: the form checks how the agent spoke, not whether the problem was solved.",
+      "caption": "One possible reason: the form checks *how*, not *whether it was solved*.",
+      "show": {
+        "nodes": [
+          "Call",
+          "Quality form",
+          "Score",
+          "Coaching"
+        ],
+        "active": 1,
+        "fail": 1
+      }
+    },
+    {
+      "say": "In this simulated example, the average quality score is ninety two percent. But only fifty five percent of those reviewed calls had no repeat call within seven days.",
+      "caption": "Simulated example. *92%* score. *55%* without a repeat call.",
+      "show": {
+        "bars": [
+          [
+            "Score",
+            92
+          ],
+          [
+            "Fixed",
+            55
+          ]
+        ],
+        "label": "Simulated example. Reviewed calls over one month",
+        "unit": "%",
+        "hi": 1
+      }
+    },
+    {
+      "say": "Compare these two numbers. The thirty seven point gap is the part of the work the form never looks at.",
+      "caption": "Simulated example. A *37 point* gap the form never sees.",
+      "show": {
+        "big": "37 points",
+        "sub": "Between the score and the outcome"
+      }
+    },
+    {
+      "say": "A better practice: keep the behaviour criteria, and add outcome criteria the reviewer can't skip.",
+      "caption": "Keep behaviour. *Add outcome criteria.*",
+      "show": {
+        "before": {
+          "head": "Today",
+          "lines": [
+            "Greeting, tone, closing",
+            "Script followed",
+            "Outcome not checked"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "Behaviour kept",
+            "Problem solved?",
+            "Next step clear?"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, check that the problem was really solved, not only handled politely.",
+      "caption": "1. *Check* the problem was really solved.",
+      "show": {
+        "head": "Outcome quality check",
+        "list": [
+          "Check the problem was really solved",
+          "Verify the next step was clear",
+          "Compare scores with repeat calls"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, verify the caller left with a clear next step and knew who owned it.",
+      "caption": "2. *Verify* the next step was clear.",
+      "show": {
+        "head": "Outcome quality check",
+        "list": [
+          "Check the problem was really solved",
+          "Verify the next step was clear",
+          "Compare scores with repeat calls"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, compare quality scores with repeat calls every month, and review the calls where the two disagree.",
+      "caption": "3. *Compare scores* with repeat calls.",
+      "show": {
+        "head": "Outcome quality check",
+        "list": [
+          "Check the problem was really solved",
+          "Verify the next step was clear",
+          "Compare scores with repeat calls"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this grid for your next calibration session. Next time, why do you verify yourself twice in one call?",
+      "caption": "*Save this grid.* Next: verifying yourself twice.",
+      "show": {
+        "big": "Verified twice",
+        "sub": "Next: the second identity check"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "How can every agent pass quality review while customers keep calling back?\n\nOne possible cause: the quality form checks how the agent spoke, not whether the problem was solved.\n\nBefore the next calibration session:\n1. Check that the problem was really solved, not only handled politely.\n2. Verify the caller left with a clear next step and an owner.\n3. Compare quality scores with repeat calls every month.\n\nWhich of these checks is easiest to overlook?\n\nBroken customer journeys · 6\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #CustomerExperience #CustomerService",
+    "youtube": {
+      "title": "Why High Quality Scores Miss Unhappy Customers #shorts",
+      "description": "Why do agents get perfect quality scores while customers keep calling back? One possible reason is a quality form that checks behaviour but never checks whether the problem was solved.\n\nThe practice: Keep behaviour criteria, add outcome criteria, and compare quality scores with repeat calls every month.\n\nEpisode 6 of the series Broken customer journeys.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #CallCenter #CustomerService #Shorts",
+      "tags": [
+        "quality assurance call center",
+        "QA scorecard",
+        "quality monitoring form",
+        "agent quality score",
+        "call quality evaluation",
+        "QA calibration",
+        "first contact resolution",
+        "repeat calls",
+        "outcome based quality",
+        "agent coaching",
+        "customer satisfaction",
+        "customer experience",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Perfect QA score, unhappy customer? Save this outcome quality grid. #callcenter #contactcenter #qualityassurance #customerservice"
+  }
+}

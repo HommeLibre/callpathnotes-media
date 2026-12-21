@@ -1,0 +1,174 @@
+{
+  "id": "046-edit-rights",
+  "title": "Everyone has admin access",
+  "series": "Let the business change it safely",
+  "episode": "Let the business change it safely · 5",
+  "scenes": [
+    {
+      "say": "Everyone has admin access. Just to change opening hours.",
+      "caption": "Everyone is *admin*. Just to change *opening hours*.",
+      "show": {
+        "big": "All admins",
+        "sub": "To edit opening hours",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. A business team needs to update its opening hours. To keep things simple, each member gets full admin rights.",
+      "caption": "Full *admin rights* to update opening hours.",
+      "show": {
+        "nodes": [
+          "Team member",
+          "Admin rights",
+          "Queues and flows",
+          "Live line"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "One possible reason for trouble: the same rights that change hours can also change queues, flows and phone numbers.",
+      "caption": "Admin rights also reach *queues, flows and numbers*.",
+      "show": {
+        "nodes": [
+          "Team member",
+          "Admin rights",
+          "Queues and flows",
+          "Live line"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "In this simulated example, forty people hold admin rights. Only six need to edit hours.",
+      "caption": "Simulated example. *40* admins, *6* hours editors.",
+      "show": {
+        "big": "40 vs 6",
+        "sub": "Admins vs hours editors"
+      }
+    },
+    {
+      "say": "Over one quarter, business users made thirty two changes. Ten of them were outside opening hours, in queues or call flows.",
+      "caption": "Simulated example. *10 of 32* changes were outside opening hours.",
+      "show": {
+        "bars": [
+          [
+            "Hours",
+            22
+          ],
+          [
+            "Other",
+            10
+          ]
+        ],
+        "label": "Simulated example. Changes by business users, one quarter",
+        "unit": "changes",
+        "hi": 1
+      }
+    },
+    {
+      "say": "A better practice: give each role only the objects and actions its job needs.",
+      "caption": "Give each role only the *objects and actions* it needs.",
+      "show": {
+        "before": {
+          "head": "Today",
+          "lines": [
+            "Full admin for all",
+            "Any object, any action"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "Role: hours editor",
+            "Own lines only",
+            "Hours and messages",
+            "No flows, no numbers"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, record who needs to change what, and on which phone lines.",
+      "caption": "1. Record *who edits what*, and where.",
+      "show": {
+        "head": "Rights check",
+        "list": [
+          "Record who edits what, and where",
+          "Limit each role to its own lines",
+          "Review the admin list each quarter"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, limit each role to its own lines and objects, such as hours and messages.",
+      "caption": "2. Limit each role to *its own lines*.",
+      "show": {
+        "head": "Rights check",
+        "list": [
+          "Record who edits what, and where",
+          "Limit each role to its own lines",
+          "Review the admin list each quarter"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, review the admin list every quarter and remove the rights nobody has used.",
+      "caption": "3. Review the *admin list* every quarter.",
+      "show": {
+        "head": "Rights check",
+        "list": [
+          "Record who edits what, and where",
+          "Limit each role to its own lines",
+          "Review the admin list each quarter"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this check for your next access review. Next time: one empty cell that sent calls to the wrong team.",
+      "caption": "*Save this check.* Next: one empty cell.",
+      "show": {
+        "big": "One empty cell",
+        "sub": "Next: missing table values"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why does everyone on the business team have admin access?\n\nOne possible cause: full admin rights were the quickest way to let people change opening hours, and they also reach queues, flows and numbers.\n\nBefore the next access review:\n1. Record who needs to change what, and on which lines.\n2. Limit each role to its own lines and objects.\n3. Review the admin list every quarter and remove unused rights.\n\nHow many admins does your contact center really need?\n\nLet the business change it safely · 5\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #Operations #Security",
+    "youtube": {
+      "title": "Who Should Change Opening Hours in Your Contact Center? #shorts",
+      "description": "Who should be allowed to change opening hours and messages in a contact center? One possible problem is giving business users full admin rights, which also let them change queues, call flows and phone numbers.\n\nThe practice: Record who edits what, limit each role to its own lines and objects, and review the admin list every quarter.\n\nEpisode 5 of the series Let the business change it safely.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #Operations #CallCenter #Shorts",
+      "tags": [
+        "contact center admin access",
+        "who can change opening hours",
+        "role based access",
+        "least privilege",
+        "security profiles",
+        "user permissions contact center",
+        "business user rights",
+        "access review",
+        "admin rights audit",
+        "opening hours editor",
+        "Amazon Connect security profiles",
+        "Genesys Cloud roles",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Everyone is admin just to change hours? Save this rights check. #contactcenter #callcenter #ivr #customerservice"
+  }
+}

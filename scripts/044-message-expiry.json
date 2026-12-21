@@ -1,0 +1,180 @@
+{
+  "id": "044-message-expiry",
+  "title": "Yesterday's warning is still playing",
+  "series": "Let the business change it safely",
+  "episode": "Let the business change it safely · 3",
+  "scenes": [
+    {
+      "say": "The outage is fixed. Callers still hear the warning.",
+      "caption": "Outage *fixed*. Callers still hear the *warning*.",
+      "show": {
+        "big": "Still playing",
+        "sub": "Outage fixed yesterday",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. During an outage, a business user adds an emergency message. The outage ends at noon.",
+      "caption": "An *emergency message* added during an outage.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Emergency message",
+          "Main menu",
+          "Agent"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "One possible reason it stays: the message had a start, but no end. Nobody was asked to remove it.",
+      "caption": "One possible reason: a start, but *no end*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Emergency message",
+          "Main menu",
+          "Agent"
+        ],
+        "active": 1,
+        "fail": 1
+      }
+    },
+    {
+      "say": "In this simulated example, the warning adds forty seconds to every call before the main menu.",
+      "caption": "Simulated example. *40 seconds* added to every call.",
+      "show": {
+        "big": "+40 s",
+        "sub": "Before the main menu"
+      }
+    },
+    {
+      "say": "On the next day alone, one thousand two hundred callers heard it. At forty seconds each, that is eight hundred minutes of caller time.",
+      "caption": "Simulated example. *1,200 callers* × 40 s = *800 minutes* in one day.",
+      "show": {
+        "bars": [
+          [
+            "Day 1",
+            800
+          ],
+          [
+            "Day 2",
+            760
+          ],
+          [
+            "Day 3",
+            780
+          ]
+        ],
+        "label": "Simulated example. Caller minutes spent on the old warning, per day after the fix",
+        "unit": "min",
+        "hi": 0
+      }
+    },
+    {
+      "say": "A better practice: give every temporary message an end time and an owner the moment it is created.",
+      "caption": "Every temporary message gets an *end time* and an *owner*.",
+      "show": {
+        "before": {
+          "head": "Message today",
+          "lines": [
+            "Start: now",
+            "End: not set",
+            "Owner: unknown"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "Start: now",
+            "End: in 4 hours",
+            "Owner: named",
+            "Reminder before end"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, set an end time when the message is created, even a rough one.",
+      "caption": "1. Set an *end time* on creation.",
+      "show": {
+        "head": "Temporary message check",
+        "list": [
+          "Set an end time on creation",
+          "Name who can extend it",
+          "Test the menu after it ends"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, name the person who can extend it, and remind them before it ends.",
+      "caption": "2. Name *who can extend* it.",
+      "show": {
+        "head": "Temporary message check",
+        "list": [
+          "Set an end time on creation",
+          "Name who can extend it",
+          "Test the menu after it ends"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, call the line after the end time and confirm callers reach the normal menu again.",
+      "caption": "3. Call after the end time: *normal menu* again.",
+      "show": {
+        "head": "Temporary message check",
+        "list": [
+          "Set an end time on creation",
+          "Name who can extend it",
+          "Test the menu after it ends"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this check for your next emergency message. Next time: did anyone listen before it went live?",
+      "caption": "*Save this check.* Next: listen before you publish.",
+      "show": {
+        "big": "Heard it?",
+        "sub": "Next: listen before you publish"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why do callers still hear yesterday's emergency message?\n\nOne possible cause: the temporary message had a start time but no end time, and nobody owned its removal.\n\nBefore the next emergency message:\n1. Set an end time when the message is created.\n2. Name the person who can extend it, and remind them before it ends.\n3. Call the line after the end time and confirm the normal menu is back.\n\nHow many temporary messages on your lines have no end date?\n\nLet the business change it safely · 3\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #CustomerService #IVR",
+    "youtube": {
+      "title": "Why Old Emergency Messages Keep Playing on Your Line #shorts",
+      "description": "Why does your phone line still play an emergency message after the problem is fixed? One possible reason is a temporary announcement created with a start time but no end time or owner.\n\nThe practice: Give every temporary message an end time and a named owner, remind the owner before it expires, and test the line after the end time.\n\nEpisode 3 of the series Let the business change it safely.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #CallCenter #IVR #Shorts",
+      "tags": [
+        "emergency message still playing",
+        "temporary IVR announcement",
+        "outage message phone line",
+        "message expiry date",
+        "emergency announcement IVR",
+        "temporary prompt",
+        "IVR message management",
+        "phone line announcement",
+        "outage communication",
+        "business user IVR changes",
+        "call flow testing",
+        "Amazon Connect prompts",
+        "Genesys Cloud announcements",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Outage fixed, warning still playing? Save this expiry check. #callcenter #contactcenter #ivr #customerservice"
+  }
+}

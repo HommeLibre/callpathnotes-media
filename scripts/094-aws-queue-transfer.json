@@ -1,0 +1,311 @@
+{
+  "id": "094-aws-queue-transfer",
+  "title": "Please call the other number",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 7",
+  "diagram": {
+    "caller": {
+      "label": "Caller",
+      "abbr": "Tel",
+      "kind": "people",
+      "c": 1.5,
+      "r": 0
+    },
+    "connect": {
+      "label": "Amazon Connect",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 2
+    },
+    "a1": {
+      "label": "Sales agent",
+      "abbr": "A1",
+      "kind": "people",
+      "c": 0,
+      "r": 2
+    },
+    "qc": {
+      "label": "Quick connect",
+      "abbr": "QC",
+      "kind": "integration",
+      "c": 0,
+      "r": 3.6
+    },
+    "tf": {
+      "label": "Transfer flow",
+      "abbr": "TF",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 3.6
+    },
+    "qb": {
+      "label": "Billing queue",
+      "abbr": "Q2",
+      "kind": "contact",
+      "c": 3,
+      "r": 3.6
+    },
+    "a2": {
+      "label": "Billing agent",
+      "abbr": "A2",
+      "kind": "people",
+      "c": 3,
+      "r": 5
+    }
+  },
+  "links": [
+    [
+      "caller",
+      "connect"
+    ],
+    [
+      "connect",
+      "a1"
+    ],
+    [
+      "a1",
+      "qc"
+    ],
+    [
+      "qc",
+      "tf"
+    ],
+    [
+      "tf",
+      "qb"
+    ],
+    [
+      "qb",
+      "a2"
+    ],
+    [
+      "connect",
+      "qb"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "Sorry, I can't transfer you. Please call the other number. Here's one possible reason.",
+      "caption": "*Please call the other number.*",
+      "show": {
+        "big": "Call again?",
+        "sub": "The transfer list was empty"
+      }
+    },
+    {
+      "say": "A customer talks to a sales agent through Amazon Connect. The question is really about billing.",
+      "caption": "Wrong team. *The call needs billing.*",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "a1"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "a1"
+              ],
+              "n": 3
+            }
+          ],
+          "focus": "a1"
+        }
+      }
+    },
+    {
+      "say": "The agent opens the transfer list and picks a quick connect. A queue quick connect points to a queue and a transfer flow.",
+      "caption": "A *quick connect* names a queue and a flow.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "a1",
+            "qc"
+          ],
+          "flows": [
+            {
+              "path": [
+                "a1",
+                "qc"
+              ],
+              "color": "data"
+            }
+          ],
+          "focus": "qc"
+        }
+      }
+    },
+    {
+      "say": "The transfer flow can play a message and check hours, then its Transfer to queue block places the caller in the billing queue.",
+      "caption": "The *transfer flow* places the caller in billing.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "a1",
+            "qc",
+            "tf",
+            "qb"
+          ],
+          "flows": [
+            {
+              "path": [
+                "a1",
+                "qc",
+                "tf",
+                "qb"
+              ],
+              "color": "data"
+            }
+          ],
+          "focus": "tf"
+        }
+      }
+    },
+    {
+      "say": "The caller waits there like any other contact, and the next billing agent answers.",
+      "caption": "The *billing agent* answers.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "a1",
+            "qc",
+            "tf",
+            "qb",
+            "a2"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "qb",
+                "a2"
+              ],
+              "n": 3
+            }
+          ],
+          "focus": "a2"
+        }
+      }
+    },
+    {
+      "say": "In this simulated example, the quick connect exists but was never added to the sales queue. Agents only see quick connects of queues in their routing profile, so the list is empty.",
+      "caption": "Simulated example. Not added to the queue. *The list is empty.*",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "a1",
+            "qc",
+            "tf",
+            "qb",
+            "a2"
+          ],
+          "flows": [
+            {
+              "path": [
+                "a1",
+                "qc"
+              ],
+              "color": "fail",
+              "stopAt": 1
+            }
+          ],
+          "fail": "qc",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "First, add each quick connect to every queue whose agents need to send that transfer.",
+      "caption": "1. *Add* quick connects to sending queues.",
+      "show": {
+        "head": "Transfer checklist",
+        "list": [
+          "Add quick connects to each sending queue",
+          "Check hours inside the transfer flow",
+          "Test a transfer from each profile"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, check opening hours inside the transfer flow, with a message when billing is closed.",
+      "caption": "2. *Check* hours in the transfer flow.",
+      "show": {
+        "head": "Transfer checklist",
+        "list": [
+          "Add quick connects to each sending queue",
+          "Check hours inside the transfer flow",
+          "Test a transfer from each profile"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, log in with each routing profile, place a test call, and transfer it to every target.",
+      "caption": "3. *Test* a transfer from each profile.",
+      "show": {
+        "head": "Transfer checklist",
+        "list": [
+          "Add quick connects to each sending queue",
+          "Check hours inside the transfer flow",
+          "Test a transfer from each profile"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this checklist for your next new queue. Next time, the callback that keeps calling back.",
+      "caption": "*Save this checklist.* Next: the endless callback.",
+      "show": {
+        "big": "Save the check",
+        "sub": "Next: the endless callback"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why does an agent ask a customer to call another number instead of transferring?\n\nIn Amazon Connect, an agent transfers with a quick connect. A queue quick connect points to a queue and a transfer flow, whose Transfer to queue block places the caller in the target queue. Agents only see the quick connects of the queues in their routing profile. One possible reason for the empty list: the quick connect was never added to the sending queue.\n\nBefore you open a new queue:\n\n1. Add quick connects to each sending queue.\n2. Check hours inside the transfer flow.\n3. Test a transfer from each profile.\n\nHow do you test transfers after a change?\n\nInside the AWS contact center · 7\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
+    "youtube": {
+      "title": "Why Agents Can't Transfer a Call to Another Queue #shorts",
+      "description": "Why can't an Amazon Connect agent transfer a call to another queue? One possible reason is that the quick connect was never added to the queues in the agent's routing profile, so the transfer list is empty.\n\nThe practice: Add quick connects to each sending queue, check hours inside the transfer flow, and test a transfer from each routing profile.\n\nEpisode 7 of the series Inside the AWS contact center.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "tags": [
+        "call transfer to another queue",
+        "Amazon Connect quick connects",
+        "queue to queue transfer",
+        "transfer flow",
+        "warm transfer",
+        "cold transfer",
+        "Amazon Connect",
+        "AWS contact center",
+        "cloud contact center",
+        "call routing",
+        "agent transfer",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Please call the other number? Save this transfer checklist. #amazonconnect #callcenter #contactcenter #customerservice"
+  }
+}

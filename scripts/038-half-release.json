@@ -1,0 +1,200 @@
+{
+  "id": "038-half-release",
+  "title": "Only half went live",
+  "series": "From test to production",
+  "episode": "From test to production · 9",
+  "scenes": [
+    {
+      "say": "Only half of the release went live.",
+      "caption": "Only *half* went live.",
+      "show": {
+        "big": "Half live",
+        "sub": "The other half waited",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. A new menu adds option four, which leads to a new queue.",
+      "caption": "Option four leads to a *new queue*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "New menu",
+          "Option four",
+          "New queue"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "say": "One possible reason for trouble: the release moves object by object. The menu goes live. The queue waits for approval.",
+      "caption": "Possible cause: the *queue* is not live yet.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "New menu",
+          "Option four",
+          "New queue"
+        ],
+        "active": 3,
+        "fail": 3
+      }
+    },
+    {
+      "say": "Callers can now choose an option whose destination does not exist yet.",
+      "caption": "The option points to *nothing*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "New menu",
+          "Option four",
+          "New queue"
+        ],
+        "active": 3,
+        "fail": 3
+      }
+    },
+    {
+      "say": "In this simulated example, one release has six parts. Four go live on day one. Two wait two more days for approval.",
+      "caption": "Simulated example. *2 of 6* parts wait two days.",
+      "show": {
+        "bars": [
+          [
+            "Live",
+            4
+          ],
+          [
+            "Wait",
+            2
+          ]
+        ],
+        "label": "Simulated example. 6 parts of one release, by status on day one",
+        "unit": "parts",
+        "hi": 1
+      }
+    },
+    {
+      "say": "For two days, option four leads nowhere. Half a release can be worse than no release.",
+      "caption": "Simulated example. *Two days* of a broken option.",
+      "show": {
+        "bars": [
+          [
+            "Live",
+            4
+          ],
+          [
+            "Wait",
+            2
+          ]
+        ],
+        "label": "Simulated example. 6 parts of one release, by status on day one",
+        "unit": "parts",
+        "hi": 1
+      }
+    },
+    {
+      "say": "The fix is to treat dependent parts as one batch.",
+      "caption": "Dependent parts ship *together*.",
+      "show": {
+        "before": {
+          "head": "Object by object",
+          "lines": [
+            "Menu ready, ships",
+            "Queue waits",
+            "Gap in between"
+          ]
+        },
+        "after": {
+          "head": "One release batch",
+          "lines": [
+            "Menu, queue, hours",
+            "Approved together",
+            "Ship all or none"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, list every part of the change: menus, queues, hours, messages.",
+      "caption": "1. List *every part* of the change.",
+      "show": {
+        "head": "Release batch",
+        "list": [
+          "List every part of the change",
+          "Mark which parts depend on each other",
+          "Release dependent parts together"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, mark which parts depend on each other.",
+      "caption": "2. Mark the *dependencies*.",
+      "show": {
+        "head": "Release batch",
+        "list": [
+          "List every part of the change",
+          "Mark which parts depend on each other",
+          "Release dependent parts together"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, release dependent parts together, or hold the whole batch until every part is approved.",
+      "caption": "3. Release dependent parts *together*.",
+      "show": {
+        "head": "Release batch",
+        "list": [
+          "List every part of the change",
+          "Mark which parts depend on each other",
+          "Release dependent parts together"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this batch map for your next release. Next time: who makes the first call after deployment?",
+      "caption": "*Save this map.* Next: the first call.",
+      "show": {
+        "big": "First call?",
+        "sub": "Next: who makes it"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why does a new menu option lead nowhere after a release?\n\nOne possible cause: the release moved object by object, and the queue behind the option was still waiting for approval.\n\nBefore the next release:\n1. List every part of the change\n2. Mark which parts depend on each other\n3. Release dependent parts together\n\nWhich parts of your releases depend on each other without anyone noticing?\n\nFrom test to production · 9\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #ReleaseManagement #IVR",
+    "youtube": {
+      "title": "Why Half a Release Can Be Worse Than None #shorts",
+      "description": "Why does a new IVR option lead nowhere after a release? One possible reason is a partial release: the menu went live, but the queue it points to was still waiting for approval.\n\nThe practice: List every part of the change, mark the dependencies, and release dependent parts together or not at all.\n\nEpisode 9 of the series From test to production.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #ReleaseManagement #IVR #Shorts",
+      "tags": [
+        "partial release",
+        "IVR option leads nowhere",
+        "release dependencies",
+        "queue not deployed",
+        "menu points to missing queue",
+        "release batch",
+        "deployment order",
+        "release management",
+        "test to production",
+        "release checklist",
+        "IVR testing",
+        "Amazon Connect",
+        "Genesys Cloud",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Half a release went live. Save this 3-step batch map. #ivr #callcenter #contactcenter #customerservice"
+  }
+}

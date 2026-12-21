@@ -1,0 +1,363 @@
+{
+  "id": "092-aws-proficiencies",
+  "title": "Waiting for an expert who went home",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 5",
+  "diagram": {
+    "caller": {
+      "label": "Caller",
+      "abbr": "Tel",
+      "kind": "people",
+      "c": 1.5,
+      "r": 0
+    },
+    "connect": {
+      "label": "Amazon Connect",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 2
+    },
+    "crit": {
+      "label": "Routing criteria",
+      "abbr": "RC",
+      "kind": "integration",
+      "c": 0,
+      "r": 2
+    },
+    "lambda": {
+      "label": "AWS Lambda",
+      "abbr": "λ",
+      "kind": "compute",
+      "c": 3,
+      "r": 2
+    },
+    "queue": {
+      "label": "Queue",
+      "abbr": "Q",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 3.6
+    },
+    "ag5": {
+      "label": "Spanish level 5",
+      "abbr": "A5",
+      "kind": "people",
+      "c": 0.5,
+      "r": 5
+    },
+    "ag3": {
+      "label": "Spanish level 3",
+      "abbr": "A3",
+      "kind": "people",
+      "c": 2.5,
+      "r": 5
+    }
+  },
+  "links": [
+    [
+      "caller",
+      "connect"
+    ],
+    [
+      "connect",
+      "crit"
+    ],
+    [
+      "connect",
+      "lambda"
+    ],
+    [
+      "connect",
+      "queue"
+    ],
+    [
+      "queue",
+      "ag5"
+    ],
+    [
+      "queue",
+      "ag3"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "A caller waits for a Spanish expert. The expert went home hours ago. Here's one possible reason.",
+      "caption": "Waiting for an expert *who went home*.",
+      "show": {
+        "big": "Still waiting",
+        "sub": "For an agent who isn't there"
+      }
+    },
+    {
+      "say": "Inside one Amazon Connect queue, proficiencies decide who answers first.",
+      "caption": "One queue, *many possible agents*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "queue"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "queue"
+              ]
+            }
+          ],
+          "focus": "queue"
+        }
+      }
+    },
+    {
+      "say": "An admin creates predefined attributes, like Spanish, and gives each agent a proficiency level from one to five.",
+      "caption": "Each agent gets a *level from 1 to 5*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "queue",
+            "ag5",
+            "ag3"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "queue",
+                "ag5"
+              ],
+              "n": 2
+            },
+            {
+              "path": [
+                "caller",
+                "connect",
+                "queue",
+                "ag3"
+              ],
+              "n": 2,
+              "speed": 360
+            }
+          ],
+          "focus": "queue"
+        }
+      }
+    },
+    {
+      "say": "In the flow, a Set routing criteria block asks for Spanish at level four or more, before Transfer to queue.",
+      "caption": "*Set routing criteria*: Spanish ≥ 4.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "queue",
+            "ag5",
+            "ag3",
+            "crit"
+          ],
+          "flows": [
+            {
+              "path": [
+                "connect",
+                "crit"
+              ],
+              "color": "data"
+            },
+            {
+              "path": [
+                "caller",
+                "connect",
+                "queue",
+                "ag5"
+              ]
+            }
+          ],
+          "focus": "crit"
+        }
+      }
+    },
+    {
+      "say": "A Lambda function can also build those criteria dynamically.",
+      "caption": "Or criteria built by *Lambda*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "queue",
+            "ag5",
+            "ag3",
+            "crit",
+            "lambda"
+          ],
+          "flows": [
+            {
+              "path": [
+                "connect",
+                "lambda"
+              ],
+              "color": "data"
+            },
+            {
+              "path": [
+                "caller",
+                "connect",
+                "queue",
+                "ag5"
+              ]
+            }
+          ],
+          "focus": "lambda"
+        }
+      }
+    },
+    {
+      "say": "Criteria are steps. When a step expires, the next step applies. When all steps expire, any available agent of the queue can answer.",
+      "caption": "Steps *expire*, then the pool *widens*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "queue",
+            "ag5",
+            "ag3",
+            "crit",
+            "lambda"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "queue",
+                "ag3"
+              ],
+              "color": "ok",
+              "n": 3
+            }
+          ],
+          "focus": "queue"
+        }
+      }
+    },
+    {
+      "say": "In this simulated example, the only step has no expiry. No level five agent is online, so the call waits while other agents sit idle.",
+      "caption": "Simulated example. *No expiry.* Level 3 agents sit idle.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "queue",
+            "ag5",
+            "ag3",
+            "crit",
+            "lambda"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "queue",
+                "ag5"
+              ],
+              "color": "fail",
+              "stopAt": 2
+            }
+          ],
+          "fail": "ag5",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "First, give every routing step an expiry, except a last step that is safe to wait on.",
+      "caption": "1. *Expiry* on every step but the last.",
+      "show": {
+        "head": "Routing criteria check",
+        "list": [
+          "Give every step but the last an expiry",
+          "End with a wide step any agent can meet",
+          "Test with the expert offline"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, end with a wide step that ordinary agents of the queue can meet.",
+      "caption": "2. End with a *wide step*.",
+      "show": {
+        "head": "Routing criteria check",
+        "list": [
+          "Give every step but the last an expiry",
+          "End with a wide step any agent can meet",
+          "Test with the expert offline"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, test the flow with the expert offline, and check that another agent answers quickly.",
+      "caption": "3. *Test* with the expert offline.",
+      "show": {
+        "head": "Routing criteria check",
+        "list": [
+          "Give every step but the last an expiry",
+          "End with a wide step any agent can meet",
+          "Test with the expert offline"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this check for your next routing change. Next time, routing a caller back to the same agent as last time.",
+      "caption": "*Save this check.* Next: the same agent again.",
+      "show": {
+        "big": "Save the check",
+        "sub": "Next: the same agent again"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why does a caller wait for an expert while other agents sit idle?\n\nAmazon Connect can route inside one queue on agent proficiencies: predefined attributes like a language, with levels from one to five, requested by a Set routing criteria block. Criteria are steps that can expire; when all steps expire, any available agent of the queue can answer. One possible reason for the wait: the only step has no expiry and the expert is offline.\n\nBefore your next routing change:\n\n1. Give every step but the last an expiry.\n2. End with a wide step any agent can meet.\n3. Test with the expert offline.\n\nDo your routing criteria end with a step everyone can meet?\n\nInside the AWS contact center · 5\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
+    "youtube": {
+      "title": "Why Callers Wait for an Expert Who Is Offline #shorts",
+      "description": "Why does a caller wait for an expert while other Amazon Connect agents are idle? One possible reason is a routing criteria step with no expiry, waiting for a proficiency level no online agent has.\n\nThe practice: Give every step but the last an expiry, end with a wide step any agent can meet, and test with the expert offline.\n\nEpisode 5 of the series Inside the AWS contact center.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "tags": [
+        "agent proficiency routing",
+        "Amazon Connect routing criteria",
+        "Set routing criteria block",
+        "skills based routing",
+        "predefined attributes",
+        "agent proficiencies",
+        "Amazon Connect",
+        "AWS contact center",
+        "cloud contact center",
+        "call routing",
+        "queue wait time",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Waiting for an expert who went home. Save this routing criteria check. #amazonconnect #callcenter #contactcenter #customerservice"
+  }
+}

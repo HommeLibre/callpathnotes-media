@@ -1,0 +1,174 @@
+{
+  "id": "029-version-names",
+  "title": "Final, final two, final new",
+  "series": "Change without breaking",
+  "episode": "Change without breaking · 13",
+  "scenes": [
+    {
+      "say": "Final. Final two. Final new. Which version is live?",
+      "caption": "Final. Final 2. Final new. *Which one is live?*",
+      "show": {
+        "big": "final_v2_NEW",
+        "sub": "which version is live?",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. A rollback is needed fast. The version list shows eight entries, all named final.",
+      "caption": "Rollback needed. Eight versions, *all named final*.",
+      "show": {
+        "nodes": [
+          "Version list",
+          "Pick one",
+          "Publish",
+          "Caller"
+        ],
+        "active": 0
+      }
+    },
+    {
+      "say": "One possible reason the wrong one goes live: the names say nothing about the date, the object or the change.",
+      "caption": "One possible reason: names say *nothing useful*.",
+      "show": {
+        "nodes": [
+          "Version list",
+          "Pick one",
+          "Publish",
+          "Caller"
+        ],
+        "active": 1,
+        "fail": 1
+      }
+    },
+    {
+      "say": "In this simulated example, finding the right version among vague names takes twenty five minutes. With clear names, two.",
+      "caption": "Simulated example. *25 minutes* with vague names, *2* with clear ones.",
+      "show": {
+        "bars": [
+          [
+            "Vague",
+            25
+          ],
+          [
+            "Clear",
+            2
+          ]
+        ],
+        "label": "Simulated example. Minutes to find the version to restore",
+        "unit": "min",
+        "hi": 0
+      }
+    },
+    {
+      "say": "The fix: one naming rule, used by everyone, every time.",
+      "caption": "The fix: *one naming rule* for everyone.",
+      "show": {
+        "big": "Name rule",
+        "sub": "number, date, change"
+      }
+    },
+    {
+      "say": "Before, names depend on the mood of the day. After, every name answers three questions.",
+      "caption": "Every name answers *three questions*.",
+      "show": {
+        "before": {
+          "head": "Today",
+          "lines": [
+            "final",
+            "final 2",
+            "final new"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "v12 · Mon · hours",
+            "v13 · Tue · billing",
+            "v14 · Wed · promo"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, number versions in order, so the latest is obvious.",
+      "caption": "1. *Number* versions in order.",
+      "show": {
+        "head": "Version naming",
+        "list": [
+          "Number versions in order",
+          "Add the date and the changed object",
+          "Link the version to its journal entry"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, add the date and the object that changed.",
+      "caption": "2. *Add* the date and the changed object.",
+      "show": {
+        "head": "Version naming",
+        "list": [
+          "Number versions in order",
+          "Add the date and the changed object",
+          "Link the version to its journal entry"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, link each version to its journal entry, so the reason is one click away when you need to roll back.",
+      "caption": "3. *Link* each version to its journal entry.",
+      "show": {
+        "head": "Version naming",
+        "list": [
+          "Number versions in order",
+          "Add the date and the changed object",
+          "Link the version to its journal entry"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this naming rule for your next version. Next time: five changes in one publish, and one of them broke something.",
+      "caption": "*Save this rule.* Next: five changes, one publish.",
+      "show": {
+        "big": "5 changes",
+        "sub": "Next: one publish each"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Final, final two, final new. Which version is live, and which one should you restore?\n\nOne possible cause of a wrong rollback: version names say nothing about the date, the object or the change.\n\nBefore the next version:\n1. Number versions in order.\n2. Add the date and the changed object.\n3. Link each version to its journal entry.\n\nWhat does your team's version naming look like today?\n\nChange without breaking · 13\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #ChangeManagement #CustomerService",
+    "youtube": {
+      "title": "Final, Final 2, Final New: Name Your Flow Versions #shorts",
+      "description": "Why does a contact flow rollback restore the wrong version? One possible reason is that version names say nothing about the date, the object or the change.\n\nThe practice: Number versions in order, add the date and the changed object, and link each version to its journal entry.\n\nEpisode 13 of the series Change without breaking.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #ChangeManagement #IVR #Shorts",
+      "tags": [
+        "version naming convention",
+        "contact flow versions",
+        "which version is live",
+        "final final v2",
+        "restore wrong version",
+        "flow version history",
+        "rollback contact flow",
+        "change journal",
+        "change management",
+        "Amazon Connect",
+        "Genesys Cloud",
+        "contact center operations",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Eight versions called final? Save this 3-part naming rule. #contactcenter #callcenter #ivr #customerservice"
+  }
+}

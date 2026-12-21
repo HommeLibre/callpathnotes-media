@@ -1,0 +1,337 @@
+{
+  "id": "109-aws-cloudwatch-alarms",
+  "title": "Every dashboard green, callers stuck",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 22",
+  "diagram": {
+    "caller": {
+      "label": "Caller",
+      "abbr": "Tel",
+      "kind": "people",
+      "c": 1.5,
+      "r": 0
+    },
+    "connect": {
+      "label": "Amazon Connect",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 2
+    },
+    "agent": {
+      "label": "Agent",
+      "abbr": "Ag",
+      "kind": "people",
+      "c": 0,
+      "r": 2
+    },
+    "cw": {
+      "label": "CloudWatch",
+      "abbr": "CW",
+      "kind": "integration",
+      "c": 1.5,
+      "r": 3.6
+    },
+    "sns": {
+      "label": "Amazon SNS",
+      "abbr": "SNS",
+      "kind": "integration",
+      "c": 1.5,
+      "r": 5
+    },
+    "team": {
+      "label": "On-call team",
+      "abbr": "Ops",
+      "kind": "people",
+      "c": 3,
+      "r": 5
+    }
+  },
+  "links": [
+    [
+      "caller",
+      "connect"
+    ],
+    [
+      "connect",
+      "agent"
+    ],
+    [
+      "connect",
+      "cw"
+    ],
+    [
+      "cw",
+      "sns"
+    ],
+    [
+      "sns",
+      "team"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "Every dashboard is green. Callers have been hearing an error message for two hours.",
+      "caption": "All green. Callers hear *an error message*.",
+      "show": {
+        "big": "All green",
+        "sub": "while callers hear an error",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "In Amazon Connect, calls arrive, a contact flow runs, and agents answer.",
+      "caption": "Calls flow through *Amazon Connect*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "agent"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "agent"
+              ],
+              "n": 3
+            }
+          ],
+          "focus": "connect"
+        }
+      }
+    },
+    {
+      "say": "Connect publishes instance metrics to Amazon CloudWatch: calls per interval, concurrent calls, and errors inside contact flows.",
+      "caption": "Connect sends metrics to *CloudWatch*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "agent",
+            "cw"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "agent"
+              ]
+            },
+            {
+              "path": [
+                "connect",
+                "cw"
+              ],
+              "color": "data",
+              "n": 2
+            }
+          ],
+          "focus": "cw"
+        }
+      }
+    },
+    {
+      "say": "One metric counts flow errors, each time a block takes its error branch. Another counts fatal errors, when a flow fails to run.",
+      "caption": "*Flow errors* and *fatal errors* are metrics.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "agent",
+            "cw"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "cw"
+              ],
+              "color": "data",
+              "n": 3
+            }
+          ],
+          "focus": "cw"
+        }
+      }
+    },
+    {
+      "say": "A CloudWatch alarm watches that metric and publishes to an Amazon SNS topic, which reaches the on-call team.",
+      "caption": "Alarm to *SNS*, SNS to a person.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "agent",
+            "cw",
+            "sns",
+            "team"
+          ],
+          "flows": [
+            {
+              "path": [
+                "connect",
+                "cw",
+                "sns",
+                "team"
+              ],
+              "color": "ok",
+              "n": 2
+            }
+          ],
+          "focus": "team"
+        }
+      }
+    },
+    {
+      "say": "Now imagine the alarm fires, but its topic has no subscriber. The error count climbs, and nobody is told.",
+      "caption": "The alarm fires. *Nobody is subscribed.*",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "agent",
+            "cw",
+            "sns",
+            "team"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect"
+              ]
+            },
+            {
+              "path": [
+                "cw",
+                "sns",
+                "team"
+              ],
+              "color": "fail",
+              "stopAt": 1
+            }
+          ],
+          "fail": "team",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "In this simulated example, flow errors jump from almost zero to one hundred fifty an hour. Three hundred errors in two hours.",
+      "caption": "Simulated example. *150 errors an hour*, for two hours.",
+      "show": {
+        "bars": [
+          [
+            "9AM",
+            2
+          ],
+          [
+            "10AM",
+            3
+          ],
+          [
+            "11AM",
+            150
+          ],
+          [
+            "12PM",
+            150
+          ]
+        ],
+        "label": "Simulated example. Flow errors per hour",
+        "unit": "",
+        "hi": 2
+      }
+    },
+    {
+      "say": "First, alarm on flow errors and fatal errors for every instance.",
+      "caption": "1. *Alarm* on flow errors and fatal errors.",
+      "show": {
+        "head": "Alarm checklist",
+        "list": [
+          "Alarm on flow errors and fatal errors",
+          "Send alarms to a channel people watch",
+          "Test each alarm on purpose"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, send alarms to a channel that a named person watches during opening hours.",
+      "caption": "2. *Send* alarms where someone watches.",
+      "show": {
+        "head": "Alarm checklist",
+        "list": [
+          "Alarm on flow errors and fatal errors",
+          "Send alarms to a channel people watch",
+          "Test each alarm on purpose"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, trigger each alarm on purpose in a test instance, and confirm a real person receives the message.",
+      "caption": "3. *Test* each alarm on purpose.",
+      "show": {
+        "head": "Alarm checklist",
+        "list": [
+          "Alarm on flow errors and fatal errors",
+          "Send alarms to a channel people watch",
+          "Test each alarm on purpose"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this alarm checklist for your next go-live. Next time, the flow logs that tell you which block failed.",
+      "caption": "*Save this checklist.* Next: flow logs.",
+      "show": {
+        "big": "Save the list",
+        "sub": "Next: flow logs"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Would your team know if callers heard an error message for two hours?\n\nAmazon Connect publishes metrics to Amazon CloudWatch, including flow errors (a block takes its error branch) and fatal errors (a flow fails to run). A CloudWatch alarm can publish to an SNS topic. One possible reason nobody reacts: the topic has no subscriber, so the alarm fires into silence.\n\nBefore your next go-live:\n\n1. Alarm on flow errors and fatal errors.\n2. Send alarms to a channel people watch.\n3. Test each alarm on purpose.\n\nWhen did you last test one of your alarms on purpose?\n\nInside the AWS contact center · 22\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
+    "youtube": {
+      "title": "Amazon Connect Alarms: Errors Nobody Sees #shorts",
+      "description": "How do you know when an Amazon Connect contact flow starts failing? Connect publishes metrics such as flow errors and fatal errors to Amazon CloudWatch; one possible reason nobody reacts is an alarm whose SNS topic reaches no one.\n\nThe practice: Alarm on flow errors and fatal errors, send alarms to a channel people watch and test each alarm on purpose.\n\nEpisode 22 of the series Inside the AWS contact center.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Connect CloudWatch metrics",
+        "contact flow errors",
+        "CloudWatch alarm",
+        "Amazon SNS",
+        "Amazon Connect monitoring",
+        "contact center monitoring",
+        "flow fatal errors",
+        "on-call alerting",
+        "contact center alerts",
+        "Amazon Connect architecture",
+        "AWS contact center",
+        "cloud contact center",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "All dashboards green, callers stuck. Save this alarm checklist. #amazonconnect #aws #contactcenter #callcenter"
+  }
+}

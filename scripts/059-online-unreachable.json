@@ -1,0 +1,173 @@
+{
+  "id": "059-online-unreachable",
+  "title": "Your agents are online but unreachable",
+  "series": "See it before the customer does",
+  "episode": "See it before the customer does · 5",
+  "scenes": [
+    {
+      "say": "Five agents online. Calls are still waiting.",
+      "caption": "Five agents online. *Calls still waiting*.",
+      "show": {
+        "big": "5 online",
+        "sub": "Calls still waiting",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. The roster shows five agents logged in. Yet the sales queue keeps growing.",
+      "caption": "Five logged in. *The queue keeps growing*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Queue",
+          "Routing",
+          "Agent"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "One possible reason: being online isn't the same as being eligible. On many platforms, an agent needs the right status, skill, and queue assignment.",
+      "caption": "One possible reason: online is *not eligible*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Queue",
+          "Routing",
+          "Agent"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "In this simulated example, five agents are online. Two are in an away status. Two lack the sales skill. Only one can take these calls.",
+      "caption": "Simulated example. *5 online*, *1 can answer*.",
+      "show": {
+        "bars": [
+          [
+            "All",
+            5
+          ],
+          [
+            "Away",
+            2
+          ],
+          [
+            "Skill",
+            2
+          ],
+          [
+            "Ready",
+            1
+          ]
+        ],
+        "label": "Simulated example. Agents, sales queue, 2 PM",
+        "unit": "",
+        "hi": 3
+      }
+    },
+    {
+      "say": "Count the agents who can actually take this queue, not the agents who are simply logged in.",
+      "caption": "Count who can *actually answer*.",
+      "show": {
+        "before": {
+          "head": "Counted",
+          "lines": [
+            "Logged in • 5"
+          ]
+        },
+        "after": {
+          "head": "Really reachable",
+          "lines": [
+            "Available status",
+            "Sales skill",
+            "Assigned to queue",
+            "Total • 1"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, check each agent's status. On many platforms, break or away removes them from routing.",
+      "caption": "1. Check each agent's *status*.",
+      "show": {
+        "head": "Coverage check",
+        "list": [
+          "Check each agent's status",
+          "Verify skills match the queue",
+          "Confirm the queue assignment"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, verify that their skills or routing profile include this queue.",
+      "caption": "2. Verify *skills* match the queue.",
+      "show": {
+        "head": "Coverage check",
+        "list": [
+          "Check each agent's status",
+          "Verify skills match the queue",
+          "Confirm the queue assignment"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, confirm the queue is actually assigned to them, then compare that count with the calls waiting.",
+      "caption": "3. Confirm the *queue assignment*.",
+      "show": {
+        "head": "Coverage check",
+        "list": [
+          "Check each agent's status",
+          "Verify skills match the queue",
+          "Confirm the queue assignment"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this coverage check for your next staffing gap. Next time, the dashboard is green. But can customers actually reach you?",
+      "caption": "*Save this check.* Next: can customers reach you?",
+      "show": {
+        "big": "All green",
+        "sub": "Can anyone call?"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why do calls wait when five agents are online?\n\nOne possible reason: online is not the same as eligible for that queue.\n\n1. Check each agent's status\n2. Verify skills match the queue\n3. Confirm the queue assignment\n\nWhich of these three is hardest to see on your wallboard?\n\nSee it before the customer does · 5\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #Routing #WorkforceManagement",
+    "youtube": {
+      "title": "Agents Online but Calls Waiting? Three Checks for Coverage #shorts",
+      "description": "Why do calls wait when five agents are online? One possible reason: online is not the same as eligible for that queue.\n\nThe practice: Count only agents with the right status, skill and queue assignment, and compare with the calls waiting.\n\nEpisode 5 of the series See it before the customer does.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #Routing #WorkforceManagement #Shorts",
+      "tags": [
+        "agents online but not available",
+        "calls waiting agents available",
+        "agent status",
+        "agent eligibility",
+        "routing profile",
+        "skills based routing",
+        "queue coverage",
+        "agent availability",
+        "real-time supervision",
+        "queue management",
+        "workforce management",
+        "staffing gap",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Online is not available. Save the three-step coverage check. #routing #contactcenter #callcenter #customerservice"
+  }
+}

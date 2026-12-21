@@ -1,0 +1,172 @@
+{
+  "id": "068-reopened-case",
+  "title": "Closed. Then reopened.",
+  "series": "What a call really costs",
+  "episode": "What a call really costs · 2",
+  "scenes": [
+    {
+      "say": "Closed. Then reopened.",
+      "caption": "*Closed.* Then reopened.",
+      "show": {
+        "big": "Reopened",
+        "sub": "One fix, or two?"
+      }
+    },
+    {
+      "say": "A case is closed as resolved. A week later, the same customer reopens it. Do you count two resolutions?",
+      "caption": "One case. *Two resolutions?*",
+      "show": {
+        "big": "2 fixes?",
+        "sub": "One case, counted twice"
+      }
+    },
+    {
+      "say": "One possible reason costs look better than they are: each closure counts as a new resolution.",
+      "caption": "Each closure can count *again*.",
+      "show": {
+        "nodes": [
+          "Case opened",
+          "Closed",
+          "Reopened",
+          "Closed again"
+        ],
+        "active": 3
+      }
+    },
+    {
+      "say": "In this simulated example, one period costs one thousand dollars. The report shows two hundred resolutions.",
+      "caption": "Simulated example. *$1,000* for one period. 200 resolutions reported.",
+      "show": {
+        "big": "$1,000",
+        "sub": "200 resolutions reported"
+      }
+    },
+    {
+      "say": "That looks like five dollars per resolution. But forty of those closures are cases closed a second time.",
+      "caption": "Simulated example. $5 per resolution? *40 were second closures.*",
+      "show": {
+        "big": "$5.00?",
+        "sub": "$1,000 ÷ 200 closures"
+      }
+    },
+    {
+      "say": "So only one hundred and sixty distinct cases were resolved. Compare the two counts.",
+      "caption": "Simulated example. *200 closures*, 160 distinct cases.",
+      "show": {
+        "bars": [
+          [
+            "Clos.",
+            200
+          ],
+          [
+            "Cases",
+            160
+          ]
+        ],
+        "label": "Simulated period: closures vs distinct resolved cases",
+        "hi": 0
+      }
+    },
+    {
+      "say": "One thousand dollars divided by one hundred and sixty cases is six dollars and twenty five cents per resolved case.",
+      "caption": "Simulated example. *$6.25 per resolved case*, not $5.",
+      "show": {
+        "before": {
+          "head": "Count closures",
+          "lines": [
+            "200 resolutions",
+            "$5.00 each"
+          ]
+        },
+        "after": {
+          "head": "Count cases",
+          "lines": [
+            "160 resolutions",
+            "$6.25 each"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, define a reopen window, for example fourteen days, and write it down.",
+      "caption": "1. Define a *reopen window*.",
+      "show": {
+        "head": "Reopen rule",
+        "list": [
+          "Define a reopen window",
+          "Link reopens to the original case",
+          "Count each case once, at final closure"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, link each reopened request to the original case instead of opening a new one.",
+      "caption": "2. *Link* reopens to the original case.",
+      "show": {
+        "head": "Reopen rule",
+        "list": [
+          "Define a reopen window",
+          "Link reopens to the original case",
+          "Count each case once, at final closure"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, count each case as resolved once, at its final closure, and apply the same rule in every period.",
+      "caption": "3. Count each case *once*.",
+      "show": {
+        "head": "Reopen rule",
+        "list": [
+          "Define a reopen window",
+          "Link reopens to the original case",
+          "Count each case once, at final closure"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this rule for your next cost review. Next time: what do thirty extra seconds per call add up to?",
+      "caption": "*Save this rule.* Next: thirty extra seconds.",
+      "show": {
+        "big": "+30 seconds?",
+        "sub": "Multiply by volume"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "When a closed case reopens, how many resolutions do you count?\n\nOne possible reason cost per resolution looks too good: every closure counts as a new resolution, even when it is the same case closed twice.\n\nBefore your next cost review:\n\n1. Define a reopen window\n2. Link reopens to the original case\n3. Count each case once, at final closure\n\nWhich reopen window does your team use today?\n\nWhat a call really costs · 2\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #FinOps #CustomerService",
+    "youtube": {
+      "title": "The Hidden Cost of Reopened Cases #shorts",
+      "description": "How should you count a case that reopens when you calculate cost per resolution? Counting every closure as a resolution can make each resolution look cheaper than it is.\n\nThe practice: Define a reopen window, link reopens to the original case and count each case once, at its final closure.\n\nEpisode 2 of the series What a call really costs.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #FinOps #CustomerService #Shorts",
+      "tags": [
+        "reopened cases",
+        "cost per resolution",
+        "case reopen rate",
+        "resolution counting",
+        "distinct resolved cases",
+        "first contact resolution",
+        "case management",
+        "unit economics",
+        "service costs",
+        "FinOps",
+        "contact center metrics",
+        "call center reporting",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Reopened cases can fake cheap resolutions. Save the counting rule. #finops #callcenter #contactcenter #customerservice"
+  }
+}

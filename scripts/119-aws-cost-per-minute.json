@@ -1,0 +1,361 @@
+{
+  "id": "119-aws-cost-per-minute",
+  "title": "What one call minute costs on AWS",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 32",
+  "diagram": {
+    "caller": {
+      "label": "Caller",
+      "abbr": "Tel",
+      "kind": "people",
+      "c": 0,
+      "r": 0
+    },
+    "phone": {
+      "label": "Phone number",
+      "abbr": "DID",
+      "kind": "integration",
+      "c": 1.5,
+      "r": 0
+    },
+    "connect": {
+      "label": "Amazon Connect",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 2
+    },
+    "agent": {
+      "label": "Agent",
+      "abbr": "Ag",
+      "kind": "people",
+      "c": 3,
+      "r": 2
+    },
+    "lens": {
+      "label": "Contact Lens",
+      "abbr": "CL",
+      "kind": "ai",
+      "c": 0,
+      "r": 3.6
+    },
+    "s3": {
+      "label": "Amazon S3",
+      "abbr": "S3",
+      "kind": "storage",
+      "c": 3,
+      "r": 3.6
+    },
+    "cold": {
+      "label": "Colder class",
+      "abbr": "S3",
+      "kind": "storage",
+      "c": 3,
+      "r": 5
+    }
+  },
+  "links": [
+    [
+      "caller",
+      "phone"
+    ],
+    [
+      "phone",
+      "connect"
+    ],
+    [
+      "connect",
+      "agent"
+    ],
+    [
+      "connect",
+      "lens"
+    ],
+    [
+      "connect",
+      "s3"
+    ],
+    [
+      "s3",
+      "cold"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "One call minute on AWS can carry several charges.",
+      "caption": "One minute. *Several charges.*",
+      "show": {
+        "big": "1 minute",
+        "sub": "several meters running"
+      }
+    },
+    {
+      "say": "A caller dials your number. The telephony leg is billed per minute, and the rate depends on the country and the number type.",
+      "caption": "Charge one: *telephony*, per minute.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "phone",
+            "connect"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "phone",
+                "connect"
+              ],
+              "n": 3
+            }
+          ],
+          "focus": "phone"
+        }
+      }
+    },
+    {
+      "say": "Amazon Connect bills its own service usage per minute too, while the call is connected.",
+      "caption": "Charge two: *Connect usage*, per minute.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "phone",
+            "connect",
+            "agent"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "phone",
+                "connect",
+                "agent"
+              ],
+              "n": 3
+            }
+          ],
+          "focus": "connect"
+        }
+      }
+    },
+    {
+      "say": "If Contact Lens analytics are on, each analyzed minute adds a third charge.",
+      "caption": "Charge three: *analytics*, per minute.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "phone",
+            "connect",
+            "agent",
+            "lens"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "phone",
+                "connect",
+                "agent"
+              ]
+            },
+            {
+              "path": [
+                "connect",
+                "lens"
+              ],
+              "color": "ai",
+              "n": 2
+            }
+          ],
+          "focus": "lens"
+        }
+      }
+    },
+    {
+      "say": "Recordings land in S3, billed every month you keep them. A lifecycle rule can move old files to a colder, cheaper class, or delete them.",
+      "caption": "Charge four: *storage*, every month.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "phone",
+            "connect",
+            "agent",
+            "lens",
+            "s3",
+            "cold"
+          ],
+          "flows": [
+            {
+              "path": [
+                "connect",
+                "s3",
+                "cold"
+              ],
+              "color": "data",
+              "n": 2
+            }
+          ],
+          "focus": "s3"
+        }
+      }
+    },
+    {
+      "say": "Now imagine analytics run on every call, but reviewers use the results on one call in five.",
+      "caption": "Analytics on all. *Used on one in five.*",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "phone",
+            "connect",
+            "agent",
+            "lens",
+            "s3",
+            "cold"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "phone",
+                "connect",
+                "lens"
+              ],
+              "color": "fail",
+              "stopAt": 3
+            }
+          ],
+          "fail": "lens",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "In this simulated example, one hundred thousand minutes a month: two thousand dollars of usage, one thousand of telephony, fifteen hundred of analytics.",
+      "caption": "Simulated example. 100,000 min: *$1,500* of analytics.",
+      "show": {
+        "bars": [
+          [
+            "Usage",
+            2000
+          ],
+          [
+            "Tel",
+            1000
+          ],
+          [
+            "Lens",
+            1500
+          ]
+        ],
+        "label": "Simulated example. USD per month",
+        "unit": "",
+        "hi": 2
+      }
+    },
+    {
+      "say": "On only the twenty thousand minutes people use, analytics drop from fifteen hundred to three hundred dollars.",
+      "caption": "Simulated example. *$1,500* down to *$300*.",
+      "show": {
+        "before": {
+          "head": "On every call",
+          "lines": [
+            "100,000 min analyzed",
+            "$1,500 a month"
+          ]
+        },
+        "after": {
+          "head": "Where used",
+          "lines": [
+            "20,000 min analyzed",
+            "$300 a month"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, split each minute into its charges.",
+      "caption": "1. *Split* each minute into its charges.",
+      "show": {
+        "head": "Cost per minute",
+        "list": [
+          "Split each minute into its charges",
+          "Turn analytics on where results are used",
+          "Set a lifecycle rule on recordings"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, turn analytics on where someone uses the results.",
+      "caption": "2. *Turn on* analytics where results are used.",
+      "show": {
+        "head": "Cost per minute",
+        "list": [
+          "Split each minute into its charges",
+          "Turn analytics on where results are used",
+          "Set a lifecycle rule on recordings"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, set a lifecycle rule on the recordings bucket that matches your retention policy, not forever.",
+      "caption": "3. *Set* a lifecycle rule on recordings.",
+      "show": {
+        "head": "Cost per minute",
+        "list": [
+          "Split each minute into its charges",
+          "Turn analytics on where results are used",
+          "Set a lifecycle rule on recordings"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this breakdown for your next budget review. Next time, how long to keep call recordings.",
+      "caption": "*Save this breakdown.* Next: recording retention.",
+      "show": {
+        "big": "Save the math",
+        "sub": "Next: recording retention"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "What does one minute of a call really cost on AWS?\n\nIn Amazon Connect, a minute can carry telephony charges (by country and number type), Connect service usage, Contact Lens analytics if enabled, and S3 storage for recordings every month you keep them. In this simulated example: 100,000 minutes a month, $2,000 of usage, $1,000 of telephony, $1,500 of analytics. On the 20,000 minutes reviewers use, analytics would cost $300.\n\nBefore your next budget review:\n\n1. Split each minute into its charges.\n2. Turn analytics on where results are used.\n3. Set a lifecycle rule on recordings.\n\nWhich of these charges is the hardest to see on your bill?\n\nInside the AWS contact center · 32\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
+    "youtube": {
+      "title": "What One Amazon Connect Call Minute Costs #shorts",
+      "description": "What does one minute of an Amazon Connect call cost? A minute can carry telephony charges, Amazon Connect service usage, Contact Lens analytics and recording storage in Amazon S3; one possible reason for a high bill is analytics running on calls nobody reviews.\n\nThe practice: Split each minute into its charges, turn analytics on where results are used and set a lifecycle rule on recordings.\n\nEpisode 32 of the series Inside the AWS contact center.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Connect pricing",
+        "Amazon Connect cost per minute",
+        "contact center cost",
+        "Contact Lens cost",
+        "telephony cost per minute",
+        "S3 lifecycle rule",
+        "call recording storage",
+        "AWS cost optimization",
+        "cloud contact center cost",
+        "Amazon Connect architecture",
+        "AWS contact center",
+        "cloud contact center",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "One call minute, several charges. Save this cost breakdown. #amazonconnect #aws #contactcenter #callcenter"
+  }
+}

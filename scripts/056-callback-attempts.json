@@ -1,0 +1,173 @@
+{
+  "id": "056-callback-attempts",
+  "title": "Three calls, one callback request",
+  "series": "See it before the customer does",
+  "episode": "See it before the customer does · 2",
+  "scenes": [
+    {
+      "say": "Three callback attempts. One request. How many customers actually waited?",
+      "caption": "Three attempts. *One request*.",
+      "show": {
+        "big": "3 = 1?",
+        "sub": "Attempts or requests?",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. The morning report shows three failed callbacks. The team thinks three customers were let down.",
+      "caption": "Three failures. *Three customers?*",
+      "show": {
+        "nodes": [
+          "Request",
+          "Attempt",
+          "Outcome",
+          "Report"
+        ],
+        "active": 3
+      }
+    },
+    {
+      "say": "One possible reason is that the report counts attempts, not requests. One customer who didn't pick up can appear three times.",
+      "caption": "One possible reason: the report counts *attempts*.",
+      "show": {
+        "nodes": [
+          "Request",
+          "Attempt",
+          "Outcome",
+          "Report"
+        ],
+        "active": 1,
+        "fail": 3
+      }
+    },
+    {
+      "say": "In this simulated example, ten callback requests produce sixteen attempts. Six of those attempts are retries for the same customers.",
+      "caption": "Simulated example. *10 requests*, *16 attempts*.",
+      "show": {
+        "bars": [
+          [
+            "Req",
+            10
+          ],
+          [
+            "Tries",
+            16
+          ]
+        ],
+        "label": "Simulated example. Callback queue, one morning",
+        "unit": "",
+        "hi": 1
+      }
+    },
+    {
+      "say": "Counted by attempt, you see sixteen events. Counted by request, you see ten customers, and you can tell which ones were reached.",
+      "caption": "Simulated example. Count *customers*, not events.",
+      "show": {
+        "big": "16 vs 10",
+        "sub": "Events vs customers"
+      }
+    },
+    {
+      "say": "So group every attempt under the request it belongs to. Then give that request one clear status.",
+      "caption": "Group attempts *under one request*.",
+      "show": {
+        "before": {
+          "head": "By attempt",
+          "lines": [
+            "Try 1 • no answer",
+            "Try 2 • no answer",
+            "Try 3 • reached"
+          ]
+        },
+        "after": {
+          "head": "By request",
+          "lines": [
+            "Request A • 3 tries",
+            "Status • reached"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, record the request identifier on every attempt, including each retry.",
+      "caption": "1. Record the *request ID* on each try.",
+      "show": {
+        "head": "Callback status table",
+        "list": [
+          "Record the request ID on each try",
+          "Group attempts by request",
+          "Give each request one final status"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, group the attempts by request, so retries never look like new customers.",
+      "caption": "2. Group attempts *by request*.",
+      "show": {
+        "head": "Callback status table",
+        "list": [
+          "Record the request ID on each try",
+          "Group attempts by request",
+          "Give each request one final status"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, give each request one final status: reached, not reached, or still pending. Review the not reached ones first.",
+      "caption": "3. One status: *reached, not reached, pending*.",
+      "show": {
+        "head": "Callback status table",
+        "list": [
+          "Record the request ID on each try",
+          "Group attempts by request",
+          "Give each request one final status"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this status table for your next callback report. Next time, why the average wait can look fine while one caller waits far too long.",
+      "caption": "*Save this table.* Next: the hidden long wait.",
+      "show": {
+        "big": "Average wait",
+        "sub": "What is it hiding?"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "How many customers did your failed callbacks really affect?\n\nOne possible reason for the confusion: reports often count attempts, not requests.\n\n1. Record the request ID on each try\n2. Group attempts by request\n3. Give each request one final status\n\nDoes your callback report count customers or attempts?\n\nSee it before the customer does · 2\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #Callback #CustomerService",
+    "youtube": {
+      "title": "Callback Attempts vs Requests: Count Customers, Not Retries #shorts",
+      "description": "How many customers did your failed callbacks really affect? One possible reason for the confusion: reports often count attempts, not requests.\n\nThe practice: Group every callback attempt under its request and give each request one final status.\n\nEpisode 2 of the series See it before the customer does.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #Callback #CustomerService #Shorts",
+      "tags": [
+        "callback attempts",
+        "callback requests",
+        "failed callbacks",
+        "callback retries",
+        "callback report",
+        "callback status",
+        "queued callback",
+        "callback monitoring",
+        "contact center reporting",
+        "real-time supervision",
+        "queue management",
+        "workforce management",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Three attempts, one customer. Save the callback status table. #callback #contactcenter #callcenter #customerservice"
+  }
+}

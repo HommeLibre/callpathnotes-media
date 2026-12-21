@@ -1,0 +1,164 @@
+{
+  "id": "062-wrong-language",
+  "title": "The right queue, the wrong language",
+  "series": "See it before the customer does",
+  "episode": "See it before the customer does · 8",
+  "scenes": [
+    {
+      "say": "Right queue. Wrong language.",
+      "caption": "Right queue. *Wrong language*.",
+      "show": {
+        "big": "Wrong language",
+        "sub": "Caller chose Spanish",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. A caller picks Spanish. The next message plays in English, and the call reaches a team that only speaks English.",
+      "caption": "Spanish chosen. *English heard*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Language menu",
+          "Prompts",
+          "Queue"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "say": "One possible reason: the language choice is stored, but a later step reads a default value instead. So the caller hears the wrong prompts.",
+      "caption": "One possible reason: a step reads the *default* language.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Language menu",
+          "Prompts",
+          "Queue"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "In this simulated example, a test of four languages across three paths gives twelve calls. Two of the twelve play the wrong prompt.",
+      "caption": "Simulated example. *2 of 12* test calls wrong.",
+      "show": {
+        "bars": [
+          [
+            "Right",
+            10
+          ],
+          [
+            "Wrong",
+            2
+          ]
+        ],
+        "label": "Simulated example. Test calls, 4 languages × 3 paths",
+        "unit": "",
+        "hi": 1
+      }
+    },
+    {
+      "say": "Testing only the main language leaves the others to chance. Test each language on each path.",
+      "caption": "Test *every language* on *every path*.",
+      "show": {
+        "before": {
+          "head": "Tested",
+          "lines": [
+            "Main language only"
+          ]
+        },
+        "after": {
+          "head": "Matrix",
+          "lines": [
+            "Language × path",
+            "Prompt heard",
+            "Queue reached"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, list every pair of language and path in one simple table.",
+      "caption": "1. List every *language and path* pair.",
+      "show": {
+        "head": "Multilingual matrix",
+        "list": [
+          "List every language and path pair",
+          "Check the prompt language heard",
+          "Verify the queue and team reached"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, call each pair and check that every prompt plays in the chosen language.",
+      "caption": "2. Check the *prompt language* heard.",
+      "show": {
+        "head": "Multilingual matrix",
+        "list": [
+          "List every language and path pair",
+          "Check the prompt language heard",
+          "Verify the queue and team reached"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, verify the queue and the team at the end, and repeat the matrix after any routing change.",
+      "caption": "3. Verify the *queue and team* reached.",
+      "show": {
+        "head": "Multilingual matrix",
+        "list": [
+          "List every language and path pair",
+          "Check the prompt language heard",
+          "Verify the queue and team reached"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this matrix for your next language release. Next time, another hundred alerts arrive. Why does nobody respond?",
+      "caption": "*Save this matrix.* Next: alert fatigue.",
+      "show": {
+        "big": "100 alerts",
+        "sub": "Nobody responds"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why does a caller who chose Spanish hear English?\n\nOne possible reason: a later step reads a default language instead of the stored choice.\n\n1. List every language and path pair\n2. Check the prompt language heard\n3. Verify the queue and team reached\n\nHow many language and path pairs did your last test cover?\n\nSee it before the customer does · 8\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #IVR #Multilingual",
+    "youtube": {
+      "title": "Wrong Language in the IVR? Test Every Language on Every Path #shorts",
+      "description": "Why does a caller who chose Spanish hear English? One possible reason: a later step reads a default language instead of the stored choice.\n\nThe practice: Test every language on every path, checking the prompts heard and the queue reached.\n\nEpisode 8 of the series See it before the customer does.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #IVR #Multilingual #Shorts",
+      "tags": [
+        "wrong language IVR",
+        "multilingual IVR",
+        "language selection",
+        "IVR language routing",
+        "multilingual contact center",
+        "IVR prompts",
+        "language queue",
+        "IVR testing",
+        "test matrix",
+        "routing change",
+        "real-time supervision",
+        "customer journey",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Right queue, wrong language. Save the multilingual test matrix. #ivr #contactcenter #callcenter #customerservice"
+  }
+}

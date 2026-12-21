@@ -1,0 +1,174 @@
+{
+  "id": "048-bulk-import",
+  "title": "You fixed one row. The import changed more.",
+  "series": "Let the business change it safely",
+  "episode": "Let the business change it safely · 7",
+  "scenes": [
+    {
+      "say": "You fixed one row. The import changed many more.",
+      "caption": "You fixed *one row*. The import changed *many more*.",
+      "show": {
+        "big": "One row?",
+        "sub": "Many rows changed",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. A business user exports the routing table, fixes one branch's queue, and imports the whole file back.",
+      "caption": "Export, fix *one row*, import the *whole file*.",
+      "show": {
+        "nodes": [
+          "Export",
+          "Spreadsheet",
+          "Import",
+          "Live table"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "One possible reason: the spreadsheet reformatted other rows. Leading zeros dropped from branch codes, and those rows no longer matched.",
+      "caption": "One possible reason: *leading zeros dropped* from branch codes.",
+      "show": {
+        "nodes": [
+          "Export",
+          "Spreadsheet",
+          "Import",
+          "Live table"
+        ],
+        "active": 1,
+        "fail": 1
+      }
+    },
+    {
+      "say": "In this simulated example, branch zero four two became branch forty two.",
+      "caption": "Simulated example. Code *042* becomes *42*.",
+      "show": {
+        "big": "042 → 42",
+        "sub": "Same branch, new code"
+      }
+    },
+    {
+      "say": "The table had four hundred rows. One change was intended. Fifty one rows were different after the import.",
+      "caption": "Simulated example. *1* change intended, *51* rows changed.",
+      "show": {
+        "bars": [
+          [
+            "Meant",
+            1
+          ],
+          [
+            "Done",
+            51
+          ]
+        ],
+        "label": "Simulated example. Rows changed by one import, table of 400 rows",
+        "unit": "rows",
+        "hi": 1
+      }
+    },
+    {
+      "say": "A better practice: compare the file with the live table before importing, and stop when more rows change than expected.",
+      "caption": "*Compare* before importing. *Stop* if more rows change.",
+      "show": {
+        "before": {
+          "head": "Import today",
+          "lines": [
+            "Whole file replaced",
+            "No preview"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "Show the differences",
+            "Expect 1 row changed",
+            "Stop if more",
+            "Sample after import"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, preview the differences between the file and the live table, row by row.",
+      "caption": "1. *Preview the differences*, row by row.",
+      "show": {
+        "head": "Import check",
+        "list": [
+          "Preview the differences first",
+          "Confirm the count of changed rows",
+          "Test a sample of rows after import"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, confirm the number of changed rows matches what you meant to change.",
+      "caption": "2. Confirm the *count* of changed rows.",
+      "show": {
+        "head": "Import check",
+        "list": [
+          "Preview the differences first",
+          "Confirm the count of changed rows",
+          "Test a sample of rows after import"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, after the import, test a small sample of rows with real calls, including the one you fixed.",
+      "caption": "3. Test a *sample of rows* after import.",
+      "show": {
+        "head": "Import check",
+        "list": [
+          "Preview the differences first",
+          "Confirm the count of changed rows",
+          "Test a sample of rows after import"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this check for your next bulk import. Next time: which business changes should need an approval?",
+      "caption": "*Save this check.* Next: which changes need approval?",
+      "show": {
+        "big": "Approve this?",
+        "sub": "Next: approvals by risk"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why did a one-row fix change fifty rows of routing?\n\nOne possible cause: the spreadsheet reformatted other rows during the round trip, for example by dropping leading zeros from codes.\n\nBefore the next bulk import:\n1. Preview the differences between the file and the live table.\n2. Confirm the number of changed rows matches what you meant.\n3. Test a sample of rows with real calls after the import.\n\nDoes your import tool show you the differences before it applies them?\n\nLet the business change it safely · 7\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #Operations #Routing",
+    "youtube": {
+      "title": "Before You Import a Routing Spreadsheet, Check This #shorts",
+      "description": "Why does a spreadsheet import break routing rows you never touched? One possible reason is a spreadsheet reformatting values, such as dropping leading zeros, before the whole file is imported back.\n\nThe practice: Preview the differences before importing, confirm the count of changed rows, and test a sample of rows after the import.\n\nEpisode 7 of the series Let the business change it safely.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #CallCenter #Operations #Shorts",
+      "tags": [
+        "routing spreadsheet import",
+        "bulk import errors",
+        "leading zeros dropped",
+        "CSV import routing",
+        "routing table import",
+        "preview changes before import",
+        "bulk update contact center",
+        "data table import",
+        "spreadsheet formatting error",
+        "business user routing changes",
+        "Amazon Connect routing",
+        "Genesys Cloud data tables",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Fixed one row, broke fifty? Save this import check. #callcenter #contactcenter #ivr #customerservice"
+  }
+}

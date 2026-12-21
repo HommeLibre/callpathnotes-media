@@ -1,0 +1,178 @@
+{
+  "id": "086-ticket-closed",
+  "title": "Closed without a fix",
+  "series": "Broken customer journeys",
+  "episode": "Broken customer journeys · 9",
+  "scenes": [
+    {
+      "say": "Your ticket is closed. Your problem is not.",
+      "caption": "Ticket *closed*. Problem *not fixed*.",
+      "show": {
+        "big": "Closed, unfixed",
+        "sub": "The ticket closed before the fix",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. You report a problem. An agent opens a ticket and sends it to another team.",
+      "caption": "A ticket goes to *another team*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Ticket",
+          "Back office",
+          "Closure"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "One possible reason: the ticket closes when the work is handed over, or when a timer runs out, not when you are helped.",
+      "caption": "One possible reason: closed at *handover* or by a *timer*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Ticket",
+          "Back office",
+          "Closure"
+        ],
+        "active": 3,
+        "fail": 3
+      }
+    },
+    {
+      "say": "In this simulated example, out of two hundred tickets closed in one week, thirty were reopened and twenty led to a new call about the same issue.",
+      "caption": "Simulated example. *50 / 200* came back: reopened or called again.",
+      "show": {
+        "bars": [
+          [
+            "Done",
+            150
+          ],
+          [
+            "Reop.",
+            30
+          ],
+          [
+            "Call",
+            20
+          ]
+        ],
+        "label": "Simulated example. 200 tickets closed in one week",
+        "unit": "",
+        "hi": 1
+      }
+    },
+    {
+      "say": "That's one closed ticket in four coming back. Each one can be counted as closed twice.",
+      "caption": "Simulated example. *1 in 4* closed tickets came back.",
+      "show": {
+        "big": "1 in 4",
+        "sub": "Closed, then back again"
+      }
+    },
+    {
+      "say": "A better practice: define the proof of resolution before a ticket is allowed to close.",
+      "caption": "Define the *proof of resolution* first.",
+      "show": {
+        "before": {
+          "head": "Today",
+          "lines": [
+            "Closed at handover",
+            "Closed by timer",
+            "No proof needed"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "Proof of resolution",
+            "Customer informed",
+            "Reopens tracked"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, define what proves resolution for each ticket type: a refund issued, a fault cleared, an answer sent.",
+      "caption": "1. *Define the proof* for each ticket type.",
+      "show": {
+        "head": "Closure criteria",
+        "list": [
+          "Define the proof for each ticket type",
+          "Confirm the customer was informed",
+          "Track reopens and repeat calls"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, confirm the customer was told the outcome before the ticket closes.",
+      "caption": "2. *Confirm* the customer was informed.",
+      "show": {
+        "head": "Closure criteria",
+        "list": [
+          "Define the proof for each ticket type",
+          "Confirm the customer was informed",
+          "Track reopens and repeat calls"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, track reopens and repeat calls for each closure reason, and review the worst ones every week.",
+      "caption": "3. *Track* reopens and repeat calls.",
+      "show": {
+        "head": "Closure criteria",
+        "list": [
+          "Define the proof for each ticket type",
+          "Confirm the customer was informed",
+          "Track reopens and repeat calls"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save these criteria for your next ticket review. Next time, did the customer actually get help?",
+      "caption": "*Save these criteria.* Next: was it really solved?",
+      "show": {
+        "big": "Really solved?",
+        "sub": "Next: help, measured end to end"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why are tickets closed before the customer's problem is fixed?\n\nOne possible cause: the ticket closes when the work is handed over or when a timer runs out, not when the customer is helped.\n\nBefore the next ticket review:\n1. Define what proves resolution for each ticket type.\n2. Confirm the customer was told the outcome before the ticket closes.\n3. Track reopens and repeat calls for each closure reason, every week.\n\nWhich of these checks is easiest to overlook?\n\nBroken customer journeys · 9\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #CustomerExperience #CustomerService",
+    "youtube": {
+      "title": "Why Support Tickets Close Before the Fix #shorts",
+      "description": "Why does your support ticket say closed when the problem is still there? One possible reason is a ticket closed at handover or by a timer instead of by proof of resolution.\n\nThe practice: Define the proof of resolution for each ticket type, confirm the customer was informed, and track reopens and repeat calls.\n\nEpisode 9 of the series Broken customer journeys.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #CallCenter #CustomerService #Shorts",
+      "tags": [
+        "ticket closed without fix",
+        "premature ticket closure",
+        "ticket reopen rate",
+        "case closure criteria",
+        "support ticket closed",
+        "back office handover",
+        "resolution proof",
+        "case management",
+        "repeat calls",
+        "service desk",
+        "first contact resolution",
+        "customer experience",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Ticket closed, problem still there? Save these 3 closure criteria. #callcenter #contactcenter #customerservice #helpdesk"
+  }
+}

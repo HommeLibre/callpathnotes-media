@@ -1,0 +1,184 @@
+{
+  "id": "069-thirty-seconds",
+  "title": "Just thirty seconds?",
+  "series": "What a call really costs",
+  "episode": "What a call really costs · 3",
+  "scenes": [
+    {
+      "say": "Just thirty seconds? Multiply it.",
+      "caption": "*Just thirty seconds?*",
+      "show": {
+        "big": "+30 s",
+        "sub": "Per call"
+      }
+    },
+    {
+      "say": "In this simulated example, agents now ask one extra security question. It adds thirty seconds to each call. What does that add up to?",
+      "caption": "Simulated example. One extra question. *+30 seconds* per call.",
+      "show": {
+        "big": "Time × volume",
+        "sub": "Do the math"
+      }
+    },
+    {
+      "say": "One possible reason nobody notices: reports show an average per call, not the total time added.",
+      "caption": "Averages per call hide the *total*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Queue",
+          "Agent",
+          "Extra question"
+        ],
+        "active": 3
+      }
+    },
+    {
+      "say": "The line handles two thousand calls a day.",
+      "caption": "Simulated example. *2,000 calls* a day.",
+      "show": {
+        "big": "2,000 calls",
+        "sub": "per day"
+      }
+    },
+    {
+      "say": "Two thousand calls times thirty seconds is sixty thousand seconds. That's one thousand minutes of call time every day.",
+      "caption": "Simulated example. 2,000 × 30 s = *1,000 minutes* a day.",
+      "show": {
+        "big": "1,000 min",
+        "sub": "extra call time per day"
+      }
+    },
+    {
+      "say": "Over a five day week, that's five thousand minutes, or about eighty three hours.",
+      "caption": "Simulated example. *5,000 minutes* in five days. About 83 hours.",
+      "show": {
+        "bars": [
+          [
+            "Mon",
+            1000
+          ],
+          [
+            "Tue",
+            2000
+          ],
+          [
+            "Wed",
+            3000
+          ],
+          [
+            "Thu",
+            4000
+          ],
+          [
+            "Fri",
+            5000
+          ]
+        ],
+        "label": "Simulated week: cumulative extra minutes",
+        "hi": 4
+      }
+    },
+    {
+      "say": "Keep the units apart. Those minutes are caller time and agent time. On many platforms, they are billed telephony minutes too.",
+      "caption": "Same seconds. *Three different units*.",
+      "show": {
+        "before": {
+          "head": "Per call",
+          "lines": [
+            "+30 seconds",
+            "Looks harmless"
+          ]
+        },
+        "after": {
+          "head": "Per week",
+          "lines": [
+            "+5,000 minutes",
+            "Caller, agent, billed"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, measure how many seconds the change adds to each call, on a sample of calls.",
+      "caption": "1. *Measure* the seconds added per call.",
+      "show": {
+        "head": "Extra seconds calculator",
+        "list": [
+          "Measure seconds added per call",
+          "Multiply by calls in the period",
+          "Record caller, agent, billed minutes"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, multiply those seconds by the number of calls in the same period.",
+      "caption": "2. *Multiply* by calls in the period.",
+      "show": {
+        "head": "Extra seconds calculator",
+        "list": [
+          "Measure seconds added per call",
+          "Multiply by calls in the period",
+          "Record caller, agent, billed minutes"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, convert to minutes, and record caller, agent and billed minutes separately, never added together.",
+      "caption": "3. Keep *caller, agent and billed* minutes apart.",
+      "show": {
+        "head": "Extra seconds calculator",
+        "list": [
+          "Measure seconds added per call",
+          "Multiply by calls in the period",
+          "Record caller, agent, billed minutes"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this calculator for your next process change. Next time: what does one extra transfer cost?",
+      "caption": "*Save this calculator.* Next: one extra transfer.",
+      "show": {
+        "big": "+1 transfer",
+        "sub": "Another wait"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "What do thirty extra seconds per call really add up to?\n\nOne possible reason nobody notices: reports show an average per call, not the total time a change adds.\n\nBefore your next process change:\n\n1. Measure seconds added per call\n2. Multiply by calls in the period\n3. Record caller, agent, billed minutes\n\nWhich small change added seconds to your calls this year?\n\nWhat a call really costs · 3\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #FinOps #CustomerService",
+    "youtube": {
+      "title": "The Hidden Cost of Thirty Extra Seconds per Call #shorts",
+      "description": "What do thirty extra seconds per call add up to in a contact center? Averages per call hide the total time a change adds across the whole call volume.\n\nThe practice: Measure the seconds added per call, multiply by call volume and keep caller, agent and billed minutes apart.\n\nEpisode 3 of the series What a call really costs.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #FinOps #CustomerService #Shorts",
+      "tags": [
+        "extra seconds per call",
+        "average handle time",
+        "handle time increase",
+        "call volume",
+        "agent time",
+        "telephony minutes",
+        "process change cost",
+        "AHT",
+        "workforce management",
+        "FinOps",
+        "contact center metrics",
+        "call center reporting",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Thirty seconds per call is not small. Save the minutes calculator. #finops #callcenter #contactcenter #customerservice"
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "id": "025-emergency-change",
+  "title": "The emergency change nobody documented",
+  "series": "Change without breaking",
+  "episode": "Change without breaking · 9",
+  "scenes": [
+    {
+      "say": "An urgent edit at two in the morning. No record. Three weeks later, someone undoes it.",
+      "caption": "2 a.m. urgent edit. *No record.*",
+      "show": {
+        "big": "No record",
+        "sub": "an urgent edit at 2 a.m.",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. The main queue fails at night. The on-call admin sends every call to a backup queue, directly in production.",
+      "caption": "Night failure. Calls sent to a *backup queue*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Main menu",
+          "Backup queue",
+          "On-call admin"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "say": "It works. One possible reason it becomes a problem: nobody writes it down, so later the fix looks like a mistake.",
+      "caption": "One possible reason: *not written down*, so the fix looks like an error.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Main menu",
+          "Backup queue",
+          "On-call admin"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "In this simulated example, a team makes twelve emergency changes in a quarter. Only four get a record.",
+      "caption": "Simulated example. *12* emergency changes, *4* recorded.",
+      "show": {
+        "bars": [
+          [
+            "Made",
+            12
+          ],
+          [
+            "Recd",
+            4
+          ]
+        ],
+        "label": "Simulated example. Emergency changes in one quarter",
+        "hi": 1
+      }
+    },
+    {
+      "say": "Urgent changes skip the full process. They should not skip the record.",
+      "caption": "Skip the process, *not the record*.",
+      "show": {
+        "big": "Minimum record",
+        "sub": "three things, even at 2 a.m."
+      }
+    },
+    {
+      "say": "Before, the urgent edit lives only in one memory. After, it leaves a line, an owner and a date.",
+      "caption": "One line, one owner, *one review date*.",
+      "show": {
+        "before": {
+          "head": "Today",
+          "lines": [
+            "Fix in production",
+            "Go back to sleep",
+            "Forget"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "Fix in production",
+            "Write one line",
+            "Review within 2 days"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, record what changed and why, in one line, right after the fix.",
+      "caption": "1. *Record* what changed, in one line.",
+      "show": {
+        "head": "Emergency form",
+        "list": [
+          "Record what changed, in one line",
+          "Notify the owner the same day",
+          "Schedule a review within two days"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, notify the owner of the flow the same day.",
+      "caption": "2. *Notify* the owner the same day.",
+      "show": {
+        "head": "Emergency form",
+        "list": [
+          "Record what changed, in one line",
+          "Notify the owner the same day",
+          "Schedule a review within two days"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, schedule a review within two days, to keep the change, improve it or roll it back calmly.",
+      "caption": "3. *Schedule* a review: keep, improve or roll back.",
+      "show": {
+        "head": "Emergency form",
+        "list": [
+          "Record what changed, in one line",
+          "Notify the owner the same day",
+          "Schedule a review within two days"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this emergency form for your next night shift. Next time: can you explain what your configuration looked like yesterday?",
+      "caption": "*Save this form.* Next: what did yesterday look like?",
+      "show": {
+        "big": "Yesterday?",
+        "sub": "Next: explain past config"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "An urgent fix at two in the morning saved the night. Three weeks later, someone undid it as a mistake.\n\nOne possible cause: urgent changes skip the process and the record, so nobody knows why they exist.\n\nBefore the next emergency:\n1. Record what changed and why, in one line.\n2. Notify the owner of the flow the same day.\n3. Schedule a review within two days.\n\nWhere does your team record emergency changes?\n\nChange without breaking · 9\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #ChangeManagement #IncidentManagement",
+    "youtube": {
+      "title": "The Emergency Change Nobody Documented #shorts",
+      "description": "Why do emergency contact center fixes get undone weeks later? One possible reason is that urgent changes are made directly in production without any record.\n\nThe practice: Record what changed in one line, notify the owner the same day, and schedule a review within two days.\n\nEpisode 9 of the series Change without breaking.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #ChangeManagement #IncidentManagement #Shorts",
+      "tags": [
+        "emergency change",
+        "undocumented change",
+        "emergency change form",
+        "on call fix production",
+        "night incident contact center",
+        "backup queue",
+        "change record",
+        "post incident review",
+        "change management",
+        "incident management",
+        "Amazon Connect",
+        "Genesys Cloud",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "An urgent edit at 2 a.m. and no record? Save this 3-line emergency form. #contactcenter #callcenter #ivr #customerservice"
+  }
+}

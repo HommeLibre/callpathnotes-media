@@ -1,0 +1,354 @@
+{
+  "id": "106-aws-agent-events",
+  "title": "The wallboard that froze",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 19",
+  "diagram": {
+    "agent": {
+      "label": "Agent",
+      "abbr": "Ag",
+      "kind": "people",
+      "c": 1.5,
+      "r": 0
+    },
+    "connect": {
+      "label": "Amazon Connect",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 2
+    },
+    "kinesis": {
+      "label": "Kinesis Streams",
+      "abbr": "KD",
+      "kind": "stream",
+      "c": 3,
+      "r": 2
+    },
+    "lambda": {
+      "label": "AWS Lambda",
+      "abbr": "λ",
+      "kind": "compute",
+      "c": 3,
+      "r": 3.6
+    },
+    "dynamo": {
+      "label": "DynamoDB",
+      "abbr": "DB",
+      "kind": "data",
+      "c": 3,
+      "r": 5
+    },
+    "wall": {
+      "label": "Wallboard",
+      "abbr": "WB",
+      "kind": "integration",
+      "c": 1.5,
+      "r": 5
+    },
+    "sqs": {
+      "label": "Amazon SQS",
+      "abbr": "SQS",
+      "kind": "integration",
+      "c": 1.5,
+      "r": 3.6
+    }
+  },
+  "links": [
+    [
+      "agent",
+      "connect"
+    ],
+    [
+      "connect",
+      "kinesis"
+    ],
+    [
+      "kinesis",
+      "lambda"
+    ],
+    [
+      "lambda",
+      "dynamo"
+    ],
+    [
+      "dynamo",
+      "wall"
+    ],
+    [
+      "lambda",
+      "sqs"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "The wallboard says agents are available. It stopped updating an hour ago.",
+      "caption": "The wallboard *stopped an hour ago*.",
+      "show": {
+        "big": "Frozen board",
+        "sub": "Agents moved. The screen didn't.",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "In Amazon Connect, every agent change is an event: signing in, a break, a call.",
+      "caption": "Every agent change is an *event*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "agent",
+            "connect"
+          ],
+          "flows": [
+            {
+              "path": [
+                "agent",
+                "connect"
+              ],
+              "n": 3
+            }
+          ],
+          "focus": "connect"
+        }
+      }
+    },
+    {
+      "say": "Connect can publish these agent events to Kinesis Data Streams, in near real time.",
+      "caption": "Agent events stream to *Kinesis*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "agent",
+            "connect",
+            "kinesis"
+          ],
+          "flows": [
+            {
+              "path": [
+                "agent",
+                "connect",
+                "kinesis"
+              ],
+              "color": "data",
+              "n": 3
+            }
+          ],
+          "focus": "kinesis"
+        }
+      }
+    },
+    {
+      "say": "A Lambda function reads the stream in batches and writes each agent's state into DynamoDB. The wallboard reads that table.",
+      "caption": "*Lambda* writes agent state. The board reads it.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "agent",
+            "connect",
+            "kinesis",
+            "lambda",
+            "dynamo",
+            "wall"
+          ],
+          "flows": [
+            {
+              "path": [
+                "agent",
+                "connect",
+                "kinesis",
+                "lambda",
+                "dynamo",
+                "wall"
+              ],
+              "color": "data",
+              "n": 3
+            }
+          ],
+          "focus": "lambda"
+        }
+      }
+    },
+    {
+      "say": "Now imagine one event the code does not expect. The function fails, and by default Lambda retries that batch until it succeeds or the records expire.",
+      "caption": "One bad event. *The whole shard waits.*",
+      "show": {
+        "arch": {
+          "nodes": [
+            "agent",
+            "connect",
+            "kinesis",
+            "lambda",
+            "dynamo",
+            "wall"
+          ],
+          "flows": [
+            {
+              "path": [
+                "agent",
+                "connect",
+                "kinesis",
+                "lambda"
+              ],
+              "color": "fail",
+              "stopAt": 3
+            }
+          ],
+          "fail": "lambda",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "In this simulated example, the delay grows by one minute every minute: sixty minutes behind after one hour.",
+      "caption": "Simulated example. The stream falls *sixty minutes behind*.",
+      "show": {
+        "bars": [
+          [
+            "+0",
+            0
+          ],
+          [
+            "+15",
+            15
+          ],
+          [
+            "+30",
+            30
+          ],
+          [
+            "+45",
+            45
+          ],
+          [
+            "+60",
+            60
+          ]
+        ],
+        "label": "Simulated example. Delay in minutes, one hour",
+        "unit": "",
+        "hi": 4
+      }
+    },
+    {
+      "say": "The fix: cap the retries, split the failing batch, and park the bad event in SQS. The stream moves again.",
+      "caption": "Bad event parked in *SQS*. The board moves.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "agent",
+            "connect",
+            "kinesis",
+            "lambda",
+            "dynamo",
+            "wall",
+            "sqs"
+          ],
+          "flows": [
+            {
+              "path": [
+                "agent",
+                "connect",
+                "kinesis",
+                "lambda",
+                "dynamo",
+                "wall"
+              ],
+              "color": "ok",
+              "n": 3
+            },
+            {
+              "path": [
+                "lambda",
+                "sqs"
+              ],
+              "color": "fail",
+              "n": 1
+            }
+          ],
+          "focus": "sqs"
+        }
+      }
+    },
+    {
+      "say": "First, alarm on the iterator age, the delay between an event and its processing.",
+      "caption": "1. *Alarm* on the iterator age.",
+      "show": {
+        "head": "Stream consumer",
+        "list": [
+          "Alarm on the stream's iterator age",
+          "Cap retries and keep failed batches",
+          "Replay a malformed event in testing"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, set a maximum retry count and send failed batches to a queue.",
+      "caption": "2. *Cap* retries, keep failed batches.",
+      "show": {
+        "head": "Stream consumer",
+        "list": [
+          "Alarm on the stream's iterator age",
+          "Cap retries and keep failed batches",
+          "Replay a malformed event in testing"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, before each release, replay a malformed event in a test stream and watch the wallboard keep moving.",
+      "caption": "3. *Replay* a malformed event in testing.",
+      "show": {
+        "head": "Stream consumer",
+        "list": [
+          "Alarm on the stream's iterator age",
+          "Cap retries and keep failed batches",
+          "Replay a malformed event in testing"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this checklist for your next wallboard project. Next time, why your call count and your record count disagree.",
+      "caption": "*Save this checklist.* Next: two call counts.",
+      "show": {
+        "big": "Save the list",
+        "sub": "Next: two call counts"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why would a wallboard freeze while agents keep working?\n\nAmazon Connect can publish agent events to Kinesis Data Streams. A Lambda function reads them and writes each agent's state to DynamoDB for the wallboard. One possible reason for a freeze: one record the code does not expect. By default, Lambda retries the same batch until it succeeds or the records expire, and everything behind it waits.\n\nBefore your next wallboard release:\n\n1. Alarm on the stream's iterator age.\n2. Cap retries and keep failed batches.\n3. Replay a malformed event in testing.\n\nDo you watch the delay of your event streams today?\n\nInside the AWS contact center · 19\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
+    "youtube": {
+      "title": "Why an Amazon Connect Wallboard Freezes #shorts",
+      "description": "Why does a real-time wallboard built on Amazon Connect agent events stop updating? Agent events stream to Kinesis Data Streams and a Lambda function writes agent state to DynamoDB; one possible reason for a freeze is a single bad record that Lambda retries until it expires, blocking the shard.\n\nThe practice: Alarm on the stream's iterator age, cap retries and keep failed batches in a queue, and replay a malformed event in testing.\n\nEpisode 19 of the series Inside the AWS contact center.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Connect agent events",
+        "agent event stream",
+        "real-time wallboard",
+        "Kinesis Data Streams",
+        "AWS Lambda Kinesis retries",
+        "iterator age",
+        "Amazon SQS",
+        "DynamoDB",
+        "contact center wallboard",
+        "Amazon Connect architecture",
+        "AWS contact center",
+        "cloud contact center",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "One bad event froze the wallboard for an hour. Save these 3 checks. #amazonconnect #aws #contactcenter #callcenter"
+  }
+}

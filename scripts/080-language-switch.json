@@ -1,0 +1,178 @@
+{
+  "id": "080-language-switch",
+  "title": "Wrong language, again",
+  "series": "Broken customer journeys",
+  "episode": "Broken customer journeys · 3",
+  "scenes": [
+    {
+      "say": "You chose Spanish. The agent greets you in English.",
+      "caption": "You chose *Spanish*. The agent speaks *English*.",
+      "show": {
+        "big": "Wrong language",
+        "sub": "The choice got lost on the way",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. You press two for Spanish. The bot answers in Spanish. Then you wait for an agent.",
+      "caption": "You press *2 for Spanish*. The bot follows.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Language menu",
+          "Bot",
+          "Agent queue"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "One possible reason: the choice is kept by the menu, but the next step reads a default value instead.",
+      "caption": "One possible reason: the next step reads a *default value*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Language menu",
+          "Bot",
+          "Agent queue"
+        ],
+        "active": 3,
+        "fail": 3
+      }
+    },
+    {
+      "say": "In this simulated example, out of one hundred Spanish callers, ninety eight still had Spanish after the menu, ninety five after the bot, and only sixty at the agent.",
+      "caption": "Simulated example. Only *60 / 100* still in Spanish at the agent.",
+      "show": {
+        "bars": [
+          [
+            "Menu",
+            98
+          ],
+          [
+            "Bot",
+            95
+          ],
+          [
+            "Agent",
+            60
+          ]
+        ],
+        "label": "Simulated example. Spanish callers still served in Spanish, per 100",
+        "unit": "",
+        "hi": 2
+      }
+    },
+    {
+      "say": "Thirty five of them were lost at one single step: the handoff from the bot to the agents.",
+      "caption": "Simulated example. *35 callers* lost at the *handoff*.",
+      "show": {
+        "big": "35 lost",
+        "sub": "At the bot to agent handoff"
+      }
+    },
+    {
+      "say": "A better practice: store the language once, on the contact itself, and make every step read that same value.",
+      "caption": "Store the language *once*. Every step *reads it*.",
+      "show": {
+        "before": {
+          "head": "Today",
+          "lines": [
+            "Choice kept in the menu",
+            "Each step guesses",
+            "Default language wins"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "Language set on contact",
+            "Every step reads it",
+            "Agent language matches"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, check where the language choice is stored, and which steps read it.",
+      "caption": "1. *Check where* the language is stored.",
+      "show": {
+        "head": "Language persistence test",
+        "list": [
+          "Check where the language is stored",
+          "Test each step in each language",
+          "Verify the agent sees the language"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, test the full journey in each language, from the menu to the agent.",
+      "caption": "2. *Test each step* in each language.",
+      "show": {
+        "head": "Language persistence test",
+        "list": [
+          "Check where the language is stored",
+          "Test each step in each language",
+          "Verify the agent sees the language"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, verify that the queue and the agent screen both show the caller's language before the agent says hello.",
+      "caption": "3. *Verify* the agent sees the language.",
+      "show": {
+        "head": "Language persistence test",
+        "list": [
+          "Check where the language is stored",
+          "Test each step in each language",
+          "Verify the agent sees the language"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this test for your next language release. Next time, how one missing word in a transcript changes the meaning.",
+      "caption": "*Save this test.* Next: one missing word.",
+      "show": {
+        "big": "One word",
+        "sub": "Next: the word the transcript missed"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why does a caller who chose Spanish end up with an English-speaking agent?\n\nOne possible cause: the language choice is kept by the menu, but a later step, often the handoff to agents, reads a default value instead.\n\nBefore the next language release:\n1. Check where the language choice is stored and which steps read it.\n2. Test the full journey in each language, from the menu to the agent.\n3. Verify the queue and the agent screen both show the caller's language.\n\nWhich of these checks is easiest to overlook?\n\nBroken customer journeys · 3\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #CustomerExperience #CustomerService",
+    "youtube": {
+      "title": "Why the Bot Switches to the Wrong Language #shorts",
+      "description": "Why does the call switch language after you chose yours in the menu? One possible reason is a language choice kept by one step while the next step reads a default value.\n\nThe practice: Store the language once on the contact, test every step in every language, and verify the agent sees the caller's language.\n\nEpisode 3 of the series Broken customer journeys.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #CallCenter #CustomerService #Shorts",
+      "tags": [
+        "wrong language call center",
+        "language selection IVR",
+        "bot changed language",
+        "multilingual contact center",
+        "language routing",
+        "language preference lost",
+        "IVR language menu",
+        "agent language skill",
+        "contact attributes",
+        "multilingual customer service",
+        "call routing",
+        "customer experience",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Chose your language and still got the wrong one? Save this language persistence test. #callcenter #ivr #contactcenter #customerservice"
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "id": "047-empty-cell",
+  "title": "One empty cell, the wrong team",
+  "series": "Let the business change it safely",
+  "episode": "Let the business change it safely · 6",
+  "scenes": [
+    {
+      "say": "One empty cell. The wrong team, all day.",
+      "caption": "One *empty cell*. The *wrong team*, all day.",
+      "show": {
+        "big": "One empty cell",
+        "sub": "Wrong team, all day",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. The business keeps a routing table: one row per product, one queue per row. A new product is added.",
+      "caption": "A *routing table*: one row per product, one queue per row.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Product menu",
+          "Routing table",
+          "Queue"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "say": "One possible reason calls go astray: the queue cell of the new row was left empty. On many platforms, the flow then takes a default branch nobody chose.",
+      "caption": "One possible reason: an *empty queue cell* takes the default branch.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Product menu",
+          "Routing table",
+          "Queue"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "In this simulated example, the default branch is the general queue, staffed by three agents.",
+      "caption": "Simulated example. Default = *general queue*, *3 agents*.",
+      "show": {
+        "big": "Default",
+        "sub": "General queue, 3 agents"
+      }
+    },
+    {
+      "say": "On launch day, one hundred and forty new product calls landed there. Abandoned calls rose from eighteen on a usual day to fifty six.",
+      "caption": "Simulated example. *140* extra calls. Abandons: *18* → *56*.",
+      "show": {
+        "bars": [
+          [
+            "Usual",
+            18
+          ],
+          [
+            "Day 1",
+            56
+          ]
+        ],
+        "label": "Simulated example. Abandoned calls in the general queue, per day",
+        "unit": "calls",
+        "hi": 1
+      }
+    },
+    {
+      "say": "A better practice: refuse a row with a missing value, and make the default a decision, not an accident.",
+      "caption": "Refuse *missing values*. Make the default a *decision*.",
+      "show": {
+        "before": {
+          "head": "Table today",
+          "lines": [
+            "Empty cells allowed",
+            "Silent default"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "Queue required",
+            "Value must exist",
+            "Default chosen",
+            "Alert on default"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, check that every required cell is filled before the table can be saved.",
+      "caption": "1. Check *required cells* before saving.",
+      "show": {
+        "head": "Routing table check",
+        "list": [
+          "Check required cells before saving",
+          "Verify each queue name exists",
+          "Test one call per new row"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, verify that each queue name in the table matches a queue that really exists.",
+      "caption": "2. Verify each *queue name* exists.",
+      "show": {
+        "head": "Routing table check",
+        "list": [
+          "Check required cells before saving",
+          "Verify each queue name exists",
+          "Test one call per new row"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, test one call for every new row and confirm it reaches the queue written in that row.",
+      "caption": "3. Test *one call per new row*.",
+      "show": {
+        "head": "Routing table check",
+        "list": [
+          "Check required cells before saving",
+          "Verify each queue name exists",
+          "Test one call per new row"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this check for your next table update. Next time: one spreadsheet import, many wrong routes.",
+      "caption": "*Save this check.* Next: one import, many wrong routes.",
+      "show": {
+        "big": "Bulk import",
+        "sub": "Next: one file, many rows"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why did calls for the new product reach the wrong team?\n\nOne possible cause: an empty queue cell in the routing table, so the flow fell to a default branch nobody chose.\n\nBefore the next routing table update:\n1. Check that every required cell is filled before saving.\n2. Verify each queue name matches a queue that exists.\n3. Test one call for every new row.\n\nWhat happens today when a cell in your routing table is empty?\n\nLet the business change it safely · 6\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #Routing #Operations",
+    "youtube": {
+      "title": "Why One Empty Cell Sends Calls to the Wrong Team #shorts",
+      "description": "Why do calls reach the wrong team after a routing table update? One possible reason is an empty cell in the table, which sends calls down a default branch nobody chose.\n\nThe practice: Require every routing cell before saving, verify each queue name exists, and test one call per new row.\n\nEpisode 6 of the series Let the business change it safely.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #CallCenter #Routing #Shorts",
+      "tags": [
+        "calls going to wrong team",
+        "routing table error",
+        "empty cell routing",
+        "default branch IVR",
+        "data driven routing",
+        "routing table validation",
+        "queue mapping",
+        "missing value routing",
+        "call routing test",
+        "business user routing changes",
+        "Amazon Connect routing",
+        "Genesys Cloud data tables",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "One empty cell, the wrong team all day. Save this table check. #callcenter #contactcenter #ivr #customerservice"
+  }
+}

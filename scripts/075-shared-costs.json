@@ -1,0 +1,178 @@
+{
+  "id": "075-shared-costs",
+  "title": "Whose bill is this?",
+  "series": "What a call really costs",
+  "episode": "What a call really costs · 9",
+  "scenes": [
+    {
+      "say": "Whose bill is this?",
+      "caption": "*Whose bill* is this?",
+      "show": {
+        "big": "Whose bill?",
+        "sub": "Nobody claims it"
+      }
+    },
+    {
+      "say": "Two teams share one contact center platform. Part of the bill belongs to nobody. Who pays for it?",
+      "caption": "Part of the bill belongs to *nobody*.",
+      "show": {
+        "big": "Shared costs",
+        "sub": "Who pays?"
+      }
+    },
+    {
+      "say": "One possible reason: direct costs are tagged by team, but shared costs like platform fees and storage are not.",
+      "caption": "Shared costs carry *no team tag*.",
+      "show": {
+        "nodes": [
+          "Monthly bill",
+          "Sales",
+          "Support",
+          "Unassigned"
+        ],
+        "active": 3
+      }
+    },
+    {
+      "say": "In this simulated example, the month costs ten thousand dollars. Sales has three thousand, support has five thousand.",
+      "caption": "Simulated example. *$10,000* month. Sales $3,000. Support $5,000.",
+      "show": {
+        "big": "$10,000",
+        "sub": "per month"
+      }
+    },
+    {
+      "say": "Two thousand dollars of shared costs belong to no one.",
+      "caption": "Simulated example. *$2,000* unassigned.",
+      "show": {
+        "bars": [
+          [
+            "Sales",
+            3000
+          ],
+          [
+            "Supp.",
+            5000
+          ],
+          [
+            "Share",
+            2000
+          ]
+        ],
+        "label": "Simulated month: bill by owner, in dollars",
+        "hi": 2
+      }
+    },
+    {
+      "say": "Choose one allocation key, for example handled minutes. Sales handled forty percent of the minutes, support sixty.",
+      "caption": "Simulated example. Key: *handled minutes*, 40% / 60%.",
+      "show": {
+        "big": "40% / 60%",
+        "sub": "share of handled minutes"
+      }
+    },
+    {
+      "say": "Sales receives eight hundred dollars, support twelve hundred. Totals become three thousand eight hundred, and six thousand two hundred.",
+      "caption": "Simulated example. Sales *$3,800*. Support *$6,200*.",
+      "show": {
+        "before": {
+          "head": "Unallocated",
+          "lines": [
+            "Sales $3,000",
+            "Support $5,000",
+            "Nobody $2,000"
+          ]
+        },
+        "after": {
+          "head": "By minutes",
+          "lines": [
+            "Sales $3,800",
+            "Support $6,200",
+            "Nobody $0"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, tag every direct cost with the team that uses it.",
+      "caption": "1. *Tag* direct costs by team.",
+      "show": {
+        "head": "Allocation model",
+        "list": [
+          "Tag direct costs by team",
+          "Choose one key for shared costs",
+          "Write the key down and reuse it"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, choose one key for shared costs, like handled minutes or contacts.",
+      "caption": "2. *Choose* one key for shared costs.",
+      "show": {
+        "head": "Allocation model",
+        "list": [
+          "Tag direct costs by team",
+          "Choose one key for shared costs",
+          "Write the key down and reuse it"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, write the key down, share it with every team, and apply the same key every month.",
+      "caption": "3. *Write* the key down and reuse it.",
+      "show": {
+        "head": "Allocation model",
+        "list": [
+          "Tag direct costs by team",
+          "Choose one key for shared costs",
+          "Write the key down and reuse it"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this model for your next budget meeting. Next time: read your contact center bill backwards.",
+      "caption": "*Save this model.* Next: read the bill backwards.",
+      "show": {
+        "big": "Bill went up",
+        "sub": "Read it backwards"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Who pays for the shared part of your contact center bill?\n\nOne possible reason it stays unassigned: direct costs are tagged by team, but platform fees and storage are not.\n\nBefore your next budget meeting:\n\n1. Tag direct costs by team\n2. Choose one key for shared costs\n3. Write the key down and reuse it\n\nWhich key would your teams accept: minutes, contacts or agents?\n\nWhat a call really costs · 9\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #FinOps #CustomerService",
+    "youtube": {
+      "title": "Who Pays for Shared Contact Center Costs? #shorts",
+      "description": "Who pays for shared contact center costs when several teams use one platform? Direct costs are often tagged by team, while shared costs such as platform fees and storage are left unassigned.\n\nThe practice: Tag direct costs by team, choose one allocation key for shared costs, write it down and reuse it every month.\n\nEpisode 9 of the series What a call really costs.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #FinOps #CustomerService #Shorts",
+      "tags": [
+        "shared costs",
+        "cost allocation",
+        "chargeback",
+        "showback",
+        "allocation key",
+        "cost tagging",
+        "direct and indirect costs",
+        "budget",
+        "cloud costs",
+        "FinOps",
+        "contact center budget",
+        "call center costs",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Shared costs need an owner. Save the allocation model. #finops #callcenter #contactcenter #customerservice"
+  }
+}

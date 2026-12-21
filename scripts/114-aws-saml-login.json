@@ -1,0 +1,311 @@
+{
+  "id": "114-aws-saml-login",
+  "title": "Why no agent can sign in",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 27",
+  "diagram": {
+    "agent": {
+      "label": "Agent",
+      "abbr": "Ag",
+      "kind": "people",
+      "c": 1.5,
+      "r": 0
+    },
+    "idp": {
+      "label": "Identity provider",
+      "abbr": "IdP",
+      "kind": "security",
+      "c": 0,
+      "r": 2
+    },
+    "iam": {
+      "label": "AWS IAM",
+      "abbr": "IAM",
+      "kind": "security",
+      "c": 1.5,
+      "r": 3.6
+    },
+    "connect": {
+      "label": "Amazon Connect",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 3,
+      "r": 2
+    },
+    "caller": {
+      "label": "Callers",
+      "abbr": "Tel",
+      "kind": "people",
+      "c": 3,
+      "r": 0
+    }
+  },
+  "links": [
+    [
+      "agent",
+      "idp"
+    ],
+    [
+      "idp",
+      "iam"
+    ],
+    [
+      "iam",
+      "connect"
+    ],
+    [
+      "connect",
+      "agent"
+    ],
+    [
+      "caller",
+      "connect"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "Eight in the morning. Calls are queuing. Not one agent can sign in.",
+      "caption": "8 AM. Calls queuing. *Nobody can sign in.*",
+      "show": {
+        "big": "Nobody signs in",
+        "sub": "Eight o'clock. Calls waiting.",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "With single sign on, agents do not type an Amazon Connect password. They sign in to your identity provider first.",
+      "caption": "Agents sign in to the *identity provider*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "agent",
+            "idp"
+          ],
+          "flows": [
+            {
+              "path": [
+                "agent",
+                "idp"
+              ],
+              "n": 3
+            }
+          ],
+          "focus": "idp"
+        }
+      }
+    },
+    {
+      "say": "The identity provider sends a signed SAML assertion to AWS. IAM checks the signature against the provider's metadata.",
+      "caption": "*IAM* checks the signed assertion.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "agent",
+            "idp",
+            "iam"
+          ],
+          "flows": [
+            {
+              "path": [
+                "agent",
+                "idp",
+                "iam"
+              ],
+              "color": "data",
+              "n": 2
+            }
+          ],
+          "focus": "iam"
+        }
+      }
+    },
+    {
+      "say": "If it matches, the agent lands in Amazon Connect as the user whose name matches the session name in the assertion.",
+      "caption": "The agent lands in *Amazon Connect*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "agent",
+            "idp",
+            "iam",
+            "connect"
+          ],
+          "flows": [
+            {
+              "path": [
+                "agent",
+                "idp",
+                "iam",
+                "connect"
+              ],
+              "color": "ok",
+              "n": 2
+            }
+          ],
+          "focus": "connect"
+        }
+      }
+    },
+    {
+      "say": "Callers reach the queues, and agents take their calls.",
+      "caption": "Calls reach *signed-in agents*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "agent",
+            "idp",
+            "iam",
+            "connect",
+            "caller"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "agent"
+              ],
+              "n": 3
+            }
+          ],
+          "focus": "connect"
+        }
+      }
+    },
+    {
+      "say": "Now imagine the identity provider rotates its signing certificate, and nobody updates the metadata in IAM. Every assertion is rejected.",
+      "caption": "New certificate, old metadata. *Rejected.*",
+      "show": {
+        "arch": {
+          "nodes": [
+            "agent",
+            "idp",
+            "iam",
+            "connect",
+            "caller"
+          ],
+          "flows": [
+            {
+              "path": [
+                "agent",
+                "idp",
+                "iam"
+              ],
+              "color": "fail",
+              "stopAt": 2
+            },
+            {
+              "path": [
+                "caller",
+                "connect"
+              ],
+              "n": 2
+            }
+          ],
+          "fail": "iam",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "In this simulated example, sixty agents are scheduled at eight. None of them can sign in.",
+      "caption": "Simulated example. *60 scheduled*, 0 signed in.",
+      "show": {
+        "bars": [
+          [
+            "Sched",
+            60
+          ],
+          [
+            "In",
+            0
+          ]
+        ],
+        "label": "Simulated example. Agents at 8 AM",
+        "unit": "",
+        "hi": 1
+      }
+    },
+    {
+      "say": "First, track the expiry date of the identity provider's signing certificate.",
+      "caption": "1. *Track* the certificate expiry date.",
+      "show": {
+        "head": "Single sign-on check",
+        "list": [
+          "Track the IdP certificate expiry date",
+          "Update the IAM metadata before rotation",
+          "Keep a tested emergency access path"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, upload the new metadata to IAM before the certificate rotates.",
+      "caption": "2. *Update* IAM metadata before rotation.",
+      "show": {
+        "head": "Single sign-on check",
+        "list": [
+          "Track the IdP certificate expiry date",
+          "Update the IAM metadata before rotation",
+          "Keep a tested emergency access path"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, keep a tested emergency access path, so an administrator can still reach the instance when single sign on fails.",
+      "caption": "3. *Keep* a tested emergency access path.",
+      "show": {
+        "head": "Single sign-on check",
+        "list": [
+          "Track the IdP certificate expiry date",
+          "Update the IAM metadata before rotation",
+          "Keep a tested emergency access path"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this check for your next certificate renewal. Next time, what happens when a Lambda function answers too slowly.",
+      "caption": "*Save this check.* Next: Lambda timeouts.",
+      "show": {
+        "big": "Save the check",
+        "sub": "Next: Lambda timeouts"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "What happens when no agent can sign in at eight in the morning?\n\nWith single sign-on, agents sign in to the identity provider, which sends a signed SAML assertion to AWS. IAM checks the signature against the provider's metadata, then the agent lands in Amazon Connect. One possible reason for a total failure: the identity provider rotated its signing certificate and nobody updated the metadata in IAM.\n\nBefore your next certificate renewal:\n\n1. Track the IdP certificate expiry date.\n2. Update the IAM metadata before rotation.\n3. Keep a tested emergency access path.\n\nWho on your team owns that certificate date?\n\nInside the AWS contact center · 27\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
+    "youtube": {
+      "title": "Why Agents Can't Sign In to Amazon Connect #shorts",
+      "description": "Why can no agent sign in to Amazon Connect with single sign-on? With SAML 2.0, IAM checks the identity provider's signed assertion against its metadata; one possible reason for a total failure is a rotated signing certificate that was never updated in IAM.\n\nThe practice: Track the IdP certificate expiry date, update the IAM metadata before rotation and keep a tested emergency access path.\n\nEpisode 27 of the series Inside the AWS contact center.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Connect SAML",
+        "Amazon Connect single sign-on",
+        "agents cannot log in",
+        "SAML certificate rotation",
+        "IAM identity provider",
+        "SAML assertion",
+        "identity provider metadata",
+        "emergency access",
+        "contact center login",
+        "Amazon Connect architecture",
+        "AWS contact center",
+        "cloud contact center",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "8 AM, calls queuing, no agent can sign in. Save this SSO check. #amazonconnect #aws #sso #contactcenter"
+  }
+}

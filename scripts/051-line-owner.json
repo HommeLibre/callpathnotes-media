@@ -1,0 +1,175 @@
+{
+  "id": "051-line-owner",
+  "title": "This number still rings. Nobody owns it.",
+  "series": "Let the business change it safely",
+  "episode": "Let the business change it safely · 10",
+  "scenes": [
+    {
+      "say": "This number still rings. Nobody owns it.",
+      "caption": "This number still *rings*. *Nobody owns it*.",
+      "show": {
+        "big": "No owner",
+        "sub": "Line still live",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. A campaign phone line needs new opening hours. The person who set it up has left the team.",
+      "caption": "A line needs new hours. Its creator has *left the team*.",
+      "show": {
+        "nodes": [
+          "Change request",
+          "Line owner?",
+          "Approver?",
+          "Live line"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "One possible reason it stalls: owners were never recorded. The request bounces between teams until someone guesses.",
+      "caption": "One possible reason: no *owner*, no *backup*, no *approver*.",
+      "show": {
+        "nodes": [
+          "Change request",
+          "Line owner?",
+          "Approver?",
+          "Live line"
+        ],
+        "active": 1,
+        "fail": 1
+      }
+    },
+    {
+      "say": "In this simulated example, the change should take one day. It takes nine.",
+      "caption": "Simulated example. *9 days* for a *1 day* change.",
+      "show": {
+        "big": "9 days",
+        "sub": "For a one day change"
+      }
+    },
+    {
+      "say": "Out of thirty phone numbers, eleven have no named owner. Four of those still receive calls every day.",
+      "caption": "Simulated example. *11 of 30* numbers have *no owner*. *4* still get calls.",
+      "show": {
+        "bars": [
+          [
+            "Owned",
+            19
+          ],
+          [
+            "None",
+            11
+          ]
+        ],
+        "label": "Simulated example. Phone numbers by recorded owner, one site",
+        "unit": "numbers",
+        "hi": 1
+      }
+    },
+    {
+      "say": "A better practice: give every number an owner, a backup and an approver, written in one register.",
+      "caption": "Every number: an *owner*, a *backup*, an *approver*.",
+      "show": {
+        "before": {
+          "head": "Today",
+          "lines": [
+            "Owner: unknown",
+            "Backup: none",
+            "Approver: whoever"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "Owner: named",
+            "Backup: named",
+            "Approver: named",
+            "Reviewed each quarter"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, record the owner, the backup and the approver for every phone number.",
+      "caption": "1. Record *owner, backup, approver*.",
+      "show": {
+        "head": "Ownership register",
+        "list": [
+          "Record owner, backup, approver",
+          "Verify names when people move",
+          "Check unowned lines for traffic"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, verify the names whenever someone changes role or leaves the team.",
+      "caption": "2. Verify names when *people move*.",
+      "show": {
+        "head": "Ownership register",
+        "list": [
+          "Record owner, backup, approver",
+          "Verify names when people move",
+          "Check unowned lines for traffic"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, check the lines with no owner for live traffic, then assign them or plan their closure.",
+      "caption": "3. Check *unowned lines* for live traffic.",
+      "show": {
+        "head": "Ownership register",
+        "list": [
+          "Record owner, backup, approver",
+          "Verify names when people move",
+          "Check unowned lines for traffic"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this register for your next line review. Next time: one closure date, read two ways.",
+      "caption": "*Save this register.* Next: one date, read two ways.",
+      "show": {
+        "big": "03/04?",
+        "sub": "Next: dates read two ways"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Who owns each phone number in your contact center?\n\nOne possible cause of slow changes: owners were never recorded, so each request bounces between teams until someone guesses.\n\nBefore the next line review:\n1. Record the owner, the backup and the approver for every number.\n2. Verify the names whenever someone changes role or leaves.\n3. Check unowned lines for live traffic, then assign or close them.\n\nHow many of your numbers would you struggle to assign an owner to?\n\nLet the business change it safely · 10\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #Operations #Governance",
+    "youtube": {
+      "title": "Who Owns This Phone Number? A Contact Center Register #shorts",
+      "description": "Who owns the phone numbers and lines in your contact center? One possible problem is that owners were never recorded, so change requests bounce between teams and old lines keep ringing.\n\nThe practice: Record an owner, a backup and an approver for every number, verify the names when people move, and check unowned lines for traffic.\n\nEpisode 10 of the series Let the business change it safely.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #Operations #CallCenter #Shorts",
+      "tags": [
+        "phone number owner",
+        "who owns this phone line",
+        "phone number inventory",
+        "line ownership register",
+        "unowned phone numbers",
+        "DID inventory",
+        "contact center governance",
+        "number management",
+        "change request ownership",
+        "orphan phone lines",
+        "Amazon Connect phone numbers",
+        "Genesys Cloud phone numbers",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Nobody owns this line, but it still rings? Save this register. #contactcenter #callcenter #ivr #customerservice"
+  }
+}

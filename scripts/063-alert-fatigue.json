@@ -1,0 +1,164 @@
+{
+  "id": "063-alert-fatigue",
+  "title": "Why nobody responds to alerts",
+  "series": "See it before the customer does",
+  "episode": "See it before the customer does · 9",
+  "scenes": [
+    {
+      "say": "Another hundred alerts today. Nobody reads them anymore.",
+      "caption": "*100 alerts*. Nobody reads them.",
+      "show": {
+        "big": "100 alerts",
+        "sub": "Nobody reads them",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. The alert for a real incident arrives between dozens of others. Someone opens it forty minutes later.",
+      "caption": "The real alert is *opened 40 minutes later*.",
+      "show": {
+        "nodes": [
+          "Metric",
+          "Alert",
+          "Shared inbox",
+          "Team"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "say": "One possible reason: alerts without an owner or an action. Everyone sees them, so nobody feels responsible.",
+      "caption": "One possible reason: *no owner, no action*.",
+      "show": {
+        "nodes": [
+          "Metric",
+          "Alert",
+          "Shared inbox",
+          "Team"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "In this simulated example, a team receives one hundred and twenty alerts a week. Only six needed someone to act. That's one in twenty.",
+      "caption": "Simulated example. *6 of 120* needed action.",
+      "show": {
+        "bars": [
+          [
+            "Noise",
+            114
+          ],
+          [
+            "Act",
+            6
+          ]
+        ],
+        "label": "Simulated example. Alerts received in one week",
+        "unit": "",
+        "hi": 0
+      }
+    },
+    {
+      "say": "An alert worth sending says what happened, who owns it, and what they should do first.",
+      "caption": "Condition. *Owner*. *Action*.",
+      "show": {
+        "before": {
+          "head": "Alert today",
+          "lines": [
+            "Queue metric high"
+          ]
+        },
+        "after": {
+          "head": "Actionable alert",
+          "lines": [
+            "Condition • wait > 5 min",
+            "Owner • queue lead",
+            "Action • open overflow"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, write the condition in plain words, with a threshold and a duration.",
+      "caption": "1. Write the *condition* in plain words.",
+      "show": {
+        "head": "Actionable alert",
+        "list": [
+          "Write the condition in plain words",
+          "Name one owner and a backup",
+          "State the first action to take"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, name one owner and one backup, not a shared inbox.",
+      "caption": "2. Name *one owner* and a backup.",
+      "show": {
+        "head": "Actionable alert",
+        "list": [
+          "Write the condition in plain words",
+          "Name one owner and a backup",
+          "State the first action to take"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, state the first action. If an alert leads to no action for a month, retire it or merge it.",
+      "caption": "3. State the *first action*.",
+      "show": {
+        "head": "Actionable alert",
+        "list": [
+          "Write the condition in plain words",
+          "Name one owner and a backup",
+          "State the first action to take"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this alert template for your next review. Next time, the dashboard turns green again. Is the incident really over?",
+      "caption": "*Save this template.* Next: is it really over?",
+      "show": {
+        "big": "Green again",
+        "sub": "Really over?"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why does nobody respond to your contact center alerts?\n\nOne possible reason: too many alerts with no owner and no action.\n\n1. Write the condition in plain words\n2. Name one owner and a backup\n3. State the first action to take\n\nHow many of last week's alerts needed someone to act?\n\nSee it before the customer does · 9\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #Monitoring #Operations",
+    "youtube": {
+      "title": "Alert Fatigue: Why Nobody Responds to Your Alerts #shorts",
+      "description": "Why does nobody respond to your contact center alerts? One possible reason: too many alerts with no owner and no action.\n\nThe practice: Give each alert a plain condition, one owner with a backup, and a first action, and retire alerts nobody acts on.\n\nEpisode 9 of the series See it before the customer does.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #Monitoring #Operations #Shorts",
+      "tags": [
+        "alert fatigue",
+        "too many alerts",
+        "alert noise",
+        "actionable alerts",
+        "alert owner",
+        "alert threshold",
+        "on-call alerts",
+        "contact center alerts",
+        "queue alerts",
+        "real-time supervision",
+        "incident response",
+        "operations monitoring",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Too many alerts, no answers. Save the actionable alert template. #monitoring #contactcenter #callcenter #operations"
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "id": "055-value-limits",
+  "title": "Minutes or seconds?",
+  "series": "Let the business change it safely",
+  "episode": "Let the business change it safely · 14",
+  "scenes": [
+    {
+      "say": "The field was in minutes. Someone typed seconds.",
+      "caption": "The field was in *minutes*. Someone typed *seconds*.",
+      "show": {
+        "big": "Minutes?",
+        "sub": "Meant seconds",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. A business user can set how long callers wait before they are offered a callback.",
+      "caption": "A business user sets the *wait before a callback offer*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Queue",
+          "Max wait setting",
+          "Callback offer"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "say": "One possible reason it goes wrong: the field is in minutes, the user thought in seconds, and the tool accepted any number.",
+      "caption": "One possible reason: *minutes vs seconds*, and *no limit* on the field.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Queue",
+          "Max wait setting",
+          "Callback offer"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "In this simulated example, the user typed six hundred, meaning ten minutes. The tool read ten hours.",
+      "caption": "Simulated example. *600* typed: meant *10 minutes*, read as *10 hours*.",
+      "show": {
+        "big": "10 h",
+        "sub": "Instead of 10 minutes"
+      }
+    },
+    {
+      "say": "Nobody was offered a callback anymore. Abandoned calls rose from about forty a day to about one hundred and ten.",
+      "caption": "Simulated example. Abandons: about *40* a day → about *110*.",
+      "show": {
+        "bars": [
+          [
+            "Mon",
+            40
+          ],
+          [
+            "Tue",
+            38
+          ],
+          [
+            "Wed",
+            110
+          ],
+          [
+            "Thu",
+            112
+          ]
+        ],
+        "label": "Simulated example. Abandoned calls per day, one queue, change on Wednesday",
+        "unit": "calls",
+        "hi": 2
+      }
+    },
+    {
+      "say": "A better practice: show the unit, set a safe range, and warn when a value is far from usual.",
+      "caption": "Show the *unit*. Set a *range*. *Warn* on unusual values.",
+      "show": {
+        "before": {
+          "head": "Field today",
+          "lines": [
+            "Any number",
+            "Unit not shown",
+            "No warning"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "Unit shown: minutes",
+            "Allowed: 2 to 30",
+            "Warn above usual value"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, show the unit next to every number a business user can change.",
+      "caption": "1. Show the *unit* next to each field.",
+      "show": {
+        "head": "Field limit check",
+        "list": [
+          "Show the unit next to each field",
+          "Set a minimum and a maximum",
+          "Test values at each limit"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, set a minimum and a maximum for each field, agreed with the operations team.",
+      "caption": "2. Set a *minimum* and a *maximum*.",
+      "show": {
+        "head": "Field limit check",
+        "list": [
+          "Show the unit next to each field",
+          "Set a minimum and a maximum",
+          "Test values at each limit"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, test values just inside and just outside each limit, and confirm the tool refuses the wrong ones.",
+      "caption": "3. Test values at *each limit*.",
+      "show": {
+        "head": "Field limit check",
+        "list": [
+          "Show the unit next to each field",
+          "Set a minimum and a maximum",
+          "Test values at each limit"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this check for your next settings review. Next time: who should hear about a business change before it goes live?",
+      "caption": "*Save this check.* Next: who hears about a change first?",
+      "show": {
+        "big": "Who knew?",
+        "sub": "Next: announcing changes"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "What stops a business user from typing a wait of ten hours?\n\nOne possible cause: a field in minutes, a user thinking in seconds, and a tool that accepts any number.\n\nBefore the next settings review:\n1. Show the unit next to every number a business user can change.\n2. Set a minimum and a maximum for each field.\n3. Test values just inside and just outside each limit.\n\nWhich of your settings accept any number today?\n\nLet the business change it safely · 14\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #Operations #CustomerService",
+    "youtube": {
+      "title": "Why Callers Stopped Getting a Callback Offer #shorts",
+      "description": "Why did callers stop getting a callback offer after a settings change? One possible reason is a wait time field in minutes, filled in as seconds, with no limit to stop the wrong value.\n\nThe practice: Show the unit next to each field, set a minimum and a maximum, and test values at each limit.\n\nEpisode 14 of the series Let the business change it safely.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #CallCenter #Operations #Shorts",
+      "tags": [
+        "callback offer not working",
+        "wait time setting error",
+        "minutes vs seconds",
+        "input validation",
+        "field limits",
+        "queue settings mistake",
+        "callback threshold",
+        "guard rails business users",
+        "abandoned calls increase",
+        "configuration validation",
+        "Amazon Connect queue settings",
+        "Genesys Cloud queue settings",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Minutes or seconds? Save this field limit check. #callcenter #contactcenter #ivr #customerservice"
+  }
+}

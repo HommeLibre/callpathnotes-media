@@ -1,0 +1,172 @@
+{
+  "id": "061-menu-loop",
+  "title": "Detect a menu loop before complaints",
+  "series": "See it before the customer does",
+  "episode": "See it before the customer does · 7",
+  "scenes": [
+    {
+      "say": "Same menu. Fourth visit.",
+      "caption": "Same menu. *Fourth visit*.",
+      "show": {
+        "big": "Visit 4",
+        "sub": "Same menu",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. A caller presses two, hears a message, and lands back at the main menu. Again and again. Nobody notices.",
+      "caption": "Option two leads *back to the menu*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Main menu",
+          "Option 2",
+          "Message"
+        ],
+        "active": 3,
+        "loopTo": 1
+      }
+    },
+    {
+      "say": "One possible reason: a branch returns to the menu instead of a queue. Each step works on its own, so no error is logged.",
+      "caption": "One possible reason: *no error* is logged.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Main menu",
+          "Option 2",
+          "Message"
+        ],
+        "active": 3,
+        "fail": 3,
+        "loopTo": 1
+      }
+    },
+    {
+      "say": "In this simulated example, out of two hundred calls, thirty visit the main menu three times or more. That's fifteen percent.",
+      "caption": "Simulated example. *30 of 200 calls* loop 3+ times.",
+      "show": {
+        "bars": [
+          [
+            "1",
+            140
+          ],
+          [
+            "2",
+            30
+          ],
+          [
+            "3+",
+            30
+          ]
+        ],
+        "label": "Simulated example. Main menu visits per call, 200 calls",
+        "unit": "",
+        "hi": 2
+      }
+    },
+    {
+      "say": "Error counts won't show a loop. Count how many times each call enters the same menu.",
+      "caption": "Count *visits per call*, not errors.",
+      "show": {
+        "before": {
+          "head": "Today",
+          "lines": [
+            "Count calls",
+            "Count errors",
+            "No loop seen"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "Visits per call",
+            "Flag 3 or more",
+            "Name the branch"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, record every menu entry with the contact identifier.",
+      "caption": "1. Record *each menu entry*.",
+      "show": {
+        "head": "Loop detection rule",
+        "list": [
+          "Record each menu entry per contact",
+          "Flag contacts with three visits or more",
+          "Trace the branch they took before"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, flag any contact that enters the same menu three times or more.",
+      "caption": "2. Flag *three visits or more*.",
+      "show": {
+        "head": "Loop detection rule",
+        "list": [
+          "Record each menu entry per contact",
+          "Flag contacts with three visits or more",
+          "Trace the branch they took before"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, trace the option chosen just before each return. That points to the branch you need to fix.",
+      "caption": "3. Trace the *branch before the return*.",
+      "show": {
+        "head": "Loop detection rule",
+        "list": [
+          "Record each menu entry per contact",
+          "Flag contacts with three visits or more",
+          "Trace the branch they took before"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this loop rule for your next menu change. Next time, a caller reaches the right queue, but hears the wrong language.",
+      "caption": "*Save this rule.* Next: the wrong language.",
+      "show": {
+        "big": "Right queue",
+        "sub": "Wrong language"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "How would you know a caller is stuck in a menu loop?\n\nOne possible reason it goes unseen: each step works, so no error is logged.\n\n1. Record each menu entry per contact\n2. Flag contacts with three visits or more\n3. Trace the branch they took before\n\nCould your reports show a caller entering the same menu four times?\n\nSee it before the customer does · 7\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #IVR #CustomerExperience",
+    "youtube": {
+      "title": "How to Detect an IVR Menu Loop Before Complaints #shorts",
+      "description": "How would you know a caller is stuck in a menu loop? One possible reason it goes unseen: each step works, so no error is logged.\n\nThe practice: Count menu entries per contact, flag three visits or more, and trace the branch chosen before each return.\n\nEpisode 7 of the series See it before the customer does.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #IVR #CustomerExperience #Shorts",
+      "tags": [
+        "IVR loop",
+        "menu loop",
+        "stuck in IVR",
+        "IVR menu repeat",
+        "repeated menu visits",
+        "IVR monitoring",
+        "IVR analytics",
+        "call flow error",
+        "silent failure",
+        "real-time supervision",
+        "IVR design",
+        "customer journey",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Same menu, fourth time. Save the loop detection rule. #ivr #contactcenter #callcenter #customerservice"
+  }
+}

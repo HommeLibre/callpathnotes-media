@@ -1,0 +1,178 @@
+{
+  "id": "088-three-answers",
+  "title": "Three agents, three answers",
+  "series": "Broken customer journeys",
+  "episode": "Broken customer journeys · 11",
+  "scenes": [
+    {
+      "say": "One question. Three agents. Three different answers.",
+      "caption": "*One question.* Three agents. *Three answers.*",
+      "show": {
+        "big": "3 answers",
+        "sub": "Same question, different agents",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. You ask about a fee. The first agent says yes. The second says no. The third isn't sure.",
+      "caption": "Yes. No. *Not sure.*",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Agent",
+          "Knowledge base",
+          "Answer"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "say": "One possible reason: several versions of the same article live side by side, and nobody owns them.",
+      "caption": "One possible reason: *several versions*, *no owner*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Agent",
+          "Knowledge base",
+          "Answer"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "In this simulated example, a review of one hundred articles finds sixty with one clear version, twenty five duplicated, and fifteen out of date.",
+      "caption": "Simulated example. *40 / 100* articles duplicated or out of date.",
+      "show": {
+        "bars": [
+          [
+            "Clear",
+            60
+          ],
+          [
+            "Dupl.",
+            25
+          ],
+          [
+            "Old",
+            15
+          ]
+        ],
+        "label": "Simulated example. Review of 100 knowledge articles",
+        "unit": "",
+        "hi": 1
+      }
+    },
+    {
+      "say": "Agents answer with the first article they find. So your answer depends on who picks up the phone.",
+      "caption": "Your answer depends on *who picks up*.",
+      "show": {
+        "big": "Who picks up?",
+        "sub": "The answer depends on the agent"
+      }
+    },
+    {
+      "say": "A better practice: one article per question, with a named owner and a review date.",
+      "caption": "*One article* per question. *Named owner.*",
+      "show": {
+        "before": {
+          "head": "Today",
+          "lines": [
+            "Many versions",
+            "No owner",
+            "Old answers stay"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "One article per question",
+            "Named owner",
+            "Review date"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, check your most asked questions for duplicate or conflicting articles.",
+      "caption": "1. *Check* top questions for duplicates.",
+      "show": {
+        "head": "Knowledge article check",
+        "list": [
+          "Check top questions for duplicates",
+          "Record an owner and a review date",
+          "Test agents with the same question"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, record an owner and a review date on every article that remains.",
+      "caption": "2. *Record* an owner and a review date.",
+      "show": {
+        "head": "Knowledge article check",
+        "list": [
+          "Check top questions for duplicates",
+          "Record an owner and a review date",
+          "Test agents with the same question"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, test a few agents with the same question each month, and compare their answers with the article.",
+      "caption": "3. *Test agents* with the same question.",
+      "show": {
+        "head": "Knowledge article check",
+        "list": [
+          "Check top questions for duplicates",
+          "Record an owner and a review date",
+          "Test agents with the same question"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this check for your next knowledge review. Next time, why does the chat tell you to call instead?",
+      "caption": "*Save this check.* Next: from chat to phone.",
+      "show": {
+        "big": "Please call us",
+        "sub": "Next: the chat that sends you away"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why do three agents give three different answers to the same question?\n\nOne possible cause: several versions of the same knowledge article live side by side, some out of date, and nobody owns them.\n\nBefore the next knowledge review:\n1. Check your most asked questions for duplicate or conflicting articles.\n2. Record an owner and a review date on every article that remains.\n3. Test a few agents with the same question each month and compare with the article.\n\nWhich of these checks is easiest to overlook?\n\nBroken customer journeys · 11\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #CustomerExperience #CustomerService",
+    "youtube": {
+      "title": "Why Agents Give Different Answers to One Question #shorts",
+      "description": "Why do you get a different answer every time you call customer service? One possible reason is a knowledge base with duplicated or outdated articles and no named owner.\n\nThe practice: Keep one article per question with an owner and a review date, and test agents with the same question every month.\n\nEpisode 11 of the series Broken customer journeys.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #CallCenter #CustomerService #Shorts",
+      "tags": [
+        "inconsistent answers customer service",
+        "different answer every call",
+        "knowledge base management",
+        "knowledge article owner",
+        "outdated knowledge base",
+        "agent knowledge base",
+        "duplicate articles",
+        "answer consistency",
+        "knowledge management",
+        "agent training",
+        "customer trust",
+        "customer experience",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Three agents, three answers? Save this knowledge article check. #callcenter #contactcenter #knowledgemanagement #customerservice"
+  }
+}

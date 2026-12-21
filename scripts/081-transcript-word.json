@@ -1,0 +1,174 @@
+{
+  "id": "081-transcript-word",
+  "title": "It missed one word",
+  "series": "Broken customer journeys",
+  "episode": "Broken customer journeys · 4",
+  "scenes": [
+    {
+      "say": "I don't want to cancel. The transcript says: I want to cancel.",
+      "caption": "*I don't want to cancel.* The transcript: *I want to cancel.*",
+      "show": {
+        "big": "One lost word",
+        "sub": "\"Don't\" vanished from the transcript",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. Your call is transcribed. Then a system reads the text and tags your request.",
+      "caption": "The call is *transcribed*, then *tagged*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Speech to text",
+          "Transcript",
+          "Request tag"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "One possible reason: a short word like not or don't gets lost in noise or crosstalk. The tag follows the text, not the caller.",
+      "caption": "One possible reason: a short word like *don't* gets lost.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Speech to text",
+          "Transcript",
+          "Request tag"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "In this simulated example, overall word accuracy is ninety five percent, which looks fine. On negation words alone, it falls to eighty percent.",
+      "caption": "Simulated example. *95%* overall. *80%* on negation words.",
+      "show": {
+        "bars": [
+          [
+            "All",
+            95
+          ],
+          [
+            "'not'",
+            80
+          ]
+        ],
+        "label": "Simulated example. Word accuracy on a sample of calls",
+        "unit": "%",
+        "hi": 1
+      }
+    },
+    {
+      "say": "Compare these two numbers. An average can look healthy while the very words that flip a decision fail.",
+      "caption": "The average hides the *words that flip a decision*.",
+      "show": {
+        "big": "95% is not safe",
+        "sub": "Critical words matter most"
+      }
+    },
+    {
+      "say": "A better practice: list the sensitive words, and check them against the authorized audio before trusting the tag.",
+      "caption": "Check *sensitive words* against the *authorized audio*.",
+      "show": {
+        "before": {
+          "head": "Today",
+          "lines": [
+            "One accuracy score",
+            "Tag trusted blindly",
+            "Found by complaint"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "Sensitive word list",
+            "Sampled against audio",
+            "Doubtful tags reviewed"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, record the words that flip a decision: not, cancel, refund, complaint.",
+      "caption": "1. *Record the words* that flip a decision.",
+      "show": {
+        "head": "Transcript meaning check",
+        "list": [
+          "Record the words that flip a decision",
+          "Compare them with authorized audio",
+          "Route doubtful tags to a person"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, compare those words with the authorized audio, on a small sample every week.",
+      "caption": "2. *Compare* them with authorized audio.",
+      "show": {
+        "head": "Transcript meaning check",
+        "list": [
+          "Record the words that flip a decision",
+          "Compare them with authorized audio",
+          "Route doubtful tags to a person"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, route requests with doubtful words or low confidence to a person before any action is taken.",
+      "caption": "3. *Route doubtful tags* to a person.",
+      "show": {
+        "head": "Transcript meaning check",
+        "list": [
+          "Record the words that flip a decision",
+          "Compare them with authorized audio",
+          "Route doubtful tags to a person"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this check for your next transcript review. Next time, why did the call summary forget the promised refund?",
+      "caption": "*Save this check.* Next: the summary that forgot the promise.",
+      "show": {
+        "big": "Missing promise",
+        "sub": "Next: the summary that forgot"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Can one missing word in a call transcript reverse what the customer asked for?\n\nOne possible cause: short words like \"not\" or \"don't\" are lost in noise or crosstalk, and an overall accuracy score hides it.\n\nBefore the next transcript review:\n1. Record the words that flip a decision: not, cancel, refund, complaint.\n2. Compare those words with the authorized audio on a weekly sample.\n3. Route requests with doubtful words or low confidence to a person.\n\nWhich of these checks is easiest to overlook?\n\nBroken customer journeys · 4\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #CustomerExperience #CustomerService",
+    "youtube": {
+      "title": "Why One Missing Word Breaks a Call Transcript #shorts",
+      "description": "How can a call transcript turn \"I don't want to cancel\" into \"I want to cancel\"? One possible reason is a short negation word lost in noise, hidden by a good overall word accuracy score.\n\nThe practice: List the words that flip a decision, compare them with the authorized audio, and route doubtful tags to a person.\n\nEpisode 4 of the series Broken customer journeys.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #CallCenter #CustomerService #Shorts",
+      "tags": [
+        "call transcription error",
+        "speech to text accuracy",
+        "transcript missing word",
+        "word error rate",
+        "negation detection",
+        "speech analytics",
+        "call transcript quality",
+        "intent tagging",
+        "conversation analytics",
+        "transcription review",
+        "contact center AI",
+        "customer experience",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "One lost word flipped the request. Save this 3-step transcript meaning check. #callcenter #contactcenter #speechanalytics #customerservice"
+  }
+}

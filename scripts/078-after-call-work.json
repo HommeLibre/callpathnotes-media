@@ -1,0 +1,172 @@
+{
+  "id": "078-after-call-work",
+  "title": "The caller left. The clock didn't.",
+  "series": "What a call really costs",
+  "episode": "What a call really costs · 12",
+  "scenes": [
+    {
+      "say": "The caller left. The clock didn't.",
+      "caption": "The caller left. *The clock didn't.*",
+      "show": {
+        "big": "After the call",
+        "sub": "Still working"
+      }
+    },
+    {
+      "say": "The call ends. The agent still writes notes and updates the case. Is that time in your cost per call?",
+      "caption": "Notes, updates, *is it counted?*",
+      "show": {
+        "big": "Wrap-up time",
+        "sub": "Counted?"
+      }
+    },
+    {
+      "say": "One possible reason it's missing: cost per call is built from talk time only, and after-call work sits in another report.",
+      "caption": "Cost per call from *talk time only*.",
+      "show": {
+        "nodes": [
+          "Queue",
+          "Agent",
+          "Hang up",
+          "After-call work"
+        ],
+        "active": 3
+      }
+    },
+    {
+      "say": "In this simulated example, six hundred calls a day last five minutes each. Then two minutes of after-call work.",
+      "caption": "Simulated example. 600 calls. *5 min* talk, *2 min* after.",
+      "show": {
+        "big": "5 + 2 min",
+        "sub": "talk + after-call work"
+      }
+    },
+    {
+      "say": "That's three thousand talk minutes, and twelve hundred minutes of after-call work. Twenty agent hours a day.",
+      "caption": "Simulated example. *1,200 min* after-call work = 20 hours.",
+      "show": {
+        "bars": [
+          [
+            "Talk",
+            3000
+          ],
+          [
+            "After",
+            1200
+          ]
+        ],
+        "label": "Simulated day, 600 calls: agent minutes",
+        "hi": 1
+      }
+    },
+    {
+      "say": "At a simulated agent cost of thirty dollars an hour, that's fifty cents a minute.",
+      "caption": "Simulated example. $30 an hour = *$0.50 a minute*.",
+      "show": {
+        "big": "$0.50",
+        "sub": "per agent minute"
+      }
+    },
+    {
+      "say": "On talk time alone, a call costs two dollars fifty. With after-call work, it's three dollars fifty.",
+      "caption": "Simulated example. *$2.50* on talk only. *$3.50* with after-call work.",
+      "show": {
+        "before": {
+          "head": "Talk only",
+          "lines": [
+            "5 minutes",
+            "$2.50 per call"
+          ]
+        },
+        "after": {
+          "head": "Talk + after",
+          "lines": [
+            "7 minutes",
+            "$3.50 per call"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, measure the after-call work time for each call.",
+      "caption": "1. *Measure* after-call work per call.",
+      "show": {
+        "head": "After-call check",
+        "list": [
+          "Measure after-call work per call",
+          "Add it to handling time",
+          "Check what fills those minutes"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, add it to talk and hold time to get the full handling time.",
+      "caption": "2. *Add* it to handling time.",
+      "show": {
+        "head": "After-call check",
+        "list": [
+          "Measure after-call work per call",
+          "Add it to handling time",
+          "Check what fills those minutes"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, check what fills those minutes, like notes, forms or slow tools, before you set a target.",
+      "caption": "3. *Check* what fills those minutes.",
+      "show": {
+        "head": "After-call check",
+        "list": [
+          "Measure after-call work per call",
+          "Add it to handling time",
+          "Check what fills those minutes"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this check for your next cost per call review. Next time: what does a dropped call cost?",
+      "caption": "*Save this check.* Next: dropped calls.",
+      "show": {
+        "big": "Dropped",
+        "sub": "Then what?"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Is after-call work in your cost per call?\n\nOne possible reason it's missing: cost per call is built from talk time, while wrap-up time sits in another report.\n\nBefore your next cost per call review:\n\n1. Measure after-call work per call\n2. Add it to handling time\n3. Check what fills those minutes\n\nWhat fills most of your agents' after-call minutes?\n\nWhat a call really costs · 12\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #FinOps #CustomerService",
+    "youtube": {
+      "title": "The Hidden Cost of After-Call Work #shorts",
+      "description": "Is after-call work included in your cost per call? Cost per call is often built from talk time only, while wrap-up time sits in another report.\n\nThe practice: Measure after-call work per call, add it to handling time and check what fills those minutes before setting a target.\n\nEpisode 12 of the series What a call really costs.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #FinOps #CustomerService #Shorts",
+      "tags": [
+        "after call work",
+        "ACW",
+        "wrap up time",
+        "average handle time",
+        "AHT",
+        "cost per call",
+        "agent notes",
+        "handling time",
+        "agent productivity",
+        "FinOps",
+        "contact center metrics",
+        "call center reporting",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Talk time is not the whole call. Save the after-call check. #finops #callcenter #contactcenter #customerservice"
+  }
+}

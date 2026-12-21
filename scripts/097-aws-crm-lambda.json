@@ -1,0 +1,349 @@
+{
+  "id": "097-aws-crm-lambda",
+  "title": "The CRM answer the flow forgot",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 10",
+  "diagram": {
+    "caller": {
+      "label": "Caller",
+      "abbr": "Tel",
+      "kind": "people",
+      "c": 1.5,
+      "r": 0
+    },
+    "connect": {
+      "label": "Amazon Connect",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 2
+    },
+    "l1": {
+      "label": "CRM lookup",
+      "abbr": "λ1",
+      "kind": "compute",
+      "c": 3,
+      "r": 2
+    },
+    "crm": {
+      "label": "CRM API",
+      "abbr": "CRM",
+      "kind": "integration",
+      "c": 3,
+      "r": 3.6
+    },
+    "l2": {
+      "label": "Order lookup",
+      "abbr": "λ2",
+      "kind": "compute",
+      "c": 0,
+      "r": 2
+    },
+    "dyn": {
+      "label": "DynamoDB",
+      "abbr": "DB",
+      "kind": "data",
+      "c": 0,
+      "r": 3.6
+    },
+    "attrs": {
+      "label": "Contact attributes",
+      "abbr": "Atr",
+      "kind": "data",
+      "c": 1.5,
+      "r": 3.6
+    },
+    "agent": {
+      "label": "Agent",
+      "abbr": "Ag",
+      "kind": "people",
+      "c": 1.5,
+      "r": 5
+    }
+  },
+  "links": [
+    [
+      "caller",
+      "connect"
+    ],
+    [
+      "connect",
+      "l1"
+    ],
+    [
+      "l1",
+      "crm"
+    ],
+    [
+      "connect",
+      "l2"
+    ],
+    [
+      "l2",
+      "dyn"
+    ],
+    [
+      "connect",
+      "attrs"
+    ],
+    [
+      "attrs",
+      "agent"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "The CRM knows this customer is a priority. Two blocks later, the flow has forgotten. Here's one possible reason.",
+      "caption": "The CRM knew. *Then the flow forgot.*",
+      "show": {
+        "big": "Forgotten",
+        "sub": "The CRM answer vanished"
+      }
+    },
+    {
+      "say": "A customer calls. Amazon Connect starts the flow and needs data from the CRM.",
+      "caption": "The flow needs *CRM data*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect"
+              ]
+            }
+          ],
+          "focus": "connect"
+        }
+      }
+    },
+    {
+      "say": "A Lambda function calls the CRM API and returns the customer's tier. The block waits eight seconds at most.",
+      "caption": "*Lambda* reads the CRM.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "l1",
+            "crm"
+          ],
+          "flows": [
+            {
+              "path": [
+                "connect",
+                "l1",
+                "crm"
+              ],
+              "color": "data"
+            },
+            {
+              "path": [
+                "crm",
+                "l1",
+                "connect"
+              ],
+              "color": "data",
+              "speed": 360
+            }
+          ],
+          "focus": "l1"
+        }
+      }
+    },
+    {
+      "say": "With string map validation, the response must be flat key value pairs. With JSON validation, nested objects are allowed.",
+      "caption": "*Flat* key value pairs, or JSON.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "l1",
+            "crm"
+          ],
+          "flows": [
+            {
+              "path": [
+                "l1",
+                "connect"
+              ],
+              "color": "data",
+              "n": 4
+            }
+          ],
+          "focus": "l1"
+        }
+      }
+    },
+    {
+      "say": "The flow reads the result under the External namespace. Then a second Lambda function looks up open orders in DynamoDB.",
+      "caption": "A *second Lambda* checks orders.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "l1",
+            "crm",
+            "l2",
+            "dyn"
+          ],
+          "flows": [
+            {
+              "path": [
+                "connect",
+                "l2",
+                "dyn"
+              ],
+              "color": "data"
+            }
+          ],
+          "focus": "l2"
+        }
+      }
+    },
+    {
+      "say": "In this simulated example, routing reads the tier after the second call. External now holds only the last response, so the tier is gone.",
+      "caption": "Simulated example. External holds *the last response only*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "l1",
+            "crm",
+            "l2",
+            "dyn"
+          ],
+          "flows": [
+            {
+              "path": [
+                "connect",
+                "l1"
+              ],
+              "color": "fail",
+              "stopAt": 1
+            }
+          ],
+          "fail": "l1",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "The fix: a Set contact attributes block saves each result right away. They stay for the whole contact and appear in the contact record.",
+      "caption": "*Saved attributes* stay with the contact.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "l1",
+            "crm",
+            "l2",
+            "dyn",
+            "attrs",
+            "agent"
+          ],
+          "flows": [
+            {
+              "path": [
+                "connect",
+                "attrs",
+                "agent"
+              ],
+              "color": "ok",
+              "n": 3
+            }
+          ],
+          "focus": "attrs"
+        }
+      }
+    },
+    {
+      "say": "First, save each Lambda result as contact attributes before the next Lambda call.",
+      "caption": "1. *Save* each result as attributes.",
+      "show": {
+        "head": "CRM lookup checklist",
+        "list": [
+          "Save each Lambda result as attributes",
+          "Return flat strings or choose JSON",
+          "Test and read the contact record"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, return flat string values, or set the block's validation to JSON.",
+      "caption": "2. *Flat* strings, or JSON validation.",
+      "show": {
+        "head": "CRM lookup checklist",
+        "list": [
+          "Save each Lambda result as attributes",
+          "Return flat strings or choose JSON",
+          "Test and read the contact record"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, test the flow and read the contact record.",
+      "caption": "3. *Test*, then read the contact record.",
+      "show": {
+        "head": "CRM lookup checklist",
+        "list": [
+          "Save each Lambda result as attributes",
+          "Return flat strings or choose JSON",
+          "Test and read the contact record"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this checklist for your next CRM integration. Next time, step by step guides on the agent screen.",
+      "caption": "*Save this checklist.* Next: step-by-step guides.",
+      "show": {
+        "big": "Save the check",
+        "sub": "Next: step-by-step guides"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why does a contact flow forget what the CRM just returned?\n\nIn Amazon Connect, a Lambda function can call your CRM and return data to the flow, under the External namespace. That namespace always holds the response of the most recently invoked function, and it is not saved in the contact record. One possible reason for the lost value: a second Lambda call replaced it before routing read it.\n\nBefore your next CRM integration:\n\n1. Save each Lambda result as attributes.\n2. Return flat strings or choose JSON.\n3. Test and read the contact record.\n\nWhere do your flows keep the data they fetch?\n\nInside the AWS contact center · 10\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
+    "youtube": {
+      "title": "Why Your Contact Flow Forgets CRM Data #shorts",
+      "description": "Why does an Amazon Connect flow lose the data a Lambda function fetched from the CRM? One possible reason is that the External namespace only keeps the response of the last Lambda function, so a second call replaces the first result.\n\nThe practice: Save each Lambda result as contact attributes, return flat strings or choose JSON validation, and test the flow while reading the contact record.\n\nEpisode 10 of the series Inside the AWS contact center.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Connect CRM integration",
+        "Amazon Connect Lambda",
+        "contact attributes",
+        "External namespace",
+        "CRM lookup IVR",
+        "AWS Lambda",
+        "DynamoDB",
+        "Amazon Connect",
+        "AWS contact center",
+        "cloud contact center",
+        "screen pop data",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "The CRM knew, then the flow forgot. Save this CRM lookup checklist. #amazonconnect #awslambda #contactcenter #callcenter"
+  }
+}

@@ -1,0 +1,349 @@
+{
+  "id": "118-aws-flow-arns",
+  "title": "Production calls, test Lambda",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 31",
+  "diagram": {
+    "dev": {
+      "label": "Test instance",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 0,
+      "r": 0
+    },
+    "repo": {
+      "label": "Repository",
+      "abbr": "Git",
+      "kind": "integration",
+      "c": 1.5,
+      "r": 0
+    },
+    "pipe": {
+      "label": "CodePipeline",
+      "abbr": "CP",
+      "kind": "integration",
+      "c": 1.5,
+      "r": 2
+    },
+    "cfn": {
+      "label": "CloudFormation",
+      "abbr": "CF",
+      "kind": "integration",
+      "c": 1.5,
+      "r": 3.6
+    },
+    "prod": {
+      "label": "Prod instance",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 3,
+      "r": 3.6
+    },
+    "caller": {
+      "label": "Caller",
+      "abbr": "Tel",
+      "kind": "people",
+      "c": 3,
+      "r": 2
+    },
+    "lt": {
+      "label": "Test Lambda",
+      "abbr": "λ",
+      "kind": "compute",
+      "c": 0,
+      "r": 5
+    },
+    "lp": {
+      "label": "Prod Lambda",
+      "abbr": "λ",
+      "kind": "compute",
+      "c": 3,
+      "r": 5
+    }
+  },
+  "links": [
+    [
+      "dev",
+      "repo"
+    ],
+    [
+      "repo",
+      "pipe"
+    ],
+    [
+      "pipe",
+      "cfn"
+    ],
+    [
+      "cfn",
+      "prod"
+    ],
+    [
+      "caller",
+      "prod"
+    ],
+    [
+      "dev",
+      "lt"
+    ],
+    [
+      "prod",
+      "lp"
+    ],
+    [
+      "prod",
+      "lt"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "Production calls are being handled by a Lambda function from your test environment.",
+      "caption": "Production calls. *Test Lambda.*",
+      "show": {
+        "big": "Prod calls test",
+        "sub": "One ARN left in the flow",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "You build a contact flow in an Amazon Connect test instance. It invokes the test Lambda function.",
+      "caption": "Built and tested in the *test instance*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "dev",
+            "lt"
+          ],
+          "flows": [
+            {
+              "path": [
+                "dev",
+                "lt"
+              ],
+              "n": 2
+            }
+          ],
+          "focus": "dev"
+        }
+      }
+    },
+    {
+      "say": "The flow is exported as JSON, in the flow language, and saved in a repository.",
+      "caption": "The flow is saved as *JSON*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "dev",
+            "lt",
+            "repo"
+          ],
+          "flows": [
+            {
+              "path": [
+                "dev",
+                "repo"
+              ],
+              "color": "data",
+              "n": 2
+            }
+          ],
+          "focus": "repo"
+        }
+      }
+    },
+    {
+      "say": "A pipeline deploys it with CloudFormation, which has a resource type for contact flows, into the production instance.",
+      "caption": "*CloudFormation* deploys it to production.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "dev",
+            "lt",
+            "repo",
+            "pipe",
+            "cfn",
+            "prod"
+          ],
+          "flows": [
+            {
+              "path": [
+                "dev",
+                "repo",
+                "pipe",
+                "cfn",
+                "prod"
+              ],
+              "color": "data",
+              "n": 2
+            }
+          ],
+          "focus": "cfn"
+        }
+      }
+    },
+    {
+      "say": "Callers reach production, and the flow should invoke the production function.",
+      "caption": "Production should call *Prod Lambda*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "dev",
+            "lt",
+            "repo",
+            "pipe",
+            "cfn",
+            "prod",
+            "caller",
+            "lp"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "prod",
+                "lp"
+              ],
+              "color": "ok",
+              "n": 3
+            }
+          ],
+          "focus": "lp"
+        }
+      }
+    },
+    {
+      "say": "One possible reason it does not: the JSON still holds the full ARN of the test function. In this simulated example, every production call reads test data.",
+      "caption": "The JSON keeps the *test ARN*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "dev",
+            "lt",
+            "repo",
+            "pipe",
+            "cfn",
+            "prod",
+            "caller",
+            "lp"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "prod",
+                "lt"
+              ],
+              "color": "fail",
+              "stopAt": 2
+            }
+          ],
+          "fail": "lt",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "The fix: replace every ARN in the JSON with a parameter, and give each environment its own values.",
+      "caption": "Hard-coded ARNs versus *parameters*.",
+      "show": {
+        "before": {
+          "head": "Hard-coded",
+          "lines": [
+            "Test Lambda ARN",
+            "Test queue ARN",
+            "Test account ID"
+          ]
+        },
+        "after": {
+          "head": "Parameters",
+          "lines": [
+            "Lambda per environment",
+            "Queue per environment",
+            "Checked in the pipeline"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, replace hard-coded ARNs with parameters set per environment.",
+      "caption": "1. *Replace* hard-coded ARNs with parameters.",
+      "show": {
+        "head": "Flow promotion",
+        "list": [
+          "Replace hard-coded ARNs with parameters",
+          "Search the JSON for test identifiers",
+          "Place a test call after each deployment"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, before deploying, search the flow JSON for the test account number and test instance identifier.",
+      "caption": "2. *Search* the JSON for test identifiers.",
+      "show": {
+        "head": "Flow promotion",
+        "list": [
+          "Replace hard-coded ARNs with parameters",
+          "Search the JSON for test identifiers",
+          "Place a test call after each deployment"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, after each deployment, place a test call in production and check in the logs which function it invoked.",
+      "caption": "3. *Test call* after each deployment.",
+      "show": {
+        "head": "Flow promotion",
+        "list": [
+          "Replace hard-coded ARNs with parameters",
+          "Search the JSON for test identifiers",
+          "Place a test call after each deployment"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this checklist for your next release. Next time, what one minute of a call really costs on AWS.",
+      "caption": "*Save this checklist.* Next: cost per minute.",
+      "show": {
+        "big": "Save the list",
+        "sub": "Next: cost per minute"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Is your production IVR calling a test function?\n\nAmazon Connect contact flows can be saved as JSON in the flow language and deployed with CloudFormation through a pipeline. The JSON references queues, prompts and Lambda functions by ARN. One possible reason production calls reach test: the full ARN of the test function is still in the JSON.\n\nBefore your next release:\n\n1. Replace hard-coded ARNs with parameters.\n2. Search the JSON for test identifiers.\n3. Place a test call after each deployment.\n\nWhere do hard-coded ARNs hide in your flows?\n\nInside the AWS contact center · 31\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
+    "youtube": {
+      "title": "Deploying Amazon Connect Flows with CloudFormation #shorts",
+      "description": "Why does a contact flow promoted to production still call a test Lambda function? Amazon Connect flows are JSON in the flow language and reference resources by ARN; one possible reason is a test ARN left in the JSON when CloudFormation deploys it to the production instance.\n\nThe practice: Replace hard-coded ARNs with parameters, search the JSON for test identifiers and place a test call after each deployment.\n\nEpisode 31 of the series Inside the AWS contact center.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Connect CloudFormation",
+        "contact flow as code",
+        "flow language JSON",
+        "Amazon Connect CI/CD",
+        "export import contact flow",
+        "AWS CodePipeline",
+        "ARN parameters",
+        "environment promotion",
+        "infrastructure as code",
+        "Amazon Connect deployment",
+        "AWS contact center",
+        "cloud contact center",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Production calls, test Lambda. Save this flow promotion checklist. #amazonconnect #aws #devops #contactcenter"
+  }
+}

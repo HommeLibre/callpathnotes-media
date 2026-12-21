@@ -1,0 +1,354 @@
+{
+  "id": "096-aws-bedrock-lambda",
+  "title": "Smart answer, eight seconds of silence",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 9",
+  "diagram": {
+    "caller": {
+      "label": "Caller",
+      "abbr": "Tel",
+      "kind": "people",
+      "c": 1.5,
+      "r": 0
+    },
+    "connect": {
+      "label": "Amazon Connect",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 2
+    },
+    "lex": {
+      "label": "Amazon Lex",
+      "abbr": "Lx",
+      "kind": "ai",
+      "c": 0,
+      "r": 2
+    },
+    "lambda": {
+      "label": "AWS Lambda",
+      "abbr": "λ",
+      "kind": "compute",
+      "c": 3,
+      "r": 2
+    },
+    "bedrock": {
+      "label": "Amazon Bedrock",
+      "abbr": "Br",
+      "kind": "ai",
+      "c": 3,
+      "r": 3.6
+    },
+    "queue": {
+      "label": "Queue",
+      "abbr": "Q",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 3.6
+    },
+    "agent": {
+      "label": "Agent",
+      "abbr": "Ag",
+      "kind": "people",
+      "c": 1.5,
+      "r": 5
+    }
+  },
+  "links": [
+    [
+      "caller",
+      "connect"
+    ],
+    [
+      "connect",
+      "lex"
+    ],
+    [
+      "connect",
+      "lambda"
+    ],
+    [
+      "lambda",
+      "bedrock"
+    ],
+    [
+      "connect",
+      "queue"
+    ],
+    [
+      "queue",
+      "agent"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "The caller explains the problem. Then silence. The AI is still thinking.",
+      "caption": "The caller explains. *Then silence.*",
+      "show": {
+        "big": "Silence",
+        "sub": "While the model thinks"
+      }
+    },
+    {
+      "say": "The caller describes the issue to an Amazon Lex bot inside an Amazon Connect flow.",
+      "caption": "The caller talks to *Amazon Lex*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lex"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect"
+              ]
+            },
+            {
+              "path": [
+                "connect",
+                "lex"
+              ],
+              "color": "ai"
+            }
+          ],
+          "focus": "lex"
+        }
+      }
+    },
+    {
+      "say": "An AWS Lambda function block sends the caller's words to a Lambda function.",
+      "caption": "The flow calls *Lambda*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lex",
+            "lambda"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect"
+              ]
+            },
+            {
+              "path": [
+                "connect",
+                "lambda"
+              ],
+              "color": "data"
+            }
+          ],
+          "focus": "lambda"
+        }
+      }
+    },
+    {
+      "say": "The function asks a model in Amazon Bedrock for a short summary and a reason code.",
+      "caption": "Lambda asks *Amazon Bedrock* for a summary.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lex",
+            "lambda",
+            "bedrock"
+          ],
+          "flows": [
+            {
+              "path": [
+                "connect",
+                "lambda",
+                "bedrock"
+              ],
+              "color": "ai"
+            }
+          ],
+          "focus": "bedrock"
+        }
+      }
+    },
+    {
+      "say": "The answer returns as attributes. The flow routes on the reason, and the agent reads the summary.",
+      "caption": "The *summary* reaches the agent.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lex",
+            "lambda",
+            "bedrock",
+            "queue",
+            "agent"
+          ],
+          "flows": [
+            {
+              "path": [
+                "bedrock",
+                "lambda",
+                "connect"
+              ],
+              "color": "data"
+            },
+            {
+              "path": [
+                "caller",
+                "connect",
+                "queue",
+                "agent"
+              ]
+            }
+          ],
+          "focus": "agent"
+        }
+      }
+    },
+    {
+      "say": "The block waits eight seconds at most. Meanwhile, the caller hears nothing, unless the flow played a prompt first.",
+      "caption": "*Eight seconds* maximum. The caller hears *silence*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lex",
+            "lambda",
+            "bedrock",
+            "queue",
+            "agent"
+          ],
+          "flows": [
+            {
+              "path": [
+                "connect",
+                "lambda",
+                "bedrock"
+              ],
+              "color": "ai",
+              "speed": 200
+            }
+          ],
+          "focus": "lambda"
+        }
+      }
+    },
+    {
+      "say": "In this simulated example, the model is slow at peak time. The block times out, and the error branch leads nowhere useful.",
+      "caption": "Simulated example. *Timeout.* No useful error branch.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lex",
+            "lambda",
+            "bedrock",
+            "queue",
+            "agent"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "lambda",
+                "bedrock"
+              ],
+              "color": "fail",
+              "stopAt": 2
+            }
+          ],
+          "fail": "lambda",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "First, give the Lambda block a timeout well under the eight second limit.",
+      "caption": "1. *Timeout* well under eight seconds.",
+      "show": {
+        "head": "Generative AI in a flow",
+        "list": [
+          "Set a timeout well under eight seconds",
+          "Route the error branch to a normal queue",
+          "Play a short prompt before the call"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, send the error branch to a normal queue, so the call still reaches a person.",
+      "caption": "2. *Error branch* to a normal queue.",
+      "show": {
+        "head": "Generative AI in a flow",
+        "list": [
+          "Set a timeout well under eight seconds",
+          "Route the error branch to a normal queue",
+          "Play a short prompt before the call"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, play a short prompt before the call to the model, so the caller never hears dead air.",
+      "caption": "3. *Prompt* before the call to the model.",
+      "show": {
+        "head": "Generative AI in a flow",
+        "list": [
+          "Set a timeout well under eight seconds",
+          "Route the error branch to a normal queue",
+          "Play a short prompt before the call"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this checklist for your next AI feature. Next time, CRM data in the call, and the attribute that disappears.",
+      "caption": "*Save this checklist.* Next: CRM data in the call.",
+      "show": {
+        "big": "Save the check",
+        "sub": "Next: CRM data in the call"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "What does the caller hear while a generative AI model thinks?\n\nIn this simulated architecture, an Amazon Connect flow passes what the caller told an Amazon Lex bot to an AWS Lambda function, which asks a model in Amazon Bedrock for a summary and a reason code. The Lambda block waits eight seconds at most, then takes the Error branch, and the caller hears silence while it waits.\n\nBefore your next AI feature in a flow:\n\n1. Set a timeout well under eight seconds.\n2. Route the error branch to a normal queue.\n3. Play a short prompt before the call.\n\nWhat does your error branch do when the model is slow?\n\nInside the AWS contact center · 9\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
+    "youtube": {
+      "title": "Amazon Bedrock in a Call Flow: Avoid the Silence #shorts",
+      "description": "How do you call Amazon Bedrock from an Amazon Connect flow without leaving the caller in silence? The AWS Lambda function block waits eight seconds at most and the caller hears nothing meanwhile, so a slow model can push the call down the error branch.\n\nThe practice: Set a timeout well under eight seconds, route the error branch to a normal queue, and play a short prompt before the call to the model.\n\nEpisode 9 of the series Inside the AWS contact center.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Bedrock contact center",
+        "Amazon Bedrock Lambda",
+        "generative AI contact center",
+        "Amazon Connect Lambda timeout",
+        "AWS Lambda function block",
+        "Amazon Lex",
+        "call summary AI",
+        "Amazon Connect",
+        "AWS contact center",
+        "cloud contact center",
+        "AI in the IVR",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Smart AI, eight seconds of silence. Save this checklist for your call flows. #amazonconnect #amazonbedrock #contactcenter #callcenter"
+  }
+}

@@ -1,0 +1,294 @@
+{
+  "id": "102-aws-chat-widget",
+  "title": "The chat bubble that shows an error",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 15",
+  "diagram": {
+    "web": {
+      "label": "Website",
+      "abbr": "Web",
+      "kind": "people",
+      "c": 1.5,
+      "r": 0
+    },
+    "allow": {
+      "label": "Allowed domains",
+      "abbr": "AD",
+      "kind": "security",
+      "c": 3,
+      "r": 0
+    },
+    "connect": {
+      "label": "Amazon Connect",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 2
+    },
+    "lex": {
+      "label": "Amazon Lex",
+      "abbr": "Lx",
+      "kind": "ai",
+      "c": 0,
+      "r": 2
+    },
+    "queue": {
+      "label": "Chat queue",
+      "abbr": "CQ",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 3.6
+    },
+    "agent": {
+      "label": "Agent",
+      "abbr": "Ag",
+      "kind": "people",
+      "c": 1.5,
+      "r": 5
+    }
+  },
+  "links": [
+    [
+      "web",
+      "allow"
+    ],
+    [
+      "allow",
+      "connect"
+    ],
+    [
+      "connect",
+      "lex"
+    ],
+    [
+      "connect",
+      "queue"
+    ],
+    [
+      "queue",
+      "agent"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "The new website went live this morning. The chat bubble shows an error. Here's one possible reason.",
+      "caption": "New website. *The chat shows an error.*",
+      "show": {
+        "big": "No chat",
+        "sub": "Something went wrong"
+      }
+    },
+    {
+      "say": "Amazon Connect offers a communications widget. You paste a short snippet into your web pages, and the chat bubble appears.",
+      "caption": "A *snippet* adds the chat widget.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "web",
+            "allow",
+            "connect"
+          ],
+          "flows": [
+            {
+              "path": [
+                "web",
+                "allow",
+                "connect"
+              ],
+              "n": 3
+            }
+          ],
+          "focus": "web"
+        }
+      }
+    },
+    {
+      "say": "The widget only loads on the website domains you listed in its settings. Each domain must be named explicitly.",
+      "caption": "Only *listed domains* can load it.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "web",
+            "allow",
+            "connect"
+          ],
+          "flows": [
+            {
+              "path": [
+                "web",
+                "allow",
+                "connect"
+              ],
+              "color": "ok",
+              "n": 3
+            }
+          ],
+          "focus": "allow"
+        }
+      }
+    },
+    {
+      "say": "Each new chat starts the contact flow chosen for the widget. A Get customer input block can let an Amazon Lex bot answer first.",
+      "caption": "The chat flow can start with *Amazon Lex*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "web",
+            "allow",
+            "connect",
+            "lex"
+          ],
+          "flows": [
+            {
+              "path": [
+                "web",
+                "allow",
+                "connect",
+                "lex"
+              ],
+              "color": "ai"
+            }
+          ],
+          "focus": "lex"
+        }
+      }
+    },
+    {
+      "say": "If the bot can't help, Transfer to queue routes the chat. Agents receive it when their routing profile includes the chat channel.",
+      "caption": "*Transfer to queue*, then a chat agent.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "web",
+            "allow",
+            "connect",
+            "lex",
+            "queue",
+            "agent"
+          ],
+          "flows": [
+            {
+              "path": [
+                "web",
+                "allow",
+                "connect",
+                "queue",
+                "agent"
+              ],
+              "n": 3
+            }
+          ],
+          "focus": "agent"
+        }
+      }
+    },
+    {
+      "say": "In this simulated example, the site moved to a new subdomain that nobody added to the widget. The bubble just shows an error.",
+      "caption": "Simulated example. New domain *not listed*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "web",
+            "allow",
+            "connect",
+            "lex",
+            "queue",
+            "agent"
+          ],
+          "flows": [
+            {
+              "path": [
+                "web",
+                "allow"
+              ],
+              "color": "fail",
+              "stopAt": 1
+            }
+          ],
+          "fail": "allow",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "First, list every domain and subdomain that hosts the widget, including test sites.",
+      "caption": "1. *List* every domain that hosts it.",
+      "show": {
+        "head": "Chat widget check",
+        "list": [
+          "List every domain that hosts the widget",
+          "Add the chat channel to agent profiles",
+          "Test the widget on every new page"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, add the chat channel to the routing profiles of the agents who should answer.",
+      "caption": "2. *Add* the chat channel to profiles.",
+      "show": {
+        "head": "Chat widget check",
+        "list": [
+          "List every domain that hosts the widget",
+          "Add the chat channel to agent profiles",
+          "Test the widget on every new page"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, open every new or moved page, start a chat, and follow it to an agent.",
+      "caption": "3. *Test* the widget on every new page.",
+      "show": {
+        "head": "Chat widget check",
+        "list": [
+          "List every domain that hosts the widget",
+          "Add the chat channel to agent profiles",
+          "Test the widget on every new page"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this check for your next website release. Next time, text messages, and the replies customers never get.",
+      "caption": "*Save this check.* Next: SMS replies that vanish.",
+      "show": {
+        "big": "Save the check",
+        "sub": "Next: SMS that vanish"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why does the chat widget fail right after a website release?\n\nThe Amazon Connect communications widget loads only on the website domains listed in its settings. Each chat then runs the flow chosen for the widget, where an Amazon Lex bot can answer first, and Transfer to queue sends it to agents whose routing profile includes the chat channel. One possible reason for the error: the site moved to a domain nobody added to the widget.\n\nBefore your next website release:\n\n1. List every domain that hosts the widget.\n2. Add the chat channel to agent profiles.\n3. Test the widget on every new page.\n\nWho updates the widget when the website moves?\n\nInside the AWS contact center · 15\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
+    "youtube": {
+      "title": "Why the Amazon Connect Chat Widget Shows an Error #shorts",
+      "description": "Why does the Amazon Connect chat widget show an error after a website change? One possible reason is that the new domain or subdomain was never added to the widget's allowed domains, so the request is rejected.\n\nThe practice: List every domain that hosts the widget, add the chat channel to agent routing profiles, and test the widget on every new page.\n\nEpisode 15 of the series Inside the AWS contact center.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Connect chat widget",
+        "communications widget",
+        "chat widget not loading",
+        "website chat",
+        "Amazon Lex chatbot",
+        "chat routing",
+        "web chat contact center",
+        "Amazon Connect",
+        "AWS contact center",
+        "cloud contact center",
+        "live chat",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "New website, broken chat bubble. Save this chat widget check. #amazonconnect #livechat #contactcenter #customerservice"
+  }
+}

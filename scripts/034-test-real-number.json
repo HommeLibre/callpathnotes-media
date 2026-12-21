@@ -1,0 +1,199 @@
+{
+  "id": "034-test-real-number",
+  "title": "Your test called a real customer",
+  "series": "From test to production",
+  "episode": "From test to production · 5",
+  "scenes": [
+    {
+      "say": "Your test just called a real customer.",
+      "caption": "Your test called a *real customer*.",
+      "show": {
+        "big": "Real number",
+        "sub": "Dialed by a test",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. A tester checks the callback feature in the test environment.",
+      "caption": "A tester checks the *callback* in test.",
+      "show": {
+        "nodes": [
+          "Test call",
+          "Callback flow",
+          "Outbound dial",
+          "Real customer"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "The callback dials out. The phone that rings belongs to a real person.",
+      "caption": "The callback *dials out*.",
+      "show": {
+        "nodes": [
+          "Test call",
+          "Callback flow",
+          "Outbound dial",
+          "Real customer"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "say": "One possible reason: the test environment was filled with a copy of production data, phone numbers included.",
+      "caption": "Possible cause: test holds *real phone numbers*.",
+      "show": {
+        "nodes": [
+          "Test call",
+          "Callback flow",
+          "Outbound dial",
+          "Real customer"
+        ],
+        "active": 3,
+        "fail": 3
+      }
+    },
+    {
+      "say": "In this simulated example, a team checks forty outbound destinations in its test environment. Thirty one are test lines. Nine are real external numbers.",
+      "caption": "Simulated example. *9 of 40* destinations are real numbers.",
+      "show": {
+        "bars": [
+          [
+            "Test",
+            31
+          ],
+          [
+            "Real",
+            9
+          ]
+        ],
+        "label": "Simulated example. 40 outbound destinations in one test environment",
+        "unit": "numbers",
+        "hi": 1
+      }
+    },
+    {
+      "say": "Nine is enough. Any of them can ring during a routine test.",
+      "caption": "Simulated example. *9 real numbers* reachable from test.",
+      "show": {
+        "bars": [
+          [
+            "Test",
+            31
+          ],
+          [
+            "Real",
+            9
+          ]
+        ],
+        "label": "Simulated example. 40 outbound destinations in one test environment",
+        "unit": "numbers",
+        "hi": 1
+      }
+    },
+    {
+      "say": "Isolation means a test can only reach things the team owns.",
+      "caption": "A test reaches only *what you own*.",
+      "show": {
+        "before": {
+          "head": "Copied as is",
+          "lines": [
+            "Real phone numbers",
+            "Real transfer lines",
+            "Live email addresses"
+          ]
+        },
+        "after": {
+          "head": "Isolated test",
+          "lines": [
+            "Test numbers only",
+            "Masked customer data",
+            "Outbound restricted"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, replace every real phone number in test with a line your team owns.",
+      "caption": "1. Replace real numbers with *test lines*.",
+      "show": {
+        "head": "Test isolation",
+        "list": [
+          "Replace real numbers with test lines",
+          "Mask customer contact data",
+          "Restrict outbound dialing in test"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, mask customer contact data copied from production.",
+      "caption": "2. *Mask* customer contact data.",
+      "show": {
+        "head": "Test isolation",
+        "list": [
+          "Replace real numbers with test lines",
+          "Mask customer contact data",
+          "Restrict outbound dialing in test"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, restrict outbound dialing in test to a short list of approved test numbers.",
+      "caption": "3. *Restrict* outbound dialing in test.",
+      "show": {
+        "head": "Test isolation",
+        "list": [
+          "Replace real numbers with test lines",
+          "Mask customer contact data",
+          "Restrict outbound dialing in test"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this checklist for the next time you copy production. Next time: five calls that test a whole release.",
+      "caption": "*Save this checklist.* Next: a five-call smoke test.",
+      "show": {
+        "big": "5 calls",
+        "sub": "Next: the smoke test"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why did a test call ring a real customer?\n\nOne possible cause: the test environment was filled with a copy of production data, real phone numbers included.\n\nBefore the next copy of production:\n1. Replace real numbers with test lines\n2. Mask customer contact data\n3. Restrict outbound dialing in test\n\nWhich real destination would your test environment still reach today?\n\nFrom test to production · 5\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #Testing #DataPrivacy",
+    "youtube": {
+      "title": "Why Your Test Environment Called a Real Customer #shorts",
+      "description": "Why did a test call reach a real customer? One possible reason is a test environment filled with a copy of production data, so callbacks, transfers and outbound calls can still reach real phone numbers.\n\nThe practice: Replace real numbers with test lines, mask customer contact data and restrict outbound dialing in the test environment.\n\nEpisode 5 of the series From test to production.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #Testing #DataPrivacy #Shorts",
+      "tags": [
+        "test call reached real customer",
+        "test environment real data",
+        "callback test",
+        "outbound dialing test",
+        "masking customer data",
+        "test data isolation",
+        "copy of production",
+        "environment isolation",
+        "test to production",
+        "contact center testing",
+        "call flow testing",
+        "Amazon Connect",
+        "Genesys Cloud",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "A test that rang a real customer. Save this 3-step isolation checklist. #callcenter #contactcenter #testing #customerservice"
+  }
+}

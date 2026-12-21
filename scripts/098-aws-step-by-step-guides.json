@@ -1,0 +1,348 @@
+{
+  "id": "098-aws-step-by-step-guides",
+  "title": "The agent guide that never opened",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 11",
+  "diagram": {
+    "caller": {
+      "label": "Caller",
+      "abbr": "Tel",
+      "kind": "people",
+      "c": 1.5,
+      "r": 0
+    },
+    "connect": {
+      "label": "Amazon Connect",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 2
+    },
+    "agent": {
+      "label": "Agent workspace",
+      "abbr": "AW",
+      "kind": "people",
+      "c": 1.5,
+      "r": 3.6
+    },
+    "guide": {
+      "label": "Guide flow",
+      "abbr": "GF",
+      "kind": "contact",
+      "c": 0,
+      "r": 3.6
+    },
+    "views": {
+      "label": "Views",
+      "abbr": "Vw",
+      "kind": "integration",
+      "c": 1.5,
+      "r": 5
+    },
+    "lambda": {
+      "label": "AWS Lambda",
+      "abbr": "λ",
+      "kind": "compute",
+      "c": 0,
+      "r": 5
+    }
+  },
+  "links": [
+    [
+      "caller",
+      "connect"
+    ],
+    [
+      "connect",
+      "agent"
+    ],
+    [
+      "connect",
+      "guide"
+    ],
+    [
+      "guide",
+      "views"
+    ],
+    [
+      "views",
+      "agent"
+    ],
+    [
+      "guide",
+      "lambda"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "New agents were promised a guide on screen. On the first call, the panel stays empty.",
+      "caption": "The guide was promised. *The panel is empty.*",
+      "show": {
+        "big": "Blank screen",
+        "sub": "The guide never opened"
+      }
+    },
+    {
+      "say": "A call reaches an agent through Amazon Connect. The agent works in the agent workspace.",
+      "caption": "The agent works in the *agent workspace*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "agent"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "agent"
+              ],
+              "n": 3
+            }
+          ],
+          "focus": "agent"
+        }
+      }
+    },
+    {
+      "say": "A step by step guide is a flow too. It runs on the agent's side, not the caller's.",
+      "caption": "A *guide* is a flow for the agent.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "agent",
+            "guide"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "agent"
+              ]
+            },
+            {
+              "path": [
+                "connect",
+                "guide"
+              ],
+              "color": "data"
+            }
+          ],
+          "focus": "guide"
+        }
+      }
+    },
+    {
+      "say": "Its Show view blocks display views, such as a form or a detail page, one step at a time.",
+      "caption": "*Show view* blocks display one step at a time.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "agent",
+            "guide",
+            "views"
+          ],
+          "flows": [
+            {
+              "path": [
+                "guide",
+                "views",
+                "agent"
+              ],
+              "color": "data",
+              "n": 3
+            }
+          ],
+          "focus": "views"
+        }
+      }
+    },
+    {
+      "say": "Between steps, the guide flow can call a Lambda function to fetch or save data.",
+      "caption": "*Lambda* fetches and saves data between steps.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "agent",
+            "guide",
+            "views",
+            "lambda"
+          ],
+          "flows": [
+            {
+              "path": [
+                "guide",
+                "lambda"
+              ],
+              "color": "data"
+            },
+            {
+              "path": [
+                "guide",
+                "views",
+                "agent"
+              ],
+              "color": "data"
+            }
+          ],
+          "focus": "lambda"
+        }
+      }
+    },
+    {
+      "say": "To start it with each contact, the inbound flow uses a Set event flow block, with the default flow for the agent UI.",
+      "caption": "*Set event flow* starts the guide with the contact.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "agent",
+            "guide",
+            "views",
+            "lambda"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "guide",
+                "views",
+                "agent"
+              ],
+              "color": "ok",
+              "n": 3
+            }
+          ],
+          "focus": "connect"
+        }
+      }
+    },
+    {
+      "say": "In this simulated example, a copy of the inbound flow went live without that block. Calls reach agents, but no guide starts.",
+      "caption": "Simulated example. Event flow missing. *No guide starts.*",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "agent",
+            "guide",
+            "views",
+            "lambda"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "agent"
+              ]
+            },
+            {
+              "path": [
+                "caller",
+                "connect",
+                "guide"
+              ],
+              "color": "fail",
+              "stopAt": 1
+            }
+          ],
+          "fail": "guide",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "First, set the agent UI event flow in every inbound flow that should open the guide.",
+      "caption": "1. *Set* the agent UI event in each flow.",
+      "show": {
+        "head": "Guide checklist",
+        "list": [
+          "Set the agent UI event in every flow",
+          "Give each guide step an error path",
+          "Test the guide on a real contact"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, give every guide step an error path, for when a Lambda call fails.",
+      "caption": "2. Give each step an *error path*.",
+      "show": {
+        "head": "Guide checklist",
+        "list": [
+          "Set the agent UI event in every flow",
+          "Give each guide step an error path",
+          "Test the guide on a real contact"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, test the guide on a real contact, logged in as an agent.",
+      "caption": "3. *Test* the guide on a real contact.",
+      "show": {
+        "head": "Guide checklist",
+        "list": [
+          "Set the agent UI event in every flow",
+          "Give each guide step an error path",
+          "Test the guide on a real contact"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this checklist for your next guide release. Next time, how Customer Profiles recognizes a caller.",
+      "caption": "*Save this checklist.* Next: Customer Profiles.",
+      "show": {
+        "big": "Save the check",
+        "sub": "Next: who is calling?"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why doesn't the step-by-step guide appear on the agent's screen?\n\nIn Amazon Connect, a step-by-step guide is a flow that runs on the agent's side: Show view blocks display views one step at a time in the agent workspace, and Lambda functions can fetch or save data between steps. The inbound flow starts the guide with a Set event flow block, using the default flow for the agent UI. One possible reason for a blank panel: a flow went live without that block.\n\nBefore your next guide release:\n\n1. Set the agent UI event in every flow.\n2. Give each guide step an error path.\n3. Test the guide on a real contact.\n\nWhich of your inbound flows open a guide today?\n\nInside the AWS contact center · 11\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
+    "youtube": {
+      "title": "Why the Agent Guide Doesn't Open in Amazon Connect #shorts",
+      "description": "Why doesn't an Amazon Connect step-by-step guide open in the agent workspace? One possible reason is an inbound flow without the Set event flow block that sets the default flow for the agent UI.\n\nThe practice: Set the agent UI event in every flow, give each guide step an error path, and test the guide on a real contact.\n\nEpisode 11 of the series Inside the AWS contact center.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "tags": [
+        "step-by-step guides",
+        "Amazon Connect agent workspace",
+        "agent guided workflow",
+        "Set event flow block",
+        "Show view block",
+        "agent desktop",
+        "agent onboarding",
+        "Amazon Connect",
+        "AWS contact center",
+        "cloud contact center",
+        "AWS Lambda",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "The guide was promised, the screen stayed blank. Save this guide checklist. #amazonconnect #agentexperience #contactcenter #callcenter"
+  }
+}

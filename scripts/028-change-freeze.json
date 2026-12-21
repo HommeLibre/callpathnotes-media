@@ -1,0 +1,173 @@
+{
+  "id": "028-change-freeze",
+  "title": "Freeze changes before the peak",
+  "series": "Change without breaking",
+  "episode": "Change without breaking · 12",
+  "scenes": [
+    {
+      "say": "Peak week. Four times the calls. And someone publishes a new menu.",
+      "caption": "Peak week. *4x the calls.* A new menu goes live.",
+      "show": {
+        "big": "Peak week",
+        "sub": "and a fresh menu edit",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. The busiest week of the year starts. An admin publishes a small menu update on Monday morning.",
+      "caption": "Busiest week. *Monday morning* menu update.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "New menu",
+          "Queue",
+          "Agent"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "One possible reason it hurts more: the same small error now meets four times more callers, and there is no time to fix it calmly.",
+      "caption": "One possible reason: same error, *4x the callers*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "New menu",
+          "Queue",
+          "Agent"
+        ],
+        "active": 1,
+        "fail": 1
+      }
+    },
+    {
+      "say": "In this simulated example, the edit fails two percent of calls. On a normal day, two thousand calls means forty failures. In peak, eight thousand calls means one hundred sixty.",
+      "caption": "Simulated example. 2% of 2,000 = *40*. 2% of 8,000 = *160*.",
+      "show": {
+        "bars": [
+          [
+            "Norm",
+            40
+          ],
+          [
+            "Peak",
+            160
+          ]
+        ],
+        "label": "Simulated example. Failed calls per day, same 2% error",
+        "hi": 1
+      }
+    },
+    {
+      "say": "The practice: a change freeze. A window where only urgent fixes go live.",
+      "caption": "The practice: a *change freeze*.",
+      "show": {
+        "big": "Freeze window",
+        "sub": "only urgent fixes go live"
+      }
+    },
+    {
+      "say": "Before, any day is a publish day. After, the calendar says when changes stop.",
+      "caption": "The *calendar* says when changes stop.",
+      "show": {
+        "before": {
+          "head": "Today",
+          "lines": [
+            "Publish any day",
+            "Peak or not",
+            "Fix in a hurry"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "Freeze dates set",
+            "Urgent fixes approved",
+            "Changes after peak"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, set the freeze dates before each peak: sales, holidays, billing days.",
+      "caption": "1. *Set* freeze dates before each peak.",
+      "show": {
+        "head": "Freeze window",
+        "list": [
+          "Set freeze dates before each peak",
+          "Allow only urgent fixes, with approval",
+          "Share the calendar with every admin"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, allow only urgent fixes, each approved by a second person.",
+      "caption": "2. *Allow* only urgent, approved fixes.",
+      "show": {
+        "head": "Freeze window",
+        "list": [
+          "Set freeze dates before each peak",
+          "Allow only urgent fixes, with approval",
+          "Share the calendar with every admin"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, share the calendar with every admin and business user who can publish, so nobody is surprised.",
+      "caption": "3. *Share* the calendar with everyone who publishes.",
+      "show": {
+        "head": "Freeze window",
+        "list": [
+          "Set freeze dates before each peak",
+          "Allow only urgent fixes, with approval",
+          "Share the calendar with every admin"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this freeze window for your next peak. Next time: final, final two, final new. Which version is live?",
+      "caption": "*Save this window.* Next: which version is live?",
+      "show": {
+        "big": "final_v2_NEW",
+        "sub": "Next: name your versions"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Peak week, four times the calls, and someone publishes a new menu on Monday morning.\n\nOne possible reason it hurts more: the same small error meets far more callers, and there is no time to fix it calmly.\n\nBefore the next peak:\n1. Set freeze dates before each peak.\n2. Allow only urgent fixes, each approved by a second person.\n3. Share the calendar with everyone who can publish.\n\nWhich peaks does your team protect with a freeze?\n\nChange without breaking · 12\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #ChangeManagement #CustomerService",
+    "youtube": {
+      "title": "Freeze Contact Center Changes Before Peak Season #shorts",
+      "description": "Why are contact center changes riskier during peak season? One possible reason is that the same small error reaches several times more callers, with no time to fix it calmly.\n\nThe practice: Set freeze dates before each peak, allow only urgent fixes approved by a second person, and share the calendar with everyone who can publish.\n\nEpisode 12 of the series Change without breaking.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #ChangeManagement #PeakSeason #Shorts",
+      "tags": [
+        "change freeze",
+        "freeze window",
+        "peak season contact center",
+        "holiday change freeze",
+        "busy season IVR changes",
+        "change calendar",
+        "urgent fix approval",
+        "release window",
+        "change management",
+        "contact center operations",
+        "Amazon Connect",
+        "Genesys Cloud",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Peak week is no time for a new menu. Save this 3-step freeze window. #contactcenter #callcenter #ivr #customerservice"
+  }
+}

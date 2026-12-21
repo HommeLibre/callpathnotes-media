@@ -1,0 +1,180 @@
+{
+  "id": "073-transcription-volume",
+  "title": "Every minute gets transcribed",
+  "series": "What a call really costs",
+  "episode": "What a call really costs · 7",
+  "scenes": [
+    {
+      "say": "Every minute gets transcribed. Who reads it?",
+      "caption": "*Every minute* gets transcribed. Who reads it?",
+      "show": {
+        "big": "Every minute",
+        "sub": "Who uses it?"
+      }
+    },
+    {
+      "say": "Speech analytics is switched on for every queue. Do you know how many minutes it processes, and why?",
+      "caption": "How many minutes, and *why*?",
+      "show": {
+        "big": "Minutes × use",
+        "sub": "Count both"
+      }
+    },
+    {
+      "say": "One possible reason costs grow quietly: on many platforms, transcription is priced per audio minute.",
+      "caption": "On many platforms, priced *per audio minute*.",
+      "show": {
+        "nodes": [
+          "Call",
+          "Recording",
+          "Transcription",
+          "Report"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "say": "In this simulated example, three thousand calls a day last six minutes on average. That's eighteen thousand audio minutes.",
+      "caption": "Simulated example. 3,000 × 6 min = *18,000 minutes* a day.",
+      "show": {
+        "big": "18,000 min",
+        "sub": "audio per day"
+      }
+    },
+    {
+      "say": "At a simulated price of two cents per minute, that's three hundred sixty dollars a day.",
+      "caption": "Simulated example. 18,000 × $0.02 = *$360* a day.",
+      "show": {
+        "big": "$360",
+        "sub": "per day, simulated price"
+      }
+    },
+    {
+      "say": "Split by queue, only billing and support have a documented use for their transcripts.",
+      "caption": "Simulated example. Minutes per queue, *use documented?*",
+      "show": {
+        "bars": [
+          [
+            "Sales",
+            6000
+          ],
+          [
+            "Bill.",
+            5000
+          ],
+          [
+            "Supp.",
+            4000
+          ],
+          [
+            "Other",
+            3000
+          ]
+        ],
+        "label": "Simulated day: transcribed minutes per queue",
+        "hi": 0
+      }
+    },
+    {
+      "say": "Billing and support make nine thousand minutes, or one hundred eighty dollars. The other half has no named user yet.",
+      "caption": "Simulated example. *9,000 minutes* have a named user.",
+      "show": {
+        "before": {
+          "head": "All queues",
+          "lines": [
+            "18,000 min a day",
+            "$360 a day"
+          ]
+        },
+        "after": {
+          "head": "Documented use",
+          "lines": [
+            "9,000 min a day",
+            "$180 a day"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, measure the audio minutes processed in each queue.",
+      "caption": "1. *Measure* minutes per queue.",
+      "show": {
+        "head": "Transcription review",
+        "list": [
+          "Measure audio minutes per queue",
+          "List who uses each transcript",
+          "Check legal and quality needs first"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, list who uses each queue's transcripts, and for what.",
+      "caption": "2. *List* who uses each transcript.",
+      "show": {
+        "head": "Transcription review",
+        "list": [
+          "Measure audio minutes per queue",
+          "List who uses each transcript",
+          "Check legal and quality needs first"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, before you change anything, check legal, compliance and quality requirements with the people who own them.",
+      "caption": "3. *Check* legal and quality needs first.",
+      "show": {
+        "head": "Transcription review",
+        "list": [
+          "Measure audio minutes per queue",
+          "List who uses each transcript",
+          "Check legal and quality needs first"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this review for your next analytics budget. Next time: what are old recordings costing you?",
+      "caption": "*Save this review.* Next: old recordings.",
+      "show": {
+        "big": "Last year?",
+        "sub": "Still stored"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Do you know how many minutes your speech analytics processes, and who uses them?\n\nOne possible reason costs grow quietly: on many platforms, transcription is priced per audio minute, for every queue where it is enabled.\n\nBefore your next analytics budget:\n\n1. Measure audio minutes per queue\n2. List who uses each transcript\n3. Check legal and quality needs first\n\nWhich queue's transcripts does nobody read?\n\nWhat a call really costs · 7\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #FinOps #CustomerService",
+    "youtube": {
+      "title": "Do You Need Every Call Minute Transcribed? #shorts",
+      "description": "Do you need every call minute transcribed in your contact center? On many platforms transcription is priced per audio minute, so volume grows with every queue where it is switched on.\n\nThe practice: Measure audio minutes per queue, list who uses each transcript and check legal and quality requirements before any change.\n\nEpisode 7 of the series What a call really costs.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #FinOps #CustomerService #Shorts",
+      "tags": [
+        "call transcription cost",
+        "transcription volume",
+        "speech analytics",
+        "audio minutes",
+        "call transcripts",
+        "conversation analytics",
+        "quality monitoring",
+        "compliance recording",
+        "cloud costs",
+        "FinOps",
+        "contact center metrics",
+        "contact center analytics",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Count the minutes you transcribe and who reads them. Save the review. #finops #callcenter #contactcenter #customerservice"
+  }
+}

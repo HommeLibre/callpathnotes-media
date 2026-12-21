@@ -1,0 +1,326 @@
+{
+  "id": "110-aws-flow-logs",
+  "title": "Which block failed this call?",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 23",
+  "diagram": {
+    "caller": {
+      "label": "Caller",
+      "abbr": "Tel",
+      "kind": "people",
+      "c": 1.5,
+      "r": 0
+    },
+    "connect": {
+      "label": "Amazon Connect",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 2
+    },
+    "lambda": {
+      "label": "AWS Lambda",
+      "abbr": "λ",
+      "kind": "compute",
+      "c": 3,
+      "r": 2
+    },
+    "logs": {
+      "label": "CloudWatch Logs",
+      "abbr": "CWL",
+      "kind": "integration",
+      "c": 1.5,
+      "r": 3.6
+    },
+    "insights": {
+      "label": "Logs Insights",
+      "abbr": "LI",
+      "kind": "data",
+      "c": 1.5,
+      "r": 5
+    },
+    "eng": {
+      "label": "Engineer",
+      "abbr": "Eng",
+      "kind": "people",
+      "c": 3,
+      "r": 5
+    }
+  },
+  "links": [
+    [
+      "caller",
+      "connect"
+    ],
+    [
+      "connect",
+      "lambda"
+    ],
+    [
+      "connect",
+      "logs"
+    ],
+    [
+      "lambda",
+      "logs"
+    ],
+    [
+      "logs",
+      "insights"
+    ],
+    [
+      "insights",
+      "eng"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "A customer says the line went silent after pressing two. Which block failed?",
+      "caption": "Silent after pressing 2. *Which block?*",
+      "show": {
+        "big": "Which block?",
+        "sub": "A caller heard silence. Where?"
+      }
+    },
+    {
+      "say": "In Amazon Connect, a contact flow is a chain of blocks: play a prompt, get input, check hours, transfer.",
+      "caption": "A flow is a *chain of blocks*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect"
+              ],
+              "n": 3
+            }
+          ],
+          "focus": "connect"
+        }
+      }
+    },
+    {
+      "say": "When flow logs are enabled for the instance and in the flow, each block a contact runs writes an entry into CloudWatch Logs, with the contact identifier.",
+      "caption": "Each block writes to *CloudWatch Logs*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "logs"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect"
+              ]
+            },
+            {
+              "path": [
+                "connect",
+                "logs"
+              ],
+              "color": "data",
+              "n": 3
+            }
+          ],
+          "focus": "logs"
+        }
+      }
+    },
+    {
+      "say": "Lambda functions called by the flow write their own logs into CloudWatch Logs as well.",
+      "caption": "*Lambda* logs land there too.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lambda",
+            "logs"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "lambda",
+                "logs"
+              ],
+              "color": "data",
+              "n": 2
+            }
+          ],
+          "focus": "lambda"
+        }
+      }
+    },
+    {
+      "say": "Logs Insights lets you query all of it by contact identifier, and read the call block by block.",
+      "caption": "Query by *contact ID*, block by block.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lambda",
+            "logs",
+            "insights",
+            "eng"
+          ],
+          "flows": [
+            {
+              "path": [
+                "connect",
+                "logs",
+                "insights",
+                "eng"
+              ],
+              "color": "ok",
+              "n": 2
+            }
+          ],
+          "focus": "insights"
+        }
+      }
+    },
+    {
+      "say": "Now imagine the flow starts with a block that turns logging off, copied from an old template. The call fails, and there is nothing to read.",
+      "caption": "Logging turned off. *Nothing to read.*",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lambda",
+            "logs",
+            "insights",
+            "eng"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "logs"
+              ],
+              "color": "fail",
+              "stopAt": 1
+            }
+          ],
+          "fail": "logs",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "Without logs, the team guesses and replays test calls. With logs, one query shows each block the caller went through.",
+      "caption": "Guessing versus *one query*.",
+      "show": {
+        "before": {
+          "head": "Without logs",
+          "lines": [
+            "Guess the block",
+            "Replay test calls",
+            "Hours to answer"
+          ]
+        },
+        "after": {
+          "head": "With logs",
+          "lines": [
+            "Query the contact ID",
+            "Read each block",
+            "Minutes to answer"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, enable flow logs in the instance settings.",
+      "caption": "1. *Enable* flow logs on the instance.",
+      "show": {
+        "head": "Flow log checklist",
+        "list": [
+          "Enable flow logs on the instance",
+          "Check logging is on in every flow",
+          "Set a retention period on the log group"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, check that every flow keeps logging on, including flows copied from templates.",
+      "caption": "2. *Check* logging in every flow.",
+      "show": {
+        "head": "Flow log checklist",
+        "list": [
+          "Enable flow logs on the instance",
+          "Check logging is on in every flow",
+          "Set a retention period on the log group"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, set a retention period on the log group, because CloudWatch Logs keeps entries forever by default.",
+      "caption": "3. *Set* a retention period.",
+      "show": {
+        "head": "Flow log checklist",
+        "list": [
+          "Enable flow logs on the instance",
+          "Check logging is on in every flow",
+          "Set a retention period on the log group"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this checklist for your next incident. Next time, the EventBridge rule that matches nothing.",
+      "caption": "*Save this checklist.* Next: EventBridge rules.",
+      "show": {
+        "big": "Save the list",
+        "sub": "Next: EventBridge rules"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "When a caller hears silence, how do you find which block failed?\n\nIn Amazon Connect, flow logs write an entry in CloudWatch Logs for each block a contact runs, with the contact ID. Lambda functions log there too, and Logs Insights queries it all. One possible reason there is nothing to read: a flow copied from an old template turns logging off at the start.\n\nBefore your next incident:\n\n1. Enable flow logs on the instance.\n2. Check logging is on in every flow.\n3. Set a retention period on the log group.\n\nHow long does your team take to find the failing block today?\n\nInside the AWS contact center · 23\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
+    "youtube": {
+      "title": "How to Find Which Amazon Connect Block Failed #shorts",
+      "description": "How do you find which block of an Amazon Connect contact flow failed on a call? Flow logs in Amazon CloudWatch Logs record each block a contact runs, with the contact ID, and Logs Insights can query them; one possible reason they are empty is a flow that turns logging off.\n\nThe practice: Enable flow logs on the instance, check logging is on in every flow and set a retention period on the log group.\n\nEpisode 23 of the series Inside the AWS contact center.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Connect flow logs",
+        "contact flow logs",
+        "CloudWatch Logs",
+        "CloudWatch Logs Insights",
+        "troubleshoot contact flow",
+        "Set logging behavior",
+        "log retention",
+        "AWS Lambda logs",
+        "IVR troubleshooting",
+        "Amazon Connect architecture",
+        "AWS contact center",
+        "cloud contact center",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "A caller heard silence. Which block? Save this flow log checklist. #amazonconnect #aws #ivr #contactcenter"
+  }
+}

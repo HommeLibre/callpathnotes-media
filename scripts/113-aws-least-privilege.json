@@ -1,0 +1,376 @@
+{
+  "id": "113-aws-least-privilege",
+  "title": "The Lambda role that could delete everything",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 26",
+  "diagram": {
+    "caller": {
+      "label": "Caller",
+      "abbr": "Tel",
+      "kind": "people",
+      "c": 0,
+      "r": 0
+    },
+    "connect": {
+      "label": "Amazon Connect",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 0,
+      "r": 2
+    },
+    "lambda": {
+      "label": "AWS Lambda",
+      "abbr": "λ",
+      "kind": "compute",
+      "c": 1.5,
+      "r": 2
+    },
+    "role": {
+      "label": "IAM role",
+      "abbr": "IAM",
+      "kind": "security",
+      "c": 1.5,
+      "r": 0
+    },
+    "analyzer": {
+      "label": "Access Analyzer",
+      "abbr": "AA",
+      "kind": "security",
+      "c": 3,
+      "r": 0
+    },
+    "cust": {
+      "label": "Customer table",
+      "abbr": "DB",
+      "kind": "data",
+      "c": 3,
+      "r": 2
+    },
+    "orders": {
+      "label": "Orders table",
+      "abbr": "DB",
+      "kind": "data",
+      "c": 0,
+      "r": 3.6
+    },
+    "audit": {
+      "label": "Audit table",
+      "abbr": "DB",
+      "kind": "data",
+      "c": 3,
+      "r": 3.6
+    }
+  },
+  "links": [
+    [
+      "caller",
+      "connect"
+    ],
+    [
+      "connect",
+      "lambda"
+    ],
+    [
+      "role",
+      "lambda"
+    ],
+    [
+      "lambda",
+      "cust"
+    ],
+    [
+      "lambda",
+      "orders"
+    ],
+    [
+      "lambda",
+      "audit"
+    ],
+    [
+      "analyzer",
+      "role"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "Your Lambda function reads one customer row. Its role lets it delete every table in the account.",
+      "caption": "Reads *one row*. Allowed to *delete every table*.",
+      "show": {
+        "big": "Read 1 row",
+        "sub": "Allowed to delete them all",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "A call arrives in Amazon Connect. The flow invokes a Lambda function to look up the caller.",
+      "caption": "The flow invokes *Lambda*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lambda"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "lambda"
+              ],
+              "n": 3
+            }
+          ],
+          "focus": "lambda"
+        }
+      }
+    },
+    {
+      "say": "The function runs with an IAM role. The role's policies decide what the code is allowed to do.",
+      "caption": "An *IAM role* decides what the code can do.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lambda",
+            "role"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "lambda"
+              ]
+            },
+            {
+              "path": [
+                "role",
+                "lambda"
+              ],
+              "color": "data"
+            }
+          ],
+          "focus": "role"
+        }
+      }
+    },
+    {
+      "say": "It needs one action: read an item from the customer table in DynamoDB.",
+      "caption": "It needs *one read*, on one table.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lambda",
+            "role",
+            "cust"
+          ],
+          "flows": [
+            {
+              "path": [
+                "connect",
+                "lambda",
+                "cust"
+              ],
+              "color": "ok",
+              "n": 2
+            }
+          ],
+          "focus": "cust"
+        }
+      }
+    },
+    {
+      "say": "But in this simulated example, the role carries a full access policy. It can write, scan or delete any table, including orders and audit.",
+      "caption": "Full access reaches *every table*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lambda",
+            "role",
+            "cust",
+            "orders",
+            "audit"
+          ],
+          "flows": [
+            {
+              "path": [
+                "lambda",
+                "cust"
+              ],
+              "color": "data"
+            },
+            {
+              "path": [
+                "lambda",
+                "orders"
+              ],
+              "color": "data"
+            },
+            {
+              "path": [
+                "lambda",
+                "audit"
+              ],
+              "color": "data"
+            }
+          ],
+          "focus": "lambda"
+        }
+      }
+    },
+    {
+      "say": "Now imagine a bug sends a delete. The role says yes, and the audit table is gone.",
+      "caption": "A bug sends a delete. *The role says yes.*",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lambda",
+            "role",
+            "cust",
+            "orders",
+            "audit"
+          ],
+          "flows": [
+            {
+              "path": [
+                "connect",
+                "lambda",
+                "audit"
+              ],
+              "color": "fail",
+              "stopAt": 2
+            }
+          ],
+          "fail": "audit",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "The fix: IAM Access Analyzer can generate a policy from the actions the function really used, as recorded in CloudTrail. Then scope it to one table.",
+      "caption": "*Access Analyzer* drafts the real policy.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "lambda",
+            "role",
+            "cust",
+            "orders",
+            "audit",
+            "analyzer"
+          ],
+          "flows": [
+            {
+              "path": [
+                "analyzer",
+                "role",
+                "lambda"
+              ],
+              "color": "ok"
+            },
+            {
+              "path": [
+                "connect",
+                "lambda",
+                "cust"
+              ],
+              "color": "ok"
+            }
+          ],
+          "focus": "analyzer"
+        }
+      }
+    },
+    {
+      "say": "First, list the actions each function really uses.",
+      "caption": "1. *List* the actions each function uses.",
+      "show": {
+        "head": "Lambda role review",
+        "list": [
+          "List the actions each function uses",
+          "Scope each policy to named resources",
+          "Review roles after every new feature"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, scope each policy to named resources, not a wildcard.",
+      "caption": "2. *Scope* policies to named resources.",
+      "show": {
+        "head": "Lambda role review",
+        "list": [
+          "List the actions each function uses",
+          "Scope each policy to named resources",
+          "Review roles after every new feature"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, review each role after every new feature, because permissions tend to grow unless someone removes them.",
+      "caption": "3. *Review* roles after each feature.",
+      "show": {
+        "head": "Lambda role review",
+        "list": [
+          "List the actions each function uses",
+          "Scope each policy to named resources",
+          "Review roles after every new feature"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this review for your next audit. Next time, why agents cannot sign in after a single sign on change.",
+      "caption": "*Save this review.* Next: single sign-on.",
+      "show": {
+        "big": "Save the review",
+        "sub": "Next: single sign-on"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "What can the Lambda function behind your IVR really do?\n\nIn Amazon Connect, a flow invokes a Lambda function, which runs with an IAM role. In this simulated example, the function only reads one item in a DynamoDB customer table, but its role carries a full access policy: it can write, scan or delete any table. IAM Access Analyzer can generate a policy from the actions the function really used.\n\nBefore your next audit:\n\n1. List the actions each function uses.\n2. Scope each policy to named resources.\n3. Review roles after every new feature.\n\nWhen did you last remove a permission rather than add one?\n\nInside the AWS contact center · 26\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
+    "youtube": {
+      "title": "Least Privilege for Amazon Connect Lambda Roles #shorts",
+      "description": "Why is a broad IAM role on an Amazon Connect Lambda function a risk? A function that only reads one DynamoDB item may run with a full access policy that can delete any table; IAM Access Analyzer can generate a narrower policy from the actions recorded in CloudTrail.\n\nThe practice: List the actions each function uses, scope each policy to named resources and review roles after every new feature.\n\nEpisode 26 of the series Inside the AWS contact center.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "tags": [
+        "least privilege IAM",
+        "Lambda execution role",
+        "IAM policy DynamoDB",
+        "IAM Access Analyzer",
+        "policy generation CloudTrail",
+        "Amazon Connect Lambda",
+        "AWS security best practices",
+        "DynamoDB permissions",
+        "Amazon Connect security",
+        "Amazon Connect architecture",
+        "AWS contact center",
+        "cloud contact center",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Reads one row, can delete every table. Save this IAM role review. #amazonconnect #aws #iam #contactcenter"
+  }
+}

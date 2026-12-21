@@ -1,0 +1,178 @@
+{
+  "id": "085-reason-code",
+  "title": "That's not why I called",
+  "series": "Broken customer journeys",
+  "episode": "Broken customer journeys · 8",
+  "scenes": [
+    {
+      "say": "You called to complain. Your call was filed as a sales request.",
+      "caption": "You called to *complain*. Filed as *sales*.",
+      "show": {
+        "big": "Filed as sales",
+        "sub": "You called to complain",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. The menu offers sales, billing and support. You pick the closest option, and talk to an agent.",
+      "caption": "You pick the *closest option* in the menu.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Menu choice",
+          "Agent",
+          "Reason code"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "One possible reason: the menu choice is kept as the reason, even after the agent learns the real one. Or no code fits.",
+      "caption": "One possible reason: the *menu choice stays* as the reason.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Menu choice",
+          "Agent",
+          "Reason code"
+        ],
+        "active": 3,
+        "fail": 3
+      }
+    },
+    {
+      "say": "In this simulated example, we check one hundred calls coded as sales. Sixty were real sales, twenty five were complaints, and fifteen were about billing.",
+      "caption": "Simulated example. *25 / 100* sales calls were *complaints*.",
+      "show": {
+        "bars": [
+          [
+            "Sales",
+            60
+          ],
+          [
+            "Compl",
+            25
+          ],
+          [
+            "Bill",
+            15
+          ]
+        ],
+        "label": "Simulated example. Real reason of 100 calls coded as sales",
+        "unit": "calls",
+        "hi": 1
+      }
+    },
+    {
+      "say": "Those complaints never reach the complaint report. On paper, the problem doesn't exist, so nobody fixes it.",
+      "caption": "On paper, *the problem doesn't exist*.",
+      "show": {
+        "big": "Invisible",
+        "sub": "Complaints missing from the report"
+      }
+    },
+    {
+      "say": "A better practice: let the agent confirm or correct the reason at the end, and compare both values.",
+      "caption": "*Confirm the reason* at the end. *Compare* both.",
+      "show": {
+        "before": {
+          "head": "Today",
+          "lines": [
+            "Menu choice kept",
+            "Long code list",
+            "No correction"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "Reason confirmed at end",
+            "Short, clear list",
+            "First vs final compared"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, record both the first reason and the final reason for every contact.",
+      "caption": "1. *Record* first and final reason.",
+      "show": {
+        "head": "Reason code check",
+        "list": [
+          "Record first and final reason",
+          "Compare them in a confusion table",
+          "Check the codes nobody uses"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, compare them in a simple table: first reason in rows, final reason in columns.",
+      "caption": "2. *Compare* them in a confusion table.",
+      "show": {
+        "head": "Reason code check",
+        "list": [
+          "Record first and final reason",
+          "Compare them in a confusion table",
+          "Check the codes nobody uses"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, check the codes that are rarely used or always corrected, and rewrite or remove them.",
+      "caption": "3. *Check* the codes nobody uses.",
+      "show": {
+        "head": "Reason code check",
+        "list": [
+          "Record first and final reason",
+          "Compare them in a confusion table",
+          "Check the codes nobody uses"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this table for your next reporting review. Next time, why was your ticket closed before anything was fixed?",
+      "caption": "*Save this table.* Next: tickets closed too early.",
+      "show": {
+        "big": "Closed?",
+        "sub": "Next: tickets closed too early"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why do complaints show up as sales requests in the reports?\n\nOne possible cause: the menu choice is kept as the contact reason, even after the agent learns the real one, or no code in the list fits.\n\nBefore the next reporting review:\n1. Record both the first reason and the final reason for every contact.\n2. Compare them in a table: first reason in rows, final reason in columns.\n3. Check the codes that are rarely used or always corrected, and rewrite or remove them.\n\nWhich of these checks is easiest to overlook?\n\nBroken customer journeys · 8\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #CustomerExperience #CustomerService",
+    "youtube": {
+      "title": "Why Call Reason Codes Hide Complaints #shorts",
+      "description": "Why does a complaint call end up reported as a sales request? One possible reason is a menu choice kept as the contact reason even after the agent learns the real one.\n\nThe practice: Record the first and final reason, compare them in a confusion table, and clean up the codes nobody uses.\n\nEpisode 8 of the series Broken customer journeys.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #CallCenter #CustomerService #Shorts",
+      "tags": [
+        "call reason codes wrong",
+        "disposition codes",
+        "contact reason",
+        "wrap up codes",
+        "call classification",
+        "complaint tracking",
+        "contact center reporting",
+        "confusion matrix",
+        "IVR menu choice",
+        "call drivers",
+        "contact center analytics",
+        "customer experience",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Called to complain, filed as sales? Save this reason code table. #callcenter #contactcenter #customerservice #ivr"
+  }
+}

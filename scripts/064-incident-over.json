@@ -1,0 +1,163 @@
+{
+  "id": "064-incident-over",
+  "title": "Is the incident really over?",
+  "series": "See it before the customer does",
+  "episode": "See it before the customer does · 10",
+  "scenes": [
+    {
+      "say": "Green again. Are we sure it's over?",
+      "caption": "Green again. *Are we sure?*",
+      "show": {
+        "big": "Green again",
+        "sub": "Is it really over?"
+      }
+    },
+    {
+      "say": "Imagine this situation. A routing problem is fixed at eleven. The incident is closed at eleven oh five.",
+      "caption": "Fixed at 11:00. *Closed at 11:05*.",
+      "show": {
+        "nodes": [
+          "Fix",
+          "Path",
+          "Traffic",
+          "Backlog"
+        ],
+        "active": 0
+      }
+    },
+    {
+      "say": "One possible reason to wait: the fix restores the path, but customers affected earlier are still waiting, or trying again.",
+      "caption": "One possible reason: *earlier callers* still waiting.",
+      "show": {
+        "nodes": [
+          "Fix",
+          "Path",
+          "Traffic",
+          "Backlog"
+        ],
+        "active": 3,
+        "fail": 3
+      }
+    },
+    {
+      "say": "In this simulated example, forty callers left a callback request or a voicemail during the outage. At closing time, thirty two are still untouched.",
+      "caption": "Simulated example. *32 of 40* requests untouched.",
+      "show": {
+        "bars": [
+          [
+            "Done",
+            8
+          ],
+          [
+            "Open",
+            32
+          ]
+        ],
+        "label": "Simulated example. Requests left during the outage",
+        "unit": "",
+        "hi": 1
+      }
+    },
+    {
+      "say": "Green means the system answers again. It doesn't mean the customers who were affected have been served.",
+      "caption": "Green is *not* recovered.",
+      "show": {
+        "before": {
+          "head": "Closed when",
+          "lines": [
+            "Dashboard is green"
+          ]
+        },
+        "after": {
+          "head": "Closed when",
+          "lines": [
+            "Test call passes",
+            "Traffic back to normal",
+            "Backlog cleared"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, test the real path with a call, from the phone number to the queue.",
+      "caption": "1. *Test the real path* with a call.",
+      "show": {
+        "head": "Recovery checklist",
+        "list": [
+          "Test the real path with a call",
+          "Compare traffic to the usual level",
+          "Clear requests left during the outage"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, compare traffic with the usual level for that hour. Low traffic can mean callers are still blocked.",
+      "caption": "2. Compare traffic to the *usual level*.",
+      "show": {
+        "head": "Recovery checklist",
+        "list": [
+          "Test the real path with a call",
+          "Compare traffic to the usual level",
+          "Clear requests left during the outage"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, clear the callbacks and messages left during the outage, then close the incident.",
+      "caption": "3. Clear the *outage backlog*.",
+      "show": {
+        "head": "Recovery checklist",
+        "list": [
+          "Test the real path with a call",
+          "Compare traffic to the usual level",
+          "Clear requests left during the outage"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this checklist for your next incident. Next time, the callback that quietly expired before anyone tried it.",
+      "caption": "*Save this checklist.* Next: the expired callback.",
+      "show": {
+        "big": "Expired",
+        "sub": "Never attempted"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "When is a contact center incident really over?\n\nOne possible reason not to close at green: customers affected earlier may still be waiting.\n\n1. Test the real path with a call\n2. Compare traffic to the usual level\n3. Clear requests left during the outage\n\nWho checks the backlog before your team closes an incident?\n\nSee it before the customer does · 10\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #IncidentManagement #Operations",
+    "youtube": {
+      "title": "Is the Incident Really Over? Three Recovery Checks #shorts",
+      "description": "When is a contact center incident really over? One possible reason not to close at green: customers affected earlier may still be waiting.\n\nThe practice: Before closing, test the real path, compare traffic with the usual level and clear the requests left during the outage.\n\nEpisode 10 of the series See it before the customer does.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #IncidentManagement #Operations #Shorts",
+      "tags": [
+        "incident recovery",
+        "close incident",
+        "outage recovery",
+        "recovery checklist",
+        "post incident",
+        "callback backlog",
+        "voicemail backlog",
+        "service restored",
+        "incident management",
+        "real-time supervision",
+        "contact center outage",
+        "operations",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Green is not recovered. Save the three-step recovery checklist. #incident #contactcenter #callcenter #customerservice"
+  }
+}

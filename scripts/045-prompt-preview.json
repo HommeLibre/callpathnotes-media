@@ -1,0 +1,175 @@
+{
+  "id": "045-prompt-preview",
+  "title": "Our hours are nine minus five",
+  "series": "Let the business change it safely",
+  "episode": "Let the business change it safely · 4",
+  "scenes": [
+    {
+      "say": "Our opening hours are nine minus five.",
+      "caption": "Our opening hours are *nine minus five*.",
+      "show": {
+        "big": "9 minus 5?",
+        "sub": "What callers heard",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. A business user updates the hours message in a text box and publishes it straight away.",
+      "caption": "Hours message typed in a *text box*, published at once.",
+      "show": {
+        "nodes": [
+          "Text box",
+          "Text to speech",
+          "Published",
+          "Caller"
+        ],
+        "active": 0
+      }
+    },
+    {
+      "say": "One possible reason for the mistake: the text was written for the eye. Many voices read symbols and short forms literally.",
+      "caption": "One possible reason: text written for the *eye*, not the *ear*.",
+      "show": {
+        "nodes": [
+          "Text box",
+          "Text to speech",
+          "Published",
+          "Caller"
+        ],
+        "active": 1,
+        "fail": 1
+      }
+    },
+    {
+      "say": "In this simulated example, the voice reads it as Monday dash Friday, nine minus five.",
+      "caption": "Simulated example. *9-5* becomes *nine minus five*.",
+      "show": {
+        "big": "Mon-Fri 9-5",
+        "sub": "Read as: dash, minus"
+      }
+    },
+    {
+      "say": "Confused callers then asked agents for the hours. Those calls went from twelve a day to ninety.",
+      "caption": "Simulated example. Hours questions: *12* a day before, *90* after.",
+      "show": {
+        "bars": [
+          [
+            "Old",
+            12
+          ],
+          [
+            "New",
+            90
+          ]
+        ],
+        "label": "Simulated example. Calls asking for opening hours, per day, one line",
+        "unit": "calls",
+        "hi": 1
+      }
+    },
+    {
+      "say": "A better practice: write the message the way it should be spoken, then preview it before anyone publishes.",
+      "caption": "Write it *as spoken*. *Preview* before publishing.",
+      "show": {
+        "before": {
+          "head": "Publish today",
+          "lines": [
+            "Type the text",
+            "Publish"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "Write it as spoken",
+            "Play a preview",
+            "Second person listens",
+            "Then publish"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, write days, times and numbers in full words, the way a person would say them.",
+      "caption": "1. Write days and times *in words*.",
+      "show": {
+        "head": "Before you publish a prompt",
+        "list": [
+          "Write days and times in words",
+          "Play the preview out loud",
+          "Confirm with a second listener"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, play the preview out loud, from start to finish, on a phone if possible.",
+      "caption": "2. Play the *preview* out loud.",
+      "show": {
+        "head": "Before you publish a prompt",
+        "list": [
+          "Write days and times in words",
+          "Play the preview out loud",
+          "Confirm with a second listener"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, ask a second person to listen and confirm the message says exactly what was meant.",
+      "caption": "3. A *second listener* confirms.",
+      "show": {
+        "head": "Before you publish a prompt",
+        "list": [
+          "Write days and times in words",
+          "Play the preview out loud",
+          "Confirm with a second listener"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this check for your next prompt update. Next time: who should be allowed to change opening hours?",
+      "caption": "*Save this check.* Next: who can change opening hours?",
+      "show": {
+        "big": "Who can edit?",
+        "sub": "Next: rights by role"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Did anyone listen to the new phone message before callers did?\n\nOne possible cause: the text was typed for the eye, and the text to speech voice read symbols such as dashes literally.\n\nBefore the next prompt update:\n1. Write days, times and numbers in full words.\n2. Play the preview out loud, on a phone if possible.\n3. Ask a second person to listen and confirm the meaning.\n\nWho listens to your prompts before they go live?\n\nLet the business change it safely · 4\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #IVR #CustomerExperience",
+    "youtube": {
+      "title": "Listen Before You Publish an IVR Prompt #shorts",
+      "description": "Why does the IVR read your new message in a strange way? One possible reason is text to speech reading symbols, dashes and short forms literally because nobody previewed the prompt.\n\nThe practice: Write prompts the way they are spoken, play the preview out loud, and have a second person confirm before publishing.\n\nEpisode 4 of the series Let the business change it safely.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #IVR #CustomerService #Shorts",
+      "tags": [
+        "IVR prompt mistake",
+        "text to speech prompt",
+        "preview IVR message",
+        "TTS reads symbols",
+        "IVR prompt testing",
+        "opening hours message",
+        "prompt wording",
+        "SSML",
+        "IVR prompt review",
+        "voice prompt quality",
+        "business user prompt changes",
+        "Amazon Connect prompts",
+        "Genesys Cloud prompts",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Nine minus five? Save this prompt check before you publish. #ivr #callcenter #contactcenter #customerservice"
+  }
+}

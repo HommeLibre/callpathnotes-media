@@ -1,0 +1,152 @@
+{
+  "id": "060-test-call",
+  "title": "Can customers actually reach you?",
+  "series": "See it before the customer does",
+  "episode": "See it before the customer does · 6",
+  "scenes": [
+    {
+      "say": "The dashboard is green. Nobody can get through.",
+      "caption": "Everything is green. *Nobody can call*.",
+      "show": {
+        "big": "All green",
+        "sub": "Nobody gets through",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. Every component reports healthy. But callers hear silence right after the greeting.",
+      "caption": "Healthy components. *Silent calls*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Number",
+          "Menu",
+          "Queue"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "say": "One possible reason: monitoring checks each piece on its own. Nothing tests the whole path a customer takes.",
+      "caption": "One possible reason: nobody tests the *whole path*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Number",
+          "Menu",
+          "Queue"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "In this simulated example, the path breaks at eight in the morning. The first complaint arrives at nine forty, one hundred minutes later. A test call every fifteen minutes catches it by eight fifteen.",
+      "caption": "Simulated example. *15 min* with a test, *100* without.",
+      "show": {
+        "bars": [
+          [
+            "Test",
+            15
+          ],
+          [
+            "None",
+            100
+          ]
+        ],
+        "label": "Simulated example. Minutes from failure to detection",
+        "unit": "m",
+        "hi": 1
+      }
+    },
+    {
+      "say": "A synthetic test call dials the real number, walks the menu, and checks that it reaches the queue.",
+      "caption": "A *test call* walks the real path.",
+      "show": {
+        "big": "1 test call",
+        "sub": "Every 15 minutes, end to end"
+      }
+    },
+    {
+      "say": "First, dial the real number on a schedule, using a path your team has approved for testing.",
+      "caption": "1. Dial the *real number* on a schedule.",
+      "show": {
+        "head": "End-to-end test",
+        "list": [
+          "Dial the real number on a schedule",
+          "Check each step heard and reached",
+          "Alert the owner after two failures"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, check each step. The greeting plays, the menu answers, the call reaches the right queue.",
+      "caption": "2. Check *each step* of the path.",
+      "show": {
+        "head": "End-to-end test",
+        "list": [
+          "Dial the real number on a schedule",
+          "Check each step heard and reached",
+          "Alert the owner after two failures"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, alert the path's owner after two failures in a row, so one glitch doesn't wake anyone.",
+      "caption": "3. Alert the owner after *two failures*.",
+      "show": {
+        "head": "End-to-end test",
+        "list": [
+          "Dial the real number on a schedule",
+          "Check each step heard and reached",
+          "Alert the owner after two failures"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this test for your morning checks. Next time, a caller hears the same menu for the fourth time. Could you detect it?",
+      "caption": "*Save this test.* Next: the menu loop.",
+      "show": {
+        "big": "4th visit",
+        "sub": "Same menu"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Your dashboard is green. Can customers actually reach you?\n\nOne possible reason it can be green while calls fail: monitoring checks components, not the customer's path.\n\n1. Dial the real number on a schedule\n2. Check each step heard and reached\n3. Alert the owner after two failures\n\nHow often does your team call its own number?\n\nSee it before the customer does · 6\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #Monitoring #Testing",
+    "youtube": {
+      "title": "Dashboard Green, Calls Failing? Build an End-to-End Test Call #shorts",
+      "description": "Your dashboard is green. Can customers actually reach you? One possible reason it can be green while calls fail: monitoring checks components, not the customer's path.\n\nThe practice: Run a scheduled synthetic test call through the real number, check each step, and alert the owner after two failures.\n\nEpisode 6 of the series See it before the customer does.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #Monitoring #Testing #Shorts",
+      "tags": [
+        "synthetic test call",
+        "end to end call test",
+        "dashboard green calls failing",
+        "IVR monitoring",
+        "call path test",
+        "heartbeat call",
+        "silent failure",
+        "contact center monitoring",
+        "real-time supervision",
+        "incident detection",
+        "IVR testing",
+        "queue monitoring",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Green is not reachable. Save the end-to-end test call. #ivr #contactcenter #callcenter #customerservice"
+  }
+}

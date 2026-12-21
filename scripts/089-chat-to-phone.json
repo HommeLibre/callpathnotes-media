@@ -1,0 +1,174 @@
+{
+  "id": "089-chat-to-phone",
+  "title": "Please call us instead",
+  "series": "Broken customer journeys",
+  "episode": "Broken customer journeys · 12",
+  "scenes": [
+    {
+      "say": "Twenty minutes in the chat. Then: please call us.",
+      "caption": "*20 minutes* of chat. Then: *please call us*.",
+      "show": {
+        "big": "Please call us",
+        "sub": "Twenty minutes of chat, lost",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. You explain your problem in the chat. The chat agent can't finish it and asks you to phone.",
+      "caption": "The chat agent asks you to *phone instead*.",
+      "show": {
+        "nodes": [
+          "Customer",
+          "Chat",
+          "Phone line",
+          "Agent"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "One possible reason: chat and phone keep separate histories. The phone agent can't see what you already wrote.",
+      "caption": "One possible reason: *separate histories* for chat and phone.",
+      "show": {
+        "nodes": [
+          "Customer",
+          "Chat",
+          "Phone line",
+          "Agent"
+        ],
+        "active": 3,
+        "fail": 3
+      }
+    },
+    {
+      "say": "In this simulated example, out of one hundred chats moved to the phone, the agent saw the chat history in only twenty. In the other eighty, the customer explained again.",
+      "caption": "Simulated example. *80 / 100* customers explained *again*.",
+      "show": {
+        "bars": [
+          [
+            "Seen",
+            20
+          ],
+          [
+            "Again",
+            80
+          ]
+        ],
+        "label": "Simulated example. 100 chats moved to the phone",
+        "unit": "",
+        "hi": 1
+      }
+    },
+    {
+      "say": "And some customers never make that call. They give up somewhere between the two channels.",
+      "caption": "Some *give up* between the two channels.",
+      "show": {
+        "big": "Lost between",
+        "sub": "Between chat and phone"
+      }
+    },
+    {
+      "say": "A better practice: when a chat must move to the phone, carry a reference and a short summary, or offer a callback.",
+      "caption": "Carry a *reference and summary*, or offer a *callback*.",
+      "show": {
+        "before": {
+          "head": "Today",
+          "lines": [
+            "Please call us",
+            "Separate histories",
+            "Customer starts over"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "Reference given",
+            "Chat summary attached",
+            "Callback offered"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, record why chats are moved to the phone, reason by reason.",
+      "caption": "1. *Record why* chats move to the phone.",
+      "show": {
+        "head": "Channel switch check",
+        "list": [
+          "Record why chats move to the phone",
+          "Verify the history follows the customer",
+          "Offer a callback, not a number"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, verify the phone agent sees the chat history when the customer calls.",
+      "caption": "2. *Verify* the history follows the customer.",
+      "show": {
+        "head": "Channel switch check",
+        "list": [
+          "Record why chats move to the phone",
+          "Verify the history follows the customer",
+          "Offer a callback, not a number"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, offer a callback with the chat attached, instead of just giving the customer a phone number.",
+      "caption": "3. *Offer a callback*, not a number.",
+      "show": {
+        "head": "Channel switch check",
+        "list": [
+          "Record why chats move to the phone",
+          "Verify the history follows the customer",
+          "Offer a callback, not a number"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this check for your next channel review. Next time, why does the confirmation email never arrive?",
+      "caption": "*Save this check.* Next: the confirmation that never came.",
+      "show": {
+        "big": "No email?",
+        "sub": "Next: the missing confirmation"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why does the chat end with \"please call us\", and the customer starts over on the phone?\n\nOne possible cause: chat and phone keep separate histories, so the phone agent can't see what the customer already wrote.\n\nBefore the next channel review:\n1. Record why chats are moved to the phone, reason by reason.\n2. Verify the phone agent sees the chat history when the customer calls.\n3. Offer a callback with the chat attached instead of a phone number.\n\nWhich of these checks is easiest to overlook?\n\nBroken customer journeys · 12\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #CustomerExperience #CustomerService",
+    "youtube": {
+      "title": "Why the Chat Tells You to Call Instead #shorts",
+      "description": "Why does a support chat end with \"please call us\" and make you start over on the phone? One possible reason is separate chat and phone histories, so the phone agent can't see what you already wrote.\n\nThe practice: Record why chats move to the phone, make the history follow the customer, and offer a callback with the chat attached.\n\nEpisode 12 of the series Broken customer journeys.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #CallCenter #CustomerService #Shorts",
+      "tags": [
+        "chat to phone transfer",
+        "live chat escalation",
+        "omnichannel customer service",
+        "channel switching",
+        "chat history lost",
+        "customer starts over",
+        "callback from chat",
+        "contact history",
+        "digital customer service",
+        "customer effort",
+        "live chat support",
+        "customer experience",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Twenty minutes of chat, then \"please call us\"? Save this channel switch check. #callcenter #contactcenter #livechat #customerservice"
+  }
+}

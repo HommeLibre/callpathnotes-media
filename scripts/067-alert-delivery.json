@@ -1,0 +1,164 @@
+{
+  "id": "067-alert-delivery",
+  "title": "Did your alert reach anyone?",
+  "series": "See it before the customer does",
+  "episode": "See it before the customer does · 13",
+  "scenes": [
+    {
+      "say": "The alert fired. Nobody received it.",
+      "caption": "The alert fired. *Nobody received it*.",
+      "show": {
+        "big": "Sent",
+        "sub": "Never received",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. Wait times spike at night. The alert fires on time, but the on-call phone stays silent.",
+      "caption": "Alert fired. *On-call phone silent*.",
+      "show": {
+        "nodes": [
+          "Metric",
+          "Alert rule",
+          "Notification",
+          "On-call"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "say": "One possible reason: the message goes to an old address, or to a group nobody reads anymore. The rule works. The delivery doesn't.",
+      "caption": "One possible reason: delivery to an *old address*.",
+      "show": {
+        "nodes": [
+          "Metric",
+          "Alert rule",
+          "Notification",
+          "On-call"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "In this simulated example, a team tests its twelve alert rules once. Nine reach the right person. Three go to addresses nobody uses.",
+      "caption": "Simulated example. *3 of 12* alerts lost.",
+      "show": {
+        "bars": [
+          [
+            "OK",
+            9
+          ],
+          [
+            "Lost",
+            3
+          ]
+        ],
+        "label": "Simulated example. Alert rules, one delivery test",
+        "unit": "",
+        "hi": 1
+      }
+    },
+    {
+      "say": "Testing the rule isn't enough. Test that a person receives the message and acknowledges it.",
+      "caption": "Test *delivery*, not just the rule.",
+      "show": {
+        "before": {
+          "head": "Tested",
+          "lines": [
+            "Alert rule fires"
+          ]
+        },
+        "after": {
+          "head": "Tested",
+          "lines": [
+            "Rule fires",
+            "Message delivered",
+            "Owner acknowledges"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, trigger each alert on purpose, on a schedule, with a clear test label.",
+      "caption": "1. *Trigger each alert* on a schedule.",
+      "show": {
+        "head": "Alert delivery test",
+        "list": [
+          "Trigger each alert on a schedule",
+          "Confirm the owner receives it",
+          "Record the time to acknowledge"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, confirm the named owner receives it, on the channel they actually use.",
+      "caption": "2. Confirm the *owner receives* it.",
+      "show": {
+        "head": "Alert delivery test",
+        "list": [
+          "Trigger each alert on a schedule",
+          "Confirm the owner receives it",
+          "Record the time to acknowledge"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, record how long it takes to acknowledge, and fix any alert that nobody answered.",
+      "caption": "3. Record the *time to acknowledge*.",
+      "show": {
+        "head": "Alert delivery test",
+        "list": [
+          "Trigger each alert on a schedule",
+          "Confirm the owner receives it",
+          "Record the time to acknowledge"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this delivery test for your next on-call change. Next time, the callers who hang up in the first five seconds.",
+      "caption": "*Save this test.* Next: the five-second hang-up.",
+      "show": {
+        "big": "5 seconds",
+        "sub": "Then they hang up"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Your alert fired. Did anyone receive it?\n\nOne possible reason it did not: the notification goes to an old address or a group nobody reads.\n\n1. Trigger each alert on a schedule\n2. Confirm the owner receives it\n3. Record the time to acknowledge\n\nWhen did your team last test that an alert reaches a person?\n\nSee it before the customer does · 13\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #Monitoring #OnCall",
+    "youtube": {
+      "title": "Did Your Alert Reach Anyone? Test Alert Delivery #shorts",
+      "description": "Your alert fired. Did anyone receive it? One possible reason it did not: the notification goes to an old address or a group nobody reads.\n\nThe practice: Trigger each alert on a schedule, confirm the owner receives it and record the time to acknowledge.\n\nEpisode 13 of the series See it before the customer does.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #Monitoring #OnCall #Shorts",
+      "tags": [
+        "alert delivery test",
+        "alert not received",
+        "on-call notification",
+        "alert routing",
+        "alert acknowledgement",
+        "notification test",
+        "alert owner",
+        "contact center alerts",
+        "queue alerts",
+        "real-time supervision",
+        "incident response",
+        "operations monitoring",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "The alert fired, nobody heard it. Save the delivery test. #monitoring #contactcenter #callcenter #operations"
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "id": "066-overflow-queue",
+  "title": "The overflow queue nobody watches",
+  "series": "See it before the customer does",
+  "episode": "See it before the customer does · 12",
+  "scenes": [
+    {
+      "say": "Calls overflow to a backup queue. Nobody is watching it.",
+      "caption": "Calls overflow to a queue *nobody watches*.",
+      "show": {
+        "big": "Overflow",
+        "sub": "Unwatched queue",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. When the main queue is full, calls move to a backup queue. The wallboard only shows the main one.",
+      "caption": "The wallboard shows *only the main queue*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Main queue",
+          "Overflow",
+          "Agent"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "say": "One possible reason: the overflow was added later, and nobody added it to the dashboards or the alerts.",
+      "caption": "One possible reason: overflow *missing from dashboards*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Main queue",
+          "Overflow",
+          "Agent"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "In this simulated example, the oldest call in the main queue has waited two minutes. In the overflow queue, the oldest has waited eighteen.",
+      "caption": "Simulated example. Main *2 min*, overflow *18 min*.",
+      "show": {
+        "bars": [
+          [
+            "Main",
+            2
+          ],
+          [
+            "Overf",
+            18
+          ]
+        ],
+        "label": "Simulated example. Oldest wait in minutes, 3 PM",
+        "unit": "m",
+        "hi": 1
+      }
+    },
+    {
+      "say": "Any queue that can hold a caller belongs on the wallboard, including queues used only on busy days.",
+      "caption": "Put *every queue* on the wallboard.",
+      "show": {
+        "before": {
+          "head": "Wallboard",
+          "lines": [
+            "Main queue"
+          ]
+        },
+        "after": {
+          "head": "Wallboard",
+          "lines": [
+            "Main queue",
+            "Overflow queue",
+            "After-hours queue"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, list every queue a call can reach, by following each routing branch.",
+      "caption": "1. List *every queue* a call can reach.",
+      "show": {
+        "head": "Queue coverage check",
+        "list": [
+          "List every queue a call can reach",
+          "Check each one is on a watched dashboard",
+          "Verify each one has an alert owner"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, check that each one appears on a dashboard someone actually watches.",
+      "caption": "2. Check each is on a *watched dashboard*.",
+      "show": {
+        "head": "Queue coverage check",
+        "list": [
+          "List every queue a call can reach",
+          "Check each one is on a watched dashboard",
+          "Verify each one has an alert owner"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, verify that each one has an alert with a named owner, and redo the list after every routing change.",
+      "caption": "3. Verify each has an *alert owner*.",
+      "show": {
+        "head": "Queue coverage check",
+        "list": [
+          "List every queue a call can reach",
+          "Check each one is on a watched dashboard",
+          "Verify each one has an alert owner"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this coverage check for your next routing change. Next time, your alert fired. Did it reach anyone?",
+      "caption": "*Save this check.* Next: did the alert reach anyone?",
+      "show": {
+        "big": "Alert sent",
+        "sub": "Received by whom?"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Who is watching your overflow queue?\n\nOne possible reason calls wait unseen: the overflow queue was added later and never put on dashboards or alerts.\n\n1. List every queue a call can reach\n2. Check each one is on a watched dashboard\n3. Verify each one has an alert owner\n\nIs every queue your callers can reach on a dashboard someone watches?\n\nSee it before the customer does · 12\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #QueueManagement #Routing",
+    "youtube": {
+      "title": "The Overflow Queue Nobody Watches: A Queue Coverage Check #shorts",
+      "description": "Who is watching your overflow queue? One possible reason calls wait unseen: the overflow queue was added later and never put on dashboards or alerts.\n\nThe practice: List every queue a call can reach and give each one a watched dashboard and an alert owner.\n\nEpisode 12 of the series See it before the customer does.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #QueueManagement #Routing #Shorts",
+      "tags": [
+        "overflow queue",
+        "backup queue",
+        "unmonitored queue",
+        "queue overflow routing",
+        "wallboard",
+        "queue dashboard",
+        "oldest call in queue",
+        "queue alerts",
+        "routing change",
+        "real-time supervision",
+        "queue management",
+        "workforce management",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "The backup queue had the longest wait. Save the queue coverage check. #queue #contactcenter #callcenter #customerservice"
+  }
+}

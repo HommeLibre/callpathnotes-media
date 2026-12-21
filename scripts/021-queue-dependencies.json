@@ -1,0 +1,173 @@
+{
+  "id": "021-queue-dependencies",
+  "title": "One queue, five dependencies",
+  "series": "Change without breaking",
+  "episode": "Change without breaking · 5",
+  "scenes": [
+    {
+      "say": "One queue. Five dependencies. Someone deleted it because it looked unused.",
+      "caption": "One queue. *Five dependencies.*",
+      "show": {
+        "big": "1 queue, 5 uses",
+        "sub": "deleted because it looked unused",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. The old queue gets no calls in the daytime menu, so an admin removes it during a cleanup.",
+      "caption": "No daytime calls. *Removed* in a cleanup.",
+      "show": {
+        "nodes": [
+          "After-hours menu",
+          "Transfer flow",
+          "Old queue",
+          "Agent"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "say": "One possible reason it breaks: other objects still point to it. An after-hours menu, a transfer flow, a callback rule, a bot handoff, a routing table.",
+      "caption": "One possible reason: *other objects* still point to it.",
+      "show": {
+        "nodes": [
+          "After-hours menu",
+          "Transfer flow",
+          "Old queue",
+          "Agent"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "In this simulated example, a search of the main menu finds two references. A full dependency map finds five.",
+      "caption": "Simulated example. *2* references found by search, *5* by a full map.",
+      "show": {
+        "bars": [
+          [
+            "Menu",
+            2
+          ],
+          [
+            "Map",
+            5
+          ]
+        ],
+        "label": "Simulated example. References to one queue found",
+        "hi": 0
+      }
+    },
+    {
+      "say": "The fix: before you delete or rename anything, draw the map of what uses it.",
+      "caption": "The fix: *map what uses it* before you touch it.",
+      "show": {
+        "big": "Map it first",
+        "sub": "every object that points to it"
+      }
+    },
+    {
+      "say": "Before, the cleanup trusts the daytime traffic. After, the cleanup waits for an empty dependency map.",
+      "caption": "Cleanup waits for an *empty map*.",
+      "show": {
+        "before": {
+          "head": "Today",
+          "lines": [
+            "Queue looks unused",
+            "Delete it",
+            "Find out at night"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "List every reference",
+            "Repoint each one",
+            "Delete when map is empty"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, list every flow that sends calls to this queue, including night and holiday menus.",
+      "caption": "1. *List* every flow that uses it.",
+      "show": {
+        "head": "Dependency map",
+        "list": [
+          "List every flow that points to it",
+          "Check transfers, callbacks and bots",
+          "Confirm the map is empty first"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, check the places a flow search can miss: transfers, callbacks, bots and routing tables.",
+      "caption": "2. *Check* transfers, callbacks, bots and tables.",
+      "show": {
+        "head": "Dependency map",
+        "list": [
+          "List every flow that points to it",
+          "Check transfers, callbacks and bots",
+          "Confirm the map is empty first"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, repoint each reference, then confirm the map is empty before you delete the queue.",
+      "caption": "3. *Confirm* the map is empty, then delete.",
+      "show": {
+        "head": "Dependency map",
+        "list": [
+          "List every flow that points to it",
+          "Check transfers, callbacks and bots",
+          "Confirm the map is empty first"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this map for your next cleanup. Next time: your change went wrong. Could you really roll it back?",
+      "caption": "*Save this map.* Next: could you roll it back?",
+      "show": {
+        "big": "Roll back?",
+        "sub": "Next: test your way back"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "The queue looked unused, so someone deleted it. Then the after-hours line stopped working.\n\nOne possible cause: other objects still pointed to it, such as an after-hours menu, a transfer flow, a callback rule, a bot handoff or a routing table.\n\nBefore the next cleanup:\n1. List every flow that sends calls to the queue.\n2. Check transfers, callbacks, bots and routing tables.\n3. Repoint each reference and confirm the map is empty before deleting.\n\nWhere do your hidden references usually live?\n\nChange without breaking · 5\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #ChangeManagement #CustomerService",
+    "youtube": {
+      "title": "The Hidden Dependencies of One Queue #shorts",
+      "description": "Why does deleting an unused queue break the after-hours line? One possible reason is that other objects still point to it: transfer flows, callback rules, bot handoffs or routing tables.\n\nThe practice: Before deleting or renaming a queue, list every flow, transfer, callback, bot and table that uses it, repoint each one, and delete only when the map is empty.\n\nEpisode 5 of the series Change without breaking.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #ChangeManagement #Routing #Shorts",
+      "tags": [
+        "delete queue broke calls",
+        "queue dependencies",
+        "dependency map",
+        "unused queue cleanup",
+        "contact flow references",
+        "after hours routing broken",
+        "transfer flow",
+        "routing table",
+        "impact analysis",
+        "change management",
+        "Amazon Connect",
+        "Genesys Cloud",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "It looked unused, so someone deleted it. Save this 3-step dependency map. #contactcenter #callcenter #ivr #customerservice"
+  }
+}

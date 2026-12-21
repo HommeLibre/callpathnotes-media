@@ -1,0 +1,311 @@
+{
+  "id": "111-aws-eventbridge-rules",
+  "title": "The rule that matched nothing",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 24",
+  "diagram": {
+    "caller": {
+      "label": "Caller",
+      "abbr": "Tel",
+      "kind": "people",
+      "c": 1.5,
+      "r": 0
+    },
+    "connect": {
+      "label": "Amazon Connect",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 2
+    },
+    "eb": {
+      "label": "EventBridge",
+      "abbr": "EB",
+      "kind": "integration",
+      "c": 1.5,
+      "r": 3.6
+    },
+    "lambda": {
+      "label": "AWS Lambda",
+      "abbr": "λ",
+      "kind": "compute",
+      "c": 0,
+      "r": 5
+    },
+    "sqs": {
+      "label": "SQS DLQ",
+      "abbr": "DLQ",
+      "kind": "integration",
+      "c": 3,
+      "r": 5
+    }
+  },
+  "links": [
+    [
+      "caller",
+      "connect"
+    ],
+    [
+      "connect",
+      "eb"
+    ],
+    [
+      "eb",
+      "lambda"
+    ],
+    [
+      "eb",
+      "sqs"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "A rule that matches nothing never fails. It just stays quiet.",
+      "caption": "A rule that matches nothing *never fails*.",
+      "show": {
+        "big": "0 matched",
+        "sub": "and no error anywhere",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "When a call starts, is queued, reaches an agent and ends, Amazon Connect emits contact events.",
+      "caption": "Every call step is a *contact event*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect"
+              ],
+              "n": 3
+            }
+          ],
+          "focus": "connect"
+        }
+      }
+    },
+    {
+      "say": "Those events go to Amazon EventBridge, on the default event bus, with types such as queued, connected to agent and disconnected.",
+      "caption": "Events reach *EventBridge*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "eb"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "eb"
+              ],
+              "color": "data",
+              "n": 3
+            }
+          ],
+          "focus": "eb"
+        }
+      }
+    },
+    {
+      "say": "A rule matches the events you care about, say every disconnect, and sends them to a target such as a Lambda function.",
+      "caption": "A *rule* sends matches to *Lambda*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "eb",
+            "lambda"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "eb",
+                "lambda"
+              ],
+              "color": "data",
+              "n": 2
+            }
+          ],
+          "focus": "lambda"
+        }
+      }
+    },
+    {
+      "say": "If delivery fails, EventBridge retries, and a dead letter queue in SQS keeps the events it could not deliver.",
+      "caption": "Undelivered events wait in an *SQS* queue.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "eb",
+            "lambda",
+            "sqs"
+          ],
+          "flows": [
+            {
+              "path": [
+                "connect",
+                "eb",
+                "lambda"
+              ],
+              "color": "ok",
+              "n": 2
+            },
+            {
+              "path": [
+                "connect",
+                "eb",
+                "sqs"
+              ],
+              "color": "fail",
+              "n": 1
+            }
+          ],
+          "focus": "sqs"
+        }
+      }
+    },
+    {
+      "say": "Now imagine one value in the pattern is lowercase. Matching is case sensitive. Events arrive, nothing matches, no error.",
+      "caption": "One lowercase value. *Nothing matches.*",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "eb",
+            "lambda",
+            "sqs"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "eb",
+                "lambda"
+              ],
+              "color": "fail",
+              "stopAt": 2
+            }
+          ],
+          "fail": "lambda",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "In this simulated example, the bus receives eight hundred contact events in an hour. The rule matches zero.",
+      "caption": "Simulated example. *800 events*, 0 matched.",
+      "show": {
+        "bars": [
+          [
+            "Recv",
+            800
+          ],
+          [
+            "Match",
+            0
+          ]
+        ],
+        "label": "Simulated example. Contact events, one hour",
+        "unit": "",
+        "hi": 1
+      }
+    },
+    {
+      "say": "First, test the event pattern against a real Connect event before you deploy it.",
+      "caption": "1. *Test* the pattern on a real event.",
+      "show": {
+        "head": "Event rule check",
+        "list": [
+          "Test the pattern against a real event",
+          "Alarm when matched events drop to zero",
+          "Add a dead letter queue to each target"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, alarm when the rule's matched events drop to zero during opening hours.",
+      "caption": "2. *Alarm* when matches drop to zero.",
+      "show": {
+        "head": "Event rule check",
+        "list": [
+          "Test the pattern against a real event",
+          "Alarm when matched events drop to zero",
+          "Add a dead letter queue to each target"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, add a dead letter queue to every target, and check it after each release, so failures never stay silent.",
+      "caption": "3. *Add* a dead letter queue.",
+      "show": {
+        "head": "Event rule check",
+        "list": [
+          "Test the pattern against a real event",
+          "Alarm when matched events drop to zero",
+          "Add a dead letter queue to each target"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this check for your next event rule. Next time, how a card number ends up in your logs.",
+      "caption": "*Save this check.* Next: digits in your logs.",
+      "show": {
+        "big": "Save the check",
+        "sub": "Next: digits in your logs"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Can an automation stop working without a single error?\n\nAmazon Connect sends contact events (initiated, queued, connected to agent, disconnected) to Amazon EventBridge. A rule matches some of them and calls a target. One possible reason it never fires: one value in the event pattern has the wrong case. Events arrive, nothing matches, nothing fails.\n\nBefore your next event rule:\n\n1. Test the pattern against a real event.\n2. Alarm when matched events drop to zero.\n3. Add a dead letter queue to each target.\n\nWhich of your rules would you notice going quiet?\n\nInside the AWS contact center · 24\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
+    "youtube": {
+      "title": "Why an EventBridge Rule Never Fires #shorts",
+      "description": "Why does an EventBridge rule for Amazon Connect contact events never trigger? Connect sends contact events to the default event bus, and one possible reason is an event pattern with a value in the wrong case: events arrive, nothing matches, and no error is raised.\n\nThe practice: Test the pattern against a real event, alarm when matched events drop to zero and add a dead letter queue to each target.\n\nEpisode 24 of the series Inside the AWS contact center.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "tags": [
+        "Amazon EventBridge rule not triggering",
+        "EventBridge event pattern",
+        "Amazon Connect contact events",
+        "EventBridge dead letter queue",
+        "MatchedEvents metric",
+        "Amazon SQS",
+        "AWS Lambda",
+        "event-driven architecture",
+        "contact center events",
+        "Amazon Connect architecture",
+        "AWS contact center",
+        "cloud contact center",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "A rule that matches nothing never fails. Save these 3 checks. #amazonconnect #aws #eventbridge #contactcenter"
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "id": "041-hardcoded-values",
+  "title": "The test value in production",
+  "series": "From test to production",
+  "episode": "From test to production · 12",
+  "scenes": [
+    {
+      "say": "Production transferred a caller to a test line.",
+      "caption": "Production transferred to a *test line*.",
+      "show": {
+        "big": "Test line",
+        "sub": "Reached from production",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. A caller asks for a supervisor. The flow transfers the call to an external number.",
+      "caption": "The flow transfers to an *external number*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Transfer block",
+          "Test number",
+          "Wrong line"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "One possible reason for the wrong line: the test number was typed directly into the transfer block, and promoted as it was.",
+      "caption": "Possible cause: a test value *typed into a block*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Transfer block",
+          "Test number",
+          "Wrong line"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "Nobody spotted it, because the flow looked identical in both environments.",
+      "caption": "The flow looks *identical* in both environments.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Transfer block",
+          "Test number",
+          "Wrong line"
+        ],
+        "active": 3,
+        "fail": 3
+      }
+    },
+    {
+      "say": "In this simulated example, a team scans one flow. It finds fourteen values that depend on the environment. Nine are typed into blocks. Five come from a settings table.",
+      "caption": "Simulated example. *9 of 14* values typed into blocks.",
+      "show": {
+        "bars": [
+          [
+            "Table",
+            5
+          ],
+          [
+            "Typed",
+            9
+          ]
+        ],
+        "label": "Simulated example. 14 environment values in one flow, by where they are stored",
+        "unit": "values",
+        "hi": 1
+      }
+    },
+    {
+      "say": "Each of those nine must be edited by hand at every promotion. Miss one, and production uses a test value.",
+      "caption": "Simulated example. *9 manual edits* per promotion.",
+      "show": {
+        "bars": [
+          [
+            "Table",
+            5
+          ],
+          [
+            "Typed",
+            9
+          ]
+        ],
+        "label": "Simulated example. 14 environment values in one flow, by where they are stored",
+        "unit": "values",
+        "hi": 1
+      }
+    },
+    {
+      "say": "On many platforms, a flow can read such values from a table or a set of variables, one per environment.",
+      "caption": "One *settings table* per environment.",
+      "show": {
+        "before": {
+          "head": "Typed in blocks",
+          "lines": [
+            "Number in a block",
+            "Queue ID in a block",
+            "Edited by hand"
+          ]
+        },
+        "after": {
+          "head": "Settings table",
+          "lines": [
+            "Test table",
+            "Production table",
+            "Flow reads the value"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, list every value that changes between environments: numbers, identifiers, addresses.",
+      "caption": "1. List every *environment value*.",
+      "show": {
+        "head": "Environment values",
+        "list": [
+          "List every environment value",
+          "Move each one to a settings table",
+          "Check production values before release"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, move each one to a settings table, with one table per environment.",
+      "caption": "2. Move each one to a *settings table*.",
+      "show": {
+        "head": "Environment values",
+        "list": [
+          "List every environment value",
+          "Move each one to a settings table",
+          "Check production values before release"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, check the production table line by line before each release, so no test value travels with the flow.",
+      "caption": "3. *Check* the production table before release.",
+      "show": {
+        "head": "Environment values",
+        "list": [
+          "List every environment value",
+          "Move each one to a settings table",
+          "Check production values before release"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this list for your next promotion. Next time: who actually says go before a release?",
+      "caption": "*Save this list.* Next: who says go?",
+      "show": {
+        "big": "Who says go?",
+        "sub": "Next: the go decision"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why did production transfer a caller to a test line?\n\nOne possible cause: a test number was typed directly into a flow block and promoted as it was.\n\nBefore the next promotion:\n1. List every environment value\n2. Move each one to a settings table\n3. Check production values before release\n\nHow many values are typed directly into your flows today?\n\nFrom test to production · 12\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #IVR #Testing",
+    "youtube": {
+      "title": "Why Your Call Flow Uses a Test Number in Production #shorts",
+      "description": "Why does a production call flow transfer callers to a test number? One possible reason is a hardcoded value: a test phone number or identifier typed directly into a flow block and promoted unchanged.\n\nThe practice: List every environment-specific value, move each one to a settings table per environment, and check the production table before each release.\n\nEpisode 12 of the series From test to production.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #IVR #Testing #Shorts",
+      "tags": [
+        "hardcoded values call flow",
+        "test number in production",
+        "wrong transfer number",
+        "environment variables IVR",
+        "settings table",
+        "flow parameters",
+        "environment specific values",
+        "contact flow promotion",
+        "test to production",
+        "release checklist",
+        "IVR testing",
+        "Amazon Connect",
+        "Genesys Cloud",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "A test number in production. Save this 3-step values check. #ivr #callcenter #contactcenter #customerservice"
+  }
+}

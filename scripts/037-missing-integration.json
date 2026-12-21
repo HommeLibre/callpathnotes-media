@@ -1,0 +1,199 @@
+{
+  "id": "037-missing-integration",
+  "title": "The menu works. Then silence.",
+  "series": "From test to production",
+  "episode": "From test to production · 8",
+  "scenes": [
+    {
+      "say": "The menu works. Then silence.",
+      "caption": "The menu works. *Then silence.*",
+      "show": {
+        "big": "Silence",
+        "sub": "After the menu",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. A caller picks account questions. The flow looks up the account before routing.",
+      "caption": "The flow *looks up* the account.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Account option",
+          "Account lookup",
+          "Agent"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "One possible reason for the silence: the lookup exists in test, but production points to an address it cannot reach.",
+      "caption": "Possible cause: the *lookup* is unreachable.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Account option",
+          "Account lookup",
+          "Agent"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "And the error branch was never built. The call simply ends.",
+      "caption": "No *error branch*. The call ends.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Account option",
+          "Account lookup",
+          "Agent"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "In this simulated example, two hundred calls arrive in the first hour. Eighty choose account questions. All eighty fail.",
+      "caption": "Simulated example. *80 of 200* calls fail at the lookup.",
+      "show": {
+        "bars": [
+          [
+            "Other",
+            120
+          ],
+          [
+            "Acct",
+            80
+          ]
+        ],
+        "label": "Simulated example. 200 calls in the first hour, by menu option",
+        "unit": "calls",
+        "hi": 1
+      }
+    },
+    {
+      "say": "The other one hundred twenty calls work. So the first dashboards look normal.",
+      "caption": "Simulated example. *120 calls* work, so dashboards look fine.",
+      "show": {
+        "bars": [
+          [
+            "Other",
+            120
+          ],
+          [
+            "Acct",
+            80
+          ]
+        ],
+        "label": "Simulated example. 200 calls in the first hour, by menu option",
+        "unit": "calls",
+        "hi": 1
+      }
+    },
+    {
+      "say": "A fallback turns a broken integration into a slower call, not a lost one.",
+      "caption": "Fail *towards a person*.",
+      "show": {
+        "before": {
+          "head": "No fallback",
+          "lines": [
+            "Lookup fails",
+            "Call ends"
+          ]
+        },
+        "after": {
+          "head": "With fallback",
+          "lines": [
+            "Lookup fails",
+            "Short message plays",
+            "Agent answers"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, verify that each integration the flow calls exists in production.",
+      "caption": "1. Verify each *integration* exists.",
+      "show": {
+        "head": "Integration check",
+        "list": [
+          "Verify each integration in production",
+          "Test a call through every integration",
+          "Confirm errors reach a person"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, make one test call through every integration after the release.",
+      "caption": "2. *Test a call* through each one.",
+      "show": {
+        "head": "Integration check",
+        "list": [
+          "Verify each integration in production",
+          "Test a call through every integration",
+          "Confirm errors reach a person"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, confirm that the error branch of each integration ends with a person, not a hang-up.",
+      "caption": "3. Confirm the *error branch* reaches a person.",
+      "show": {
+        "head": "Integration check",
+        "list": [
+          "Verify each integration in production",
+          "Test a call through every integration",
+          "Confirm errors reach a person"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this check for your next release. Next time: what happens when only half of a release goes live.",
+      "caption": "*Save this check.* Next: half a release.",
+      "show": {
+        "big": "Half live",
+        "sub": "Next: a partial release"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why does a call go silent right after the menu?\n\nOne possible cause: an account lookup exists in test, production cannot reach it, and the error branch was never built.\n\nBefore the next release:\n1. Verify each integration in production\n2. Test a call through every integration\n3. Confirm errors reach a person\n\nWhere does your flow go when a lookup fails?\n\nFrom test to production · 8\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #IVR #Testing",
+    "youtube": {
+      "title": "Why Calls Go Silent After the IVR Menu #shorts",
+      "description": "Why does a call go silent after the IVR menu? One possible reason is an integration, such as an account lookup, that exists in test but is unreachable in production, with no error branch.\n\nThe practice: Verify each integration in production, test a call through each one, and make sure every error branch reaches a person.\n\nEpisode 8 of the series From test to production.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #IVR #Testing #Shorts",
+      "tags": [
+        "call silent after menu",
+        "IVR lookup failed",
+        "integration missing in production",
+        "Lambda error IVR",
+        "API timeout IVR",
+        "IVR error branch",
+        "IVR fallback",
+        "call drops after menu",
+        "test to production",
+        "release testing",
+        "IVR testing",
+        "Amazon Connect",
+        "Genesys Cloud",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Menu works, then silence. Save this 3-step integration check. #ivr #callcenter #contactcenter #customerservice"
+  }
+}

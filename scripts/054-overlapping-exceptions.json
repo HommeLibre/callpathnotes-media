@@ -1,0 +1,182 @@
+{
+  "id": "054-overlapping-exceptions",
+  "title": "Two rules for one day",
+  "series": "Let the business change it safely",
+  "episode": "Let the business change it safely · 13",
+  "scenes": [
+    {
+      "say": "Two rules for one day. The wrong one won.",
+      "caption": "*Two rules* for one day. The *wrong one* won.",
+      "show": {
+        "big": "2 rules, 1 day",
+        "sub": "Closed or open?",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. One team adds a full day holiday closure. Another team adds a half day opening for the same date.",
+      "caption": "A *closure* and a *half day opening*, same date.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Holiday closure",
+          "Half day opening",
+          "Live answer"
+        ],
+        "active": 0
+      }
+    },
+    {
+      "say": "One possible reason: when exceptions overlap, the platform picks one by its own order. The business never sees which one won.",
+      "caption": "One possible reason: overlapping exceptions, *one silent winner*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Holiday closure",
+          "Half day opening",
+          "Live answer"
+        ],
+        "active": 1,
+        "fail": 1
+      }
+    },
+    {
+      "say": "In this simulated example, the team planned to open from nine to one. The closure won.",
+      "caption": "Simulated example. Planned *9 AM to 1 PM*. Line *closed*.",
+      "show": {
+        "big": "9 AM to 1 PM",
+        "sub": "Planned, never opened"
+      }
+    },
+    {
+      "say": "Ninety callers heard closed that morning, while four agents waited for calls that never came.",
+      "caption": "Simulated example. *90* callers told closed. *4* agents idle.",
+      "show": {
+        "bars": [
+          [
+            "9am",
+            28
+          ],
+          [
+            "10am",
+            24
+          ],
+          [
+            "11am",
+            21
+          ],
+          [
+            "12pm",
+            17
+          ]
+        ],
+        "label": "Simulated example. Callers told closed, by hour, that morning",
+        "unit": "callers",
+        "hi": 0
+      }
+    },
+    {
+      "say": "A better practice: allow one exception per date and line, and block overlaps when someone saves.",
+      "caption": "*One exception* per date and line. *Block overlaps* on save.",
+      "show": {
+        "before": {
+          "head": "Today",
+          "lines": [
+            "Two exceptions",
+            "Same date",
+            "Silent winner"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "One exception per date",
+            "Overlap blocked on save",
+            "Calendar view first"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, check the calendar of each line for any date with two exceptions.",
+      "caption": "1. Check the *calendar* for overlaps.",
+      "show": {
+        "head": "Exception check",
+        "list": [
+          "Check the calendar for overlaps",
+          "Confirm one owner for each date",
+          "Verify the hours a caller will get"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, confirm one owner for each date, so two teams cannot plan the same day.",
+      "caption": "2. Confirm *one owner* for each date.",
+      "show": {
+        "head": "Exception check",
+        "list": [
+          "Check the calendar for overlaps",
+          "Confirm one owner for each date",
+          "Verify the hours a caller will get"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, verify the hours a caller will actually get on that date, with a preview or a test call.",
+      "caption": "3. Verify the hours a *caller will get*.",
+      "show": {
+        "head": "Exception check",
+        "list": [
+          "Check the calendar for overlaps",
+          "Confirm one owner for each date",
+          "Verify the hours a caller will get"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this check for your next holiday season. Next time: a number field that accepted anything.",
+      "caption": "*Save this check.* Next: limits on every field.",
+      "show": {
+        "big": "Any value?",
+        "sub": "Next: limits on every field"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "What happens when two holiday rules cover the same day?\n\nOne possible cause: overlapping exceptions, where the platform picks one by its own order and the business never sees which one won.\n\nBefore the next holiday season:\n1. Check the calendar of each line for dates with two exceptions.\n2. Confirm one owner for each date.\n3. Verify the hours a caller will actually get, with a preview or a test call.\n\nWho checks your holiday calendar for overlaps?\n\nLet the business change it safely · 13\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #Operations #IVR",
+    "youtube": {
+      "title": "Two Holiday Rules, One Day: Which One Wins? #shorts",
+      "description": "Why was the phone line closed when the team planned a half day opening? One possible reason is two overlapping holiday exceptions on the same date, with the platform silently choosing one.\n\nThe practice: Allow one exception per date and line, check the calendar for overlaps, and verify the hours a caller will get.\n\nEpisode 13 of the series Let the business change it safely.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #CallCenter #IVR #Shorts",
+      "tags": [
+        "overlapping holiday exceptions",
+        "holiday hours conflict",
+        "two holiday rules",
+        "half day opening",
+        "holiday closure",
+        "business hours exception",
+        "holiday schedule",
+        "holiday calendar contact center",
+        "hours override",
+        "phone line closed holiday",
+        "Amazon Connect hours of operation",
+        "Genesys Cloud schedules",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Two holiday rules, one day, wrong winner. Save this exception check. #callcenter #contactcenter #ivr #customerservice"
+  }
+}

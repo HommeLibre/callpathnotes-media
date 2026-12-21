@@ -1,0 +1,173 @@
+{
+  "id": "023-backup-restore",
+  "title": "Is your contact center backup usable?",
+  "series": "Change without breaking",
+  "episode": "Change without breaking · 7",
+  "scenes": [
+    {
+      "say": "The backup exists. It just won't restore.",
+      "caption": "The backup exists. *It won't restore.*",
+      "show": {
+        "big": "Restore failed",
+        "sub": "the backup is incomplete",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. Every night, a job exports the contact flows. One day you need them back.",
+      "caption": "Nightly export. One day, *you need it back*.",
+      "show": {
+        "nodes": [
+          "Export",
+          "Backup",
+          "Restore",
+          "Test call"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "say": "One possible reason the restore fails: the export holds the flows, but not the audio, the hours or the queues they use.",
+      "caption": "One possible reason: *flows only*. No audio, hours or queues.",
+      "show": {
+        "nodes": [
+          "Export",
+          "Backup",
+          "Restore",
+          "Test call"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "In this simulated example, the inventory lists fifty objects. Only thirty one come back from the backup. Nineteen are missing.",
+      "caption": "Simulated example. *50* objects listed, *31* restored. *19 missing.*",
+      "show": {
+        "bars": [
+          [
+            "List",
+            50
+          ],
+          [
+            "Back",
+            31
+          ]
+        ],
+        "label": "Simulated example. Objects in one restore test",
+        "hi": 1
+      }
+    },
+    {
+      "say": "A backup is only proven when it has been restored and answered a call.",
+      "caption": "A backup is proven by a *restore*, not a file.",
+      "show": {
+        "big": "Prove it",
+        "sub": "restore, then call"
+      }
+    },
+    {
+      "say": "Before, the team checks that the file exists. After, the team restores it and calls it.",
+      "caption": "From *file exists* to *call answered*.",
+      "show": {
+        "before": {
+          "head": "Today",
+          "lines": [
+            "Nightly export",
+            "File is there",
+            "Assume it works"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "Nightly export",
+            "Restore in isolation",
+            "Call the restored copy"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, restore the backup into an isolated environment, never on top of production.",
+      "caption": "1. *Restore* in isolation.",
+      "show": {
+        "head": "Restore proof",
+        "list": [
+          "Restore into an isolated environment",
+          "Compare restored objects with inventory",
+          "Place a test call on the restored copy"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, compare what came back with your inventory: flows, audio, hours, queues.",
+      "caption": "2. *Compare* with the inventory.",
+      "show": {
+        "head": "Restore proof",
+        "list": [
+          "Restore into an isolated environment",
+          "Compare restored objects with inventory",
+          "Place a test call on the restored copy"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, place a test call on the restored copy and write down the date of this proof.",
+      "caption": "3. *Place a test call* and record the proof.",
+      "show": {
+        "head": "Restore proof",
+        "list": [
+          "Restore into an isolated environment",
+          "Compare restored objects with inventory",
+          "Place a test call on the restored copy"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this restore proof for your next backup review. Next time: two admins edit the same flow. One change disappears.",
+      "caption": "*Save this proof.* Next: two admins, one flow.",
+      "show": {
+        "big": "Two admins",
+        "sub": "Next: the lost change"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Your contact center backup exists. Would it actually restore?\n\nOne possible cause of a failed restore: the export holds the flows, but not the audio, opening hours or queues they depend on.\n\nBefore the next backup review:\n1. Restore into an isolated environment.\n2. Compare the restored objects with your inventory.\n3. Place a test call on the restored copy and record the date.\n\nWhen did your team last prove a restore?\n\nChange without breaking · 7\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #ChangeManagement #BusinessContinuity",
+    "youtube": {
+      "title": "Is Your Contact Center Backup Actually Usable? #shorts",
+      "description": "Why does a contact center backup fail to restore? One possible reason is that the export holds the contact flows but not the audio files, opening hours or queues they depend on.\n\nThe practice: Restore the backup into an isolated environment, compare what came back with your inventory, and place a test call on the restored copy.\n\nEpisode 7 of the series Change without breaking.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #BusinessContinuity #IVR #Shorts",
+      "tags": [
+        "contact center backup",
+        "restore contact flows",
+        "backup not restoring",
+        "restore test",
+        "IVR backup",
+        "disaster recovery test",
+        "configuration backup",
+        "export contact flows",
+        "isolated environment",
+        "business continuity",
+        "Amazon Connect",
+        "Genesys Cloud",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "The backup exists. Would it restore? Save this 3-step restore proof. #contactcenter #callcenter #ivr #customerservice"
+  }
+}

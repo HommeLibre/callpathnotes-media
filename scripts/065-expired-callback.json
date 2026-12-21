@@ -1,0 +1,169 @@
+{
+  "id": "065-expired-callback",
+  "title": "The callback that expired unseen",
+  "series": "See it before the customer does",
+  "episode": "See it before the customer does · 11",
+  "scenes": [
+    {
+      "say": "Callback requested. Never attempted. Quietly expired.",
+      "caption": "Requested. Never tried. *Expired*.",
+      "show": {
+        "big": "Expired",
+        "sub": "0 attempts",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. A caller asks for a callback. By evening, the request has left the queue without a single attempt.",
+      "caption": "The request *left the queue* untried.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Callback queue",
+          "Agent",
+          "Outcome"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "One possible reason: on many platforms, a queued callback can time out or be removed at closing time. If nobody reports it, it looks like it never existed.",
+      "caption": "One possible reason: the request *times out* silently.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Callback queue",
+          "Agent",
+          "Outcome"
+        ],
+        "active": 1,
+        "fail": 1
+      }
+    },
+    {
+      "say": "In this simulated example, fifty callbacks are requested in a day. Forty one customers are reached, five are tried but not reached, and four expire with no attempt.",
+      "caption": "Simulated example. *4 of 50* never attempted.",
+      "show": {
+        "bars": [
+          [
+            "Reach",
+            41
+          ],
+          [
+            "Tried",
+            5
+          ],
+          [
+            "Never",
+            4
+          ]
+        ],
+        "label": "Simulated example. Callback requests, one day",
+        "unit": "",
+        "hi": 2
+      }
+    },
+    {
+      "say": "A report that only lists the outcomes of attempts hides the requests that never got one.",
+      "caption": "Report the *expired* requests too.",
+      "show": {
+        "before": {
+          "head": "Report",
+          "lines": [
+            "Reached • 41",
+            "Not reached • 5"
+          ]
+        },
+        "after": {
+          "head": "Report",
+          "lines": [
+            "Reached • 41",
+            "Not reached • 5",
+            "Expired, no try • 4"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, count requests that ended with zero attempts. They belong in the daily report.",
+      "caption": "1. Count requests with *zero attempts*.",
+      "show": {
+        "head": "Expiry check",
+        "list": [
+          "Count requests with zero attempts",
+          "Alert before a request expires",
+          "Review each expired request daily"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, alert when a request gets close to its expiry, for example thirty minutes before.",
+      "caption": "2. Alert *before* a request expires.",
+      "show": {
+        "head": "Expiry check",
+        "list": [
+          "Count requests with zero attempts",
+          "Alert before a request expires",
+          "Review each expired request daily"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, review each expired request the next morning, and reach the customer another way if your rules allow.",
+      "caption": "3. Review *each expired request* daily.",
+      "show": {
+        "head": "Expiry check",
+        "list": [
+          "Count requests with zero attempts",
+          "Alert before a request expires",
+          "Review each expired request daily"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this expiry check for your callback report. Next time, the overflow queue that nobody watches.",
+      "caption": "*Save this check.* Next: the unwatched overflow queue.",
+      "show": {
+        "big": "Overflow",
+        "sub": "Who is watching?"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "What happens to a callback request that is never attempted?\n\nOne possible reason it goes unseen: on many platforms, a queued callback can time out without appearing in attempt reports.\n\n1. Count requests with zero attempts\n2. Alert before a request expires\n3. Review each expired request daily\n\nDoes your callback report show requests that were never attempted?\n\nSee it before the customer does · 11\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #Callback #CustomerService",
+    "youtube": {
+      "title": "Why Callbacks Expire Unseen: Count the Zero-Attempt Requests #shorts",
+      "description": "What happens to a callback request that is never attempted? One possible reason it goes unseen: on many platforms, a queued callback can time out without appearing in attempt reports.\n\nThe practice: Count requests with zero attempts, alert before expiry and review each expired request the next morning.\n\nEpisode 11 of the series See it before the customer does.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #Callback #CustomerService #Shorts",
+      "tags": [
+        "expired callback",
+        "callback never attempted",
+        "callback timeout",
+        "missed callback",
+        "callback report",
+        "queued callback",
+        "callback expiry",
+        "callback monitoring",
+        "silent failure",
+        "real-time supervision",
+        "queue management",
+        "customer experience",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Requested, never tried. Save the callback expiry check. #callback #contactcenter #callcenter #customerservice"
+  }
+}

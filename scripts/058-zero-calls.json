@@ -1,0 +1,173 @@
+{
+  "id": "058-zero-calls",
+  "title": "Zero calls can be an incident",
+  "series": "See it before the customer does",
+  "episode": "See it before the customer does · 4",
+  "scenes": [
+    {
+      "say": "Nobody called in the last hour. Is that good news?",
+      "caption": "*Zero calls* in an hour. Good news?",
+      "show": {
+        "big": "0 calls",
+        "sub": "10 to 11 AM",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. A queue that usually rings all morning goes silent. No alert fires, because no wait time is breached.",
+      "caption": "Silent queue. *No alert fires*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Phone number",
+          "Entry flow",
+          "Queue"
+        ],
+        "active": 3
+      }
+    },
+    {
+      "say": "One possible reason: a phone number or an entry flow stopped working upstream. Calls never reach the queue, so the queue looks calm.",
+      "caption": "One possible reason: calls *never reach* the queue.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Phone number",
+          "Entry flow",
+          "Queue"
+        ],
+        "active": 1,
+        "fail": 1
+      }
+    },
+    {
+      "say": "In this simulated example, this hour usually brings about eighty calls. Today, it brings zero.",
+      "caption": "Simulated example. *About 80 expected*, *0 received*.",
+      "show": {
+        "bars": [
+          [
+            "Mon",
+            82
+          ],
+          [
+            "Tue",
+            78
+          ],
+          [
+            "Wed",
+            80
+          ],
+          [
+            "Today",
+            0
+          ]
+        ],
+        "label": "Simulated example. Calls 10 to 11 AM, one queue",
+        "unit": "",
+        "hi": 3
+      }
+    },
+    {
+      "say": "Many alerts watch for too much traffic or long waits. Few watch for traffic that disappears.",
+      "caption": "Alert on *missing traffic* too.",
+      "show": {
+        "before": {
+          "head": "Alert on",
+          "lines": [
+            "Long wait",
+            "Full queue"
+          ]
+        },
+        "after": {
+          "head": "Also alert on",
+          "lines": [
+            "Long wait",
+            "Full queue",
+            "Traffic far below normal"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, record the usual volume for each hour and each day of the week.",
+      "caption": "1. Record *normal volume* per hour.",
+      "show": {
+        "head": "Missing traffic check",
+        "list": [
+          "Record normal volume per hour and day",
+          "Alert when volume falls far below it",
+          "Test a call to confirm the path"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, alert when volume drops far below that normal level, for example under a quarter of it.",
+      "caption": "2. Alert when volume falls *far below* it.",
+      "show": {
+        "head": "Missing traffic check",
+        "list": [
+          "Record normal volume per hour and day",
+          "Alert when volume falls far below it",
+          "Test a call to confirm the path"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, when the alert fires, place a test call. If it doesn't reach the queue, look upstream.",
+      "caption": "3. *Test a call* to confirm the path.",
+      "show": {
+        "head": "Missing traffic check",
+        "list": [
+          "Record normal volume per hour and day",
+          "Alert when volume falls far below it",
+          "Test a call to confirm the path"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this check for your quietest hours. Next time, your agents are online. So why can't they take a single call?",
+      "caption": "*Save this check.* Next: online but unreachable.",
+      "show": {
+        "big": "Online",
+        "sub": "Still unreachable?"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Is a silent hour a quiet hour, or an incident?\n\nOne possible reason for zero calls: a number or entry flow stopped working before the queue.\n\n1. Record normal volume per hour and day\n2. Alert when volume falls far below it\n3. Test a call to confirm the path\n\nDo your alerts watch for traffic that disappears?\n\nSee it before the customer does · 4\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #Monitoring #CustomerService",
+    "youtube": {
+      "title": "Zero Calls Can Be an Incident: Alert on Missing Traffic #shorts",
+      "description": "Is a silent hour a quiet hour, or an incident? One possible reason for zero calls: a number or entry flow stopped working before the queue.\n\nThe practice: Record normal volume per hour, alert when it falls far below, then confirm the path with a test call.\n\nEpisode 4 of the series See it before the customer does.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #Monitoring #CustomerService #Shorts",
+      "tags": [
+        "zero calls",
+        "call volume drop",
+        "missing traffic alert",
+        "silent failure",
+        "traffic anomaly",
+        "phone number down",
+        "inbound calls stopped",
+        "queue monitoring",
+        "contact center alerts",
+        "real-time supervision",
+        "incident detection",
+        "queue management",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "No calls is not always calm. Save the missing traffic check. #monitoring #contactcenter #callcenter #customerservice"
+  }
+}

@@ -1,0 +1,324 @@
+{
+  "id": "101-aws-tasks",
+  "title": "The task nobody ever saw",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 14",
+  "diagram": {
+    "caller": {
+      "label": "Caller",
+      "abbr": "Tel",
+      "kind": "people",
+      "c": 0,
+      "r": 0
+    },
+    "eb": {
+      "label": "EventBridge",
+      "abbr": "EB",
+      "kind": "integration",
+      "c": 3,
+      "r": 0
+    },
+    "connect": {
+      "label": "Amazon Connect",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 2
+    },
+    "lambda": {
+      "label": "AWS Lambda",
+      "abbr": "λ",
+      "kind": "compute",
+      "c": 3,
+      "r": 2
+    },
+    "queue": {
+      "label": "Task queue",
+      "abbr": "TQ",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 3.6
+    },
+    "rp": {
+      "label": "Routing profile",
+      "abbr": "RP",
+      "kind": "integration",
+      "c": 0.5,
+      "r": 5
+    },
+    "agent": {
+      "label": "Agent",
+      "abbr": "Ag",
+      "kind": "people",
+      "c": 2.5,
+      "r": 5
+    }
+  },
+  "links": [
+    [
+      "caller",
+      "connect"
+    ],
+    [
+      "eb",
+      "lambda"
+    ],
+    [
+      "lambda",
+      "connect"
+    ],
+    [
+      "connect",
+      "queue"
+    ],
+    [
+      "queue",
+      "rp"
+    ],
+    [
+      "rp",
+      "agent"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "The customer asked for a follow up. The task was created. Nobody ever saw it.",
+      "caption": "Task created. *Nobody saw it.*",
+      "show": {
+        "big": "Invisible task",
+        "sub": "Created, queued, never seen"
+      }
+    },
+    {
+      "say": "After hours, a caller asks for a follow up. In Amazon Connect, a Create task block turns that request into a task.",
+      "caption": "*Create task* turns a request into a task.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect"
+              ],
+              "n": 3
+            }
+          ],
+          "focus": "connect"
+        }
+      }
+    },
+    {
+      "say": "Tasks also come from other systems. An EventBridge rule can trigger a Lambda function that starts a task with the API.",
+      "caption": "Other systems create tasks through *Lambda*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "eb",
+            "lambda"
+          ],
+          "flows": [
+            {
+              "path": [
+                "eb",
+                "lambda",
+                "connect"
+              ],
+              "color": "data",
+              "n": 3
+            }
+          ],
+          "focus": "lambda"
+        }
+      }
+    },
+    {
+      "say": "A task is a contact. It waits in a queue, like a call or a chat.",
+      "caption": "A task *waits in a queue* like a call.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "eb",
+            "lambda",
+            "queue"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "queue"
+              ]
+            },
+            {
+              "path": [
+                "lambda",
+                "connect",
+                "queue"
+              ],
+              "color": "data",
+              "speed": 360
+            }
+          ],
+          "focus": "queue"
+        }
+      }
+    },
+    {
+      "say": "Routing profiles decide which channels each agent takes, voice, chat, task or email, and how many at once.",
+      "caption": "The *routing profile* sets channels per agent.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "eb",
+            "lambda",
+            "queue",
+            "rp",
+            "agent"
+          ],
+          "flows": [
+            {
+              "path": [
+                "queue",
+                "rp",
+                "agent"
+              ],
+              "color": "ok",
+              "n": 3
+            }
+          ],
+          "focus": "rp"
+        }
+      }
+    },
+    {
+      "say": "In this simulated example, the agents' routing profile has no task channel. Tasks pile up in the queue, and no agent is ever offered one.",
+      "caption": "Simulated example. *No task channel.* Tasks pile up.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "eb",
+            "lambda",
+            "queue",
+            "rp",
+            "agent"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "queue",
+                "rp"
+              ],
+              "color": "fail",
+              "stopAt": 3
+            },
+            {
+              "path": [
+                "lambda",
+                "connect",
+                "queue"
+              ],
+              "color": "fail",
+              "stopAt": 2
+            }
+          ],
+          "fail": "rp",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "First, add the task channel to the routing profiles of the agents who should work them.",
+      "caption": "1. *Add* the task channel to profiles.",
+      "show": {
+        "head": "Task routing check",
+        "list": [
+          "Add the task channel to routing profiles",
+          "Watch the oldest task in each queue",
+          "Test one task from each source"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, watch the age of the oldest task in each queue, not only the count.",
+      "caption": "2. *Watch* the oldest task.",
+      "show": {
+        "head": "Task routing check",
+        "list": [
+          "Add the task channel to routing profiles",
+          "Watch the oldest task in each queue",
+          "Test one task from each source"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, create one test task from each source and confirm an agent receives it.",
+      "caption": "3. *Test* one task from each source.",
+      "show": {
+        "head": "Task routing check",
+        "list": [
+          "Add the task channel to routing profiles",
+          "Watch the oldest task in each queue",
+          "Test one task from each source"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this check for your next task launch. Next time, the chat widget that never appears.",
+      "caption": "*Save this check.* Next: the missing chat widget.",
+      "show": {
+        "big": "Save the check",
+        "sub": "Next: the missing chat"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why does a follow-up task never reach an agent?\n\nIn Amazon Connect, tasks come from a Create task block in a flow or from other systems, for example an EventBridge rule that triggers a Lambda function calling the API. A task is a contact: it waits in a queue, and routing profiles decide which channels each agent takes. One possible reason for invisible tasks: the agents' routing profile has no task channel.\n\nBefore your next task launch:\n\n1. Add the task channel to routing profiles.\n2. Watch the oldest task in each queue.\n3. Test one task from each source.\n\nWho watches the oldest task in your queues?\n\nInside the AWS contact center · 14\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
+    "youtube": {
+      "title": "Why Amazon Connect Tasks Never Reach an Agent #shorts",
+      "description": "Why do Amazon Connect tasks stay in the queue without reaching an agent? One possible reason is a routing profile without the task channel, so agents are never offered tasks.\n\nThe practice: Add the task channel to routing profiles, watch the oldest task in each queue, and test one task from each source.\n\nEpisode 14 of the series Inside the AWS contact center.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Connect Tasks",
+        "task routing",
+        "follow up tasks",
+        "Create task block",
+        "routing profile channels",
+        "EventBridge",
+        "AWS Lambda",
+        "Amazon Connect",
+        "AWS contact center",
+        "cloud contact center",
+        "back office work",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Task created, nobody saw it. Save this task routing check. #amazonconnect #contactcenter #callcenter #customerservice"
+  }
+}

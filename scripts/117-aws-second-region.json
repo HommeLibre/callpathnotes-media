@@ -1,0 +1,358 @@
+{
+  "id": "117-aws-second-region",
+  "title": "The backup Region nobody tested",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 30",
+  "diagram": {
+    "caller": {
+      "label": "Caller",
+      "abbr": "Tel",
+      "kind": "people",
+      "c": 1.5,
+      "r": 0
+    },
+    "tdg": {
+      "label": "Traffic group",
+      "abbr": "TDG",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 2
+    },
+    "c1": {
+      "label": "Connect A",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 0,
+      "r": 3.6
+    },
+    "c2": {
+      "label": "Connect B",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 3,
+      "r": 3.6
+    },
+    "l1": {
+      "label": "Lambda A",
+      "abbr": "λ",
+      "kind": "compute",
+      "c": 0,
+      "r": 5
+    },
+    "l2": {
+      "label": "Lambda B",
+      "abbr": "λ",
+      "kind": "compute",
+      "c": 3,
+      "r": 5
+    },
+    "db": {
+      "label": "Global table",
+      "abbr": "DB",
+      "kind": "data",
+      "c": 1.5,
+      "r": 5
+    }
+  },
+  "links": [
+    [
+      "caller",
+      "tdg"
+    ],
+    [
+      "tdg",
+      "c1"
+    ],
+    [
+      "tdg",
+      "c2"
+    ],
+    [
+      "c1",
+      "l1"
+    ],
+    [
+      "c2",
+      "l2"
+    ],
+    [
+      "l1",
+      "db"
+    ],
+    [
+      "l2",
+      "db"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "You built a second AWS Region for disasters. It has never taken a real call.",
+      "caption": "A second Region that *never took a call*.",
+      "show": {
+        "big": "Plan B, untested",
+        "sub": "A backup nobody has called",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Calls reach your phone number and land on Amazon Connect in Region A.",
+      "caption": "Calls land in *Region A*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "tdg",
+            "c1"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "tdg",
+                "c1"
+              ],
+              "n": 3
+            }
+          ],
+          "focus": "c1"
+        }
+      }
+    },
+    {
+      "say": "The flow invokes a Lambda function, which reads customer data from DynamoDB.",
+      "caption": "*Lambda A* reads customer data.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "tdg",
+            "c1",
+            "l1",
+            "db"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "tdg",
+                "c1",
+                "l1",
+                "db"
+              ],
+              "color": "data",
+              "n": 2
+            }
+          ],
+          "focus": "l1"
+        }
+      }
+    },
+    {
+      "say": "With Amazon Connect Global Resiliency, the number belongs to a traffic distribution group, and you can shift calls to a replica instance in Region B.",
+      "caption": "A *traffic distribution group* can shift calls.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "tdg",
+            "c1",
+            "c2",
+            "l1",
+            "db"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "tdg",
+                "c1"
+              ],
+              "n": 3
+            },
+            {
+              "path": [
+                "caller",
+                "tdg",
+                "c2"
+              ],
+              "color": "ok",
+              "n": 1,
+              "speed": 380
+            }
+          ],
+          "focus": "tdg"
+        }
+      }
+    },
+    {
+      "say": "Connect configuration can be replicated. Lambda functions and their data are yours to deploy, for example with a DynamoDB global table.",
+      "caption": "Lambda and data are *yours to deploy*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "tdg",
+            "c1",
+            "c2",
+            "l1",
+            "l2",
+            "db"
+          ],
+          "flows": [
+            {
+              "path": [
+                "c2",
+                "l2",
+                "db"
+              ],
+              "color": "data"
+            },
+            {
+              "path": [
+                "c1",
+                "l1",
+                "db"
+              ],
+              "color": "data"
+            }
+          ],
+          "focus": "l2"
+        }
+      }
+    },
+    {
+      "say": "In this simulated example, Lambda B was deployed once and never updated. Traffic shifts, and every customer lookup fails.",
+      "caption": "Simulated example. *Lambda B is out of date.*",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "tdg",
+            "c1",
+            "c2",
+            "l1",
+            "l2",
+            "db"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "tdg",
+                "c2",
+                "l2"
+              ],
+              "color": "fail",
+              "stopAt": 3
+            }
+          ],
+          "fail": "l2",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "Compare a backup on paper with a tested one: the same release in both Regions, and a drill on the calendar.",
+      "caption": "Backup on paper versus *tested backup*.",
+      "show": {
+        "before": {
+          "head": "On paper",
+          "lines": [
+            "Replica created",
+            "Old Lambda in B",
+            "Never tested"
+          ]
+        },
+        "after": {
+          "head": "Tested",
+          "lines": [
+            "Same release, both",
+            "Test calls in B",
+            "Shift drill planned"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, deploy every release to both Regions from the same pipeline.",
+      "caption": "1. *Deploy* each release to both Regions.",
+      "show": {
+        "head": "Second Region drill",
+        "list": [
+          "Deploy every release to both Regions",
+          "Place test calls on the replica",
+          "Rehearse the traffic shift"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, place test calls on the replica instance after each release.",
+      "caption": "2. *Test* calls on the replica.",
+      "show": {
+        "head": "Second Region drill",
+        "list": [
+          "Deploy every release to both Regions",
+          "Place test calls on the replica",
+          "Rehearse the traffic shift"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, rehearse the traffic shift on a quiet day, a small percentage first, and time how long it takes.",
+      "caption": "3. *Rehearse* the traffic shift.",
+      "show": {
+        "head": "Second Region drill",
+        "list": [
+          "Deploy every release to both Regions",
+          "Place test calls on the replica",
+          "Rehearse the traffic shift"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this drill for your next resilience review. Next time, why an imported flow still points to the old environment.",
+      "caption": "*Save this drill.* Next: flows between environments.",
+      "show": {
+        "big": "Save the drill",
+        "sub": "Next: promoting flows"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Has your second AWS Region ever taken a real call?\n\nWith Amazon Connect Global Resiliency, a phone number can belong to a traffic distribution group, and calls can shift to a replica instance in another Region. Lambda functions and their data are still yours to deploy there. In this simulated example, the second Region's function was deployed once and never updated: traffic shifts, and every lookup fails.\n\nBefore your next resilience review:\n\n1. Deploy every release to both Regions.\n2. Place test calls on the replica.\n3. Rehearse the traffic shift.\n\nWhen did your backup Region last take a test call?\n\nInside the AWS contact center · 30\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
+    "youtube": {
+      "title": "Amazon Connect Multi-Region: Test Your Backup #shorts",
+      "description": "What does an Amazon Connect second Region really need? With Amazon Connect Global Resiliency, a traffic distribution group can shift calls to a replica instance, but Lambda functions and data are yours to deploy, and one possible reason a failover breaks is a function that was never updated in the second Region.\n\nThe practice: Deploy every release to both Regions, place test calls on the replica and rehearse the traffic shift.\n\nEpisode 30 of the series Inside the AWS contact center.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Connect Global Resiliency",
+        "Amazon Connect multi-region",
+        "traffic distribution group",
+        "disaster recovery contact center",
+        "AWS multi-region",
+        "replica instance",
+        "DynamoDB global tables",
+        "failover test",
+        "contact center resilience",
+        "Amazon Connect architecture",
+        "AWS contact center",
+        "cloud contact center",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "A backup Region that never took a call is not a backup. Save this drill. #amazonconnect #aws #contactcenter #callcenter"
+  }
+}

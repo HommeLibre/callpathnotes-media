@@ -1,0 +1,200 @@
+{
+  "id": "043-shared-table",
+  "title": "Test closed the production line",
+  "series": "From test to production",
+  "episode": "From test to production · 14",
+  "scenes": [
+    {
+      "say": "A test edit closed the production line.",
+      "caption": "A *test edit* closed production.",
+      "show": {
+        "big": "Closed",
+        "sub": "By a test edit",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. A tester sets the hours to closed, to check the after-hours message.",
+      "caption": "A tester sets the hours to *closed*.",
+      "show": {
+        "nodes": [
+          "Tester edit",
+          "Shared hours table",
+          "Production menu",
+          "Closed message"
+        ],
+        "active": 0
+      }
+    },
+    {
+      "say": "One possible reason production hears it too: both environments read the same hours table.",
+      "caption": "Possible cause: one *shared table*.",
+      "show": {
+        "nodes": [
+          "Tester edit",
+          "Shared hours table",
+          "Production menu",
+          "Closed message"
+        ],
+        "active": 1,
+        "fail": 1
+      }
+    },
+    {
+      "say": "Real callers now hear that the office is closed, in the middle of the day.",
+      "caption": "Real callers hear *closed*.",
+      "show": {
+        "nodes": [
+          "Tester edit",
+          "Shared hours table",
+          "Production menu",
+          "Closed message"
+        ],
+        "active": 3,
+        "fail": 3
+      }
+    },
+    {
+      "say": "In this simulated example, a team checks twenty data sources used by its test flows. Sixteen belong to test. Four are also read by production.",
+      "caption": "Simulated example. *4 of 20* sources shared with production.",
+      "show": {
+        "bars": [
+          [
+            "Test",
+            16
+          ],
+          [
+            "Prod",
+            4
+          ]
+        ],
+        "label": "Simulated example. 20 data sources used by test flows, by owner",
+        "unit": "sources",
+        "hi": 1
+      }
+    },
+    {
+      "say": "Four shared sources mean four ways for a test to reach real callers.",
+      "caption": "Simulated example. *4 ways* for a test to reach callers.",
+      "show": {
+        "bars": [
+          [
+            "Test",
+            16
+          ],
+          [
+            "Prod",
+            4
+          ]
+        ],
+        "label": "Simulated example. 20 data sources used by test flows, by owner",
+        "unit": "sources",
+        "hi": 1
+      }
+    },
+    {
+      "say": "Isolation applies to data as well as to flows.",
+      "caption": "Isolate the *data*, not just the flows.",
+      "show": {
+        "before": {
+          "head": "Shared",
+          "lines": [
+            "One hours table",
+            "Read by both",
+            "Test edits leak"
+          ]
+        },
+        "after": {
+          "head": "Isolated",
+          "lines": [
+            "One table each",
+            "Test writes test only",
+            "Production untouched"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, list every table, file or store your test flows read or write.",
+      "caption": "1. List every *data source* test uses.",
+      "show": {
+        "head": "Data isolation",
+        "list": [
+          "List every data source test flows use",
+          "Check which ones production also reads",
+          "Give each environment its own copy"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, check which ones production reads too.",
+      "caption": "2. Check which ones *production* reads.",
+      "show": {
+        "head": "Data isolation",
+        "list": [
+          "List every data source test flows use",
+          "Check which ones production also reads",
+          "Give each environment its own copy"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, give each environment its own copy, so a test edit can never change what real callers hear.",
+      "caption": "3. Give each environment *its own copy*.",
+      "show": {
+        "head": "Data isolation",
+        "list": [
+          "List every data source test flows use",
+          "Check which ones production also reads",
+          "Give each environment its own copy"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this check for your next test campaign. Next time: it works in test, and production says access denied.",
+      "caption": "*Save this check.* Next: access denied.",
+      "show": {
+        "big": "Denied",
+        "sub": "Next: permissions differ"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why did a test edit close the production line?\n\nOne possible cause: test and production read the same opening hours table.\n\nBefore the next test campaign:\n1. List every data source test flows use\n2. Check which ones production also reads\n3. Give each environment its own copy\n\nWhich tables does your test environment share with production?\n\nFrom test to production · 14\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #Testing #IVR",
+    "youtube": {
+      "title": "Why a Test Edit Changed Production Opening Hours #shorts",
+      "description": "Why did a test change affect production callers? One possible reason is a data table, such as opening hours, shared by the test and production environments.\n\nThe practice: List every data source test flows use, check which ones production also reads, and give each environment its own copy.\n\nEpisode 14 of the series From test to production.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #Testing #IVR #Shorts",
+      "tags": [
+        "test changed production",
+        "shared data table",
+        "environment isolation",
+        "opening hours table",
+        "test environment shared data",
+        "after hours message test",
+        "test and production separation",
+        "data isolation",
+        "test to production",
+        "contact center testing",
+        "IVR testing",
+        "Amazon Connect",
+        "Genesys Cloud",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "A test edit closed the real line. Save this 3-step isolation check. #callcenter #ivr #contactcenter #customerservice"
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "id": "057-oldest-wait",
+  "title": "The average wait is hiding something",
+  "series": "See it before the customer does",
+  "episode": "See it before the customer does · 3",
+  "scenes": [
+    {
+      "say": "The average wait looks fine. One caller has been waiting twenty minutes.",
+      "caption": "Average looks fine. *One caller waits 20 min*.",
+      "show": {
+        "big": "Oldest: 20 min",
+        "sub": "Average: 2:27",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. The wallboard shows an average wait of about two and a half minutes. It looks acceptable, so nobody looks further.",
+      "caption": "The average *looks acceptable*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Queue",
+          "Wallboard",
+          "Supervisor"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "say": "One possible reason the problem stays hidden: an average blends many short waits with a few very long ones.",
+      "caption": "One possible reason: the average *blends* waits.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Queue",
+          "Wallboard",
+          "Supervisor"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "In this simulated example, nine callers wait thirty seconds each. One caller waits twenty minutes. The average is two minutes and twenty seven seconds.",
+      "caption": "Simulated example. Average *2:27*, oldest *20:00*.",
+      "show": {
+        "bars": [
+          [
+            "Avg",
+            147
+          ],
+          [
+            "Max",
+            1200
+          ]
+        ],
+        "label": "Simulated example. Waits of ten callers, seconds",
+        "unit": "s",
+        "hi": 1
+      }
+    },
+    {
+      "say": "Compare these two numbers. The average says the queue is fine. The oldest wait says one person needs help right now.",
+      "caption": "Show the *oldest wait* next to the average.",
+      "show": {
+        "before": {
+          "head": "One number",
+          "lines": [
+            "Average • 2:27"
+          ]
+        },
+        "after": {
+          "head": "Two numbers",
+          "lines": [
+            "Average • 2:27",
+            "Oldest • 20:00"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, put the average wait and the oldest wait side by side, on the same screen.",
+      "caption": "1. Show *average and oldest* together.",
+      "show": {
+        "head": "Two-number wait check",
+        "list": [
+          "Show average and oldest wait together",
+          "Set a limit for the oldest wait",
+          "Check the oldest contact's path"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, set a limit for the oldest wait, separate from your average target.",
+      "caption": "2. Set a *limit* for the oldest wait.",
+      "show": {
+        "head": "Two-number wait check",
+        "list": [
+          "Show average and oldest wait together",
+          "Set a limit for the oldest wait",
+          "Check the oldest contact's path"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, when that limit is crossed, check the oldest caller's path. One possible reason is a routing rule no agent can match.",
+      "caption": "3. Check the *oldest caller's path*.",
+      "show": {
+        "head": "Two-number wait check",
+        "list": [
+          "Show average and oldest wait together",
+          "Set a limit for the oldest wait",
+          "Check the oldest contact's path"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this two-number check for your wallboard. Next time, why zero calls in a busy hour can be an incident, not a quiet day.",
+      "caption": "*Save this check.* Next: when zero calls is an incident.",
+      "show": {
+        "big": "0 calls",
+        "sub": "Quiet day or incident?"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Can an average wait look fine while one caller waits twenty minutes?\n\nOne possible reason: an average blends many short waits with a few very long ones.\n\n1. Show average and oldest wait together\n2. Set a limit for the oldest wait\n3. Check the oldest contact's path\n\nWhich number does your wallboard show first?\n\nSee it before the customer does · 3\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #QueueManagement #CustomerService",
+    "youtube": {
+      "title": "Why the Average Wait Hides Your Longest Caller #shorts",
+      "description": "Can an average wait look fine while one caller waits twenty minutes? One possible reason: an average blends many short waits with a few very long ones.\n\nThe practice: Show the oldest wait next to the average, give it its own limit and check that caller's path.\n\nEpisode 3 of the series See it before the customer does.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #QueueManagement #CustomerService #Shorts",
+      "tags": [
+        "average wait time",
+        "oldest call in queue",
+        "longest wait time",
+        "average speed of answer",
+        "queue wallboard",
+        "real-time dashboard",
+        "queue monitoring",
+        "wait time alert",
+        "real-time supervision",
+        "queue management",
+        "service level",
+        "workforce management",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "The average looked fine. Save the two-number wait check. #queue #contactcenter #callcenter #customerservice"
+  }
+}

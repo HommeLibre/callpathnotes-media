@@ -1,0 +1,315 @@
+{
+  "id": "107-aws-transfer-records",
+  "title": "One caller, two contact records",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 20",
+  "diagram": {
+    "caller": {
+      "label": "Caller",
+      "abbr": "Tel",
+      "kind": "people",
+      "c": 1.5,
+      "r": 0
+    },
+    "connect": {
+      "label": "Amazon Connect",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 2
+    },
+    "agentA": {
+      "label": "Agent sales",
+      "abbr": "A1",
+      "kind": "people",
+      "c": 0,
+      "r": 2
+    },
+    "agentB": {
+      "label": "Agent billing",
+      "abbr": "A2",
+      "kind": "people",
+      "c": 3,
+      "r": 2
+    },
+    "firehose": {
+      "label": "Data Firehose",
+      "abbr": "FH",
+      "kind": "stream",
+      "c": 1.5,
+      "r": 3.6
+    },
+    "s3": {
+      "label": "Amazon S3",
+      "abbr": "S3",
+      "kind": "storage",
+      "c": 0,
+      "r": 5
+    },
+    "athena": {
+      "label": "Amazon Athena",
+      "abbr": "Ath",
+      "kind": "data",
+      "c": 3,
+      "r": 5
+    }
+  },
+  "links": [
+    [
+      "caller",
+      "connect"
+    ],
+    [
+      "connect",
+      "agentA"
+    ],
+    [
+      "connect",
+      "agentB"
+    ],
+    [
+      "connect",
+      "firehose"
+    ],
+    [
+      "firehose",
+      "s3"
+    ],
+    [
+      "s3",
+      "athena"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "Finance counts one thousand callers. Your dashboard says twelve hundred calls. Both are right.",
+      "caption": "1,000 callers. *1,200 calls.* Both are right.",
+      "show": {
+        "big": "1,000 or 1,200?",
+        "sub": "Same day. Two call counts."
+      }
+    },
+    {
+      "say": "A customer calls Amazon Connect, the AWS contact center, and reaches a sales agent. The contact gets an identifier and a record.",
+      "caption": "One call, one *contact ID*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "agentA"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "agentA"
+              ],
+              "n": 3
+            }
+          ],
+          "focus": "connect"
+        }
+      }
+    },
+    {
+      "say": "The agent transfers the caller to billing. For Connect, that new leg is a new contact, with its own identifier and its own record.",
+      "caption": "A transfer creates a *new contact*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "agentA",
+            "agentB"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "agentA"
+              ]
+            },
+            {
+              "path": [
+                "agentA",
+                "connect",
+                "agentB"
+              ],
+              "color": "ok",
+              "n": 2
+            }
+          ],
+          "focus": "agentB"
+        }
+      }
+    },
+    {
+      "say": "Both records stream through Firehose into S3. The second one points back to the first through the previous and initial contact identifiers.",
+      "caption": "Two records, linked by *initial contact ID*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "agentA",
+            "agentB",
+            "firehose",
+            "s3"
+          ],
+          "flows": [
+            {
+              "path": [
+                "connect",
+                "firehose",
+                "s3"
+              ],
+              "color": "data",
+              "n": 2
+            }
+          ],
+          "focus": "s3"
+        }
+      }
+    },
+    {
+      "say": "Now imagine the dashboard query counts rows. In this simulated example, one thousand customers call, and two hundred are transferred once.",
+      "caption": "The query counts rows. *Transfers count twice.*",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "agentA",
+            "agentB",
+            "firehose",
+            "s3",
+            "athena"
+          ],
+          "flows": [
+            {
+              "path": [
+                "connect",
+                "firehose",
+                "s3"
+              ]
+            },
+            {
+              "path": [
+                "firehose",
+                "s3",
+                "athena"
+              ],
+              "color": "fail",
+              "stopAt": 2
+            }
+          ],
+          "fail": "athena",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "Compare these two numbers. Twelve hundred contact records. One thousand initial contacts. The gap is your transfers.",
+      "caption": "Simulated example. *1,200 rows*, 1,000 callers.",
+      "show": {
+        "bars": [
+          [
+            "Rows",
+            1200
+          ],
+          [
+            "Calls",
+            1000
+          ]
+        ],
+        "label": "Simulated example. Contacts, one day",
+        "unit": "",
+        "hi": 0
+      }
+    },
+    {
+      "say": "First, count customer calls by distinct initial contact identifier, not by rows.",
+      "caption": "1. *Count* by initial contact ID.",
+      "show": {
+        "head": "Counting calls",
+        "list": [
+          "Count calls by initial contact ID",
+          "Report transfers as their own metric",
+          "Reconcile one day with Connect reports"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, use the initiation method field to report transfers as their own metric.",
+      "caption": "2. *Report* transfers on their own.",
+      "show": {
+        "head": "Counting calls",
+        "list": [
+          "Count calls by initial contact ID",
+          "Report transfers as their own metric",
+          "Reconcile one day with Connect reports"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, reconcile one sample day against the historical metrics in Connect before anyone trusts the dashboard.",
+      "caption": "3. *Reconcile* one day with Connect reports.",
+      "show": {
+        "head": "Counting calls",
+        "list": [
+          "Count calls by initial contact ID",
+          "Report transfers as their own metric",
+          "Reconcile one day with Connect reports"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this rule for your next reporting build. Next time, why one Athena query can read your whole data lake.",
+      "caption": "*Save this rule.* Next: the query that read a year.",
+      "show": {
+        "big": "Save the rule",
+        "sub": "Next: Athena partitions"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why does your dashboard show more calls than you had callers?\n\nIn Amazon Connect, a transfer creates a new contact with its own contact record. The second record points back to the first through the previous and initial contact IDs. A query that counts rows counts each transferred customer twice. In this simulated example: 1,000 callers, 200 transfers, 1,200 rows.\n\nBefore your next reporting build:\n\n1. Count calls by initial contact ID.\n2. Report transfers as their own metric.\n3. Reconcile one day with Connect reports.\n\nWhich number does your team call \"calls\" today?\n\nInside the AWS contact center · 20\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
+    "youtube": {
+      "title": "Why Your Amazon Connect Call Count Is Too High #shorts",
+      "description": "Why does an Amazon Connect dashboard show more calls than callers? In Amazon Connect, a transfer creates a new contact with its own contact record, linked to the first by the previous and initial contact IDs, so counting rows in S3 or Athena counts transfers twice.\n\nThe practice: Count calls by initial contact ID, report transfers as their own metric and reconcile one day with Connect reports.\n\nEpisode 20 of the series Inside the AWS contact center.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Connect contact records",
+        "initial contact ID",
+        "Amazon Connect transfers",
+        "call count reporting",
+        "contact center reporting",
+        "Amazon Athena",
+        "Amazon S3",
+        "contact trace records",
+        "contact center metrics",
+        "Amazon Connect architecture",
+        "AWS contact center",
+        "cloud contact center",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "1,000 callers, 1,200 calls on the dashboard. Save this counting rule. #amazonconnect #aws #contactcenter #callcenter"
+  }
+}

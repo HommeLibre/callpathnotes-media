@@ -1,0 +1,185 @@
+{
+  "id": "050-undo-update",
+  "title": "Bring yesterday back",
+  "series": "Let the business change it safely",
+  "episode": "Let the business change it safely · 9",
+  "scenes": [
+    {
+      "say": "Bring yesterday back. Nobody remembers what it was.",
+      "caption": "Bring *yesterday* back. Nobody remembers *what it was*.",
+      "show": {
+        "big": "Undo?",
+        "sub": "Nobody kept the old value",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. A business user shortens the wait before calls overflow to a partner team. Calls start leaving the queue too early.",
+      "caption": "Calls *overflow too early* after a business edit.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Queue",
+          "Overflow rule",
+          "Partner team"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "say": "One possible reason the fix takes hours: the old value was overwritten, and nobody wrote it down. The team guesses it back by hand.",
+      "caption": "One possible reason: the *old value* was never kept.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Queue",
+          "Overflow rule",
+          "Partner team"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "In this simulated example, the wait changed from one hundred and twenty seconds to twenty.",
+      "caption": "Simulated example. Wait before overflow: *120 s* → *20 s*.",
+      "show": {
+        "big": "120 s → 20 s",
+        "sub": "Wait before overflow"
+      }
+    },
+    {
+      "say": "The first guess was sixty seconds, then ninety. The third edit, five hours later, finally restored one hundred and twenty.",
+      "caption": "Simulated example. *Three edits* and *5 hours* to get back to 120 s.",
+      "show": {
+        "bars": [
+          [
+            "Old",
+            120
+          ],
+          [
+            "Edit",
+            20
+          ],
+          [
+            "Fix 1",
+            60
+          ],
+          [
+            "Fix 2",
+            90
+          ],
+          [
+            "Fix 3",
+            120
+          ]
+        ],
+        "label": "Simulated example. Wait before overflow, after each edit, one day",
+        "unit": "s",
+        "hi": 1
+      }
+    },
+    {
+      "say": "A better practice: keep the previous value next to every change, and practise putting it back.",
+      "caption": "Keep the *previous value*. Practise the *restore*.",
+      "show": {
+        "before": {
+          "head": "Edit today",
+          "lines": [
+            "Value overwritten",
+            "Old value lost"
+          ]
+        },
+        "after": {
+          "head": "Better",
+          "lines": [
+            "Previous value kept",
+            "Who and when logged",
+            "Restore tested"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, record the previous value with each change, along with who made it and when.",
+      "caption": "1. Record the *previous value*, who and when.",
+      "show": {
+        "head": "Restore check",
+        "list": [
+          "Record the previous value",
+          "Test the restore on a copy",
+          "Confirm the line after restoring"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, test the restore on a copy before you need it for real.",
+      "caption": "2. Test the *restore on a copy*.",
+      "show": {
+        "head": "Restore check",
+        "list": [
+          "Record the previous value",
+          "Test the restore on a copy",
+          "Confirm the line after restoring"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, after any restore, place a test call and confirm the line behaves as it did yesterday.",
+      "caption": "3. After restoring, *test call*: same as yesterday.",
+      "show": {
+        "head": "Restore check",
+        "list": [
+          "Record the previous value",
+          "Test the restore on a copy",
+          "Confirm the line after restoring"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this check for your next business update. Next time: who actually owns this phone number?",
+      "caption": "*Save this check.* Next: who owns this phone number?",
+      "show": {
+        "big": "Whose line?",
+        "sub": "Next: an owner per number"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Can you bring back yesterday's setting in five minutes?\n\nOne possible cause of a slow fix: the old value was overwritten and never recorded, so the team guesses it back by hand.\n\nBefore the next business update:\n1. Record the previous value with each change, with who and when.\n2. Test the restore on a copy before you need it.\n3. After any restore, place a test call and confirm yesterday's behaviour.\n\nWhere would you find the value a setting had yesterday?\n\nLet the business change it safely · 9\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #Operations #ChangeManagement",
+    "youtube": {
+      "title": "How to Undo a Contact Center Setting Change #shorts",
+      "description": "How do you undo a bad contact center setting change made by a business user? One possible problem is that the old value was overwritten and never recorded, so the team has to guess it back.\n\nThe practice: Record the previous value with every change, test the restore on a copy, and confirm the line with a test call after restoring.\n\nEpisode 9 of the series Let the business change it safely.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #Operations #CallCenter #Shorts",
+      "tags": [
+        "undo contact center change",
+        "rollback setting change",
+        "restore previous value",
+        "queue overflow setting",
+        "configuration rollback",
+        "change history",
+        "audit trail contact center",
+        "business user changes",
+        "restore procedure",
+        "overflow too early",
+        "Amazon Connect queue settings",
+        "Genesys Cloud configuration",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Need yesterday's setting back? Save this restore check. #contactcenter #callcenter #ivr #customerservice"
+  }
+}

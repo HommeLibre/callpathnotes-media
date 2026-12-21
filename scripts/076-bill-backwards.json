@@ -1,0 +1,177 @@
+{
+  "id": "076-bill-backwards",
+  "title": "The bill went up. Why?",
+  "series": "What a call really costs",
+  "episode": "What a call really costs · 10",
+  "scenes": [
+    {
+      "say": "The bill went up. Why?",
+      "caption": "*The bill went up.* Why?",
+      "show": {
+        "big": "Bill up",
+        "sub": "Volume, rate or scope?"
+      }
+    },
+    {
+      "say": "Your contact center bill rose this month. More calls, a higher rate, or something new?",
+      "caption": "More calls, higher rate, or *something new*?",
+      "show": {
+        "big": "3 causes?",
+        "sub": "Volume, rate, scope"
+      }
+    },
+    {
+      "say": "One possible reason the cause stays unclear: the bill shows a total, and three changes are mixed inside it.",
+      "caption": "Three changes, *one total*.",
+      "show": {
+        "nodes": [
+          "Volume",
+          "Rate",
+          "Scope",
+          "Total bill"
+        ],
+        "active": 3
+      }
+    },
+    {
+      "say": "In this simulated example, month one: one hundred thousand minutes at one cent each. One thousand dollars.",
+      "caption": "Simulated example. Month 1: 100,000 min × $0.010 = *$1,000*.",
+      "show": {
+        "big": "$1,000",
+        "sub": "Month 1"
+      }
+    },
+    {
+      "say": "Month two: one hundred ten thousand minutes at one point one cents, plus a new service at one hundred ten dollars. One thousand three hundred twenty.",
+      "caption": "Simulated example. 110,000 × $0.011 + $110 = *$1,320*.",
+      "show": {
+        "big": "$1,320",
+        "sub": "Month 2"
+      }
+    },
+    {
+      "say": "Read it backwards. Ten thousand extra minutes at the old rate add one hundred dollars. The higher rate adds one hundred ten. The new service, one hundred ten.",
+      "caption": "Simulated example. *$100* volume + *$110* rate + *$110* scope = $320.",
+      "show": {
+        "bars": [
+          [
+            "Vol.",
+            100
+          ],
+          [
+            "Rate",
+            110
+          ],
+          [
+            "Scope",
+            110
+          ]
+        ],
+        "label": "Simulated: increase by cause, in dollars",
+        "hi": 2
+      }
+    },
+    {
+      "say": "The three parts explain the whole three hundred twenty dollar increase.",
+      "caption": "Simulated example. Three causes, *$320* explained.",
+      "show": {
+        "before": {
+          "head": "Total only",
+          "lines": [
+            "$1,000 → $1,320",
+            "Cause unknown"
+          ]
+        },
+        "after": {
+          "head": "Backwards",
+          "lines": [
+            "Volume +$100",
+            "Rate +$110",
+            "New scope +$110"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, compare the scope. List services that appear in only one month.",
+      "caption": "1. Compare the *scope*.",
+      "show": {
+        "head": "Bill reconciliation",
+        "list": [
+          "Compare scope: same services?",
+          "Price volume change at the old rate",
+          "Price rate change at the new volume"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, price the change in volume at the old rate.",
+      "caption": "2. Volume change × *old rate*.",
+      "show": {
+        "head": "Bill reconciliation",
+        "list": [
+          "Compare scope: same services?",
+          "Price volume change at the old rate",
+          "Price rate change at the new volume"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, price the change in rate at the new volume. Check that the parts add up to the total.",
+      "caption": "3. Rate change × *new volume*. Check the total.",
+      "show": {
+        "head": "Bill reconciliation",
+        "list": [
+          "Compare scope: same services?",
+          "Price volume change at the old rate",
+          "Price rate change at the new volume"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this table for your next invoice. Next time: what does waiting in the queue cost?",
+      "caption": "*Save this table.* Next: queue minutes.",
+      "show": {
+        "big": "On hold",
+        "sub": "Minutes still run"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Your contact center bill went up. Was it volume, rate or something new?\n\nOne possible reason the cause stays unclear: the invoice shows one total, with three changes mixed inside it.\n\nBefore you approve the next invoice:\n\n1. Compare scope: same services?\n2. Price volume change at the old rate\n3. Price rate change at the new volume\n\nWhich of the three causes surprised you last time?\n\nWhat a call really costs · 10\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #FinOps #CustomerService",
+    "youtube": {
+      "title": "Why Your Contact Center Bill Went Up: Read It Backwards #shorts",
+      "description": "Why did your contact center bill go up this month? An invoice total mixes three changes: call volume, rate and new services in scope.\n\nThe practice: Compare the scope, price the volume change at the old rate and the rate change at the new volume, then check the parts add up.\n\nEpisode 10 of the series What a call really costs.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #FinOps #CustomerService #Shorts",
+      "tags": [
+        "contact center bill",
+        "bill reconciliation",
+        "invoice increase",
+        "cost variance",
+        "volume price variance",
+        "price variance",
+        "telephony costs",
+        "cloud bill",
+        "cloud costs",
+        "FinOps",
+        "contact center budget",
+        "call center costs",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Read the bill backwards: volume, rate, scope. Save the table. #finops #callcenter #contactcenter #customerservice"
+  }
+}

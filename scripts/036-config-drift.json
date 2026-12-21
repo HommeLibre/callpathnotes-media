@@ -1,0 +1,199 @@
+{
+  "id": "036-config-drift",
+  "title": "Approved, then outdated",
+  "series": "From test to production",
+  "episode": "From test to production · 7",
+  "scenes": [
+    {
+      "say": "Approved on Monday. Outdated by Tuesday.",
+      "caption": "Approved Monday. *Outdated* Tuesday.",
+      "show": {
+        "big": "Outdated",
+        "sub": "Approved, then changed",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. A change is tested and approved. The release is planned for later in the week.",
+      "caption": "The change is *approved*.",
+      "show": {
+        "nodes": [
+          "Approved version",
+          "Production fix",
+          "Release",
+          "Fix overwritten"
+        ],
+        "active": 0
+      }
+    },
+    {
+      "say": "Meanwhile, someone fixes an urgent problem directly in production.",
+      "caption": "An urgent fix lands *in production*.",
+      "show": {
+        "nodes": [
+          "Approved version",
+          "Production fix",
+          "Release",
+          "Fix overwritten"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "One possible reason things break: the release replaces production with the approved version, and the urgent fix disappears.",
+      "caption": "Possible cause: the release *overwrites* the fix.",
+      "show": {
+        "nodes": [
+          "Approved version",
+          "Production fix",
+          "Release",
+          "Fix overwritten"
+        ],
+        "active": 3,
+        "fail": 3
+      }
+    },
+    {
+      "say": "In this simulated example, a team compares production with the approved reference before twelve releases. Five show a difference nobody planned.",
+      "caption": "Simulated example. *5 of 12* releases found drift.",
+      "show": {
+        "bars": [
+          [
+            "Same",
+            7
+          ],
+          [
+            "Drift",
+            5
+          ]
+        ],
+        "label": "Simulated example. 12 releases: production vs approved reference",
+        "unit": "releases",
+        "hi": 1
+      }
+    },
+    {
+      "say": "Five out of twelve. Without the comparison, each of those differences could have been erased.",
+      "caption": "Simulated example. *5 / 12* releases could erase a change.",
+      "show": {
+        "bars": [
+          [
+            "Same",
+            7
+          ],
+          [
+            "Drift",
+            5
+          ]
+        ],
+        "label": "Simulated example. 12 releases: production vs approved reference",
+        "unit": "releases",
+        "hi": 1
+      }
+    },
+    {
+      "say": "The comparison that matters happens just before the release.",
+      "caption": "Compare *again*, just before release.",
+      "show": {
+        "before": {
+          "head": "Compare once",
+          "lines": [
+            "Approved Monday",
+            "Released Thursday",
+            "Urgent fix lost"
+          ]
+        },
+        "after": {
+          "head": "Compare again",
+          "lines": [
+            "Check before release",
+            "Drift found",
+            "Stop and reconcile"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, record the approved reference: the exact version that passed review.",
+      "caption": "1. Record the *approved reference*.",
+      "show": {
+        "head": "Drift check",
+        "list": [
+          "Record the approved reference",
+          "Compare production just before release",
+          "Stop the release on unplanned changes"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, compare production with that reference just before you release.",
+      "caption": "2. *Compare* production just before release.",
+      "show": {
+        "head": "Drift check",
+        "list": [
+          "Record the approved reference",
+          "Compare production just before release",
+          "Stop the release on unplanned changes"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, stop the release on any unplanned difference, and decide what to keep before going further.",
+      "caption": "3. *Stop* on unplanned changes.",
+      "show": {
+        "head": "Drift check",
+        "list": [
+          "Record the approved reference",
+          "Compare production just before release",
+          "Stop the release on unplanned changes"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this rule for your next release. Next time: the integration that exists in test, but not in production.",
+      "caption": "*Save this rule.* Next: the missing integration.",
+      "show": {
+        "big": "Then silence",
+        "sub": "Next: missing integration"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why does a release undo a fix someone made last night?\n\nOne possible cause: production changed after approval, and the release replaced it with the approved version.\n\nBefore the next release:\n1. Record the approved reference\n2. Compare production just before release\n3. Stop the release on unplanned changes\n\nWho in your team can edit production between approval and release?\n\nFrom test to production · 7\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #ChangeManagement #Testing",
+    "youtube": {
+      "title": "Why Your Approved Version Is Already Outdated #shorts",
+      "description": "Why does a release undo a fix made in production? One possible reason is configuration drift: production changed after the version was approved, and the release overwrote that change.\n\nThe practice: Record the approved reference, compare production with it just before release, and stop on any unplanned difference.\n\nEpisode 7 of the series From test to production.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #ChangeManagement #Testing #Shorts",
+      "tags": [
+        "configuration drift",
+        "release overwrote fix",
+        "production changed after approval",
+        "drift detection",
+        "compare before release",
+        "approved version",
+        "hotfix overwritten",
+        "change management",
+        "test to production",
+        "release checklist",
+        "contact flow versioning",
+        "Amazon Connect",
+        "Genesys Cloud",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Approved Monday, outdated Tuesday. Save this 3-step drift check. #callcenter #contactcenter #changemanagement #customerservice"
+  }
+}

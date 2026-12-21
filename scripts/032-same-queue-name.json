@@ -1,0 +1,200 @@
+{
+  "id": "032-same-queue-name",
+  "title": "Same name, wrong queue",
+  "series": "From test to production",
+  "episode": "From test to production · 3",
+  "scenes": [
+    {
+      "say": "Same queue name. Different destination.",
+      "caption": "*Same name.* Wrong queue.",
+      "show": {
+        "big": "Same name",
+        "sub": "Different queue",
+        "bigColor": "fail"
+      }
+    },
+    {
+      "say": "Imagine this situation. You promote a menu to production. Its support option points to a queue called Support.",
+      "caption": "The menu points to a queue called *Support*.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Support option",
+          "Support (old)",
+          "No agents"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "say": "One possible reason for trouble: production has two queues with that name. A new one, and an old one nobody staffs.",
+      "caption": "Possible cause: *two queues* share one name.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Support option",
+          "Support (old)",
+          "No agents"
+        ],
+        "active": 2,
+        "fail": 2
+      }
+    },
+    {
+      "say": "On many platforms, a flow stores the queue identifier, not the name. A mapping done by name can pick the wrong one.",
+      "caption": "The flow keeps the *ID*, not the name.",
+      "show": {
+        "nodes": [
+          "Caller",
+          "Support option",
+          "Support (old)",
+          "No agents"
+        ],
+        "active": 3,
+        "fail": 2
+      }
+    },
+    {
+      "say": "In this simulated example, ten test calls choose support. Six reach the new queue. Four reach the old one.",
+      "caption": "Simulated example. *4 of 10* calls reach the old queue.",
+      "show": {
+        "bars": [
+          [
+            "New",
+            6
+          ],
+          [
+            "Old",
+            4
+          ]
+        ],
+        "label": "Simulated example. 10 test calls choosing Support, by queue reached",
+        "unit": "calls",
+        "hi": 1
+      }
+    },
+    {
+      "say": "Compare these two numbers. Four calls out of ten would wait for an agent who never comes.",
+      "caption": "Simulated example. *4 / 10* calls wait in an unstaffed queue.",
+      "show": {
+        "bars": [
+          [
+            "New",
+            6
+          ],
+          [
+            "Old",
+            4
+          ]
+        ],
+        "label": "Simulated example. 10 test calls choosing Support, by queue reached",
+        "unit": "calls",
+        "hi": 1
+      }
+    },
+    {
+      "say": "Here's what to check. Stop mapping by name, and keep an approved table of identifiers.",
+      "caption": "Map by *ID*, not by name.",
+      "show": {
+        "before": {
+          "head": "Mapping by name",
+          "lines": [
+            "Name: Support",
+            "Two matches",
+            "First one wins"
+          ]
+        },
+        "after": {
+          "head": "Mapping by ID",
+          "lines": [
+            "Test ID → Prod ID",
+            "One approved match",
+            "Reviewed table"
+          ]
+        }
+      }
+    },
+    {
+      "say": "First, record the identifier of each queue in each environment.",
+      "caption": "1. Record each *queue ID* per environment.",
+      "show": {
+        "head": "Queue ID table",
+        "list": [
+          "Record each queue ID per environment",
+          "Check for duplicate queue names",
+          "Verify the ID in the promoted flow"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, check production for duplicate or retired queues that share a name.",
+      "caption": "2. Check for *duplicate names*.",
+      "show": {
+        "head": "Queue ID table",
+        "list": [
+          "Record each queue ID per environment",
+          "Check for duplicate queue names",
+          "Verify the ID in the promoted flow"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, verify that the promoted flow carries the production identifier written in your approved table.",
+      "caption": "3. Verify the *ID* in the promoted flow.",
+      "show": {
+        "head": "Queue ID table",
+        "list": [
+          "Record each queue ID per environment",
+          "Check for duplicate queue names",
+          "Verify the ID in the promoted flow"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this table for your next promotion. Next time: the greeting file that never reached production.",
+      "caption": "*Save this table.* Next: the missing file.",
+      "show": {
+        "big": "Silent menu",
+        "sub": "Next: the missing file"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why does a call reach the wrong queue when the name looks right?\n\nOne possible cause: production has two queues with the same name, and the promotion mapped queues by name, not by identifier.\n\nBefore the next promotion:\n1. Record each queue ID per environment\n2. Check for duplicate queue names\n3. Verify the ID in the promoted flow\n\nWhich of your queues share a name with a retired one?\n\nFrom test to production · 3\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #CallRouting #Testing",
+    "youtube": {
+      "title": "Same Queue Name, Different Destination: Why Calls Go Astray #shorts",
+      "description": "Why does a call reach the wrong queue when the queue name looks right? One possible reason is two queues sharing one name in production, and a promotion that maps queues by name instead of by queue ID.\n\nThe practice: Keep an approved table of queue IDs per environment, check for duplicate names, and verify the ID in every promoted flow.\n\nEpisode 3 of the series From test to production.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ContactCenter #CallRouting #Testing #Shorts",
+      "tags": [
+        "same queue name different queue",
+        "wrong queue after release",
+        "queue ID mapping",
+        "duplicate queue names",
+        "misrouted calls",
+        "call routing error",
+        "environment promotion",
+        "test to production",
+        "contact flow promotion",
+        "release testing",
+        "IVR testing",
+        "Amazon Connect",
+        "Genesys Cloud",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Right name, wrong queue. Save the three-step queue ID table. #callcenter #ivr #contactcenter #customerservice"
+  }
+}

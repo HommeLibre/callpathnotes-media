@@ -1,0 +1,342 @@
+{
+  "id": "100-aws-cases",
+  "title": "One problem, three new cases",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 13",
+  "diagram": {
+    "caller": {
+      "label": "Caller",
+      "abbr": "Tel",
+      "kind": "people",
+      "c": 1.5,
+      "r": 0
+    },
+    "connect": {
+      "label": "Amazon Connect",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 2
+    },
+    "profiles": {
+      "label": "Customer Profiles",
+      "abbr": "CP",
+      "kind": "data",
+      "c": 0,
+      "r": 2
+    },
+    "cases": {
+      "label": "Cases",
+      "abbr": "Cs",
+      "kind": "data",
+      "c": 3,
+      "r": 2
+    },
+    "agent": {
+      "label": "Agent",
+      "abbr": "Ag",
+      "kind": "people",
+      "c": 1.5,
+      "r": 3.6
+    },
+    "eb": {
+      "label": "EventBridge",
+      "abbr": "EB",
+      "kind": "integration",
+      "c": 3,
+      "r": 3.6
+    },
+    "lambda": {
+      "label": "AWS Lambda",
+      "abbr": "λ",
+      "kind": "compute",
+      "c": 3,
+      "r": 5
+    }
+  },
+  "links": [
+    [
+      "caller",
+      "connect"
+    ],
+    [
+      "connect",
+      "profiles"
+    ],
+    [
+      "connect",
+      "cases"
+    ],
+    [
+      "connect",
+      "agent"
+    ],
+    [
+      "cases",
+      "eb"
+    ],
+    [
+      "eb",
+      "lambda"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "Same customer. Same problem. Third call, third new case. Here's one possible reason.",
+      "caption": "Same problem. *Third new case.*",
+      "show": {
+        "big": "Three cases",
+        "sub": "One problem, three tickets"
+      }
+    },
+    {
+      "say": "A customer calls about a delivery problem. Amazon Connect starts the flow.",
+      "caption": "A customer calls *about the same problem*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect"
+              ]
+            }
+          ],
+          "focus": "connect"
+        }
+      }
+    },
+    {
+      "say": "A Customer profiles block finds the caller's profile. Its profile ARN identifies the customer for the next step.",
+      "caption": "*Customer Profiles* identifies the caller.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "profiles"
+          ],
+          "flows": [
+            {
+              "path": [
+                "connect",
+                "profiles"
+              ],
+              "color": "data"
+            }
+          ],
+          "focus": "profiles"
+        }
+      }
+    },
+    {
+      "say": "A Cases block can get a case for that customer, for example the last updated open case, or create one from a template.",
+      "caption": "The *Cases block*: get a case, or create one.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "profiles",
+            "cases"
+          ],
+          "flows": [
+            {
+              "path": [
+                "connect",
+                "cases"
+              ],
+              "color": "data"
+            },
+            {
+              "path": [
+                "cases",
+                "connect"
+              ],
+              "color": "data",
+              "speed": 360
+            }
+          ],
+          "focus": "cases"
+        }
+      }
+    },
+    {
+      "say": "With the contact linked to the case, the case opens as a tab when the agent accepts.",
+      "caption": "The case *opens for the agent*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "profiles",
+            "cases",
+            "agent"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "agent"
+              ],
+              "n": 3
+            },
+            {
+              "path": [
+                "cases",
+                "connect",
+                "agent"
+              ],
+              "color": "data"
+            }
+          ],
+          "focus": "agent"
+        }
+      }
+    },
+    {
+      "say": "Case events can also stream to EventBridge, where a Lambda function can update other systems.",
+      "caption": "Case events stream to *EventBridge*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "profiles",
+            "cases",
+            "agent",
+            "eb",
+            "lambda"
+          ],
+          "flows": [
+            {
+              "path": [
+                "cases",
+                "eb",
+                "lambda"
+              ],
+              "color": "ok",
+              "n": 3
+            }
+          ],
+          "focus": "eb"
+        }
+      }
+    },
+    {
+      "say": "In this simulated example, the flow always creates a case and never searches first. Every call opens another one.",
+      "caption": "Simulated example. *Create, never search.*",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "profiles",
+            "cases",
+            "agent",
+            "eb",
+            "lambda"
+          ],
+          "flows": [
+            {
+              "path": [
+                "connect",
+                "cases"
+              ],
+              "color": "fail",
+              "n": 4,
+              "stopAt": 1
+            }
+          ],
+          "fail": "cases",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "First, search for an open case for this customer before creating a new one.",
+      "caption": "1. *Search* open cases first.",
+      "show": {
+        "head": "Repeat caller check",
+        "list": [
+          "Search open cases before creating one",
+          "Link the contact to the case",
+          "Test with a caller who has an open case"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, link the contact to the case, so the agent sees the whole history.",
+      "caption": "2. *Link* the contact to the case.",
+      "show": {
+        "head": "Repeat caller check",
+        "list": [
+          "Search open cases before creating one",
+          "Link the contact to the case",
+          "Test with a caller who has an open case"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, test with a caller who already has an open case, and count the cases afterwards.",
+      "caption": "3. *Test* with an open case.",
+      "show": {
+        "head": "Repeat caller check",
+        "list": [
+          "Search open cases before creating one",
+          "Link the contact to the case",
+          "Test with a caller who has an open case"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this check for your next case flow. Next time, Tasks, and the work item nobody ever sees.",
+      "caption": "*Save this check.* Next: the invisible task.",
+      "show": {
+        "big": "Save the check",
+        "sub": "Next: the invisible task"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why does a repeat caller get a new case on every call?\n\nIn Amazon Connect, a Customer profiles block identifies the caller, and a Cases block can get an existing case for that customer or create one from a template. A contact linked to a case opens it for the agent, and case events can stream to EventBridge. One possible reason for duplicate cases: the flow creates a case without searching first.\n\nBefore your next case flow:\n\n1. Search open cases before creating one.\n2. Link the contact to the case.\n3. Test with a caller who has an open case.\n\nHow do you count duplicate cases today?\n\nInside the AWS contact center · 13\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
+    "youtube": {
+      "title": "Why Repeat Callers Get a New Case Every Time #shorts",
+      "description": "Why does Amazon Connect Cases create a new case each time a customer calls back? One possible reason is a flow that always uses Create case and never searches for an open case for that customer first.\n\nThe practice: Search open cases before creating one, link the contact to the case, and test with a caller who has an open case.\n\nEpisode 13 of the series Inside the AWS contact center.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Connect Cases",
+        "duplicate cases",
+        "repeat callers",
+        "case management",
+        "Cases flow block",
+        "Customer Profiles",
+        "EventBridge",
+        "Amazon Connect",
+        "AWS contact center",
+        "cloud contact center",
+        "ticketing",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "One problem, three new cases. Save this repeat caller check. #amazonconnect #casemanagement #contactcenter #callcenter"
+  }
+}

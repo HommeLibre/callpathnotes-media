@@ -1,0 +1,307 @@
+{
+  "id": "095-aws-callback-loop",
+  "title": "The callback that keeps calling back",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 8",
+  "diagram": {
+    "caller": {
+      "label": "Caller",
+      "abbr": "Tel",
+      "kind": "people",
+      "c": 1.5,
+      "r": 0
+    },
+    "connect": {
+      "label": "Amazon Connect",
+      "abbr": "AC",
+      "kind": "contact",
+      "c": 1.5,
+      "r": 2
+    },
+    "cbq": {
+      "label": "Callback queue",
+      "abbr": "CQ",
+      "kind": "contact",
+      "c": 0,
+      "r": 3.6
+    },
+    "agent": {
+      "label": "Agent",
+      "abbr": "Ag",
+      "kind": "people",
+      "c": 1.5,
+      "r": 5
+    },
+    "wh": {
+      "label": "Outbound whisper",
+      "abbr": "OW",
+      "kind": "integration",
+      "c": 3,
+      "r": 3.6
+    },
+    "vm": {
+      "label": "Voicemail",
+      "abbr": "VM",
+      "kind": "people",
+      "c": 3,
+      "r": 5
+    }
+  },
+  "links": [
+    [
+      "caller",
+      "connect"
+    ],
+    [
+      "connect",
+      "cbq"
+    ],
+    [
+      "cbq",
+      "agent"
+    ],
+    [
+      "agent",
+      "wh"
+    ],
+    [
+      "wh",
+      "vm"
+    ],
+    [
+      "wh",
+      "connect"
+    ]
+  ],
+  "scenes": [
+    {
+      "say": "One callback request. Then call after call to the same voicemail. Here's how that loop can happen.",
+      "caption": "One request. *Call after call.*",
+      "show": {
+        "big": "Again and again",
+        "sub": "One callback, endless calls"
+      }
+    },
+    {
+      "say": "The queue is long, so the flow offers a callback. Transfer to queue, in callback mode, creates a callback with a delay and a retry limit.",
+      "caption": "*Transfer to callback*: delay and retry limit.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "cbq"
+          ],
+          "flows": [
+            {
+              "path": [
+                "caller",
+                "connect",
+                "cbq"
+              ],
+              "n": 3
+            }
+          ],
+          "focus": "cbq"
+        }
+      }
+    },
+    {
+      "say": "When an agent is free, Amazon Connect offers the callback to that agent first.",
+      "caption": "The callback goes to *the agent first*.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "cbq",
+            "agent"
+          ],
+          "flows": [
+            {
+              "path": [
+                "cbq",
+                "agent"
+              ],
+              "n": 3
+            }
+          ],
+          "focus": "agent"
+        }
+      }
+    },
+    {
+      "say": "Then the outbound whisper flow of that queue dials the customer. With answering machine detection on, it can tell a person from a voicemail.",
+      "caption": "The *outbound whisper flow* dials and detects voicemail.",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "cbq",
+            "agent",
+            "wh",
+            "vm"
+          ],
+          "flows": [
+            {
+              "path": [
+                "agent",
+                "wh",
+                "vm"
+              ],
+              "color": "data"
+            }
+          ],
+          "focus": "wh"
+        }
+      }
+    },
+    {
+      "say": "If a voicemail answers, the flow can hang up and schedule one more callback for later.",
+      "caption": "Voicemail? *Schedule another callback.*",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "cbq",
+            "agent",
+            "wh",
+            "vm"
+          ],
+          "flows": [
+            {
+              "path": [
+                "wh",
+                "vm"
+              ],
+              "color": "data"
+            },
+            {
+              "path": [
+                "wh",
+                "connect",
+                "cbq"
+              ],
+              "color": "ok",
+              "speed": 360
+            }
+          ],
+          "focus": "wh"
+        }
+      }
+    },
+    {
+      "say": "In this simulated example, every callback goes back into the same queue, whose whisper flow reschedules on each voicemail. The loop never ends.",
+      "caption": "Simulated example. Same queue reschedules. *The loop never ends.*",
+      "show": {
+        "arch": {
+          "nodes": [
+            "caller",
+            "connect",
+            "cbq",
+            "agent",
+            "wh",
+            "vm"
+          ],
+          "flows": [
+            {
+              "path": [
+                "wh",
+                "connect",
+                "cbq",
+                "agent",
+                "wh"
+              ],
+              "color": "fail",
+              "n": 4
+            }
+          ],
+          "fail": "wh",
+          "note": "Simulated example"
+        }
+      }
+    },
+    {
+      "say": "First, route callbacks to a queue whose outbound whisper flow does not schedule callbacks.",
+      "caption": "1. *Route* callbacks to a non-rescheduling queue.",
+      "show": {
+        "head": "Callback checklist",
+        "list": [
+          "Use a non-rescheduling callback queue",
+          "Set a maximum number of attempts",
+          "Test a callback that hits voicemail"
+        ],
+        "upto": 1
+      }
+    },
+    {
+      "say": "Second, set a maximum number of attempts for every callback.",
+      "caption": "2. *Set* a maximum number of attempts.",
+      "show": {
+        "head": "Callback checklist",
+        "list": [
+          "Use a non-rescheduling callback queue",
+          "Set a maximum number of attempts",
+          "Test a callback that hits voicemail"
+        ],
+        "upto": 2
+      }
+    },
+    {
+      "say": "Third, test a callback to a phone that goes straight to voicemail, and count the calls.",
+      "caption": "3. *Test* a callback that hits voicemail.",
+      "show": {
+        "head": "Callback checklist",
+        "list": [
+          "Use a non-rescheduling callback queue",
+          "Set a maximum number of attempts",
+          "Test a callback that hits voicemail"
+        ],
+        "upto": 3
+      }
+    },
+    {
+      "say": "Save this checklist for your next callback change. Next time, calling Amazon Bedrock from a Lambda function in the middle of a call.",
+      "caption": "*Save this checklist.* Next: Bedrock in a call.",
+      "show": {
+        "big": "Save the check",
+        "sub": "Next: Bedrock in the call"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes* for the whole series.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why would one callback request turn into call after call?\n\nIn Amazon Connect, Transfer to queue in callback mode creates a callback with a delay and a retry limit. The agent gets the callback first, then the outbound whisper flow of the queue dials the customer and, with answering machine detection, can schedule another callback on voicemail. If callbacks go back to a queue whose whisper flow reschedules, each voicemail creates another one.\n\nBefore your next callback change:\n\n1. Use a non-rescheduling callback queue.\n2. Set a maximum number of attempts.\n3. Test a callback that hits voicemail.\n\nHave you ever tested a callback that reaches voicemail?\n\nInside the AWS contact center · 8\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AWS #ContactCenter",
+    "youtube": {
+      "title": "Why a Callback Keeps Calling Back #shorts",
+      "description": "Why does an Amazon Connect callback keep calling the same customer? One possible reason is a callback routed to a queue whose outbound whisper flow schedules a new callback every time it reaches voicemail.\n\nThe practice: Use a non-rescheduling callback queue, set a maximum number of attempts, and test a callback that hits voicemail.\n\nEpisode 8 of the series Inside the AWS contact center.\n\nCall Path Notes explains what really happens inside a contact center, one call path at a time: IVR menus, routing, queues, bots and agent tools, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AWS #ContactCenter #Shorts",
+      "tags": [
+        "callback loop",
+        "Amazon Connect callback",
+        "queued callback",
+        "answering machine detection",
+        "outbound whisper flow",
+        "callback retries",
+        "Amazon Connect",
+        "AWS contact center",
+        "cloud contact center",
+        "callback queue",
+        "voicemail detection",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "One callback request, endless calls. Save this callback checklist. #amazonconnect #callback #contactcenter #callcenter"
+  }
+}
