@@ -112,6 +112,12 @@
   {"date": "2027-01-06", "time": "08:30", "id": "067-alert-delivery", "mode": "publish", "networks": ["linkedin", "tiktok"]},
   {"date": "2027-01-06", "time": "11:00", "id": "030-one-change", "mode": "publish", "networks": ["tiktok"]},
   {"date": "2027-01-06", "time": "13:30", "id": "043-shared-table", "mode": "publish", "networks": ["tiktok"]},
+  {"date": "2027-01-06", "time": "15:30", "id": "118-aws-flow-arns", "mode": "publish", "networks": ["tiktok"]},
   {"date": "2027-01-06", "time": "17:00", "id": "055-value-limits", "mode": "publish", "networks": ["tiktok"]},
-  {"date": "2027-01-06", "time": "19:30", "id": "031-change-notice", "mode": "publish", "networks": ["tiktok"]}
+  {"date": "2027-01-06", "time": "19:30", "id": "031-change-notice", "mode": "publish", "networks": ["tiktok"]},
+  {"date": "2027-01-06", "time": "21:30", "id": "119-aws-cost-per-minute", "mode": "publish", "networks": ["tiktok"]},
+  {"date": "2027-01-07", "time": "15:30", "id": "120-aws-wrong-working-queue", "mode": "publish", "networks": ["tiktok"]},
+  {"date": "2027-01-07", "time": "21:30", "id": "121-aws-queue-at-capacity", "mode": "publish", "networks": ["tiktok"]},
+  {"date": "2027-01-08", "time": "15:30", "id": "122-aws-callback-number", "mode": "publish", "networks": ["tiktok"]},
+  {"date": "2027-01-08", "time": "21:30", "id": "123-aws-lambda-response-overwritten", "mode": "publish", "networks": ["tiktok"]}
 ]
