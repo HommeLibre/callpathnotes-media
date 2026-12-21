@@ -13,5 +13,6 @@
   {"id": "014-hold-estimate", "date": "2026-12-23", "time": "11:00", "networks": ["youtube"]},
   {"id": "015-no-input", "date": "2026-12-23", "time": "13:30", "networks": ["youtube"]},
   {"id": "016-time-zone", "date": "2026-12-23", "time": "17:00", "networks": ["youtube"]},
-  {"id": "017-greeting-log", "date": "2026-12-23", "time": "19:30", "networks": ["youtube"]}
+  {"id": "017-greeting-log", "date": "2026-12-23", "time": "19:30", "networks": ["youtube"]},
+  {"id": "018-aws-call-path", "date": "2026-12-24", "time": "08:30", "networks": ["youtube"]}
 ]

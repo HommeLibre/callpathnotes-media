@@ -13,5 +13,6 @@
   {"date": "2026-12-23", "time": "11:00", "id": "014-hold-estimate", "mode": "publish", "networks": ["linkedin", "tiktok"]},
   {"date": "2026-12-23", "time": "13:30", "id": "015-no-input", "mode": "publish", "networks": ["linkedin", "tiktok"]},
   {"date": "2026-12-23", "time": "17:00", "id": "016-time-zone", "mode": "publish", "networks": ["linkedin", "tiktok"]},
-  {"date": "2026-12-23", "time": "19:30", "id": "017-greeting-log", "mode": "publish", "networks": ["linkedin", "tiktok"]}
+  {"date": "2026-12-23", "time": "19:30", "id": "017-greeting-log", "mode": "publish", "networks": ["linkedin", "tiktok"]},
+  {"date": "2026-12-24", "time": "08:30", "id": "018-aws-call-path", "mode": "publish", "networks": ["linkedin", "tiktok"]}
 ]
