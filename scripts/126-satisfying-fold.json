@@ -1,0 +1,103 @@
+{
+  "id": "126-satisfying-fold",
+  "title": "Why ask twice?",
+  "series": "Broken customer journeys",
+  "episode": "Broken customer journeys · 14",
+  "template": "126-satisfying-fold.html",
+  "oneOff": true,
+  "fps": 60,
+  "seconds": 30,
+  "data": {
+    "request": [
+      "I need a",
+      "refund."
+    ],
+    "resolve": 20.8
+  },
+  "scenes": [
+    {
+      "at": 0.2,
+      "say": "Why do callers have to say it twice?",
+      "caption": "Say that|*again?*",
+      "show": {
+        "label": "AGENT"
+      }
+    },
+    {
+      "at": 3.9,
+      "say": "They already told the bot, I need a refund.",
+      "caption": "They told|*the bot.*",
+      "show": {
+        "label": "CALLER"
+      }
+    },
+    {
+      "at": 8.1,
+      "say": "Then the agent asks, how can I help?",
+      "caption": "“How can I *help?*”",
+      "show": {
+        "label": "AGENT"
+      }
+    },
+    {
+      "at": 12.2,
+      "say": "The call came through. The reason got lost.",
+      "caption": "Call arrived.|*Reason missing.*",
+      "show": {
+        "label": "TRANSFER"
+      }
+    },
+    {
+      "at": 16.4,
+      "say": "Pass the reason along with the call.",
+      "caption": "Send the *reason*|with the call.",
+      "show": {
+        "label": "TRANSFER"
+      }
+    },
+    {
+      "at": 21,
+      "say": "Make a test call. Check the agent’s screen before they answer.",
+      "caption": "Check the screen|*before pickup.*",
+      "show": {
+        "label": "AGENT’S SCREEN"
+      }
+    },
+    {
+      "at": 26.1,
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow *Call Path Notes*",
+      "show": {
+        "label": "AGENT’S SCREEN",
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why does an agent ask how they can help when the caller just told the bot?\n\nA transfer can deliver the call without the reason. The caller hears the same question again because the agent has a blank screen.\n\nBefore your next phone menu change, try this test.\n\n1. Call the bot and ask for a refund.\n2. Follow the transfer to an agent.\n3. Check whether the agent can see the refund request before answering.\n\nIf the request is missing, check where the bot stores the reason and which field the agent sees.\n\nWhat can your agents see while the phone is ringing?\n\nBroken customer journeys · 14\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #CallTransfer #CustomerService",
+    "youtube": {
+      "title": "Why Callers Repeat Themselves After a Transfer #shorts",
+      "description": "Why do callers have to repeat themselves after a bot transfers a call to an agent? The call can reach the agent while the caller’s reason stays with the bot.\n\nPass the reason with the call. Ask the bot for a refund on a test call and check that the agent can see the request before answering.\n\nBroken customer journeys · 14\n\nCall Path Notes explains what happens inside a contact center, one call path at a time.\n\nSimulated example. Voice-over is AI-generated. Call Path Notes is an independent publication.\n\n#CallTransfer #ContactCenter #Satisfying #Shorts",
+      "tags": [
+        "why callers repeat themselves",
+        "bot to agent handoff",
+        "call transfer problems",
+        "call reason",
+        "agent screen pop",
+        "IVR test call",
+        "phone menu",
+        "voice bot",
+        "call routing",
+        "customer experience",
+        "paper folding animation",
+        "satisfying loop",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this test for callers who have to repeat themselves after a transfer. Simulated example. Voice-over is AI-generated. #satisfying #calltransfer #callcenter #contactcenter"
+  }
+}
