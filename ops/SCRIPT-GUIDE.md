@@ -15,6 +15,7 @@ Every video must be worth saving: it names a problem people in or around contact
   - **See it before the customer does**: real-time supervision, queue alerts, silent failures, callbacks that expire.
   - **What a call really costs**: cloud contact center costs, wasted seconds, transfers, repeat calls.
   - **Inside the AWS contact center** (owner's request 21/12): animated architecture of Amazon Connect and the AWS services around it (Lex, Lambda, DynamoDB, Contact Lens, Kinesis, S3, Transcribe, Bedrock, EventBridge, CloudWatch, Customer Profiles, Cases, Tasks, Voice ID…), one flow per episode, packets moving from component to component, one failure and its fix. Episodes 2 onwards: where the audio goes, a chatbot handoff, real-time agent assist, callbacks, multi-region resilience, data lake and reporting, CRM integration, outbound campaigns. This series names AWS services; it stays factual and never names the founder's product.
+  - **Contact center of tomorrow** (owner's request 22/12): speech to speech, AI agents and their tools, generative AI and RAG, CRM and ticketing integrations, speech analytics, evaluation, workforce management, what is new in the products. Own format and own animations: see the section of the same name below. It has its own daily slots (`extraSeries` in `ops/settings.json`) and its own programme (`ops/TOMORROW-BACKLOG.md`).
   - **Broken customer journeys**: the everyday frustrations (loops, repeating your number, wrong team, hold time lies), each tied to an ops practice.
 - Vendor neutral (Amazon Connect and Genesys Cloud may be named as examples, equally). Say "one possible reason", never "the reason". Numbers are simulated and said so. No real company, no real customer, no promise.
 - Last scene, always: say "Follow Call Path Notes for the whole series.", show `{"big": "Call Path Notes", "sub": "Inside the contact center. Beyond the AI hype."}`.
@@ -48,6 +49,42 @@ Every video must be worth saving: it names a problem people in or around contact
 ## One-off animated videos
 
 A script with `"template": "<name>.html"` (a page of `pipeline/templates/`) and `"oneOff": true` draws its own animation and never takes a slot in the plan. Optional: `"fps": 60`, `"seconds"` (exact length, for a seamless loop), `"at"` on a scene (exact start of its line). The page implements `setup(timeline)` and `setTime(seconds)`; it may add `frame()` (JPEG data URL of its canvas) and `sounds()` (timed effects, synthesised by `pipeline/sfx.py`, no music licence). Example: `125-satisfying-sort` with `marbles.html`, in the v2 brand colours.
+
+## Contact center of tomorrow
+
+This series replaces the rules above on length, structure and visuals. Model to copy: `scripts/130-tomorrow-press-one.json`.
+
+- **Every script has** `"template": "tomorrow.html"`, `"series": "Contact center of tomorrow"`, `"episode": "Contact center of tomorrow · <n>"`, and no `oneOff`.
+- **28 to 42 seconds: 85 to 125 spoken words, 7 to 10 scenes.** Our first viewers left after 1.5 to 2 seconds: the first scene is a `hook` of at most 7 words, spoken in under 3 seconds, that states a surprise or a loss. The second scene already shows the thing working. No introduction, no "today", no "imagine".
+- **Show, do not explain.** One idea. A concrete person, order, call or shift. Then what happens behind it, then the takeaway, then the follow line. Never two scenes in a row with the same still picture: change the visual, or make the same one progress (`upto`, `step`, `active`, `now`).
+- **Vary.** Across episodes, change the opening icon, the background, the order of the visuals. Two consecutive episodes never use the same main visual.
+- **The saveable part** is a `list` of 2 or 3 items (last but one scene). **The last scene** is always `{"say": "Follow Call Path Notes for the contact center of tomorrow.", "show": {"big": "Call Path Notes", "sub": "<one short line tied to the episode>"}}`.
+- **Facts.** Only what the "Verified facts" column of `ops/TOMORROW-BACKLOG.md` says, no more: preview stays "in preview", regions and versions stay out unless they are the subject. Names: "Amazon Connect" when speaking (now documented as Amazon Connect Customer), "agentic CX designer" (never "CX Cloud Designer"), "conversational analytics, formerly Contact Lens". Every invented number belongs to the simulated example; the page always shows "Simulated example". When AI can be wrong, say so: this series explains, it does not sell. No layoffs angle, no contempt for agents.
+- **Voice.** Short sentences, spoken English. `say` is read as written: "A.I." reads well as "AI"; write "CRM", "ServiceNow", "Dynamics three sixty five", percentages in letters. `caption` (optional) is the same sentence as it should be displayed ("85%", "Dynamics 365"); it follows the voice word by word.
+- **Dialogues.** In a `voice` scene, `"speaker": "caller"` or `"ai"` (next to `say`) changes the voice; `say` is then exactly the text of the turn shown. One scene per turn, the same `turns` in each, `upto` growing. A scene without `speaker` is the narrator.
+
+`show` holds exactly one visual, plus an optional `"bg": "ink" | "cream" | "coral"`. Repeat the same data over consecutive scenes and change only the progress field: the picture then continues instead of restarting.
+
+| Visual | Data | Progress |
+|---|---|---|
+| `hook` | `{"hook": "Nobody presses 1 anymore", "strike": "presses 1", "icon": "keypad"}`; hook up to 40 characters, `strike` optional, `icon` optional: keypad (falls apart), wave, core (the AI) or an icon below | |
+| `voice` | `{"voice": {"badge": "Speech to speech", "turns": [["caller", "…"], ["ai", "…"]], "upto": 1}}`; up to 6 turns of 130 characters | `upto` |
+| `tools` | `{"tools": {"head": "While it talks", "center": "AI agent", "items": [["Order status", "truck"]], "active": [0], "done": [], "result": "Solved"}}`; 3 to 6 items of 18 characters | `active`, `done`, `result` |
+| `rag` | `{"rag": {"question": "…", "docs": ["Warranty", "Returns policy"], "pick": 1, "snippet": "…", "answer": "…", "step": 1}}`; 2 to 4 documents; snippet up to 44 characters is best | `step` 1 scan, 2 passage lifted, 3 answer with source |
+| `models` | `{"models": {"head": "One door, many models", "door": "Amazon Bedrock", "items": ["…"], "pick": 2}}`; the wheel turns without `pick`, stops on it with `pick` | `pick` |
+| `score` | `{"score": {"head": "Call reviewed", "items": [["Greeting", true], ["Offered the upgrade", false]], "upto": 2, "score": 80}}`; 3 to 6 criteria; the score must match the criteria | `upto`, `score` |
+| `ask` | `{"ask": {"prompt": "Which customers called twice?", "dots": 160, "hit": 19, "answers": ["19 of 160 calls", "Top reason: late refund"]}}`; first scene without `answers` (the question is typed), then with; `hit` matches the answer | `answers` |
+| `forecast` | `{"forecast": {"head": "Monday, before it happens", "label": "Calls per half hour", "history": [20, 42, 80], "predict": [30, 62], "ticks": ["Last Monday", "Next Monday"], "staff": "Agents needed", "step": 1}}`; 5 to 9 history points, 3 to 6 predicted | `step` 1 history, 2 forecast, 3 agents needed |
+| `adherence` | `{"adherence": {"head": "Plan against reality", "rows": [{"name": "Leo", "plan": [["phone", 3], ["break", 0.5]], "actual": [["late", 0.5], ["phone", 3]]}], "now": 0.6}}`; 1 to 3 people, block types phone, break, lunch, training, meeting, late, away; same total length in plan and actual; the page works out the percentage | `now` 0 to 1 |
+| `versus` | `{"versus": {"left": {"head": "Yesterday", "lines": ["…"]}, "right": {"head": "Tomorrow", "lines": ["…"]}, "show": "left"}}`; 1 to 4 lines of 32 characters; `show: "left"` first, then without it | `show` |
+| `flow` | `{"flow": {"head": "One sentence, four systems", "nodes": [["Caller", "person"], ["AI agent", "core"]], "active": 1, "fail": 1}}`; 3 to 5 nodes | `active`, `fail` |
+| `counter` | `{"counter": {"head": "Occupancy", "from": 0, "to": 85, "unit": "%", "label": "of logged-in time on contacts"}}` | |
+| `list` | `{"list": ["…"], "head": "Before you launch", "upto": 3}`; items of 44 characters at most | `upto` |
+| `big` | `{"big": "…", "sub": "…"}` | |
+
+Icons: person phone headset db doc ticket crm calendar chart shield chat gear card truck search clock mail key star core. `head` takes 34 characters.
+
+Post texts follow the section below, with "Contact center of tomorrow · <n>" as the series line. Hashtags of the subject first (#VoiceAI, #AIAgents, #RAG, #WorkforceManagement, #AmazonConnect, #Genesys, #Salesforce, #ServiceNow) then #ContactCenter.
 
 ## Post texts
 

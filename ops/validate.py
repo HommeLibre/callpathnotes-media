@@ -16,6 +16,101 @@ MAX_WORDS = 240         # about 100 seconds of voice-over (series format)
 MIN_SCENES, MAX_SCENES = 5, 16
 
 
+# Visuals of pipeline/templates/tomorrow.html: field -> (type, longest text, most items).
+TOMORROW = {
+    "hook": {"hook": (str, 40)},
+    "voice": {"turns": (list, 130, 6)},
+    "tools": {"items": (list, 18, 6)},
+    "rag": {"question": (str, 60), "docs": (list, 18, 4), "snippet": (str, 60), "answer": (str, 50)},
+    "models": {"items": (list, 24, 8)},
+    "score": {"items": (list, 32, 6)},
+    "ask": {"prompt": (str, 90)},
+    "forecast": {"history": (list, 9, 12)},
+    "adherence": {"rows": (list, 0, 3)},
+    "versus": {"left": (dict,), "right": (dict,)},
+    "flow": {"nodes": (list, 24, 5)},
+    "counter": {"to": ((int, float),)},
+    "list": {"list": (list, 44, 4)},
+    "big": {"big": (str, 28)},
+}
+ICONS = set("person phone headset db doc ticket crm calendar chart shield chat gear card truck search clock mail key star core".split())
+SPEAKERS = {None, "caller", "ai", "agent"}
+
+
+def check_tomorrow(i, sc):
+    """One visual a scene, with texts that fit the frame."""
+    errors, show = [], sc.get("show") or {}
+    kinds = [k for k in TOMORROW if show.get(k) is not None]
+    if len(kinds) != 1:
+        return [f"scene {i}: show needs exactly one of {', '.join(TOMORROW)}"]
+    k = kinds[0]
+    d = show if not isinstance(show[k], dict) else show[k]
+    if sc.get("speaker") not in SPEAKERS:
+        errors.append(f"scene {i}: speaker must be caller, ai or agent")
+    if show.get("bg") not in (None, "ink", "cream", "coral"):
+        errors.append(f"scene {i}: bg must be ink, cream or coral")
+    for field, rule in TOMORROW[k].items():
+        v = d.get(field)
+        if not isinstance(v, rule[0]) or isinstance(v, bool):
+            errors.append(f"scene {i}: {k}.{field} is missing or has the wrong type")
+            continue
+        if isinstance(v, str) and len(v) > rule[1]:
+            errors.append(f"scene {i}: {k}.{field} is longer than {rule[1]} characters")
+        if isinstance(v, list):
+            if not 1 <= len(v) <= rule[2]:
+                errors.append(f"scene {i}: {k}.{field} takes 1 to {rule[2]} items")
+            for it in v:
+                label = it[1] if k == "voice" and isinstance(it, list) and len(it) == 2 else it[0] if isinstance(it, list) and it else it
+                if isinstance(label, str) and rule[1] and len(label) > rule[1]:
+                    errors.append(f"scene {i}: {k}.{field} item longer than {rule[1]} characters: {label}")
+    if errors:
+        return errors
+    n = {"voice": "turns", "score": "items", "list": "list"}.get(k)
+    if n and not (isinstance(d.get("upto", 1), int) and 1 <= d.get("upto", 1) <= len(d[n])):
+        errors.append(f"scene {i}: upto is not between 1 and {len(d[n])}")
+    if len(str(d.get("head", ""))) > 34:
+        errors.append(f"scene {i}: head is longer than 34 characters")
+    if k == "hook" and d.get("strike") and str(d["strike"]).lower() not in d["hook"].lower():
+        errors.append(f"scene {i}: strike must be words of the hook")
+    if k == "voice":
+        if any(not isinstance(q, list) or len(q) != 2 or q[0] not in ("caller", "ai") for q in d["turns"]):
+            errors.append(f"scene {i}: each turn is [\"caller\" or \"ai\", text]")
+        elif sc.get("speaker") and sc["say"].split() != d["turns"][d.get("upto", len(d["turns"])) - 1][1].split():
+            errors.append(f"scene {i}: a scene with a speaker says exactly the words of its turn")
+    pairs = d["items"] if k == "tools" else d["nodes"] if k == "flow" else []
+    if k in ("tools", "flow") and any(not isinstance(q, list) or len(q) != 2 or q[1] not in ICONS for q in pairs):
+        errors.append(f"scene {i}: each item is [label, icon], icon one of {' '.join(sorted(ICONS))}")
+    if k == "hook" and d.get("icon") and d["icon"] not in ICONS | {"keypad", "wave"}:
+        errors.append(f"scene {i}: unknown hook icon")
+    for f in ("active", "done", "fail"):
+        for v in [d[f]] if isinstance(d.get(f), int) else d.get(f) or []:
+            if pairs and not 0 <= v < len(pairs):
+                errors.append(f"scene {i}: {f} is not an item index")
+    if k in ("rag", "models") and d.get("pick") is not None and not 0 <= d["pick"] < len(d["docs" if k == "rag" else "items"]):
+        errors.append(f"scene {i}: pick is not an item index")
+    if k == "tools" and len(str(d.get("result", ""))) > 34:
+        errors.append(f"scene {i}: result is longer than 34 characters")
+    if k == "score" and any(not isinstance(q, list) or len(q) != 2 or not isinstance(q[1], bool) for q in d["items"]):
+        errors.append(f"scene {i}: each score item is [label, true or false]")
+    if k == "ask" and (len(d.get("answers") or []) > 3 or any(len(str(a)) > 36 for a in d.get("answers") or [])):
+        errors.append(f"scene {i}: at most 3 answers of 36 characters")
+    if k == "ask" and not (20 <= d.get("dots", 160) <= 200 and 0 <= d.get("hit", 0) <= d.get("dots", 160)):
+        errors.append(f"scene {i}: dots is 20 to 200 and hit is not more than dots")
+    if k == "forecast" and (len(d["history"]) < 3 or any(not isinstance(v, (int, float)) for v in d["history"] + (d.get("predict") or []))):
+        errors.append(f"scene {i}: history needs 3 numbers or more")
+    if k == "adherence":
+        for q in d["rows"]:
+            sums = [round(sum(b[1] for b in q.get(s) or []), 3) for s in ("plan", "actual")] if isinstance(q, dict) else [0, 1]
+            if sums[0] != sums[1] or not sums[0]:
+                errors.append(f"scene {i}: every row needs a name, plan and actual of the same total length")
+    if k == "versus":
+        for s in ("left", "right"):
+            L = d[s].get("lines") or []
+            if not 1 <= len(L) <= 4 or any(len(str(q)) > 32 for q in L) or len(str(d[s].get("head", ""))) > 24:
+                errors.append(f"scene {i}: versus.{s} needs a head (24) and 1 to 4 lines (32 characters)")
+    return errors
+
+
 def check(path):
     errors = []
     try:
@@ -39,6 +134,11 @@ def check(path):
             errors.append(f"scene {i}: say is missing")
             continue
         words += len(say.split())
+        if s.get("template") == "tomorrow.html":
+            errors += check_tomorrow(i, sc)
+            if len(str(sc.get("caption") or "")) > 200:
+                errors.append(f"scene {i}: caption is too long")
+            continue
         show = sc.get("show") or {}
         nodes = show.get("nodes") or []
         kinds = [k for k in ("nodes", "big", "list", "bars", "before", "arch") if show.get(k)]
@@ -84,6 +184,8 @@ def check(path):
                 errors.append(f"scene {i}: show.{key} is not a node index")
         if len(str(sc.get("caption", say))) > 95:
             errors.append(f"scene {i}: caption longer than 95 characters does not fit")
+    if s.get("template") == "tomorrow.html" and not 70 <= words <= 150:
+        errors.append(f"{words} spoken words: this series takes 85 to 130")
     if words > MAX_WORDS:
         errors.append(f"{words} spoken words, the limit is {MAX_WORDS}")
     post = s.get("post") or {}

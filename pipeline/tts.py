@@ -4,6 +4,8 @@ import json, os, sys, wave, struct
 script, out = sys.argv[1], sys.argv[2]
 model = os.environ.get("CPN_KOKORO", os.path.join(os.path.dirname(__file__), "models", "kokoro-multi-lang-v1_0"))
 voice_id = int(os.environ.get("CPN_VOICE", "3"))
+# A scene may name its speaker (dialogues): caller = am_michael, ai = bf_emma, agent = bm_george.
+SPEAKERS = {"caller": 16, "ai": 21, "agent": 26}
 scenes = json.load(open(script, encoding="utf-8"))["scenes"]
 os.makedirs(out, exist_ok=True)
 tts = None
@@ -22,7 +24,7 @@ durs = []
 for i, s in enumerate(scenes):
     path = os.path.join(out, f"s{i:02d}.wav")
     if tts:
-        a = tts.generate(s["say"], sid=voice_id, speed=1.0)
+        a = tts.generate(s["say"], sid=SPEAKERS.get(s.get("speaker"), voice_id), speed=1.0)
         sr, pcm = a.sample_rate, [max(-1.0, min(1.0, x)) for x in a.samples]
     else:
         sr = 24000; pcm = [0.0] * int(sr * max(1.2, len(s["say"].split()) / 2.7))

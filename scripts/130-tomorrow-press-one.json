@@ -1,0 +1,27 @@
+{
+  "id": "130-tomorrow-press-one",
+  "title": "Nobody presses 1 anymore",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 1",
+  "template": "tomorrow.html",
+  "scenes": [
+    {"say": "Nobody presses one anymore. Listen to this call.", "show": {"hook": "Nobody presses 1 anymore", "strike": "presses 1", "icon": "keypad"}},
+    {"say": "Hi, my parcel says delivered. But I never got it!", "speaker": "caller", "show": {"voice": {"badge": "Speech to speech", "upto": 1, "turns": [["caller", "Hi, my parcel says delivered. But I never got it!"], ["ai", "Oh no, I'm sorry. I see order 4417, marked delivered at noon. Shall I send a new one today?"], ["caller", "Yes please. Same address."]]}}},
+    {"say": "Oh no, I'm sorry. I see order 4417, marked delivered at noon. Shall I send a new one today?", "speaker": "ai", "show": {"voice": {"badge": "Speech to speech", "upto": 2, "turns": [["caller", "Hi, my parcel says delivered. But I never got it!"], ["ai", "Oh no, I'm sorry. I see order 4417, marked delivered at noon. Shall I send a new one today?"], ["caller", "Yes please. Same address."]]}}},
+    {"say": "Yes please. Same address.", "speaker": "caller", "show": {"voice": {"badge": "Speech to speech", "upto": 3, "turns": [["caller", "Hi, my parcel says delivered. But I never got it!"], ["ai", "Oh no, I'm sorry. I see order 4417, marked delivered at noon. Shall I send a new one today?"], ["caller", "Yes please. Same address."]]}}},
+    {"say": "No menu. While it talks, the AI agent reaches for its tools: the customer record, then the order.", "show": {"tools": {"head": "While it talks", "center": "AI agent", "items": [["Customer record", "crm"], ["Order status", "truck"], ["Returns policy", "doc"], ["New shipment", "card"]], "active": [0, 1]}}},
+    {"say": "It checks the policy, creates the shipment, and the problem is solved in one call.", "show": {"tools": {"head": "While it talks", "center": "AI agent", "items": [["Customer record", "crm"], ["Order status", "truck"], ["Returns policy", "doc"], ["New shipment", "card"]], "active": [3], "done": [0, 1, 2], "result": "Solved in one call"}}},
+    {"say": "A menu makes you learn the company. Speech to speech makes the company listen to you.", "show": {"versus": {"left": {"head": "Yesterday", "lines": ["Press 1, press 2", "Repeat your number", "Wait for an agent"]}, "right": {"head": "Tomorrow", "lines": ["Say it your way", "The AI finds your order", "It fixes the problem"]}}}},
+    {"say": "Building one? Save these three rules. One goal. Only the tools it needs. And always a way to a human.", "show": {"list": ["Give it one clear goal", "Give it only the tools it needs", "Always keep a way to a human"], "head": "Your first voice agent", "upto": 3}},
+    {"say": "Follow Call Path Notes for the contact center of tomorrow.", "show": {"big": "Call Path Notes", "sub": "The contact center of tomorrow, one call at a time."}}
+  ],
+  "post": {
+    "linkedin": "When did you last enjoy pressing 1?\n\nSpeech-to-speech models listen to the caller's voice and answer with a voice, without a menu in between. Connected to the right tools, an AI agent can read the customer record, check the order and create the new shipment while it talks. In Amazon Connect, Amazon Nova Sonic is one way to do it.\n\nBefore you launch your first voice agent:\n\n1. Give it one clear goal.\n2. Give it only the tools it needs.\n3. Always keep a way to a human.\n\nWhich call would you hand to a voice agent first?\n\nContact center of tomorrow · 1\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #VoiceAI #AmazonConnect",
+    "youtube": {
+      "title": "Nobody Presses 1 Anymore: Speech to Speech AI #shorts",
+      "description": "What replaces the phone menu? Speech-to-speech AI listens to the caller's voice and answers with a voice, and an AI agent uses its tools (customer record, order status, returns policy) to solve the problem during the call.\n\nThe practice: give your first voice agent one clear goal, only the tools it needs, and always a way to a human.\n\nEpisode 1 of the series Contact center of tomorrow.\n\nCall Path Notes explains what really happens inside a contact center: AI agents, speech to speech, knowledge, analytics and workforce management, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#VoiceAI #ContactCenter #AmazonConnect #Shorts",
+      "tags": ["speech to speech AI", "voice AI agent", "Amazon Nova Sonic", "AI voice agent demo", "agentic self-service", "replace IVR with AI", "conversational AI", "AI agent tools", "Amazon Connect", "contact center AI", "AI customer service", "voice bot", "contact center", "call center", "customer service", "Call Path Notes"]
+    },
+    "tiktok": "Nobody presses 1 anymore. Hear the call, then save the 3 rules for a first voice agent. #voiceai #aiagents #callcenter #contactcenter #customerservice"
+  }
+}

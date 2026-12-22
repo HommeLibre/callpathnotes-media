@@ -25,6 +25,7 @@ SCHEDULE = ROOT / "buffer-plan.json"   # LinkedIn + TikTok posts (07:03 task); s
 PARIS = ZoneInfo("Europe/Paris")
 _SETTINGS = json.loads((ROOT / "ops" / "settings.json").read_text(encoding="utf-8")) if (ROOT / "ops" / "settings.json").exists() else {}
 LINKEDIN_TIMES = set(_SETTINGS.get("linkedinTimes", ["08:30"]))
+EXTRA = {e["series"]: e["times"] for e in _SETTINGS.get("extraSeries", []) if e.get("times")}
 # Rhythm agreed with the owner on 20/12/2026: one video every two days until
 # 6 January 2027, then one per working day.
 WEEKDAYS_FROM = "2027-01-07"
@@ -145,7 +146,8 @@ def schedule_slots(opts):
         if script.get("oneOff") or vid in planned or vid in done or not (ROOT / "videos" / f"{vid}.mp4").exists():
             continue
         # Architecture episodes have their own daily slots, on top of the others.
-        pool = arch_times if arch_series and arch_times and script.get("series") == arch_series else times
+        # So has every series of "extraSeries" in ops/settings.json.
+        pool = arch_times if arch_series and arch_times and script.get("series") == arch_series else EXTRA.get(script.get("series"), times)
         day = start
         while True:
             free = [t for t in pool if (day.isoformat(), t) not in taken]
