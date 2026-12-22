@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;background:#F4EEE3;overflow:hidden}
+canvas{display:block}
+</style></head><body>
+<canvas width="1080" height="1920" id="stage"></canvas>
+<script>
+const canvas=document.getElementById('stage'), g=canvas.getContext('2d',{alpha:false});
+const paper='#F4EEE3',ink='#17202E',coral='#E4613F',lagoon='#317A79',honey='#DDA451',sage='#92B8A9';
+const colors=[lagoon,ink,sage,lagoon,ink,lagoon,sage,ink,lagoon,
+              coral,honey,coral,paper,coral,paper,coral,honey,coral];
+const pi=Math.PI, tau=2*pi, loop=32, N=9, size=960, step=6, stride=size/step+1;
+const mix=(a,b,k)=>a+(b-a)*k, sat=x=>Math.min(1,Math.max(0,x));
+const ramp=(x,a,b)=>{const u=sat((x-a)/(b-a));return u*u*(3-2*u)};
+const bell=x=>Math.exp(-x*x);
+const pixels=g.createImageData(size,size), mesh=new Float32Array(stride*stride*5);
+let T, hit, threads, fx;
+
+// The warp runs vertically. Each pick of the weft comes in from the
+// opposite side to its neighbour. The same cue drives its tip and its note.
+function score(){
+  const order=[4,13,3,12,5,14,2,11,6,15,1,10,7,16,0,9,8,17];
+  const notes=[45,48,50,52,55,57,60,62,64,67,69,72,74,76,79,81,84,86];
+  const cues=order.map((_,k)=>.82+20.83*(1.52*k/17-.52*(k/17)**2));
+  threads=[];fx=[];
+  function add(t,kind,gain,midi=60,pan=0){
+    const voice=T.scenes.some(s=>t>=s.at-.17&&t<s.end-.23);
+    fx.push({t,kind,gain:gain*(voice?.43:1),midi,pan});
+  }
+  order.forEach((id,k)=>{
+    const j=id%N, dir=j%2?-1:1, at=cues[k], c=colors[id];
+    const pan=(id<N?(j-4)/6:dir*.58);
+    threads[id]={k,dir,at,start:k?cues[k-1]-.44:-.48,
+      rgb:[1,3,5].map(n=>parseInt(c.slice(n,n+2),16))};
+    add(at,'note',.32,notes[k],pan);
+    add(at-.02,'click',.057,60,pan);
+    add(loop-6.1+.25*(17-k),'note',.126,notes[k],pan);
+  });
+  add(hit-.76,'whoosh',.47);
+  add(hit,'thud',.47);
+  [45,52,57,60,64,67,72].forEach((m,i)=>add(hit+i*.023,'bell',.235-.012*i,m,(i-3)*.16));
+  add(25.22,'whoosh',.22);
+  fx.sort((a,b)=>a.t-b.t);
+}
+function draw(t){
+  const phase=t*tau/loop;
+  const tight=ramp(t,hit-.48,hit+.04)*(1-ramp(t,25.43,27.26));
+  const lift=bell((t-hit-.13)/.17)-.42*bell((t-hit-.39)/.205);
+  const pitch=90+3.5*lift+2*tight*Math.sin(phase*6);
+  const slack=1-.77*ramp(t,.2,21.7)+.77*ramp(t,25.2,31.88);
+  const loose=slack*(1-tight);
+  const twist=loose*(1.08+.31*Math.cos(phase*4));
+  const wave=(t-hit-.1)*8-7;
+  for(const [id,p] of threads.entries()){
+    const {dir,at,start,k}=p;
+    // The first draw straddles the edit. Return during the unweave in reverse order.
+    const advance=ramp(t,start,at)+ramp(t-loop,start,at)-ramp(t,25.9+.25*(17-k)-.68,25.9+.25*(17-k)+.68);
+    const pulled=advance*(1-tight)+tight;
+    const tug=bell((t-at)/.14);
+    const free=.64*Math.sin(phase*6+id*2.5)+.26*Math.sin(phase*9+id);
+    const from=(id<N?1.92:.42)+1.05*Math.sin(id*1.22)+free;
+    p.tip=mix(mix(from,4.48+.17*dir+.115*Math.sin(id*6.8),pulled)+.19*tug,4.64,tight)*90;
+    p.tail=mix(4.23+.34*Math.cos(id*5.2+phase*4),4.64,tight)*90;
+    p.width=mix(23+4*Math.sin(id*2.33+phase*4)+10*pulled+2*tug,44.15,tight);
+    p.move=dir*(p.tip-422);
+    p.shine=tug*.22;
+  }
+  // Sample the inverse deformation on a fine grid, then interpolate it
+  // inside each tile. A twist followed by two bounded shears preserves
+  // the identities of both threads even in the middle of the tangle.
+  let n=0;
+  for(let j=0;j<stride;j++)for(let i=0;i<stride;i++){
+    const X=(i*step-480)/pitch,Y=(j*step-480)/pitch;
+    const r2=X*X+Y*Y, a=twist*bell(r2/11.7);
+    let u=X*Math.cos(a)-Y*Math.sin(a), v=Y*Math.cos(a)+X*Math.sin(a);
+    u+=loose*(.82*Math.sin(1.24*v+phase*7)+.2*Math.cos(v*2.21-phase*4+.4*u))*
+      Math.max(0,1-(u/5)**2);
+    v+=loose*(.78*Math.sin(1.24*u-phase*6+.7)+.19*Math.cos(u*2.16+phase*5-.36*v))*
+      Math.max(0,1-(v/5)**2);
+    const z=(X+.72*Y-wave);
+    const crest=bell(z/1.32);
+    const ripple=tight*(.8*crest+.24*Math.sin(.63*X-.75*Y+phase*9));
+    const fold=loose*(.12*Math.sin(u*2.1+v*1.63-phase*8)+.09*Math.cos(v*1.8-u*1.1+phase*5));
+    mesh[n++]=90*u-4*ripple;
+    mesh[n++]=90*v+21*ripple;
+    mesh[n++]=fold;
+    mesh[n++]=crest*.44+tight*.055*Math.sin(X-.6*Y+phase*10);
+    mesh[n++]=loose*(3*Math.sin(v*2+phase*8)+2*Math.cos(u*2.3-phase*9));
+  }
+  raster(loose);
+  g.putImageData(pixels,60,380);
+}
+
+// Signed distances in the material plane give each band a rounded hem,
+// a soft cast shadow and a much shorter contact shadow under the crossing.
+function distance(d,w,s,p){
+  const end=Math.max(s-p.tip,-s-p.tail), side=d-w;
+  const a=Math.max(0,side+6), b=Math.max(0,end+6);
+  return a*b>0?Math.sqrt(a*a+b*b)-6:Math.max(side,end);
+}
+function shadow(d){
+  const q=sat(1-Math.max(0,d)/24);
+  return q*q;
+}
+function raster(loose){
+  const data=pixels.data;
+  let o=0;
+  for(let y=0;y<size;y++){
+    const row=Math.floor(y/step), f=y/step-row;
+    for(let col=0;col<stride-1;col++){
+      const n=(row*stride+col)*5,m=n+stride*5;
+      let u=mix(mesh[n],mesh[m],f),v=mix(mesh[n+1],mesh[m+1],f),
+          fold=mix(mesh[n+2],mesh[m+2],f),light=mix(mesh[n+3],mesh[m+3],f),
+          dw=mix(mesh[n+4],mesh[m+4],f);
+      const du=(mix(mesh[n+5],mesh[m+5],f)-u)/step,dv=(mix(mesh[n+6],mesh[m+6],f)-v)/step,
+        df=(mix(mesh[n+7],mesh[m+7],f)-fold)/step,dl=(mix(mesh[n+8],mesh[m+8],f)-light)/step,
+        dd=(mix(mesh[n+9],mesh[m+9],f)-dw)/step;
+      for(let h=0;h<step;h++,u+=du,v+=dv,fold+=df,light+=dl,dw+=dd){
+        const i=Math.min(8,Math.max(0,Math.floor(u/90+4.5))),
+              j=Math.min(8,Math.max(0,Math.floor(v/90+4.5)));
+        const A=threads[i], B=threads[9+j];
+        const x=u-(i-4)*90, b=v-(j-4)*90;
+        const wa=A.width+dw,wb=B.width-dw;
+        const da=distance(Math.abs(x),wa,v*A.dir,A), db=distance(Math.abs(b),wb,u*B.dir,B);
+        const bg=1-.16*shadow(Math.min(da,db));
+        let r=244*bg,green=238*bg,blue=227*bg;
+        const front=(i+j)%2===0;
+        const aa=Math.min(2.25,.68+.45*loose+.3*(Math.abs(du)+Math.abs(dv)));
+        for(let layer=0;layer<2;layer++){
+          const vert=layer?front:!front;
+          const dist=vert?da:db;
+          if(dist>aa)continue;
+          const p=vert?A:B, w=vert?wa:wb;
+          const s=vert?x:b, q=s/w, edge=w-Math.abs(s);
+          const along=(vert?v:u)-p.move;
+          const other=vert?db:da;
+          const coverage=sat(.5-dist/(2*aa));
+          const arch=1-Math.min(1,Math.abs(vert?b:x)/45)**2;
+          // The strand also dips *before* reaching the next band.
+          // Check the adjacent tip so unthreaded cells cast no shadow.
+          let contact=layer?0:shadow(other)*.54;
+          const across=vert?b:x, near=45-Math.abs(across);
+          if(layer && near<30){
+            const adj=(vert?j:i)+(across<0?-1:1);
+            if(adj>=0 && adj<N){
+              const neighbour=threads[vert?9+adj:adj], axis=(vert?u:v)*neighbour.dir;
+              const reach=sat((Math.min(neighbour.tip-axis,neighbour.tail+axis)+14)/24);
+              const d=near+45-neighbour.width+(vert?dw:-dw);
+              contact=(.54+.1*sat(near/12))*reach*shadow(d);
+            }
+          }
+          // Bright ridge, rolled edges, a pair of fine selvedge lines
+          // and a subtle diagonal twill in the silk, all locked to the yarn.
+          const ridge=Math.max(0,1-Math.abs(q+.4));
+          const seam=sat(1.55-Math.abs(edge-w*.17))+.62*sat(1.14-Math.abs(edge-w*.27));
+          const fiber=Math.abs((Math.abs(s*1.7+along)*.26)%1-.5);
+          const texture=.065*(fiber-.25);
+          const shine=light+p.shine+ridge*ridge*.105+seam*.29+texture+sat(2+dist)*.09;
+          const shade=(.94+.14*layer*arch-.18*q*q-.05*q
+                      +fold*(vert?1:-1)-.2*sat(dist+1.6))*(1-contact);
+          const tint=shine*(1-contact);
+          r+=coverage*(p.rgb[0]*shade+185*tint-r);
+          green+=coverage*(p.rgb[1]*shade+166*tint-green);
+          blue+=coverage*(p.rgb[2]*shade+138*tint-blue);
+        }
+        data[o++]=r;data[o++]=green;data[o++]=blue;data[o++]=255;
+      }
+    }
+  }
+}
+function rich(text,y,size,alpha=1){
+  if(alpha<=0)return;
+  g.save();g.globalAlpha=alpha;g.textAlign='left';
+  const lines=text.split('|').map(l=>l.split('*'));
+  const width=parts=>parts.reduce((w,p)=>w+g.measureText(p).width,0);
+  g.font='600 '+size+'px Fraunces';
+  size*=Math.min(1,925/Math.max(...lines.map(width)));
+  g.font='600 '+size+'px Fraunces';
+  lines.forEach((line,i)=>{
+    let x=540-width(line)/2;
+    line.forEach((part,j)=>{
+      g.fillStyle=j%2?coral:ink;
+      g.fillText(part,x,y+(i-(lines.length-1)*.5)*size*1.07+size*.33);
+      x+=g.measureText(part).width;
+    });
+  });
+  g.restore();
+}
+function type(t){
+  g.font='600 40px Inter';g.fillStyle=ink;g.textAlign='left';
+  g.fillText('Call Path ',72,111);g.fillStyle=coral;g.fillText('Notes',72+g.measureText('Call Path ').width,111);
+  rich(T.title,220,113);
+  g.font='600 34px Inter';
+  T.data.teams.forEach((team,i)=>{
+    const x=i?588:339;
+    g.fillStyle=i?lagoon:coral;
+    g.beginPath();g.roundRect(x,324,40,21,5);g.fill();
+    g.fillStyle=ink;g.fillText(team,x+55,347);
+  });
+  T.scenes.forEach((s,i)=>{
+    const from=i?s.at-.31:-1, until=T.scenes[i+1]?.at-.63||30.55;
+    const a=ramp(t,from,from+.31)*(1-ramp(t,until,until+.31))+(i===0?ramp(t,30.86,31.29):0);
+    rich(s.caption,1560+15*(1-a),96,a);
+  });
+  g.save();g.font='600 29px Inter';g.fillStyle=ink;g.globalAlpha=.75;
+  g.fillText('Simulated example. No real customer data.',70,1841);
+  g.textAlign='right';g.fillText('@callpathnotes',1010,1841);g.restore();
+  g.fillStyle=coral;g.globalAlpha=1-ramp(t,31.25,loop);
+  g.fillRect(0,1908,1080*t/loop,12);g.globalAlpha=1;
+}
+window.setup=async tl=>{
+  T=tl;hit=T.data.snap;
+  await Promise.all(['600 100px Fraunces','600 40px Inter'].map(f=>document.fonts.load(f)));
+  score();window.setTime(0);return true;
+};
+window.setTime=seconds=>{
+  const t=seconds%loop;
+  g.fillStyle=paper;g.fillRect(0,0,1080,1920);
+  draw(t);type(t);
+};
+window.frame=()=>canvas.toDataURL('image/jpeg',.94);
+window.sounds=()=>fx;
+</script></body></html>

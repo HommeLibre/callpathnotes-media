@@ -1,0 +1,80 @@
+{
+  "id": "129-satisfying-weave",
+  "title": "Why the wait?",
+  "series": "See it before the customer does",
+  "episode": "See it before the customer does · 14",
+  "template": "129-satisfying-weave.html",
+  "oneOff": true,
+  "fps": 60,
+  "seconds": 32,
+  "data": {
+    "snap": 22.4,
+    "teams": [
+      "Billing",
+      "Orders"
+    ]
+  },
+  "scenes": [
+    {
+      "at": 0.18,
+      "say": "Billing is swamped. The orders team is idle.",
+      "caption": "Billing *swamped.*|Orders idle."
+    },
+    {
+      "at": 4.8,
+      "say": "Separate queues keep them apart.",
+      "caption": "*Separate* queues."
+    },
+    {
+      "at": 9.2,
+      "say": "Train some orders agents to handle billing calls, too.",
+      "caption": "Teach a|*second skill.*"
+    },
+    {
+      "at": 14.6,
+      "say": "Route billing overflow to those agents when they're free.",
+      "caption": "Route overflow|to *free agents.*"
+    },
+    {
+      "at": 23,
+      "say": "The same people can absorb the peak.",
+      "caption": "Same people.|*Shared load.*"
+    },
+    {
+      "at": 27.3,
+      "say": "Follow Call Path Notes for the whole series.",
+      "caption": "Follow|*Call Path Notes*",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Inside the contact center. Beyond the AI hype."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why are billing callers on hold while the orders team waits for calls?\n\nSeparate queues can leave available agents out of reach. Even an agent who knows both jobs needs a routing rule that lets billing calls through.\n\nBefore the next peak, try this check.\n\n1. Compare waits in billing with agent availability in orders during the same interval.\n2. Pick a billing task that orders agents can learn and verify their training and access.\n3. Test an overflow call with a trained agent available. Check the wait in orders too.\n\nWhich call type could your teams share?\n\nSee it before the customer does · 14\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #CallRouting #CrossTraining",
+    "youtube": {
+      "title": "How Cross-Training Can Ease Call Queue Spikes #shorts",
+      "description": "Why are billing callers on hold while orders agents wait for calls? Separate queues can keep a contact center from using available skills during a peak.\n\nTrain some orders agents to take billing calls, then test whether billing overflow reaches them when they're free. Watch the wait in both queues.\n\nSee it before the customer does · 14\n\nCall Path Notes explains what happens inside a contact center, one call path at a time.\n\nSimulated example. Voice-over is AI-generated. Call Path Notes is an independent publication.\n\n#CallRouting #CrossTraining #Satisfying #Shorts",
+      "tags": [
+        "call queue spikes",
+        "call center cross training",
+        "queue overflow routing",
+        "skills based routing",
+        "multi skilled agents",
+        "call center peak hours",
+        "call queue management",
+        "call routing",
+        "agent availability",
+        "workforce management",
+        "weaving animation",
+        "satisfying loop",
+        "satisfying animation",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this overflow check for when one team is swamped and another is free. #satisfying #weaving #callcenter #contactcenter Simulated example. Voice-over is AI-generated."
+  }
+}
