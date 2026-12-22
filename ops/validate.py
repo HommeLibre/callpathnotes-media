@@ -47,6 +47,8 @@ def check_tomorrow(i, sc):
     d = show if not isinstance(show[k], dict) else show[k]
     if sc.get("speaker") not in SPEAKERS:
         errors.append(f"scene {i}: speaker must be caller, ai or agent")
+    if sc.get("lang") not in (None, "es"):
+        errors.append(f"scene {i}: lang can only be es (Spanish); leave it out for English")
     if show.get("bg") not in (None, "ink", "cream", "coral"):
         errors.append(f"scene {i}: bg must be ink, cream or coral")
     for field, rule in TOMORROW[k].items():
@@ -108,6 +110,8 @@ def check_tomorrow(i, sc):
             L = d[s].get("lines") or []
             if not 1 <= len(L) <= 4 or any(len(str(q)) > 32 for q in L) or len(str(d[s].get("head", ""))) > 24:
                 errors.append(f"scene {i}: versus.{s} needs a head (24) and 1 to 4 lines (32 characters)")
+            if d[s].get("mark") not in (None, "good", "bad"):
+                errors.append(f"scene {i}: versus.{s}.mark must be good or bad")
     return errors
 
 

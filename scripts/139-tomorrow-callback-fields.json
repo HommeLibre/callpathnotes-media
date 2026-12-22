@@ -5,15 +5,149 @@
   "episode": "Contact center of tomorrow · 10",
   "template": "tomorrow.html",
   "scenes": [
-    {"say": "Callback promised. When?", "show": {"hook": "Callback promised. When?", "icon": "clock", "bg": "cream"}},
-    {"say": "In this simulated review, search yesterday's hundred calls for promises to call back.", "show": {"ask": {"prompt": "Which calls yesterday included a callback promise?", "dots": 100, "hit": 4}}, "caption": "In this simulated review, search yesterday's 100 calls for promises to call back."},
-    {"say": "Four matches. Open the last one. Listen for a deadline.", "show": {"ask": {"prompt": "Which calls yesterday included a callback promise?", "dots": 100, "hit": 4, "answers": ["4 of 100 calls", "Last match · date missing"]}}, "caption": "4 matches. Open the last one. Listen for a deadline."},
-    {"say": "Can somebody ring me when you find my missing bag?", "speaker": "caller", "show": {"voice": {"badge": "Last match", "turns": [["caller", "Can somebody ring me when you find my missing bag?"], ["ai", "I'll call you back as soon as I hear anything."]], "upto": 1}}},
-    {"say": "I'll call you back as soon as I hear anything.", "speaker": "ai", "show": {"voice": {"badge": "Last match", "turns": [["caller", "Can somebody ring me when you find my missing bag?"], ["ai", "I'll call you back as soon as I hear anything."]], "upto": 2}}},
-    {"say": "Rules can extract promised next steps from calls and chats. Here the AI promised a callback.", "show": {"versus": {"left": {"head": "Captured", "lines": ["Speaker: AI agent", "Action: call back"]}, "right": {"head": "Missing", "lines": ["Date: unknown", "Trigger: news about the bag"]}, "show": "left"}, "bg": "cream"}},
-    {"say": "As soon as I hear anything gives us a trigger. Try putting that on a calendar.", "show": {"versus": {"left": {"head": "Captured", "lines": ["Speaker: AI agent", "Action: call back"]}, "right": {"head": "Missing", "lines": ["Date: unknown", "Trigger: news about the bag"]}}, "bg": "cream"}},
-    {"say": "Save these callback fields. Record who promised what, then flag a missing date instead of guessing.", "show": {"list": ["Identify the speaker", "Record the commitment", "Mark an unstated date as unknown"], "head": "Save this callback record", "upto": 3, "bg": "cream"}},
-    {"say": "Follow Call Path Notes for the contact center of tomorrow.", "show": {"big": "Call Path Notes", "sub": "A trigger isn’t a deadline."}}
+    {
+      "say": "Callback promised. When?",
+      "show": {
+        "hook": "Callback promised. When?",
+        "icon": "clock",
+        "bg": "cream"
+      }
+    },
+    {
+      "say": "In this simulated review, search yesterday's hundred calls for promises to call back.",
+      "show": {
+        "ask": {
+          "prompt": "Which calls yesterday included a callback promise?",
+          "dots": 100,
+          "hit": 4
+        }
+      },
+      "caption": "In this simulated review, search yesterday's 100 calls for promises to call back."
+    },
+    {
+      "say": "Four matches. Open the last one. Listen for a deadline.",
+      "show": {
+        "ask": {
+          "prompt": "Which calls yesterday included a callback promise?",
+          "dots": 100,
+          "hit": 4,
+          "answers": [
+            "4 of 100 calls",
+            "Last match · date missing"
+          ]
+        }
+      },
+      "caption": "4 matches. Open the last one. Listen for a deadline."
+    },
+    {
+      "say": "Can somebody ring me when you find my missing bag?",
+      "speaker": "caller",
+      "show": {
+        "voice": {
+          "badge": "Last match",
+          "turns": [
+            [
+              "caller",
+              "Can somebody ring me when you find my missing bag?"
+            ],
+            [
+              "ai",
+              "I'll call you back as soon as I hear anything."
+            ]
+          ],
+          "upto": 1
+        }
+      }
+    },
+    {
+      "say": "I'll call you back as soon as I hear anything.",
+      "speaker": "ai",
+      "show": {
+        "voice": {
+          "badge": "Last match",
+          "turns": [
+            [
+              "caller",
+              "Can somebody ring me when you find my missing bag?"
+            ],
+            [
+              "ai",
+              "I'll call you back as soon as I hear anything."
+            ]
+          ],
+          "upto": 2
+        }
+      }
+    },
+    {
+      "say": "Rules can extract promised next steps from calls and chats. Here the AI promised a callback.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "Captured",
+            "lines": [
+              "Speaker: AI agent",
+              "Action: call back"
+            ],
+            "mark": "good"
+          },
+          "right": {
+            "head": "Missing",
+            "lines": [
+              "Date: unknown",
+              "Trigger: news about the bag"
+            ],
+            "mark": "bad"
+          },
+          "show": "left"
+        },
+        "bg": "cream"
+      }
+    },
+    {
+      "say": "As soon as I hear anything gives us a trigger. Try putting that on a calendar.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "Captured",
+            "lines": [
+              "Speaker: AI agent",
+              "Action: call back"
+            ],
+            "mark": "good"
+          },
+          "right": {
+            "head": "Missing",
+            "lines": [
+              "Date: unknown",
+              "Trigger: news about the bag"
+            ],
+            "mark": "bad"
+          }
+        },
+        "bg": "cream"
+      }
+    },
+    {
+      "say": "Save these callback fields. Record who promised what, then flag a missing date instead of guessing.",
+      "show": {
+        "list": [
+          "Identify the speaker",
+          "Record the commitment",
+          "Mark an unstated date as unknown"
+        ],
+        "head": "Save this callback record",
+        "upto": 3,
+        "bg": "cream"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "A trigger isn’t a deadline."
+      }
+    }
   ],
   "post": {
     "linkedin": "Who promised to call back, and by when?\n\nRules can extract promised next steps from voice and chat. In this simulated review 4 of 100 calls contain callback promises. The last gives a trigger but no date.\n\nBefore the next callback audit:\n\n1. Identify the speaker.\n2. Record the commitment.\n3. Mark an unstated date as unknown.\n\nHow do you record a promise with no deadline?\n\nContact center of tomorrow · 10\n\nSimulated example. Voice-over is AI-generated.\n\n#CallAnalytics #CustomerServiceAI #ContactCenter",

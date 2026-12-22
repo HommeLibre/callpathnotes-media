@@ -5,14 +5,127 @@
   "episode": "Contact center of tomorrow · 4",
   "template": "tomorrow.html",
   "scenes": [
-    {"say": "Everyone’s busy. Who answers?", "show": {"hook": "Everyone’s busy. Who answers?", "icon": "headset", "bg": "cream"}},
-    {"say": "In this simulated minute, every agent spends the entire minute on a call. That's one hundred percent occupancy.", "show": {"counter": {"head": "Team occupancy", "from": 0, "to": 100, "unit": "%", "label": "This minute · time on contacts"}}, "caption": "In this simulated minute, every agent spends the entire minute on a call. That's 100% occupancy."},
-    {"say": "Ada, Bo and Kit can each handle one call at a time.", "show": {"versus": {"left": {"head": "On the phone", "lines": ["Ada on a call", "Bo on a call", "Kit on a call"]}, "right": {"head": "New arrival", "lines": ["Another call rings", "Nobody free"]}, "show": "left"}, "bg": "cream"}},
-    {"say": "Now another call comes in. Who can pick up? Nobody until someone hangs up.", "show": {"versus": {"left": {"head": "On the phone", "lines": ["Ada on a call", "Bo on a call", "Kit on a call"]}, "right": {"head": "New arrival", "lines": ["Another call rings", "Nobody free"]}}, "bg": "cream"}},
-    {"say": "Here's the catch. Occupancy measures time on contacts. It ignores how many you're handling together.", "show": {"big": "Time on contacts", "sub": "Concurrency is a separate question", "bg": "coral"}},
-    {"say": "So check what each person can take before you set that target.", "show": {"flow": {"head": "Test the next arrival", "nodes": [["Incoming call", "phone"], ["Team at limit", "headset"], ["Waiting", "clock"]], "active": 2}}},
-    {"say": "Save this staffing drill. Set each agent's limit, fill every slot, then send a burst of calls.", "show": {"list": ["Set a limit per agent", "Fill every slot", "Add a burst of calls"], "head": "Test your staffing target", "upto": 3, "bg": "cream"}},
-    {"say": "Follow Call Path Notes for the contact center of tomorrow.", "show": {"big": "Call Path Notes", "sub": "Leave room for the next call."}}
+    {
+      "say": "Everyone’s busy. Who answers?",
+      "show": {
+        "hook": "Everyone’s busy. Who answers?",
+        "icon": "headset",
+        "bg": "cream"
+      }
+    },
+    {
+      "say": "In this simulated minute, every agent spends the entire minute on a call. That's one hundred percent occupancy.",
+      "show": {
+        "counter": {
+          "head": "Team occupancy",
+          "from": 0,
+          "to": 100,
+          "unit": "%",
+          "label": "This minute · time on contacts"
+        }
+      },
+      "caption": "In this simulated minute, every agent spends the entire minute on a call. That's 100% occupancy."
+    },
+    {
+      "say": "Ada, Bo and Kit can each handle one call at a time.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "On the phone",
+            "lines": [
+              "Ada on a call",
+              "Bo on a call",
+              "Kit on a call"
+            ]
+          },
+          "right": {
+            "head": "New arrival",
+            "lines": [
+              "Another call rings",
+              "Nobody free"
+            ],
+            "mark": "bad"
+          },
+          "show": "left"
+        },
+        "bg": "cream"
+      }
+    },
+    {
+      "say": "Now another call comes in. Who can pick up? Nobody until someone hangs up.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "On the phone",
+            "lines": [
+              "Ada on a call",
+              "Bo on a call",
+              "Kit on a call"
+            ]
+          },
+          "right": {
+            "head": "New arrival",
+            "lines": [
+              "Another call rings",
+              "Nobody free"
+            ],
+            "mark": "bad"
+          }
+        },
+        "bg": "cream"
+      }
+    },
+    {
+      "say": "Here's the catch. Occupancy measures time on contacts. It ignores how many you're handling together.",
+      "show": {
+        "big": "Time on contacts",
+        "sub": "Concurrency is a separate question",
+        "bg": "coral"
+      }
+    },
+    {
+      "say": "So check what each person can take before you set that target.",
+      "show": {
+        "flow": {
+          "head": "Test the next arrival",
+          "nodes": [
+            [
+              "Incoming call",
+              "phone"
+            ],
+            [
+              "Team at limit",
+              "headset"
+            ],
+            [
+              "Waiting",
+              "clock"
+            ]
+          ],
+          "active": 2
+        }
+      }
+    },
+    {
+      "say": "Save this staffing drill. Set each agent's limit, fill every slot, then send a burst of calls.",
+      "show": {
+        "list": [
+          "Set a limit per agent",
+          "Fill every slot",
+          "Add a burst of calls"
+        ],
+        "head": "Test your staffing target",
+        "upto": 3,
+        "bg": "cream"
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Leave room for the next call."
+      }
+    }
   ],
   "post": {
     "linkedin": "Who takes the next call at 100% occupancy?\n\nOccupancy measures time active on contacts and ignores concurrency. In this simulated minute Ada, Bo and Kit each handle one call, their limit, so nobody can take another.\n\nBefore the next staffing review:\n\n1. Set a limit per agent.\n2. Fill every slot.\n3. Add a burst of calls.\n\nWhat burst would you test on your busiest shift?\n\nContact center of tomorrow · 4\n\nSimulated example. Voice-over is AI-generated.\n\n#WorkforceManagement #Occupancy #ContactCenter",

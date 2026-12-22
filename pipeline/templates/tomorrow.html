@@ -35,6 +35,7 @@ function at(X,Y,s,a,f){if(a<=.002||s<=.002)return;x.save();x.translate(X,Y);x.sc
 function line(pts,c,w,dash){x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.strokeStyle=c;x.lineWidth=w;x.lineCap=x.lineJoin='round';x.setLineDash(dash||[]);x.stroke();x.setLineDash([])}
 function dot(X,Y,r,c){x.beginPath();x.arc(X,Y,Math.max(0,r),0,TAU);x.fillStyle=c;x.fill()}
 function glow(X,Y,r,c,a){const g=x.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,c);g.addColorStop(1,c+'00');x.save();x.globalAlpha*=a;x.fillStyle=g;x.fillRect(X-r,Y-r,2*r,2*r);x.restore()}
+function mark(X,Y,r,ok,c,ink){dot(X,Y,r,c);const k=r*.42;if(r<2)return;if(ok)line([[X-k,Y+k*.1],[X-k*.2,Y+k*.8],[X+k,Y-k*.7]],ink,r*.2);else{line([[X-k*.8,Y-k*.8],[X+k*.8,Y+k*.8]],ink,r*.2);line([[X+k*.8,Y-k*.8],[X-k*.8,Y+k*.8]],ink,r*.2)}}
 function tick(X,Y,r,ok,p){dot(X,Y,r*p,ok?C.good:C.hot);const k=r*.42;const c=C===THEME.ink?INK:'#fff';if(p>.4){if(ok)line([[X-k,Y+k*.1],[X-k*.2,Y+k*.8],[X+k,Y-k*.7]],c,r*.2);else{line([[X-k*.8,Y-k*.8],[X+k*.8,Y+k*.8]],c,r*.2);line([[X+k*.8,Y-k*.8],[X-k*.8,Y+k*.8]],c,r*.2)}}}
 // Line icons in a 100 x 100 box centred on 0,0.
 const IC={
@@ -134,8 +135,13 @@ adherence(d,t,g,s,pv){head(d.head,g);const R=d.rows,len=Math.max(...R.map(r=>r.p
     bars(r.plan,Y+40,18,1,.55);bars(r.actual,Y+66,Math.min(70,h-120),now,1)})});
   const nx=X0+W*now;line([[nx,400],[nx,430+R.length*h-10]],C.fg,6);dot(nx,398,14,C.fg);
   text('thin bar: planned · thick bar: actual',540,430+R.length*h+30,900,30,{align:'center',max:1,color:C.mute})},
-versus(d,t,g,s,pv){const both=d.show!=='left',a=pv?1:pop(g,0),was=pv&&pv.show!=='left';const p=both?(was?1:pop(t,.1)):0;
-  [[d.left,both?455:680,a,0],[d.right,945,p,1]].forEach(([q,y,k,r])=>{if(k<=0)return;const yy=r?y:mix(680,455,both?(was?1:ramp(t,0,.35)):0);at(540,yy,mix(.7,1,k)*(r?1:both?.94:1),(r?k:both?mix(1,.62,p):1),()=>{const n=q.lines.length,H=140+n*74;rr(-450,-H/2,900,H,44,r?C.ai:C.card,r?null:C.edge,4);const f=r?(C===THEME.cream?'#fff':INK):C.fg;text(q.head,-395,-H/2+68,790,56,{serif:1,max:1,color:f});q.lines.forEach((l,i)=>{const Y=-H/2+150+i*74,z=r?pop(t,.3+i*.2):1;if(r)tick(-370,Y,22,true,z);else dot(-370,Y,9,C.hot);const w=text(l,-325,Y,730,42,{max:1,color:f});if(!r&&both){font(w.z);line([[-325,Y],[-325+x.measureText(l).width*ramp(t,.1+i*.12,.3),Y]],C.hot,6)}})})})},
+// Two sides compared. A side's `mark` is "good" or "bad"; `replace` strikes the left side out (old way, new way).
+versus(d,t,g,s,pv){const both=d.show!=='left',rep=d.replace,a=pv?1:pop(g,0),was=pv&&pv.show!=='left';const p=both?(was?1:pop(t,.1)):0;
+  [[d.left,both?455:680,a,0],[d.right,945,p,1]].forEach(([q,y,k,r])=>{if(k<=0)return;const yy=r?y:mix(680,455,both?(was?1:ramp(t,0,.35)):0);at(540,yy,mix(.7,1,k)*(r||!both||!rep?1:.94),(r?k:both&&rep?mix(1,.62,p):1),()=>{
+    const n=q.lines.length,H=140+n*74,m=q.mark||(rep&&r?'good':''),dark=r&&!m,fill=!r?C.card:m==='good'?C.ai:m==='bad'?(C===THEME.coral?INK:CORAL):C===THEME.ink?C.edge:INK,f=!r?C.fg:m==='good'&&C===THEME.ink?INK:'#fff';
+    rr(-450,-H/2,900,H,44,fill,r?null:C.edge,4);text(q.head,-395,-H/2+68,790,56,{serif:1,max:1,color:f});
+    q.lines.forEach((l,i)=>{const Y=-H/2+150+i*74,z=r?pop(t,.3+i*.2):1;if(m)mark(-370,Y,22*z,m==='good',r?'#fff':m==='good'?C.good:C.hot,r?fill:C===THEME.ink?INK:'#fff');else dot(-370,Y,9*z,dark?THEME.ink.hot:C.hot);
+      const w=text(l,-325,Y,730,42,{max:1,color:f});if(rep&&!r&&both){font(w.z);line([[-325,Y],[-325+x.measureText(l).width*ramp(t,.1+i*.12,.3),Y]],C.hot,6)}})})})},
 flow(d,t,g,s,pv){head(d.head,g);const N=d.nodes,n=N.length,a=d.active??n-1,f=pv?pv.active??0:0,Y=i=>n>1?430+i*(780/(n-1)):760,X=i=>540+(n>2?(i%2?150:-150):0),p=ramp(t,.05,.7);
   for(let i=0;i<n-1;i++){const lit=i<a&&!(d.fail===i+1&&i+1===a&&p<1);line([[X(i),Y(i)],[X(i+1),Y(i+1)]],i<Math.min(a,f)?C.ai:C.edge,8,i<a?[]:[4,18])}
   if(a>f){for(let i=f;i<a;i++){const u=clamp(p*(a-f)-(i-f));if(u>0)line([[X(i),Y(i)],[mix(X(i),X(i+1),u),mix(Y(i),Y(i+1),u)]],d.fail===a&&i===a-1?C.hot:C.ai,10)}}
