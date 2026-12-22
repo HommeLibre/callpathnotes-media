@@ -1,0 +1,167 @@
+{
+  "id": "165-tomorrow-forecast-clocks",
+  "title": "Yesterday’s forecast is still current?",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 36",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "Yesterday’s forecast is still current?",
+      "show": {
+        "hook": "Yesterday’s forecast is still current?",
+        "icon": "clock",
+        "bg": "cream"
+      }
+    },
+    {
+      "say": "Watch the returns desk plot its call history. Jo needs a hiring plan for next year.",
+      "show": {
+        "forecast": {
+          "head": "Returns · Next year",
+          "label": "Returns calls per quarter",
+          "history": [
+            35,
+            48,
+            42,
+            54,
+            60,
+            68
+          ],
+          "predict": [
+            70,
+            76,
+            85,
+            94
+          ],
+          "ticks": [
+            "Past quarters",
+            "Next year"
+          ],
+          "step": 1
+        }
+      }
+    },
+    {
+      "say": "In this simulation, the long term forecast climbs right through the end of next year.",
+      "show": {
+        "forecast": {
+          "head": "Returns · Next year",
+          "label": "Returns calls per quarter",
+          "history": [
+            35,
+            48,
+            42,
+            54,
+            60,
+            68
+          ],
+          "predict": [
+            70,
+            76,
+            85,
+            94
+          ],
+          "ticks": [
+            "Past quarters",
+            "Next year"
+          ],
+          "step": 2
+        }
+      }
+    },
+    {
+      "say": "Tuesday looks just like Monday. Amazon Connect updates long term forecasts weekly.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "Long term",
+            "lines": [
+              "Next year’s hiring",
+              "Weekly update"
+            ]
+          },
+          "right": {
+            "head": "Short term",
+            "lines": [
+              "Friday’s shift",
+              "Daily update"
+            ]
+          },
+          "show": "left"
+        }
+      }
+    },
+    {
+      "say": "Now the shift lead wants cover for Friday. Short term forecasts update daily.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "Long term",
+            "lines": [
+              "Next year’s hiring",
+              "Weekly update"
+            ]
+          },
+          "right": {
+            "head": "Short term",
+            "lines": [
+              "Friday’s shift",
+              "Daily update"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "say": "Both screens say forecast. Should Jo expect both to change overnight?",
+      "show": {
+        "big": "Check the horizon",
+        "sub": "Hiring next year or staffing Friday?"
+      }
+    },
+    {
+      "say": "Save this check. Name the decision, pick the horizon, then check the update schedule.",
+      "show": {
+        "list": [
+          "Name the staffing decision",
+          "Match the forecast horizon",
+          "Check when it updates"
+        ],
+        "head": "Which forecast fits?",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Friday and next year run on different clocks."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why hasn’t the hiring forecast changed since Monday?\n\nAmazon Connect updates long-term forecasts weekly and short-term forecasts daily. The returns desk uses the long view for hiring and the short view for Friday coverage.\n\nBefore the next planning meeting:\n\n1. Name the staffing decision.\n2. Match the forecast horizon.\n3. Check when it updates.\n\nWhich forecast drives your Friday roster?\n\nContact center of tomorrow · 36\n\nSimulated example. Voice-over is AI-generated.\n\n#WorkforceManagement #AmazonConnect #ContactCenter",
+    "youtube": {
+      "title": "How Often Do Amazon Connect Forecasts Update? #shorts",
+      "description": "Why hasn’t the hiring forecast changed since Monday? Amazon Connect updates long-term forecasts weekly and short-term forecasts daily. The returns desk uses the long view for hiring and the short view for Friday coverage.\n\nThe practice: Name the staffing decision. Match the forecast horizon. Check when it updates.\n\nEpisode 36 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#WorkforceManagement #AmazonConnect #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Connect forecast frequency",
+        "long term forecast weekly",
+        "short term forecast daily",
+        "forecast refresh",
+        "staffing Friday",
+        "hiring forecast",
+        "forecast horizon",
+        "schedule planning",
+        "workforce management",
+        "WFM",
+        "capacity planning",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this forecast check before calling yesterday’s numbers stale. #workforcemanagement #amazonconnect #contactcenter #callcenter #customerservice"
+  }
+}

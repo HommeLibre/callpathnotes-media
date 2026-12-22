@@ -1,0 +1,129 @@
+{
+  "id": "169-tomorrow-stale-status",
+  "title": "That late break might be old news.",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 40",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "That late break might be old news.",
+      "show": {
+        "hook": "That late break might be old news.",
+        "icon": "clock",
+        "bg": "coral"
+      }
+    },
+    {
+      "say": "Lee's due for a break. The supervisor pulls up the schedule.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "Schedule",
+            "lines": [
+              "Lee on break"
+            ]
+          },
+          "right": {
+            "head": "Status panel",
+            "lines": [
+              "Lee on phones",
+              "Last update unknown"
+            ]
+          },
+          "show": "left"
+        }
+      }
+    },
+    {
+      "say": "The status panel still shows Lee on the phones. Time for a little chat?",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "Schedule",
+            "lines": [
+              "Lee on break"
+            ]
+          },
+          "right": {
+            "head": "Status panel",
+            "lines": [
+              "Lee on phones",
+              "Last update unknown"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "say": "Hang on. Amazon Connect real time adherence data can take up to four minutes to refresh.",
+      "show": {
+        "counter": {
+          "head": "Adherence refresh",
+          "from": 0,
+          "to": 4,
+          "unit": " min",
+          "label": "Up to four minutes to refresh"
+        }
+      },
+      "caption": "Hang on. Amazon Connect real-time adherence data can take up to 4 minutes to refresh."
+    },
+    {
+      "say": "In this simulated example, the last call ended after the panel updated.",
+      "show": {
+        "big": "Call ended",
+        "sub": "More recent than the panel"
+      }
+    },
+    {
+      "say": "Check again. Lee's on break. Good thing we didn't call to ask why Lee was still taking calls.",
+      "show": {
+        "big": "On break",
+        "sub": "Updated status matches the plan"
+      }
+    },
+    {
+      "say": "Save this before coaching. Check the refresh time, find the last contact, then look again.",
+      "show": {
+        "list": [
+          "Check when the panel updated",
+          "Find the last contact end time",
+          "Recheck the current status"
+        ],
+        "head": "Before coaching on adherence",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Check the clock behind the alert."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Is Lee late for break or is the display behind?\n\nAmazon Connect real-time adherence data can take up to 4 minutes to refresh. In this simulation Lee’s call ended after the last update and the next view shows a break.\n\nBefore the next adherence conversation:\n\n1. Check when the panel updated.\n2. Find the last contact end time.\n3. Recheck the current status.\n\nWhat would you check before messaging Lee?\n\nContact center of tomorrow · 40\n\nSimulated example. Voice-over is AI-generated.\n\n#WorkforceManagement #AmazonConnect #ContactCenter",
+    "youtube": {
+      "title": "Why Amazon Connect Real-Time Adherence Can Look Wrong #shorts",
+      "description": "Is Lee late for break or is the display behind? Amazon Connect real-time adherence data can take up to 4 minutes to refresh. In this simulation Lee’s call ended after the last update and the next view shows a break.\n\nThe practice: Check when the panel updated. Find the last contact end time. Recheck the current status.\n\nEpisode 40 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#WorkforceManagement #AmazonConnect #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Connect adherence delay",
+        "real time adherence refresh",
+        "four minute refresh",
+        "late break alert",
+        "schedule adherence",
+        "agent status",
+        "last contact time",
+        "workforce management",
+        "WFM",
+        "real time monitoring",
+        "supervisor coaching",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this freshness check before coaching someone over a late break alert. #workforcemanagement #amazonconnect #contactcenter #callcenter #customerservice"
+  }
+}

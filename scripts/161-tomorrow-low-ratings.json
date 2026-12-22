@@ -1,0 +1,140 @@
+{
+  "id": "161-tomorrow-low-ratings",
+  "title": "Satisfaction fell. Blame the agent?",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 32",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "Satisfaction fell. Blame the agent?",
+      "show": {
+        "hook": "Satisfaction fell. Blame the agent?",
+        "icon": "chart",
+        "bg": "ink"
+      }
+    },
+    {
+      "say": "Ask Amazon Connect how satisfaction changed in Returns this week compared with last week.",
+      "show": {
+        "ask": {
+          "prompt": "Returns satisfaction fell this week vs last. Show low ratings this week.",
+          "dots": 20,
+          "hit": 3
+        }
+      }
+    },
+    {
+      "say": "In this simulated example, three of twenty calls this week got low ratings. Open one.",
+      "show": {
+        "ask": {
+          "prompt": "Returns satisfaction fell this week vs last. Show low ratings this week.",
+          "dots": 20,
+          "hit": 3,
+          "answers": [
+            "Returns satisfaction down",
+            "3 of 20 calls rated low"
+          ]
+        }
+      },
+      "caption": "Simulated example. 3 of 20 calls this week got low ratings. Open one."
+    },
+    {
+      "say": "Thanks for helping. I just wish the label had a barcode.",
+      "show": {
+        "voice": {
+          "badge": "Returns · Low rating",
+          "turns": [
+            [
+              "caller",
+              "Thanks for helping. I just wish the label had a barcode."
+            ],
+            [
+              "ai",
+              "I'll send a fresh label with the barcode now."
+            ]
+          ],
+          "upto": 1
+        }
+      },
+      "speaker": "caller"
+    },
+    {
+      "say": "I'll send a fresh label with the barcode now.",
+      "show": {
+        "voice": {
+          "badge": "Returns · Low rating",
+          "turns": [
+            [
+              "caller",
+              "Thanks for helping. I just wish the label had a barcode."
+            ],
+            [
+              "ai",
+              "I'll send a fresh label with the barcode now."
+            ]
+          ],
+          "upto": 2
+        }
+      },
+      "speaker": "ai"
+    },
+    {
+      "say": "Hear that thank you? Amazon Connect lets you ask about metrics and inspect individual contacts.",
+      "show": {
+        "big": "Missing barcode",
+        "sub": "A clue in the call"
+      }
+    },
+    {
+      "say": "The label's a lead. Check the other calls before you explain the drop.",
+      "show": {
+        "big": "Check the others",
+        "sub": "Does the barcode come up again?"
+      }
+    },
+    {
+      "say": "Save this for your next dip. Name the metric and queue, match the dates, then listen.",
+      "show": {
+        "list": [
+          "Name the metric and queue",
+          "Compare matching periods",
+          "Listen to low-rated calls"
+        ],
+        "head": "Investigate a ratings dip",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Follow a score back to a call."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why did customer satisfaction fall in Returns?\n\nAmazon Connect supports metric questions and individual contact review. In this simulation, 3 of 20 calls this week got low ratings. One caller thanked the agent and mentioned a missing barcode. Check whether that problem recurs.\n\nBefore the next satisfaction review:\n\n1. Name the metric and queue.\n2. Compare matching periods.\n3. Listen to low-rated calls.\n\nWhat would you listen for in the other calls?\n\nContact center of tomorrow · 32\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #CSAT #ContactCenter",
+    "youtube": {
+      "title": "How to Investigate a Customer Satisfaction Drop #shorts",
+      "description": "Why did customer satisfaction fall in Returns? Amazon Connect supports metric questions and individual contact review. In this simulation, 3 of 20 calls this week got low ratings. One caller thanked the agent and mentioned a missing barcode. Check whether that problem recurs.\n\nThe practice: Name the metric and queue. Compare matching periods. Listen to low-rated calls.\n\nEpisode 32 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #CSAT #ContactCenter #Shorts",
+      "tags": [
+        "why customer satisfaction dropped",
+        "low CSAT calls",
+        "Amazon Connect chat with data",
+        "customer satisfaction analysis",
+        "returns queue",
+        "CSAT review",
+        "low ratings",
+        "contact review",
+        "call listening",
+        "queue metrics",
+        "customer feedback",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this call review for the next dip in satisfaction. #amazonconnect #csat #contactcenter #callcenter #customerservice"
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "id": "162-tomorrow-friday-off",
+  "title": "Vacation approved. Still on phones.",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 33",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "Vacation approved. Still on phones.",
+      "show": {
+        "hook": "Vacation approved. Still on phones.",
+        "icon": "calendar",
+        "bg": "cream"
+      }
+    },
+    {
+      "say": "Follow Mia's Friday off. Her manager approves it, and HR updates her leave balance.",
+      "show": {
+        "flow": {
+          "head": "Mia’s Friday",
+          "nodes": [
+            [
+              "HR",
+              "calendar"
+            ],
+            [
+              "Approved",
+              "doc"
+            ],
+            [
+              "Scheduler",
+              "gear"
+            ],
+            [
+              "Phones",
+              "headset"
+            ]
+          ],
+          "active": 1
+        }
+      }
+    },
+    {
+      "say": "On December fifteenth, Amazon Connect introduced time off request APIs and balance imports.",
+      "show": {
+        "flow": {
+          "head": "Mia’s Friday",
+          "nodes": [
+            [
+              "HR",
+              "calendar"
+            ],
+            [
+              "Approved",
+              "doc"
+            ],
+            [
+              "Scheduler",
+              "gear"
+            ],
+            [
+              "Phones",
+              "headset"
+            ]
+          ],
+          "active": 2
+        }
+      },
+      "caption": "On December 15, Amazon Connect introduced time-off request APIs and balance imports."
+    },
+    {
+      "say": "In this simulated example, the imported balance looks perfect. Mia's packing her swimsuit.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "HR",
+            "lines": [
+              "Friday approved",
+              "Balance updated"
+            ]
+          },
+          "right": {
+            "head": "Friday roster",
+            "lines": [
+              "Mia on phones",
+              "Cover needed"
+            ]
+          },
+          "show": "left"
+        }
+      }
+    },
+    {
+      "say": "Open Friday's roster. Guess who's supposed to answer the phones from the beach?",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "HR",
+            "lines": [
+              "Friday approved",
+              "Balance updated"
+            ]
+          },
+          "right": {
+            "head": "Friday roster",
+            "lines": [
+              "Mia on phones",
+              "Cover needed"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "say": "A balance tells you how much leave Mia has left. Who's covering Friday afternoon?",
+      "show": {
+        "big": "Friday afternoon",
+        "sub": "Find cover for Mia’s shift"
+      }
+    },
+    {
+      "say": "Save this check. Match the balance, verify approval, then count staffed hours without Mia.",
+      "show": {
+        "list": [
+          "Reconcile the leave balance",
+          "Verify the request status",
+          "Check staffed hours on the roster"
+        ],
+        "head": "Check approved leave",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Check who covers Friday."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why is Mia on the phones during approved leave?\n\nOn December 15, Amazon Connect introduced time-off request APIs and balance imports. In this simulation the balance matches HR, but Friday’s roster still counts Mia as available.\n\nBefore the next roster release:\n\n1. Reconcile the leave balance.\n2. Verify the request status.\n3. Check staffed hours on the roster.\n\nWho checks coverage after leave is approved?\n\nContact center of tomorrow · 33\n\nSimulated example. Voice-over is AI-generated.\n\n#WorkforceManagement #AmazonConnect #ContactCenter",
+    "youtube": {
+      "title": "How to Check Time Off in Amazon Connect #shorts",
+      "description": "Why is Mia on the phones during approved leave? On December 15, Amazon Connect introduced time-off request APIs and balance imports. In this simulation the balance matches HR, but Friday’s roster still counts Mia as available.\n\nThe practice: Reconcile the leave balance. Verify the request status. Check staffed hours on the roster.\n\nEpisode 33 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#WorkforceManagement #AmazonConnect #ContactCenter #Shorts",
+      "tags": [
+        "approved leave still scheduled",
+        "Amazon Connect time off API",
+        "time off balance import",
+        "leave request status",
+        "staffed hours",
+        "roster check",
+        "vacation scheduling",
+        "shift coverage",
+        "workforce planning",
+        "WFM",
+        "workforce management",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this roster check for approved leave that still shows up as staffed time. #workforcemanagement #amazonconnect #contactcenter #callcenter #customerservice"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "id": "163-tomorrow-free-ride",
+  "title": "Who said bikes ride free?",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 34",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "Who said bikes ride free?",
+      "show": {
+        "hook": "Who said bikes ride free?",
+        "icon": "doc",
+        "bg": "coral"
+      }
+    },
+    {
+      "say": "Nina asks if she can bring her bike on the train. Watch the assistant find the bike policy.",
+      "show": {
+        "rag": {
+          "question": "Can I bring a bike?",
+          "docs": [
+            "Bike policy",
+            "Timetable"
+          ],
+          "pick": 0,
+          "snippet": "Bikes welcome with a reservation.",
+          "answer": "Yes, bikes travel free with a reservation.",
+          "step": 1
+        }
+      }
+    },
+    {
+      "say": "Read the whole rule with me. Bikes welcome with a reservation.",
+      "show": {
+        "rag": {
+          "question": "Can I bring a bike?",
+          "docs": [
+            "Bike policy",
+            "Timetable"
+          ],
+          "pick": 0,
+          "snippet": "Bikes welcome with a reservation.",
+          "answer": "Yes, bikes travel free with a reservation.",
+          "step": 2
+        }
+      }
+    },
+    {
+      "say": "Now read the AI answer. Yes, bikes travel free with a reservation. Free? Where's that written?",
+      "show": {
+        "rag": {
+          "question": "Can I bring a bike?",
+          "docs": [
+            "Bike policy",
+            "Timetable"
+          ],
+          "pick": 0,
+          "snippet": "Bikes welcome with a reservation.",
+          "answer": "Yes, bikes travel free with a reservation.",
+          "step": 3
+        }
+      }
+    },
+    {
+      "say": "Grounding asks whether the source supports the answer. Our policy says nothing about fares.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "Bike policy",
+            "lines": [
+              "Reservation required",
+              "Fare unspecified"
+            ]
+          },
+          "right": {
+            "head": "Timetable",
+            "lines": [
+              "Train leaves at noon",
+              "True but irrelevant"
+            ]
+          },
+          "show": "left"
+        }
+      }
+    },
+    {
+      "say": "Try a true reply. The train leaves at noon. Does that answer Nina's question? That's relevance.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "Bike policy",
+            "lines": [
+              "Reservation required",
+              "Fare unspecified"
+            ]
+          },
+          "right": {
+            "head": "Timetable",
+            "lines": [
+              "Train leaves at noon",
+              "True but irrelevant"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "say": "Save this test. Mark each claim, find evidence, then try a true but irrelevant reply.",
+      "show": {
+        "list": [
+          "Underline each claim",
+          "Find support in the source",
+          "Check it answers the question"
+        ],
+        "head": "Test a policy answer",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Check the word that changed the fare."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Did the AI invent a free ride?\n\nA grounding check compares the answer with its source. A relevance check compares it with the question. In this simulation the bike policy says nothing about fares, and an accurate departure time still misses the question.\n\nBefore the next policy test:\n\n1. Underline each claim.\n2. Find support in the source.\n3. Check it answers the question.\n\nWhich unsupported word would cost you the most?\n\nContact center of tomorrow · 34\n\nSimulated example. Voice-over is AI-generated.\n\n#RAG #AIAgents #ContactCenter",
+    "youtube": {
+      "title": "How to Test AI Grounding and Relevance #shorts",
+      "description": "Did the AI invent a free ride? A grounding check compares the answer with its source. A relevance check compares it with the question. In this simulation the bike policy says nothing about fares, and an accurate departure time still misses the question.\n\nThe practice: Underline each claim. Find support in the source. Check it answers the question.\n\nEpisode 34 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#RAG #AIAgents #ContactCenter #Shorts",
+      "tags": [
+        "AI grounding test",
+        "AI answer relevance",
+        "unsupported AI claims",
+        "contextual grounding",
+        "check AI hallucinations",
+        "irrelevant answers",
+        "policy chatbot",
+        "source verification",
+        "RAG testing",
+        "knowledge base",
+        "generative AI",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this grounding test for AI answers that sneak in a free ride. #rag #aiagents #contactcenter #callcenter #customerservice"
+  }
+}

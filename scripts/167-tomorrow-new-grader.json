@@ -1,0 +1,173 @@
+{
+  "id": "167-tomorrow-new-grader",
+  "title": "Same call. Lower grade.",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 38",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "Same call. Lower grade.",
+      "show": {
+        "hook": "Same call. Lower grade.",
+        "icon": "star",
+        "bg": "cream"
+      }
+    },
+    {
+      "say": "My kettle's leaking. When can you fix it?",
+      "show": {
+        "voice": {
+          "badge": "Replay · Repair desk",
+          "turns": [
+            [
+              "caller",
+              "My kettle's leaking. When can you fix it?"
+            ],
+            [
+              "ai",
+              "We can repair your kettle. We're aiming for Friday."
+            ]
+          ],
+          "upto": 1
+        }
+      },
+      "speaker": "caller"
+    },
+    {
+      "say": "We can repair your kettle. We're aiming for Friday.",
+      "show": {
+        "voice": {
+          "badge": "Replay · Repair desk",
+          "turns": [
+            [
+              "caller",
+              "My kettle's leaking. When can you fix it?"
+            ],
+            [
+              "ai",
+              "We can repair your kettle. We're aiming for Friday."
+            ]
+          ],
+          "upto": 2
+        }
+      },
+      "speaker": "ai"
+    },
+    {
+      "say": "In this simulated example, the old AI grader gives full marks. One hundred percent.",
+      "show": {
+        "score": {
+          "head": "Old model · Same call",
+          "items": [
+            [
+              "Confirmed item",
+              true
+            ],
+            [
+              "Offered repair",
+              true
+            ],
+            [
+              "Named a day",
+              true
+            ],
+            [
+              "Gave a deadline",
+              true
+            ]
+          ],
+          "upto": 4,
+          "score": 100
+        }
+      },
+      "caption": "Simulated example. The old AI grader gives full marks. 100%."
+    },
+    {
+      "say": "Switch models. Seventy five percent. The new grader says there's no deadline.",
+      "show": {
+        "score": {
+          "head": "New model · Same call",
+          "items": [
+            [
+              "Confirmed item",
+              true
+            ],
+            [
+              "Offered repair",
+              true
+            ],
+            [
+              "Named a day",
+              true
+            ],
+            [
+              "Gave a deadline",
+              false
+            ]
+          ],
+          "upto": 4,
+          "score": 75
+        }
+      },
+      "caption": "Simulated example. Switch models. 75%. The new grader says there's no deadline."
+    },
+    {
+      "say": "Listen again. We're aiming for Friday. Is that a deadline or a hope?",
+      "show": {
+        "big": "Aiming for Friday",
+        "sub": "Does a target count?"
+      }
+    },
+    {
+      "say": "You can compare grading versions on identical contacts. Either model could get it wrong.",
+      "show": {
+        "big": "Hold the calls fixed",
+        "sub": "Change only the grader"
+      }
+    },
+    {
+      "say": "Save this test. Freeze your calls, run both graders, then review each disputed question.",
+      "show": {
+        "list": [
+          "Freeze a sample of calls",
+          "Run both grading versions",
+          "Review disagreements by question"
+        ],
+        "head": "Before changing graders",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Did the call change or the grader?"
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Did the agent get worse or did the grader change?\n\nAutomated evaluation model versions can be compared on the same contacts. In this simulation the grade drops from 100% to 75% because the graders disagree on whether aiming for Friday counts as a deadline.\n\nBefore the next model upgrade:\n\n1. Freeze a sample of calls.\n2. Run both grading versions.\n3. Review disagreements by question.\n\nWould you count a target date as a deadline?\n\nContact center of tomorrow · 38\n\nSimulated example. Voice-over is AI-generated.\n\n#QualityAssurance #ContactCenterAI #ContactCenter",
+    "youtube": {
+      "title": "How to Test an AI Call Grader Before an Upgrade #shorts",
+      "description": "Did the agent get worse or did the grader change? Automated evaluation model versions can be compared on the same contacts. In this simulation the grade drops from 100% to 75% because the graders disagree on whether aiming for Friday counts as a deadline.\n\nThe practice: Freeze a sample of calls. Run both grading versions. Review disagreements by question.\n\nEpisode 38 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#QualityAssurance #ContactCenterAI #ContactCenter #Shorts",
+      "tags": [
+        "AI call grader changed score",
+        "automated evaluation model versions",
+        "call grading test",
+        "quality score drop",
+        "QA calibration",
+        "call evaluation",
+        "AI grader comparison",
+        "model upgrade",
+        "fixed sample",
+        "call quality",
+        "agent evaluation",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this upgrade test for a call that gets a different grade on replay. #qualityassurance #contactcenterai #contactcenter #callcenter #customerservice"
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "id": "168-tomorrow-dispute",
+  "title": "They hung up. Who’s working?",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 39",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "They hung up. Who’s working?",
+      "show": {
+        "hook": "They hung up. Who’s working?",
+        "icon": "card",
+        "bg": "ink"
+      }
+    },
+    {
+      "say": "I've been charged twice for the same pizza.",
+      "show": {
+        "voice": {
+          "badge": "Charge dispute",
+          "turns": [
+            [
+              "caller",
+              "I've been charged twice for the same pizza."
+            ],
+            [
+              "ai",
+              "I'll open a dispute case for you."
+            ],
+            [
+              "caller",
+              "Thanks. I only got the one pizza."
+            ]
+          ],
+          "upto": 1
+        }
+      },
+      "speaker": "caller"
+    },
+    {
+      "say": "I'll open a dispute case for you.",
+      "show": {
+        "voice": {
+          "badge": "Charge dispute",
+          "turns": [
+            [
+              "caller",
+              "I've been charged twice for the same pizza."
+            ],
+            [
+              "ai",
+              "I'll open a dispute case for you."
+            ],
+            [
+              "caller",
+              "Thanks. I only got the one pizza."
+            ]
+          ],
+          "upto": 2
+        }
+      },
+      "speaker": "ai"
+    },
+    {
+      "say": "Thanks. I only got the one pizza.",
+      "show": {
+        "voice": {
+          "badge": "Charge dispute",
+          "turns": [
+            [
+              "caller",
+              "I've been charged twice for the same pizza."
+            ],
+            [
+              "ai",
+              "I'll open a dispute case for you."
+            ],
+            [
+              "caller",
+              "Thanks. I only got the one pizza."
+            ]
+          ],
+          "upto": 3
+        }
+      },
+      "speaker": "caller"
+    },
+    {
+      "say": "Amazon Connect Resolutions combines Cases, Tasks and deterministic flows. Our case stays open.",
+      "show": {
+        "flow": {
+          "head": "Dispute work plan",
+          "nodes": [
+            [
+              "Dispute",
+              "card"
+            ],
+            [
+              "Case",
+              "ticket"
+            ],
+            [
+              "Check receipts",
+              "doc"
+            ],
+            [
+              "Reviewer",
+              "person"
+            ]
+          ],
+          "active": 1
+        }
+      }
+    },
+    {
+      "say": "In our simulated flow, the next task is to compare receipts. One's missing.",
+      "show": {
+        "flow": {
+          "head": "Dispute work plan",
+          "nodes": [
+            [
+              "Dispute",
+              "card"
+            ],
+            [
+              "Case",
+              "ticket"
+            ],
+            [
+              "Check receipts",
+              "doc"
+            ],
+            [
+              "Reviewer",
+              "person"
+            ]
+          ],
+          "active": 2,
+          "fail": 2
+        }
+      }
+    },
+    {
+      "say": "Our rule sends that exception to a person. Which person? And by when?",
+      "show": {
+        "flow": {
+          "head": "Dispute work plan",
+          "nodes": [
+            [
+              "Dispute",
+              "card"
+            ],
+            [
+              "Case",
+              "ticket"
+            ],
+            [
+              "Check receipts",
+              "doc"
+            ],
+            [
+              "Reviewer",
+              "person"
+            ]
+          ],
+          "active": 3
+        }
+      }
+    },
+    {
+      "say": "Give it to Pat in billing. Ask Pat to chase the receipt by Friday.",
+      "show": {
+        "big": "Pat · Billing",
+        "sub": "Find the missing receipt by Friday"
+      }
+    },
+    {
+      "say": "Save this dispute check. Write down what’s missing, who owns it and when it’s due.",
+      "show": {
+        "list": [
+          "Name the pending task",
+          "Assign an owner",
+          "Set a deadline"
+        ],
+        "head": "When a case has to wait",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Leave the case with an owner."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Who handles a duplicate pizza charge after the caller hangs up?\n\nAmazon Connect Resolutions combines Cases, Tasks and deterministic flows. In this simulation a missing receipt sends the dispute to Pat in billing for follow-up by Friday.\n\nBefore the next dispute handoff:\n\n1. Name the pending task.\n2. Assign an owner.\n3. Set a deadline.\n\nWho owns the wait for a receipt on your team?\n\nContact center of tomorrow · 39\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #CaseManagement #ContactCenter",
+    "youtube": {
+      "title": "How to Track a Disputed Charge After the Call #shorts",
+      "description": "Who handles a duplicate pizza charge after the caller hangs up? Amazon Connect Resolutions combines Cases, Tasks and deterministic flows. In this simulation a missing receipt sends the dispute to Pat in billing for follow-up by Friday.\n\nThe practice: Name the pending task. Assign an owner. Set a deadline.\n\nEpisode 39 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #CaseManagement #ContactCenter #Shorts",
+      "tags": [
+        "duplicate charge dispute",
+        "Amazon Connect Resolutions",
+        "dispute case workflow",
+        "Amazon Connect Cases",
+        "Amazon Connect Tasks",
+        "deterministic flows",
+        "missing receipt",
+        "human review",
+        "case ownership",
+        "task deadline",
+        "back office",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this handoff check for disputes still waiting after hang-up. #amazonconnect #casemanagement #contactcenter #callcenter #customerservice"
+  }
+}

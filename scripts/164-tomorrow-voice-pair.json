@@ -1,0 +1,162 @@
+{
+  "id": "164-tomorrow-voice-pair",
+  "title": "English alone won’t pick the voice.",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 35",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "English alone won’t pick the voice.",
+      "show": {
+        "hook": "English alone won’t pick the voice.",
+        "icon": "wave",
+        "bg": "ink"
+      }
+    },
+    {
+      "say": "Could you read my booking back to me?",
+      "show": {
+        "voice": {
+          "badge": "Voice test · English",
+          "turns": [
+            [
+              "caller",
+              "Could you read my booking back to me?"
+            ],
+            [
+              "ai",
+              "Certainly. A window seat to York on Friday."
+            ]
+          ],
+          "upto": 1
+        }
+      },
+      "speaker": "caller"
+    },
+    {
+      "say": "Certainly. A window seat to York on Friday.",
+      "show": {
+        "voice": {
+          "badge": "Voice test · English",
+          "turns": [
+            [
+              "caller",
+              "Could you read my booking back to me?"
+            ],
+            [
+              "ai",
+              "Certainly. A window seat to York on Friday."
+            ]
+          ],
+          "upto": 2
+        }
+      },
+      "speaker": "ai"
+    },
+    {
+      "say": "Run that line through the Amazon Connect Sonic setup. At launch, US English listed Matthew.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "US English",
+            "lines": [
+              "en-US",
+              "Sonic",
+              "Matthew"
+            ]
+          },
+          "right": {
+            "head": "UK English",
+            "lines": [
+              "en-GB",
+              "Sonic",
+              "Amy"
+            ]
+          },
+          "show": "left"
+        }
+      }
+    },
+    {
+      "say": "Switch the bot to UK English. The launch pairing there was Amy. Same script, different setting.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "US English",
+            "lines": [
+              "en-US",
+              "Sonic",
+              "Matthew"
+            ]
+          },
+          "right": {
+            "head": "UK English",
+            "lines": [
+              "en-GB",
+              "Sonic",
+              "Amy"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "say": "Our test sheet just says English. Could you rebuild either setup from that?",
+      "show": {
+        "big": "English",
+        "sub": "Which locale? Which voice?"
+      }
+    },
+    {
+      "say": "Write down the locale, the provider and the compatible voice selected in the flow.",
+      "show": {
+        "big": "UK English",
+        "sub": "en-GB · Sonic · Amy"
+      }
+    },
+    {
+      "say": "Save this for your next voice test. Check all three settings and replay the same booking.",
+      "show": {
+        "list": [
+          "Set the bot locale",
+          "Confirm the voice provider",
+          "Check the compatible flow voice"
+        ],
+        "head": "Before a voice test",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Give the voice a repeatable test."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Can you reproduce a voice test from the word English?\n\nThe Amazon Connect Sonic setup listed Matthew for en-US and Amy for en-GB at launch. A test sheet that records only English loses the pairing.\n\nBefore the next voice test:\n\n1. Set the bot locale.\n2. Confirm the voice provider.\n3. Check the compatible flow voice.\n\nCould a teammate reproduce your voice settings?\n\nContact center of tomorrow · 35\n\nSimulated example. Voice-over is AI-generated.\n\n#VoiceAI #AmazonConnect #ContactCenter",
+    "youtube": {
+      "title": "How to Check Amazon Connect Sonic Voice Settings #shorts",
+      "description": "Can you reproduce a voice test from the word English? The Amazon Connect Sonic setup listed Matthew for en-US and Amy for en-GB at launch. A test sheet that records only English loses the pairing.\n\nThe practice: Set the bot locale. Confirm the voice provider. Check the compatible flow voice.\n\nEpisode 35 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#VoiceAI #AmazonConnect #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Connect Sonic voice settings",
+        "Matthew en-US",
+        "Amy en-GB",
+        "bot locale",
+        "flow voice",
+        "voice provider",
+        "speech to speech",
+        "English voice selection",
+        "Sonic setup",
+        "voice bot testing",
+        "voice AI",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save the settings checklist for an English bot with the wrong voice. #voiceai #amazonconnect #contactcenter #callcenter #customerservice"
+  }
+}
