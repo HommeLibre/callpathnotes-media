@@ -1,78 +1,19 @@
 {
- "updatedAt": "2026-12-21T08:49:10+01:00",
+ "updatedAt": "2026-12-22T06:25:03+01:00",
  "youtube": {
   "subscribers": 1,
-  "views": 0,
-  "videoViews": 203
+  "views": 213,
+  "videoViews": 292
  },
  "tiktok": {
   "views": 0
  },
  "linkedin": {
   "reactions": 0,
-  "impressions": 0
+  "impressions": 6
  },
- "ideasPending": 3,
+ "ideasPending": 0,
  "upcoming": [
-  {
-   "id": "003-menu",
-   "title": "The most expensive phone menu",
-   "date": "2026-12-21",
-   "time": "08:30",
-   "networks": [
-    "linkedin",
-    "tiktok"
-   ]
-  },
-  {
-   "id": "004-bot",
-   "title": "The bot that refused to transfer me",
-   "date": "2026-12-21",
-   "time": "11:00",
-   "networks": [
-    "linkedin",
-    "tiktok"
-   ]
-  },
-  {
-   "id": "005-disconnect",
-   "title": "Why your call suddenly disconnects",
-   "date": "2026-12-21",
-   "time": "13:30",
-   "networks": [
-    "linkedin",
-    "tiktok"
-   ]
-  },
-  {
-   "id": "006-journey",
-   "title": "What happens when you dial support?",
-   "date": "2026-12-21",
-   "time": "17:00",
-   "networks": [
-    "linkedin",
-    "tiktok"
-   ]
-  },
-  {
-   "id": "007-callback",
-   "title": "Why the promised callback never comes",
-   "date": "2026-12-21",
-   "time": "19:30",
-   "networks": [
-    "linkedin",
-    "tiktok"
-   ]
-  },
-  {
-   "id": "002-repeat",
-   "title": "Why you repeat your account number",
-   "date": "2026-12-21",
-   "time": "20:15",
-   "networks": [
-    "linkedin"
-   ]
-  },
   {
    "id": "008-friday-change",
    "title": "One small change took the phone line down",
@@ -89,11 +30,65 @@
    "date": "2026-12-22",
    "time": "11:00",
    "networks": [
+    "tiktok"
+   ]
+  },
+  {
+   "id": "010-queue-map",
+   "title": "Why sales calls hit billing",
+   "date": "2026-12-22",
+   "time": "13:30",
+   "networks": [
+    "tiktok"
+   ]
+  },
+  {
+   "id": "018-aws-call-path",
+   "title": "One call, seven AWS services",
+   "date": "2026-12-22",
+   "time": "15:30",
+   "networks": [
+    "tiktok"
+   ]
+  },
+  {
+   "id": "011-holiday-hours",
+   "title": "Closed again on Monday?",
+   "date": "2026-12-22",
+   "time": "17:00",
+   "networks": [
+    "tiktok"
+   ]
+  },
+  {
+   "id": "012-callback-window",
+   "title": "Which callback is due first?",
+   "date": "2026-12-22",
+   "time": "19:30",
+   "networks": [
+    "tiktok"
+   ]
+  },
+  {
+   "id": "019-aws-audio-path",
+   "title": "Where the audio of a call goes",
+   "date": "2026-12-22",
+   "time": "21:30",
+   "networks": [
+    "tiktok"
+   ]
+  },
+  {
+   "id": "013-resolution-cost",
+   "title": "Cheaper calls, costlier fixes",
+   "date": "2026-12-23",
+   "time": "08:30",
+   "networks": [
     "linkedin",
     "tiktok",
     "youtube"
    ]
   }
  ],
- "alert": null
+ "alert": "Deux publications LinkedIn du 21/12 sont en erreur dans Buffer (limite LinkedIn) : à relancer ou supprimer."
 }
