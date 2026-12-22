@@ -1,0 +1,53 @@
+name: Instagram
+
+# Publishes the day's reels on Instagram through Meta's official API (see
+# direct/INSTAGRAM.md). GitHub starts timers late, so each run waits for the
+# slots of the next 5 hours. Does nothing without the secret IG_ACCESS_TOKEN.
+
+on:
+  schedule:
+    - cron: "11 5,7,9,11,13,15,17,19 * * *"
+  workflow_dispatch:
+    inputs:
+      check:
+        description: "Only check the token"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  reels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IN_CHECK: ${{ inputs.check }}
+    steps:
+      - uses: actions/checkout@v4
+        if: env.IG_ACCESS_TOKEN != ''
+
+      - name: Publish
+        if: env.IG_ACCESS_TOKEN != ''
+        run: |
+          git config user.name "callpathnotes-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # A run that waited behind another one starts from the latest records.
+          git pull -q --rebase origin media
+          python3 direct/instagram_publish.py check
+          [ "${IN_CHECK:-false}" = "true" ] || python3 direct/instagram_publish.py run --minutes 300 --commit
+
+      - name: Figures
+        if: ${{ always() && env.IG_ACCESS_TOKEN != '' && inputs.check != true }}
+        run: |
+          python3 direct/instagram_publish.py stats && python3 ops/widget_feed.py > /dev/null
+          git add direct stats
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Instagram figures"
+          for i in 1 2 3; do git pull -q --rebase origin media && git push -q origin HEAD:media && exit 0; sleep 5; done
+          exit 1

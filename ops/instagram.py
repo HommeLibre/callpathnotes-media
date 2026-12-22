@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Instagram half of the daily Buffer scheduling, so the scheduled assistant only
-has to upload and create the posts (runbook: direct/INSTAGRAM.md).
+"""Chooses what goes to Instagram and when; direct/instagram_publish.py sends it
+(see direct/INSTAGRAM.md).
 
-  instagram.py due                      posts to create today, as JSON: id, dueAt, video, text
-  instagram.py record ID POST_ID DUEAT  note a created post in direct/instagram-published.json
-  instagram.py stats FILE               write stats/instagram.json from Buffer's figures
+  instagram.py due          posts still to come today, as JSON: id, dueAt, video, text
+  instagram.py stats FILE   write stats/instagram.json from a list of figures
 
 Every video released on another network goes to Instagram once, oldest first. A
 video never goes out on Instagram before its slot on the other networks. The
@@ -121,7 +120,7 @@ def stats(path):
     total = {"posts": len(videos), **{f: sum(v[f] for v in videos.values()) for f in FIELDS}}
     write(STATS, {"collected_at": dt.datetime.now(plan.PARIS).isoformat(timespec="seconds"),
                   "metrics_updated_at": data.get("metricsUpdatedAt", ""),
-                  "source": "Buffer (refreshed once a day)", "total": total, "videos": dict(sorted(videos.items()))})
+                  "total": total, "videos": dict(sorted(videos.items()))})
     print(json.dumps({"total": total, "unmatched": unmatched}, ensure_ascii=False))
     return 0
 
@@ -130,22 +129,11 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("due").add_argument("--now", help="ISO time with offset, to try another moment")
-    r = sub.add_parser("record")
-    for name in ("id", "post_id", "due_at"):
-        r.add_argument(name)
     sub.add_parser("stats").add_argument("file")
     o = p.parse_args()
     published = plan.load(PUBLISHED, {})
     if o.cmd == "stats":
         return stats(o.file)
-    if o.cmd == "record":
-        if o.id in published:
-            print(f"{o.id} is already recorded: nothing changed", file=sys.stderr)
-            return 1
-        published[o.id] = {"buffer_post": o.post_id, "dueAt": paris(o.due_at).isoformat(timespec="seconds"),
-                           "at": dt.datetime.now(plan.PARIS).isoformat(timespec="seconds")}
-        write(PUBLISHED, published)
-        return 0
     now = paris(o.now) if o.now else dt.datetime.now(plan.PARIS)
     print(json.dumps(due(now, published, plan.load(plan.ROOT / "ops" / "settings.json", {})["instagram"]),
                      ensure_ascii=False, indent=1))
