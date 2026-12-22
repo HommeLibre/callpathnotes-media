@@ -1,0 +1,44 @@
+{
+  "id": "140-tomorrow-specialist",
+  "title": "A second AI just took over.",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 11",
+  "template": "tomorrow.html",
+  "scenes": [
+    {"say": "A second AI just took over..", "show": {"hook": "A second AI just took over.", "icon": "core", "bg": "coral"}},
+    {"say": "Can I bring my cello on the coach?", "speaker": "caller", "show": {"voice": {"badge": "Booking desk", "turns": [["caller", "Can I bring my cello on the coach?"], ["ai", "I'll hand you to our baggage specialist."], ["ai", "Hi, baggage here. Is the cello in a hard case?"], ["caller", "Yes. It's got a better suitcase than I do."]], "upto": 1}}},
+    {"say": "I'll hand you to our baggage specialist.", "speaker": "ai", "show": {"voice": {"badge": "Booking desk", "turns": [["caller", "Can I bring my cello on the coach?"], ["ai", "I'll hand you to our baggage specialist."], ["ai", "Hi, baggage here. Is the cello in a hard case?"], ["caller", "Yes. It's got a better suitcase than I do."]], "upto": 2}}},
+    {"say": "Hi, baggage here. Is the cello in a hard case?", "speaker": "ai", "show": {"voice": {"badge": "Booking desk", "turns": [["caller", "Can I bring my cello on the coach?"], ["ai", "I'll hand you to our baggage specialist."], ["ai", "Hi, baggage here. Is the cello in a hard case?"], ["caller", "Yes. It's got a better suitcase than I do."]], "upto": 3}}},
+    {"say": "Yes. It's got a better suitcase than I do.", "speaker": "caller", "show": {"voice": {"badge": "Booking desk", "turns": [["caller", "Can I bring my cello on the coach?"], ["ai", "I'll hand you to our baggage specialist."], ["ai", "Hi, baggage here. Is the cello in a hard case?"], ["caller", "Yes. It's got a better suitcase than I do."]], "upto": 4}}},
+    {"say": "Hear the specialist asking questions? That's a conversational handoff in Amazon Connect.", "show": {"flow": {"head": "Who has the microphone?", "nodes": [["Booking AI", "calendar"], ["Baggage AI", "ticket"], ["Booking AI", "calendar"]], "active": 1}}},
+    {"say": "In this simulated call, the specialist hands control back to booking.", "show": {"flow": {"head": "Who has the microphone?", "nodes": [["Booking AI", "calendar"], ["Baggage AI", "ticket"], ["Booking AI", "calendar"]], "active": 2}}},
+    {"say": "With background delegation, booking can ask for help and keep talking to you.", "show": {"big": "Delegation", "sub": "Booking keeps the microphone", "bg": "coral"}},
+    {"say": "AI can fumble the handoff. Save this test. Pick who speaks, when control returns, and who answers next.", "show": {"list": ["Choose who speaks", "Define the return point", "Test who answers next"], "head": "Plan the handoff", "upto": 3, "bg": "cream"}},
+    {"say": "Follow Call Path Notes for the contact center of tomorrow.", "show": {"big": "Call Path Notes", "sub": "Who gets the next word?"}}
+  ],
+  "post": {
+    "linkedin": "When one AI agent asks another for help, who speaks next?\n\nAmazon Connect distinguishes background delegation from a conversational handoff. In this simulated handoff the baggage specialist questions the caller and returns control to booking.\n\nBefore the next specialist handoff:\n\n1. Choose who speaks.\n2. Define the return point.\n3. Test who answers next.\n\nWhen should the specialist give the conversation back?\n\nContact center of tomorrow · 11\n\nSimulated example. Voice-over is AI-generated.\n\n#AIAgents #AmazonConnect #ContactCenter",
+    "youtube": {
+      "title": "Amazon Connect AI Agent Handoff vs Delegation #shorts",
+      "description": "When one AI agent asks another for help, who speaks next? Amazon Connect distinguishes background delegation from a conversational handoff. In this simulated handoff the baggage specialist questions the caller and returns control to booking.\n\nThe practice: Choose who speaks. Define the return point. Test who answers next.\n\nEpisode 11 of the series Contact center of tomorrow.\n\nCall Path Notes explains what really happens inside a contact center: AI agents, speech to speech, knowledge, analytics and workforce management, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AIAgents #AmazonConnect #ContactCenter #Shorts",
+      "tags": [
+        "AI agent handoff vs delegation",
+        "Amazon Connect agent to agent",
+        "AI conversation ownership",
+        "specialist agent handoff",
+        "agent delegation",
+        "multi agent voice AI",
+        "AI call transfer",
+        "conversational handoff",
+        "voice agent testing",
+        "Amazon Connect",
+        "contact center AI",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this handoff test for a call with two AI agents. #aiagents #amazonconnect #contactcenter #callcenter #customerservice"
+  }
+}

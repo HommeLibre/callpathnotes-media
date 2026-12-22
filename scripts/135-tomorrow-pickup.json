@@ -1,0 +1,43 @@
+{
+  "id": "135-tomorrow-pickup",
+  "title": "Please don’t make me repeat that.",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 6",
+  "template": "tomorrow.html",
+  "scenes": [
+    {"say": "Please don’t make me repeat that..", "show": {"hook": "Please don’t make me repeat that.", "icon": "phone", "bg": "ink"}},
+    {"say": "I've tried the pickup link. It keeps sending me back to sign in. I'm going in circles!", "speaker": "caller", "show": {"voice": {"badge": "Delivery help", "turns": [["caller", "I've tried the pickup link. It keeps sending me back to sign in. I'm going in circles!"], ["ai", "I'll get someone to help with that pickup."]], "upto": 1}}},
+    {"say": "I'll get someone to help with that pickup.", "speaker": "ai", "show": {"voice": {"badge": "Delivery help", "turns": [["caller", "I've tried the pickup link. It keeps sending me back to sign in. I'm going in circles!"], ["ai", "I'll get someone to help with that pickup."]], "upto": 2}}},
+    {"say": "On December seventh, Amazon Connect added self-service sentiment and a summary at escalation.", "show": {"flow": {"head": "Just before pickup", "nodes": [["Self-service", "phone"], ["Frustrated", "chat"], ["Pickup link loops", "doc"], ["Agent", "headset"]], "active": 1}}, "caption": "On December 7, Amazon Connect added self-service sentiment and a summary at escalation."},
+    {"say": "Frustrated gives you the mood. The summary gives you the broken link.", "show": {"flow": {"head": "Just before pickup", "nodes": [["Self-service", "phone"], ["Frustrated", "chat"], ["Pickup link loops", "doc"], ["Agent", "headset"]], "active": 2}}},
+    {"say": "Check for AI errors. Then open with this.", "show": {"flow": {"head": "Just before pickup", "nodes": [["Self-service", "phone"], ["Frustrated", "chat"], ["Pickup link loops", "doc"], ["Agent", "headset"]], "active": 3}}},
+    {"say": "I hear the pickup link loops back to sign-in. Let's start there.", "show": {"big": "Pickup link loops", "sub": "Still needs a pickup time", "bg": "coral"}},
+    {"say": "Save this handoff check. Capture the goal, what the caller tried, and what still needs doing.", "show": {"list": ["State the caller’s goal", "Name what they tried", "Flag what’s still open"], "head": "Save this handoff check", "upto": 3, "bg": "cream"}},
+    {"say": "Follow Call Path Notes for the contact center of tomorrow.", "show": {"big": "Call Path Notes", "sub": "Start where the caller got stuck."}}
+  ],
+  "post": {
+    "linkedin": "What can an agent see before picking up an escalation?\n\nOn December 7, 2026, Amazon Connect Customer added self-service sentiment and a summary at escalation. In this simulated call the pickup link loops back to sign-in. Check the AI summary for errors before using it.\n\nBefore the next handoff test:\n\n1. State the caller’s goal.\n2. Name what they tried.\n3. Flag what’s still open.\n\nWhat would you say first to this caller?\n\nContact center of tomorrow · 6\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #SelfService #ContactCenter",
+    "youtube": {
+      "title": "Amazon Connect Escalation Summaries and Sentiment at Pickup #shorts",
+      "description": "What can an agent see before picking up an escalation? On December 7, 2026, Amazon Connect Customer added self-service sentiment and a summary at escalation. In this simulated call the pickup link loops back to sign-in. Check the AI summary for errors before using it.\n\nThe practice: State the caller’s goal. Name what they tried. Flag what’s still open.\n\nEpisode 6 of the series Contact center of tomorrow.\n\nCall Path Notes explains what really happens inside a contact center: AI agents, speech to speech, knowledge, analytics and workforce management, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #SelfService #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Connect escalation summary",
+        "self service sentiment",
+        "Amazon Connect December 2026",
+        "bot to agent transfer",
+        "agent pickup",
+        "AI summary review",
+        "escalation context",
+        "customer sentiment",
+        "call handoff",
+        "voice self service",
+        "contact center AI",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this handoff check for callers stuck repeating their story. #amazonconnect #selfservice #contactcenter #callcenter #customerservice"
+  }
+}

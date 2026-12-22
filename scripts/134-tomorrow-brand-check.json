@@ -1,0 +1,43 @@
+{
+  "id": "134-tomorrow-brand-check",
+  "title": "Wrong speaker. Full marks?",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 5",
+  "template": "tomorrow.html",
+  "scenes": [
+    {"say": "Wrong speaker. Full marks?", "show": {"hook": "Wrong speaker. Full marks?", "icon": "wave", "bg": "coral"}},
+    {"say": "Hello, is this Plum Bicycle Repairs?", "speaker": "caller", "show": {"voice": {"badge": "Greeting test", "turns": [["caller", "Hello, is this Plum Bicycle Repairs?"], ["ai", "Hi, I'm Sam. How can I help?"]], "upto": 1}}},
+    {"say": "Hi, I'm Sam. How can I help?", "speaker": "ai", "show": {"voice": {"badge": "Greeting test", "turns": [["caller", "Hello, is this Plum Bicycle Repairs?"], ["ai", "Hi, I'm Sam. How can I help?"]], "upto": 2}}},
+    {"say": "Give a point for a greeting, a name, an offer to help and a brand mention. That's one hundred percent.", "show": {"score": {"head": "Either speaker counts", "items": [["Greeting", true], ["Name", true], ["Offer of help", true], ["Brand mentioned", true]], "upto": 4, "score": 100}}, "caption": "Give a point for a greeting, a name, an offer to help and a brand mention. That's 100%."},
+    {"say": "Swap the speakers. Would your test even notice?", "show": {"big": "Who said Plum?", "sub": "Caller or agent?", "bg": "ink"}},
+    {"say": "Require the agent to say it. Sam didn't. Now the score drops to seventy five percent.", "show": {"score": {"head": "Agent must say the brand", "items": [["Greeting", true], ["Name", true], ["Offer of help", true], ["Agent said brand", false]], "upto": 4, "score": 75}, "bg": "cream"}, "caption": "Require the agent to say it. Sam didn't. Now the score drops to 75%."},
+    {"say": "Automated grading interprets your instructions against the transcript. AI can get the speaker wrong.", "show": {"big": "Check the transcript", "sub": "Listen for the agent’s words", "bg": "coral"}},
+    {"say": "Save this greeting test. Specify who says the brand, which names count, and when the opening ends.", "show": {"list": ["Name the required speaker", "List accepted brand names", "Define the opening window"], "head": "Save this greeting test", "upto": 3, "bg": "cream"}},
+    {"say": "Follow Call Path Notes for the contact center of tomorrow.", "show": {"big": "Call Path Notes", "sub": "Who actually said it?"}}
+  ],
+  "post": {
+    "linkedin": "Should a caller earn the agent a perfect greeting score?\n\nAutomated grading interprets instructions against a transcript and can make mistakes. In this simulated four-point test, counting either speaker gives 100%. Requiring the agent to say the brand gives 75%.\n\nBefore the next quality review:\n\n1. Name the required speaker.\n2. List accepted brand names.\n3. Define the opening window.\n\nWould your grader catch a speaker swap?\n\nContact center of tomorrow · 5\n\nSimulated example. Voice-over is AI-generated.\n\n#QualityAssurance #CallGrading #ContactCenter",
+    "youtube": {
+      "title": "How to Test AI Call Grading for Brand Greetings #shorts",
+      "description": "Should a caller earn the agent a perfect greeting score? Automated grading interprets instructions against a transcript and can make mistakes. In this simulated four-point test, counting either speaker gives 100%. Requiring the agent to say the brand gives 75%.\n\nThe practice: Name the required speaker. List accepted brand names. Define the opening window.\n\nEpisode 5 of the series Contact center of tomorrow.\n\nCall Path Notes explains what really happens inside a contact center: AI agents, speech to speech, knowledge, analytics and workforce management, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#QualityAssurance #CallGrading #ContactCenter #Shorts",
+      "tags": [
+        "AI call grading",
+        "brand greeting score",
+        "speaker attribution",
+        "agent greeting checklist",
+        "call evaluation form",
+        "call center QA",
+        "transcript grading",
+        "automated evaluations",
+        "quality monitoring",
+        "speech analytics",
+        "contact center AI",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this speaker test for a greeting that scores 100% instead of 75%. #qualityassurance #callgrading #contactcenter #callcenter #customerservice"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "138-tomorrow-summary-language",
+  "title": "English call. Spanish summary?",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 9",
+  "template": "tomorrow.html",
+  "scenes": [
+    {"say": "English call. Spanish summary?", "show": {"hook": "English call. Spanish summary?", "icon": "chat", "bg": "ink"}},
+    {"say": "Can I change my pickup time?", "speaker": "caller", "show": {"voice": {"badge": "Language by turn", "turns": [["caller", "Can I change my pickup time?"], ["ai", "Sure. What time works for you?"], ["caller", "Después del almuerzo, por favor."], ["ai", "¿Le viene bien por la tarde?"], ["caller", "Sí, perfecto. Muchas gracias."]], "upto": 1}}},
+    {"say": "Sure. What time works for you?", "speaker": "ai", "show": {"voice": {"badge": "Language by turn", "turns": [["caller", "Can I change my pickup time?"], ["ai", "Sure. What time works for you?"], ["caller", "Después del almuerzo, por favor."], ["ai", "¿Le viene bien por la tarde?"], ["caller", "Sí, perfecto. Muchas gracias."]], "upto": 2}}},
+    {"say": "Después del almuerzo, por favor.", "speaker": "caller", "show": {"voice": {"badge": "Language by turn", "turns": [["caller", "Can I change my pickup time?"], ["ai", "Sure. What time works for you?"], ["caller", "Después del almuerzo, por favor."], ["ai", "¿Le viene bien por la tarde?"], ["caller", "Sí, perfecto. Muchas gracias."]], "upto": 3}}},
+    {"say": "¿Le viene bien por la tarde?", "speaker": "ai", "show": {"voice": {"badge": "Language by turn", "turns": [["caller", "Can I change my pickup time?"], ["ai", "Sure. What time works for you?"], ["caller", "Después del almuerzo, por favor."], ["ai", "¿Le viene bien por la tarde?"], ["caller", "Sí, perfecto. Muchas gracias."]], "upto": 4}}},
+    {"say": "Sí, perfecto. Muchas gracias.", "speaker": "caller", "show": {"voice": {"badge": "Language by turn", "turns": [["caller", "Can I change my pickup time?"], ["ai", "Sure. What time works for you?"], ["caller", "Después del almuerzo, por favor."], ["ai", "¿Le viene bien por la tarde?"], ["caller", "Sí, perfecto. Muchas gracias."]], "upto": 5}}},
+    {"say": "Three of five turns are Spanish. Here Spanish dominates, so the summary comes out in Spanish.", "show": {"counter": {"head": "Spanish turns", "from": 0, "to": 3, "unit": " / 5", "label": "Summary · Recogida por la tarde"}}, "caption": "3 of 5 turns are Spanish. Here Spanish dominates, so the summary comes out in Spanish."},
+    {"say": "On December seventh, Amazon Connect added detection per turn for up to five configured languages and dominant language summaries.", "show": {"big": "Up to 5 languages", "sub": "Detection runs on each turn", "bg": "coral"}, "caption": "On December 7, Amazon Connect added detection per turn for up to 5 configured languages and dominant language summaries."},
+    {"say": "Save this multilingual test. Configure the languages, verify the summary, and check redaction support for each language. AI can misidentify speech.", "show": {"list": ["Configure the expected languages", "Verify the summary language", "Check redaction in each language"], "head": "Test a language switch", "upto": 3, "bg": "cream"}},
+    {"say": "Follow Call Path Notes for the contact center of tomorrow.", "show": {"big": "Call Path Notes", "sub": "Which language got the last word?"}}
+  ],
+  "post": {
+    "linkedin": "Why would a call that starts in English get a Spanish summary?\n\nOn December 7, 2026, Amazon Connect Customer introduced detection per turn for up to 5 configured languages and summaries in the dominant language. In this simulation 3 of 5 turns are Spanish and Spanish dominates. Check for detection errors.\n\nBefore the next multilingual test:\n\n1. Configure the expected languages.\n2. Verify the summary language.\n3. Check redaction in each language.\n\nWhich language pair would you test first?\n\nContact center of tomorrow · 9\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #MultilingualAI #ContactCenter",
+    "youtube": {
+      "title": "How Amazon Connect Picks a Multilingual Call Summary Language #shorts",
+      "description": "Why would a call that starts in English get a Spanish summary? On December 7, 2026, Amazon Connect Customer introduced detection per turn for up to 5 configured languages and summaries in the dominant language. In this simulation 3 of 5 turns are Spanish and Spanish dominates. Check for detection errors.\n\nThe practice: Configure the expected languages. Verify the summary language. Check redaction in each language.\n\nEpisode 9 of the series Contact center of tomorrow.\n\nCall Path Notes explains what really happens inside a contact center: AI agents, speech to speech, knowledge, analytics and workforce management, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #MultilingualAI #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Connect multilingual summary",
+        "dominant language summary",
+        "language detection per turn",
+        "English Spanish call",
+        "language switching",
+        "multilingual redaction",
+        "Amazon Connect December 2026",
+        "call summary language",
+        "multilingual analytics",
+        "speech analytics",
+        "contact center AI",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this language check for a call that switches from English to Spanish. #amazonconnect #multilingualai #contactcenter #callcenter #customerservice"
+  }
+}

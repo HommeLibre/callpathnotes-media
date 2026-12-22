@@ -1,0 +1,43 @@
+{
+  "id": "132-tomorrow-refund-proof",
+  "title": "Refunded? The ledger’s empty.",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 3",
+  "template": "tomorrow.html",
+  "scenes": [
+    {"say": "Refunded? The ledger’s empty..", "show": {"hook": "Refunded? The ledger’s empty.", "icon": "card", "bg": "ink"}},
+    {"say": "I sent the boots back. Has my refund gone through?", "speaker": "caller", "show": {"voice": {"badge": "Return desk", "turns": [["caller", "I sent the boots back. Has my refund gone through?"], ["ai", "Yes, your refund is complete."], ["caller", "Great. Can I have the reference for my bank?"]], "upto": 1}}},
+    {"say": "Yes, your refund is complete.", "speaker": "ai", "show": {"voice": {"badge": "Return desk", "turns": [["caller", "I sent the boots back. Has my refund gone through?"], ["ai", "Yes, your refund is complete."], ["caller", "Great. Can I have the reference for my bank?"]], "upto": 2}}},
+    {"say": "Great. Can I have the reference for my bank?", "speaker": "caller", "show": {"voice": {"badge": "Return desk", "turns": [["caller", "I sent the boots back. Has my refund gone through?"], ["ai", "Yes, your refund is complete."], ["caller", "Great. Can I have the reference for my bank?"]], "upto": 3}}},
+    {"say": "In this simulated return, the AI asked for a refund. So far, so good.", "show": {"flow": {"head": "Trace the refund", "nodes": [["Return received", "truck"], ["Refund requested", "card"], ["Ledger empty", "db"], ["Human review", "person"]], "active": 1}}},
+    {"say": "Then it jumped straight to done. There's no transaction in the ledger.", "show": {"flow": {"head": "Trace the refund", "nodes": [["Return received", "truck"], ["Refund requested", "card"], ["Ledger empty", "db"], ["Human review", "person"]], "active": 2, "fail": 2}}},
+    {"say": "A workflow can run an action and send exceptions to a person. Send this one.", "show": {"flow": {"head": "Trace the refund", "nodes": [["Return received", "truck"], ["Refund requested", "card"], ["Ledger empty", "db"], ["Human review", "person"]], "active": 3}}},
+    {"say": "Save this refund check. Find the operation ID, verify the final state, and hand missing evidence to a person.", "show": {"list": ["Find the operation ID", "Verify the final transaction state", "Route missing proof to a person"], "head": "Before you say refunded", "upto": 3, "bg": "cream"}},
+    {"say": "Follow Call Path Notes for the contact center of tomorrow.", "show": {"big": "Call Path Notes", "sub": "Can you find the transaction?"}}
+  ],
+  "post": {
+    "linkedin": "What backs up a voice agent’s refund confirmation?\n\nA workflow can run actions and route exceptions to people. In this simulated return the AI says the refund went through, but the ledger is empty.\n\nBefore the next refund rollout:\n\n1. Find the operation ID.\n2. Verify the final transaction state.\n3. Route missing proof to a person.\n\nWhat proof would you ask for before saying refunded?\n\nContact center of tomorrow · 3\n\nSimulated example. Voice-over is AI-generated.\n\n#AIAgents #Refunds #ContactCenter",
+    "youtube": {
+      "title": "How to Check If an AI Refund Actually Happened #shorts",
+      "description": "What backs up a voice agent’s refund confirmation? A workflow can run actions and route exceptions to people. In this simulated return the AI says the refund went through, but the ledger is empty.\n\nThe practice: Find the operation ID. Verify the final transaction state. Route missing proof to a person.\n\nEpisode 3 of the series Contact center of tomorrow.\n\nCall Path Notes explains what really happens inside a contact center: AI agents, speech to speech, knowledge, analytics and workforce management, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AIAgents #Refunds #ContactCenter #Shorts",
+      "tags": [
+        "AI refund verification",
+        "missing refund reference",
+        "refund transaction status",
+        "refund ledger",
+        "operation ID",
+        "refund automation",
+        "human escalation",
+        "voice agent testing",
+        "AI tool use",
+        "customer support automation",
+        "contact center AI",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this ledger check for a refund with no reference. #aiagents #refunds #contactcenter #callcenter #customerservice"
+  }
+}

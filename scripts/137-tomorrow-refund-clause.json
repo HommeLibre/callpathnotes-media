@@ -1,0 +1,42 @@
+{
+  "id": "137-tomorrow-refund-clause",
+  "title": "That refund deadline expired.",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 8",
+  "template": "tomorrow.html",
+  "scenes": [
+    {"say": "That refund deadline expired..", "show": {"hook": "That refund deadline expired.", "icon": "doc", "bg": "coral"}},
+    {"say": "Jo asks when she can return her coat. Watch the search land on winter returns.", "show": {"rag": {"question": "When can I return my coat?", "docs": ["Shipping", "Returns · winter", "Warranty"], "pick": 1, "snippet": "Return coats by Friday for a refund.", "answer": "By Friday, under the winter policy.", "step": 1}}},
+    {"say": "This is retrieval augmented generation. The search finds a passage the AI can use.", "show": {"rag": {"question": "When can I return my coat?", "docs": ["Shipping", "Returns · winter", "Warranty"], "pick": 1, "snippet": "Return coats by Friday for a refund.", "answer": "By Friday, under the winter policy.", "step": 2}}},
+    {"say": "Friday. There's even a citation. But AI can be wrong. Open that policy.", "show": {"rag": {"question": "When can I return my coat?", "docs": ["Shipping", "Returns · winter", "Warranty"], "pick": 1, "snippet": "Return coats by Friday for a refund.", "answer": "By Friday, under the winter policy.", "step": 3}}},
+    {"say": "That policy ended in March.", "show": {"versus": {"left": {"head": "Policy dates", "lines": ["Winter returns", "Ended in March"]}, "right": {"head": "Jo’s receipt", "lines": ["Bought in April", "Deadline unverified"]}, "show": "left"}, "bg": "cream"}},
+    {"say": "Jo bought the coat in April. The AI quoted the right sentence from the wrong season.", "show": {"versus": {"left": {"head": "Policy dates", "lines": ["Winter returns", "Ended in March"]}, "right": {"head": "Jo’s receipt", "lines": ["Bought in April", "Deadline unverified"]}}, "bg": "cream"}},
+    {"say": "Save this refund check. Open the citation, compare dates with the receipt, then find the policy that applies.", "show": {"list": ["Open the cited passage", "Compare dates with the receipt", "Find the applicable policy"], "head": "Check a cited answer", "upto": 3, "bg": "cream"}},
+    {"say": "Follow Call Path Notes for the contact center of tomorrow.", "show": {"big": "Call Path Notes", "sub": "A citation can be out of season."}}
+  ],
+  "post": {
+    "linkedin": "Can a cited AI refund deadline still be wrong?\n\nRetrieval augmented generation can return a source citation with an answer. In this simulated example Friday comes from a winter policy that ended in March, before Jo bought her coat in April.\n\nBefore the next policy review:\n\n1. Open the cited passage.\n2. Compare dates with the receipt.\n3. Find the applicable policy.\n\nHow would you catch a seasonal rule that expired?\n\nContact center of tomorrow · 8\n\nSimulated example. Voice-over is AI-generated.\n\n#RAG #AIAgents #ContactCenter",
+    "youtube": {
+      "title": "How to Check RAG Citations for Outdated Refund Policies #shorts",
+      "description": "Can a cited AI refund deadline still be wrong? Retrieval augmented generation can return a source citation with an answer. In this simulated example Friday comes from a winter policy that ended in March, before Jo bought her coat in April.\n\nThe practice: Open the cited passage. Compare dates with the receipt. Find the applicable policy.\n\nEpisode 8 of the series Contact center of tomorrow.\n\nCall Path Notes explains what really happens inside a contact center: AI agents, speech to speech, knowledge, analytics and workforce management, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#RAG #AIAgents #ContactCenter #Shorts",
+      "tags": [
+        "RAG citation check",
+        "outdated refund policy",
+        "AI source verification",
+        "retrieval augmented generation",
+        "knowledge base citations",
+        "policy effective dates",
+        "AI answer accuracy",
+        "customer service chatbot",
+        "document retrieval",
+        "knowledge management",
+        "contact center AI",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this citation check for a refund deadline from an expired policy. #rag #aiagents #contactcenter #callcenter #customerservice"
+  }
+}

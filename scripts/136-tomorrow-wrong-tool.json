@@ -1,0 +1,42 @@
+{
+  "id": "136-tomorrow-wrong-tool",
+  "title": "I only asked for status!",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 7",
+  "template": "tomorrow.html",
+  "scenes": [
+    {"say": "I only asked for status!", "show": {"hook": "I only asked for status!", "icon": "gear", "bg": "cream"}},
+    {"say": "Watch the AI reach for a refund when Maya asks where her boots are.", "show": {"tools": {"head": "Where are my boots?", "center": "AI agent", "items": [["Order status", "truck"], ["Refund", "card"], ["Return label", "doc"]], "active": [1]}}},
+    {"say": "Right order, wrong button. In this simulated chat, the refund goes through.", "show": {"tools": {"head": "Where are my boots?", "center": "AI agent", "items": [["Order status", "truck"], ["Refund", "card"], ["Return label", "doc"]], "active": [0], "done": [1], "result": "Refund issued"}}},
+    {"say": "Then it checks delivery and tells Maya the boots are on the way. Question answered? Yes.", "show": {"versus": {"left": {"head": "Goal", "lines": ["Find delivery status", "Boots on the way"]}, "right": {"head": "Tool choice", "lines": ["Refund issued", "Unwanted action"]}, "show": "left"}, "bg": "cream"}},
+    {"say": "Would you pass that chat? Amazon Connect reports goal success and tool selection accuracy separately.", "show": {"versus": {"left": {"head": "Goal", "lines": ["Find delivery status", "Boots on the way"]}, "right": {"head": "Tool choice", "lines": ["Refund issued", "Unwanted action"]}}, "bg": "cream"}},
+    {"say": "Score them separately too. A useful answer can hide an expensive mistake.", "show": {"big": "Order status only", "sub": "Did anything else change?", "bg": "coral"}},
+    {"say": "Save this chat review. Check the tool, inspect the arguments it received, then reopen the order to see what changed.", "show": {"list": ["Check the selected tool", "Inspect the arguments", "Verify the resulting order state"], "head": "Review the tool call", "upto": 3, "bg": "cream"}},
+    {"say": "Follow Call Path Notes for the contact center of tomorrow.", "show": {"big": "Call Path Notes", "sub": "The answer was right. The refund wasn’t."}}
+  ],
+  "post": {
+    "linkedin": "Can an AI agent answer correctly and still pick the wrong tool?\n\nAmazon Connect reports goal success and tool selection accuracy separately. In this simulated chat Maya gets her delivery status and an unwanted refund.\n\nBefore the next AI chat review:\n\n1. Check the selected tool.\n2. Inspect the arguments.\n3. Verify the resulting order state.\n\nWhich changes would you check after a status request?\n\nContact center of tomorrow · 7\n\nSimulated example. Voice-over is AI-generated.\n\n#AIAgents #AmazonConnect #ContactCenter",
+    "youtube": {
+      "title": "How to Check AI Tool Selection in Amazon Connect #shorts",
+      "description": "Can an AI agent answer correctly and still pick the wrong tool? Amazon Connect reports goal success and tool selection accuracy separately. In this simulated chat Maya gets her delivery status and an unwanted refund.\n\nThe practice: Check the selected tool. Inspect the arguments. Verify the resulting order state.\n\nEpisode 7 of the series Contact center of tomorrow.\n\nCall Path Notes explains what really happens inside a contact center: AI agents, speech to speech, knowledge, analytics and workforce management, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AIAgents #AmazonConnect #ContactCenter #Shorts",
+      "tags": [
+        "AI tool selection accuracy",
+        "Amazon Connect goal success",
+        "wrong tool call",
+        "AI refund error",
+        "agent tool arguments",
+        "AI agent metrics",
+        "Amazon Connect",
+        "chatbot testing",
+        "order status chatbot",
+        "AI quality assurance",
+        "contact center AI",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this tool check to catch an unwanted refund behind a correct answer. #aiagents #amazonconnect #contactcenter #callcenter #customerservice"
+  }
+}

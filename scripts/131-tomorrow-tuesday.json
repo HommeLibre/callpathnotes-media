@@ -1,0 +1,44 @@
+{
+  "id": "131-tomorrow-tuesday",
+  "title": "Wait! Make that Tuesday!",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 2",
+  "template": "tomorrow.html",
+  "scenes": [
+    {"say": "Wait! Make that Tuesday!", "show": {"hook": "Wait! Make that Tuesday!", "icon": "calendar", "bg": "coral"}},
+    {"say": "Can you book my bike repair for Thursday?", "speaker": "caller", "show": {"voice": {"badge": "Booking test", "turns": [["caller", "Can you book my bike repair for Thursday?"], ["ai", "Sure, let me check Thursday afternoon for a slot that fits your…"], ["caller", "Wait! Make that Tuesday. Thursday's when I need the bike back."], ["ai", "Tuesday afternoon. You're booked."]], "upto": 1}}},
+    {"say": "Sure, let me check Thursday afternoon for a slot that fits your…", "speaker": "ai", "show": {"voice": {"badge": "Booking test", "turns": [["caller", "Can you book my bike repair for Thursday?"], ["ai", "Sure, let me check Thursday afternoon for a slot that fits your…"], ["caller", "Wait! Make that Tuesday. Thursday's when I need the bike back."], ["ai", "Tuesday afternoon. You're booked."]], "upto": 2}}},
+    {"say": "Wait! Make that Tuesday. Thursday's when I need the bike back.", "speaker": "caller", "show": {"voice": {"badge": "Booking test", "turns": [["caller", "Can you book my bike repair for Thursday?"], ["ai", "Sure, let me check Thursday afternoon for a slot that fits your…"], ["caller", "Wait! Make that Tuesday. Thursday's when I need the bike back."], ["ai", "Tuesday afternoon. You're booked."]], "upto": 3}}},
+    {"say": "Tuesday afternoon. You're booked.", "speaker": "ai", "show": {"voice": {"badge": "Booking test", "turns": [["caller", "Can you book my bike repair for Thursday?"], ["ai", "Sure, let me check Thursday afternoon for a slot that fits your…"], ["caller", "Wait! Make that Tuesday. Thursday's when I need the bike back."], ["ai", "Tuesday afternoon. You're booked."]], "upto": 4}}},
+    {"say": "Nova two point five Sonic can handle interruptions. Hear it repeat Tuesday?", "show": {"versus": {"left": {"head": "Heard", "lines": ["Tuesday", "Caller corrected it"]}, "right": {"head": "Booked", "lines": ["Thursday", "Old date saved"]}, "show": "left"}, "bg": "cream"}, "caption": "Nova 2.5 Sonic can handle interruptions. Hear it repeat Tuesday?"},
+    {"say": "Now open the booking. Thursday! The AI heard the correction and still got it wrong.", "show": {"versus": {"left": {"head": "Heard", "lines": ["Tuesday", "Caller corrected it"]}, "right": {"head": "Booked", "lines": ["Thursday", "Old date saved"]}}, "bg": "cream"}},
+    {"say": "Try changing the pause sensitivity and run that same interruption again.", "show": {"big": "Replay it", "sub": "Change the pause setting", "bg": "coral"}},
+    {"say": "Save this booking test. Correct the date before lookup, then during lookup. Check what actually got saved.", "show": {"list": ["Correct the date before lookup", "Interrupt during lookup", "Read back the saved date"], "head": "Test a change of mind", "upto": 3, "bg": "cream"}},
+    {"say": "Follow Call Path Notes for the contact center of tomorrow.", "show": {"big": "Call Path Notes", "sub": "Which day made the calendar?"}}
+  ],
+  "post": {
+    "linkedin": "Can a voice agent say Tuesday and book Thursday?\n\nNova 2.5 Sonic supports interruptions and different pause sensitivities. In this simulated booking, the spoken correction never reaches the calendar.\n\nBefore the next booking test:\n\n1. Correct the date before lookup.\n2. Interrupt during lookup.\n3. Read back the saved date.\n\nWhich date would your test catch?\n\nContact center of tomorrow · 2\n\nSimulated example. Voice-over is AI-generated.\n\n#VoiceAI #NovaSonic #ContactCenter",
+    "youtube": {
+      "title": "How to Test Voice AI Interruptions During Booking #shorts",
+      "description": "Can a voice agent say Tuesday and book Thursday? Nova 2.5 Sonic supports interruptions and different pause sensitivities. In this simulated booking, the spoken correction never reaches the calendar.\n\nThe practice: Correct the date before lookup. Interrupt during lookup. Read back the saved date.\n\nEpisode 2 of the series Contact center of tomorrow.\n\nCall Path Notes explains what really happens inside a contact center: AI agents, speech to speech, knowledge, analytics and workforce management, beyond the AI hype.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#VoiceAI #NovaSonic #ContactCenter #Shorts",
+      "tags": [
+        "voice AI interruption test",
+        "Nova 2.5 Sonic",
+        "barge in test",
+        "booking bot",
+        "pause sensitivity",
+        "appointment correction",
+        "voice bot testing",
+        "speech to speech",
+        "conversational AI",
+        "AI booking",
+        "contact center AI",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this interruption test for a booking that keeps the wrong date. #voiceai #novasonic #contactcenter #callcenter #customerservice"
+  }
+}
