@@ -1,0 +1,94 @@
+{
+  "id": "188-aws-recording-event",
+  "title": "Amazon Connect: The Recording Trigger Missed a File",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 188",
+  "oneOff": true,
+  "scenes": [
+    {
+      "say": "The recording is there, so why hasn't processing started?",
+      "show": {
+        "big": "Saved. Now what?"
+      },
+      "start": 0.0,
+      "end": 3.0471666666666666
+    },
+    {
+      "say": "Your call recording lands in an Amazon storage bucket.",
+      "show": {
+        "big": "File received"
+      },
+      "start": 3.0471666666666666,
+      "end": 6.28925
+    },
+    {
+      "say": "A notification should start the next step.",
+      "show": {
+        "big": "Start processing"
+      },
+      "start": 6.28925,
+      "end": 8.526
+    },
+    {
+      "say": "But the filter only listens for a single upload.",
+      "show": {
+        "big": "One event only"
+      },
+      "start": 8.526,
+      "end": 11.115916666666667
+    },
+    {
+      "say": "Some recordings arrive in several parts.",
+      "show": {
+        "big": "Several parts"
+      },
+      "start": 11.115916666666667,
+      "end": 13.499416666666667
+    },
+    {
+      "say": "When the last part is joined, a different event fires.",
+      "show": {
+        "big": "Missed event"
+      },
+      "start": 13.499416666666667,
+      "end": 16.396958333333334
+    },
+    {
+      "say": "Include both events for the folder that holds your recordings.",
+      "show": {
+        "big": "Match both"
+      },
+      "start": 16.396958333333334,
+      "end": 19.7165
+    },
+    {
+      "say": "Then test each upload method and check the result.",
+      "show": {
+        "big": "Test both paths"
+      },
+      "start": 19.7165,
+      "end": 22.659375
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "show": {
+        "big": "Follow Call Path Notes"
+      },
+      "start": 22.659375,
+      "end": 25.312666666666665
+    }
+  ],
+  "post": {
+    "youtube": {
+      "title": "Amazon Connect: The Recording Trigger Missed a File #shorts",
+      "description": "The file is in S3. Did the event filter include multipart upload completion?\n\nFollow Call Path Notes for the whole series.\n\nSimulated example. No real customer data. Voice-over is AI-generated. Call Path Notes is an independent publication by the founder of ConnectOps. No vendor endorsement is implied.\n\n#ContactCenter #AmazonS3 #AmazonConnect",
+      "tags": [
+        "ContactCenter",
+        "AmazonS3",
+        "AmazonConnect",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "The file is in S3. Did the event filter include multipart upload completion? #ContactCenter #AmazonS3 #AmazonConnect #CallPathNotes #AIVoice"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "186-aws-vpc-egress",
+  "title": "Amazon Connect: The CRM Route That Went Missing",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 186",
+  "oneOff": true,
+  "scenes": [
+    {
+      "say": "Why did order lookups stop when the customer database was working?",
+      "show": {
+        "big": "Lookup failed"
+      },
+      "start": 0.0,
+      "end": 3.4870833333333335
+    },
+    {
+      "say": "Amazon Connect asks a function to look up an order.",
+      "show": {
+        "big": "Find the order"
+      },
+      "start": 3.4870833333333335,
+      "end": 6.487958333333333
+    },
+    {
+      "say": "That function now runs inside a private network.",
+      "show": {
+        "big": "A private subnet"
+      },
+      "start": 6.487958333333333,
+      "end": 9.411958333333333
+    },
+    {
+      "say": "And the order service sits on the public internet.",
+      "show": {
+        "big": "A public service"
+      },
+      "start": 9.411958333333333,
+      "end": 12.031208333333334
+    },
+    {
+      "say": "Moving the function to a public subnet alone won't fix it.",
+      "show": {
+        "big": "Still no route"
+      },
+      "start": 12.031208333333334,
+      "end": 15.274
+    },
+    {
+      "say": "In this example, traffic needs a route through both gateways.",
+      "show": {
+        "big": "Trace both hops"
+      },
+      "start": 15.274,
+      "end": 18.620125
+    },
+    {
+      "say": "Check the route and the rules for outgoing traffic.",
+      "show": {
+        "big": "Check outbound rules"
+      },
+      "start": 18.620125,
+      "end": 21.353375
+    },
+    {
+      "say": "Then test what the caller hears if the lookup fails.",
+      "show": {
+        "big": "Plan a fallback"
+      },
+      "start": 21.353375,
+      "end": 23.992958333333334
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "show": {
+        "big": "Follow Call Path Notes"
+      },
+      "start": 23.992958333333334,
+      "end": 26.64625
+    }
+  ],
+  "post": {
+    "youtube": {
+      "title": "Amazon Connect: The CRM Route That Went Missing #shorts",
+      "description": "An order lookup fails after a Lambda function moves into a VPC. Trace its route to the public API.\n\nFollow Call Path Notes for the whole series.\n\nSimulated example. No real customer data. Voice-over is AI-generated. Call Path Notes is an independent publication by the founder of ConnectOps. No vendor endorsement is implied.\n\n#ContactCenter #AWSLambda #AmazonConnect",
+      "tags": [
+        "ContactCenter",
+        "AWSLambda",
+        "AmazonConnect",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "An order lookup fails after a Lambda function moves into a VPC. Trace its route to the public API. #ContactCenter #AWSLambda #AmazonConnect #CallPathNotes #AIVoice"
+  }
+}

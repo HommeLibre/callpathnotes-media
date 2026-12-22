@@ -1,0 +1,94 @@
+{
+  "id": "185-service-level-denominator",
+  "title": "Better Service Level. Same Waiting Time.",
+  "series": "See it before the customer does",
+  "episode": "See it before the customer does · 185",
+  "oneOff": true,
+  "scenes": [
+    {
+      "say": "Your score just went up, but did anyone answer faster?",
+      "show": {
+        "big": "Faster service?"
+      },
+      "start": 0.0,
+      "end": 2.8525416666666668
+    },
+    {
+      "say": "Take a hundred calls and keep the waiting times fixed.",
+      "show": {
+        "big": "Same calls"
+      },
+      "start": 2.8525416666666668,
+      "end": 5.707625
+    },
+    {
+      "say": "Eighty callers reach an agent within twenty seconds.",
+      "show": {
+        "big": "80 answered"
+      },
+      "start": 5.707625,
+      "end": 8.589625
+    },
+    {
+      "say": "The other twenty hang up after five seconds.",
+      "show": {
+        "big": "20 hang up"
+      },
+      "start": 8.589625,
+      "end": 11.166333333333334
+    },
+    {
+      "say": "Count everyone and your score is eighty percent.",
+      "show": {
+        "big": "80 out of 100"
+      },
+      "start": 11.166333333333334,
+      "end": 13.635
+    },
+    {
+      "say": "Leave out those short calls and it jumps to a hundred percent.",
+      "show": {
+        "big": "80 out of 80"
+      },
+      "start": 13.635,
+      "end": 16.761
+    },
+    {
+      "say": "The only thing that changed was who you counted.",
+      "show": {
+        "big": "Same wait"
+      },
+      "start": 16.761,
+      "end": 19.347375
+    },
+    {
+      "say": "Check the formula before you celebrate a faster response.",
+      "show": {
+        "big": "Check the formula"
+      },
+      "start": 19.347375,
+      "end": 22.5545
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "show": {
+        "big": "Follow Call Path Notes"
+      },
+      "start": 22.5545,
+      "end": 25.207791666666665
+    }
+  ],
+  "post": {
+    "youtube": {
+      "title": "Better Service Level. Same Waiting Time. #shorts",
+      "description": "How can the score jump from 80% to 100% with exactly the same wait times? Check which callers count.\n\nFollow Call Path Notes for the whole series.\n\nSimulated example. No real customer data. Voice-over is AI-generated. Call Path Notes is an independent publication by the founder of ConnectOps. No vendor endorsement is implied.\n\n#ContactCenter #ServiceLevel #CustomerExperience",
+      "tags": [
+        "ContactCenter",
+        "ServiceLevel",
+        "CustomerExperience",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "How can the score jump from 80% to 100% with exactly the same wait times? Check which callers count. #ContactCenter #ServiceLevel #CustomerExperience #CallPathNotes #AIVoice"
+  }
+}

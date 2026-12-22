@@ -1,0 +1,94 @@
+{
+  "id": "181-caller-identity",
+  "title": "Your Phone Number Is Not Your Identity",
+  "series": "Broken customer journeys",
+  "episode": "Broken customer journeys · 181",
+  "oneOff": true,
+  "scenes": [
+    {
+      "say": "Does a familiar number tell you who's calling?",
+      "show": {
+        "big": "Who’s calling?"
+      },
+      "start": 0.0,
+      "end": 2.1195416666666667
+    },
+    {
+      "say": "Imagine two people sharing the same phone.",
+      "show": {
+        "big": "One shared phone"
+      },
+      "start": 2.1195416666666667,
+      "end": 4.502833333333333
+    },
+    {
+      "say": "When either of them calls support, the same name pops up.",
+      "show": {
+        "big": "One match"
+      },
+      "start": 4.502833333333333,
+      "end": 7.696625
+    },
+    {
+      "say": "Now the agent has a record, but who's actually speaking?",
+      "show": {
+        "big": "Which person?"
+      },
+      "start": 7.696625,
+      "end": 10.853708333333334
+    },
+    {
+      "say": "That's where recognition ends and verification begins.",
+      "show": {
+        "big": "Two different checks"
+      },
+      "start": 10.853708333333334,
+      "end": 14.029458333333332
+    },
+    {
+      "say": "Before sharing private details, check who's on the line.",
+      "show": {
+        "big": "Before you share"
+      },
+      "start": 14.029458333333332,
+      "end": 17.012125
+    },
+    {
+      "say": "Use the check required for that specific request.",
+      "show": {
+        "big": "Match the check"
+      },
+      "start": 17.012125,
+      "end": 19.775125
+    },
+    {
+      "say": "Then test your flow with two people and one phone.",
+      "show": {
+        "big": "Test both callers"
+      },
+      "start": 19.775125,
+      "end": 22.503208333333333
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "show": {
+        "big": "Follow Call Path Notes"
+      },
+      "start": 22.503208333333333,
+      "end": 25.1565
+    }
+  ],
+  "post": {
+    "youtube": {
+      "title": "Your Phone Number Is Not Your Identity #shorts",
+      "description": "A shared phone can bring up the right account for the wrong person. Test what happens when each person calls.\n\nFollow Call Path Notes for the whole series.\n\nSimulated example. No real customer data. Voice-over is AI-generated. Call Path Notes is an independent publication by the founder of ConnectOps. No vendor endorsement is implied.\n\n#ContactCenter #CallerID #CustomerExperience",
+      "tags": [
+        "ContactCenter",
+        "CallerID",
+        "CustomerExperience",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "A shared phone can bring up the right account for the wrong person. Test what happens when each person calls. #ContactCenter #CallerID #CustomerExperience #CallPathNotes #AIVoice"
+  }
+}

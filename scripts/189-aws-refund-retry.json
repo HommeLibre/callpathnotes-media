@@ -1,0 +1,94 @@
+{
+  "id": "189-aws-refund-retry",
+  "title": "Amazon Connect: One Refund Request, Two Payments",
+  "series": "Inside the AWS contact center",
+  "episode": "Inside the AWS contact center · 189",
+  "oneOff": true,
+  "scenes": [
+    {
+      "say": "One customer asked for a refund and got paid twice.",
+      "show": {
+        "big": "Paid twice"
+      },
+      "start": 0.0,
+      "end": 3.1908333333333334
+    },
+    {
+      "say": "Here's how that can happen during a call.",
+      "show": {
+        "big": "One request"
+      },
+      "start": 3.1908333333333334,
+      "end": 5.202875
+    },
+    {
+      "say": "The payment goes through, but the reply gets lost.",
+      "show": {
+        "big": "Reply lost"
+      },
+      "start": 5.202875,
+      "end": 7.978208333333333
+    },
+    {
+      "say": "So the application tries again with a new reference.",
+      "show": {
+        "big": "A new reference"
+      },
+      "start": 7.978208333333333,
+      "end": 10.851583333333334
+    },
+    {
+      "say": "The payment service treats it as a second refund.",
+      "show": {
+        "big": "Another refund"
+      },
+      "start": 10.851583333333334,
+      "end": 13.612958333333333
+    },
+    {
+      "say": "Give each refund a single reference and reuse it on every retry.",
+      "show": {
+        "big": "Reuse the key"
+      },
+      "start": 13.612958333333333,
+      "end": 17.4135
+    },
+    {
+      "say": "Make sure the payment service checks for duplicates.",
+      "show": {
+        "big": "Catch the retry"
+      },
+      "start": 17.4135,
+      "end": 19.894333333333332
+    },
+    {
+      "say": "Then test a lost reply and count the payments.",
+      "show": {
+        "big": "Check the ledger"
+      },
+      "start": 19.894333333333332,
+      "end": 22.752666666666666
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "show": {
+        "big": "Follow Call Path Notes"
+      },
+      "start": 22.752666666666666,
+      "end": 25.405958333333334
+    }
+  ],
+  "post": {
+    "youtube": {
+      "title": "Amazon Connect: One Refund Request, Two Payments #shorts",
+      "description": "A payment succeeds and the reply disappears. See how a stable refund reference can prevent a duplicate payment when the payment service supports it.\n\nFollow Call Path Notes for the whole series.\n\nSimulated example. No real customer data. Voice-over is AI-generated. Call Path Notes is an independent publication by the founder of ConnectOps. No vendor endorsement is implied.\n\n#ContactCenter #Idempotency #AmazonConnect",
+      "tags": [
+        "ContactCenter",
+        "Idempotency",
+        "AmazonConnect",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "A payment succeeds and the reply disappears. See how a stable refund reference can prevent a duplicate payment when the payment service supports it. #ContactCenter #Idempotency #AmazonConnect #CallPathNotes #AIVoice"
+  }
+}

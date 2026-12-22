@@ -1,0 +1,94 @@
+{
+  "id": "183-priority-starvation",
+  "title": "VIP Priority Can Leave Other Callers Waiting",
+  "series": "See it before the customer does",
+  "episode": "See it before the customer does · 183",
+  "oneOff": true,
+  "scenes": [
+    {
+      "say": "What if every new caller gets ahead of you?",
+      "show": {
+        "big": "Still waiting?"
+      },
+      "start": 0.0,
+      "end": 2.0225416666666667
+    },
+    {
+      "say": "You're first in the regular line, waiting for an agent.",
+      "show": {
+        "big": "First in line"
+      },
+      "start": 2.0225416666666667,
+      "end": 4.981083333333333
+    },
+    {
+      "say": "Just before the agent is free, a priority call arrives.",
+      "show": {
+        "big": "Priority arrives"
+      },
+      "start": 4.981083333333333,
+      "end": 8.336583333333333
+    },
+    {
+      "say": "The next minute, it happens again.",
+      "show": {
+        "big": "Another minute"
+      },
+      "start": 8.336583333333333,
+      "end": 10.112708333333334
+    },
+    {
+      "say": "Each time someone answers, you're still waiting.",
+      "show": {
+        "big": "No progress"
+      },
+      "start": 10.112708333333334,
+      "end": 12.559666666666667
+    },
+    {
+      "say": "So decide how long a regular caller should have to wait.",
+      "show": {
+        "big": "Set a limit"
+      },
+      "start": 12.559666666666667,
+      "end": 15.479541666666666
+    },
+    {
+      "say": "Then give them a way through when they reach that limit.",
+      "show": {
+        "big": "Let them through"
+      },
+      "start": 15.479541666666666,
+      "end": 18.098791666666667
+    },
+    {
+      "say": "Test both lines while priority calls keep coming in.",
+      "show": {
+        "big": "Test a surge"
+      },
+      "start": 18.098791666666667,
+      "end": 21.464458333333333
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "show": {
+        "big": "Follow Call Path Notes"
+      },
+      "start": 21.464458333333333,
+      "end": 24.11775
+    }
+  ],
+  "post": {
+    "youtube": {
+      "title": "VIP Priority Can Leave Other Callers Waiting #shorts",
+      "description": "Watch how one caller stays first in line as priority calls keep coming. When should the wait override priority?\n\nFollow Call Path Notes for the whole series.\n\nSimulated example. No real customer data. Voice-over is AI-generated. Call Path Notes is an independent publication by the founder of ConnectOps. No vendor endorsement is implied.\n\n#ContactCenter #CallRouting #CustomerExperience",
+      "tags": [
+        "ContactCenter",
+        "CallRouting",
+        "CustomerExperience",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Watch how one caller stays first in line as priority calls keep coming. When should the wait override priority? #ContactCenter #CallRouting #CustomerExperience #CallPathNotes #AIVoice"
+  }
+}

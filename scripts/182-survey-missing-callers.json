@@ -1,0 +1,94 @@
+{
+  "id": "182-survey-missing-callers",
+  "title": "Your Survey Missed the Callers Who Left",
+  "series": "Broken customer journeys",
+  "episode": "Broken customer journeys · 182",
+  "oneOff": true,
+  "scenes": [
+    {
+      "say": "How can every rating be perfect when callers are walking away?",
+      "show": {
+        "big": "Five stars?"
+      },
+      "start": 0.0,
+      "end": 3.343958333333333
+    },
+    {
+      "say": "Let's follow a hundred people who call for help.",
+      "show": {
+        "big": "100 callers"
+      },
+      "start": 3.343958333333333,
+      "end": 5.834375
+    },
+    {
+      "say": "Twenty hang up before anyone answers.",
+      "show": {
+        "big": "20 hang up"
+      },
+      "start": 5.834375,
+      "end": 7.931583333333333
+    },
+    {
+      "say": "Only the other eighty get a survey.",
+      "show": {
+        "big": "80 invited"
+      },
+      "start": 7.931583333333333,
+      "end": 9.854208333333334
+    },
+    {
+      "say": "Ten reply, and all ten give you five stars.",
+      "show": {
+        "big": "10 replies"
+      },
+      "start": 9.854208333333334,
+      "end": 12.682791666666667
+    },
+    {
+      "say": "That leaves ninety people whose opinions you don't know.",
+      "show": {
+        "big": "90 unknown"
+      },
+      "start": 12.682791666666667,
+      "end": 15.57425
+    },
+    {
+      "say": "So next to your score, show how many people responded.",
+      "show": {
+        "big": "Show the coverage"
+      },
+      "start": 15.57425,
+      "end": 18.455041666666666
+    },
+    {
+      "say": "And check who never had a chance to answer.",
+      "show": {
+        "big": "Who’s missing?"
+      },
+      "start": 18.455041666666666,
+      "end": 20.876958333333334
+    },
+    {
+      "say": "Follow Call Path Notes for the whole series.",
+      "show": {
+        "big": "Follow Call Path Notes"
+      },
+      "start": 20.876958333333334,
+      "end": 23.53025
+    }
+  ],
+  "post": {
+    "youtube": {
+      "title": "Your Survey Missed the Callers Who Left #shorts",
+      "description": "Ten perfect ratings from a hundred callers. Who never got a chance to answer?\n\nFollow Call Path Notes for the whole series.\n\nSimulated example. No real customer data. Voice-over is AI-generated. Call Path Notes is an independent publication by the founder of ConnectOps. No vendor endorsement is implied.\n\n#ContactCenter #CustomerFeedback #CustomerExperience",
+      "tags": [
+        "ContactCenter",
+        "CustomerFeedback",
+        "CustomerExperience",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Ten perfect ratings from a hundred callers. Who never got a chance to answer? #ContactCenter #CustomerFeedback #CustomerExperience #CallPathNotes #AIVoice"
+  }
+}
