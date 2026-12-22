@@ -13,6 +13,7 @@
   {"date": "2026-12-22", "time": "21:30", "id": "019-aws-audio-path", "mode": "publish", "networks": ["tiktok"]},
   {"date": "2026-12-23", "time": "08:30", "id": "013-resolution-cost", "mode": "publish", "networks": ["linkedin", "tiktok"]},
   {"date": "2026-12-23", "time": "11:00", "id": "014-hold-estimate", "mode": "publish", "networks": ["tiktok"]},
+  {"date": "2026-12-23", "time": "12:15", "id": "130-tomorrow-press-one", "mode": "publish", "networks": ["tiktok"]},
   {"date": "2026-12-23", "time": "13:30", "id": "015-no-input", "mode": "publish", "networks": ["tiktok"]},
   {"date": "2026-12-23", "time": "15:30", "id": "090-aws-bot-handoff", "mode": "publish", "networks": ["tiktok"]},
   {"date": "2026-12-23", "time": "17:00", "id": "016-time-zone", "mode": "publish", "networks": ["tiktok"]},
