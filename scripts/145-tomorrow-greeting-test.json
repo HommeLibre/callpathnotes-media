@@ -1,0 +1,204 @@
+{
+  "id": "145-tomorrow-greeting-test",
+  "title": "Hello passed. Which department?",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 16",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "Hello passed. Which department?",
+      "show": {
+        "hook": "Hello passed. Which department?",
+        "icon": "headset",
+        "bg": "coral"
+      }
+    },
+    {
+      "say": "Hello, welcome! How can I help?",
+      "speaker": "ai",
+      "show": {
+        "voice": {
+          "badge": "Opening A",
+          "turns": [
+            [
+              "ai",
+              "Hello, welcome! How can I help?"
+            ],
+            [
+              "caller",
+              "Sorry, have I reached repairs?"
+            ]
+          ],
+          "upto": 1
+        }
+      }
+    },
+    {
+      "say": "Sorry, have I reached repairs?",
+      "speaker": "caller",
+      "show": {
+        "voice": {
+          "badge": "Opening A",
+          "turns": [
+            [
+              "ai",
+              "Hello, welcome! How can I help?"
+            ],
+            [
+              "caller",
+              "Sorry, have I reached repairs?"
+            ]
+          ],
+          "upto": 2
+        }
+      }
+    },
+    {
+      "say": "That welcome gets a yes. Did the agent name the department? No.",
+      "show": {
+        "score": {
+          "head": "Opening review",
+          "items": [
+            [
+              "A · Welcomed caller",
+              true
+            ],
+            [
+              "A · Named department",
+              false
+            ],
+            [
+              "B · Welcomed caller",
+              true
+            ],
+            [
+              "B · Named department",
+              true
+            ]
+          ],
+          "upto": 2
+        }
+      }
+    },
+    {
+      "say": "Hello, welcome to repairs. How can I help?",
+      "speaker": "ai",
+      "show": {
+        "voice": {
+          "badge": "Opening B",
+          "turns": [
+            [
+              "ai",
+              "Hello, welcome to repairs. How can I help?"
+            ],
+            [
+              "caller",
+              "Perfect. My toaster's just launched breakfast across the kitchen."
+            ]
+          ],
+          "upto": 1
+        }
+      }
+    },
+    {
+      "say": "Perfect. My toaster's just launched breakfast across the kitchen.",
+      "speaker": "caller",
+      "show": {
+        "voice": {
+          "badge": "Opening B",
+          "turns": [
+            [
+              "ai",
+              "Hello, welcome to repairs. How can I help?"
+            ],
+            [
+              "caller",
+              "Perfect. My toaster's just launched breakfast across the kitchen."
+            ]
+          ],
+          "upto": 2
+        }
+      }
+    },
+    {
+      "say": "Simulated example. Both checks pass this time. Overall, three out of four passed. That's seventy five percent.",
+      "show": {
+        "score": {
+          "head": "Opening review",
+          "items": [
+            [
+              "A · Welcomed caller",
+              true
+            ],
+            [
+              "A · Named department",
+              false
+            ],
+            [
+              "B · Welcomed caller",
+              true
+            ],
+            [
+              "B · Named department",
+              true
+            ]
+          ],
+          "upto": 4,
+          "score": 75
+        }
+      },
+      "caption": "Simulated example. Both checks pass this time. Overall, 3 out of 4 passed. That's 75%."
+    },
+    {
+      "say": "AI grading can use department names you specify. Check its work.",
+      "show": {
+        "big": "Does “repairs” count?",
+        "sub": "Define accepted names"
+      }
+    },
+    {
+      "say": "Save this greeting test. Check the welcome, list accepted department names, then grade the introduction separately.",
+      "show": {
+        "list": [
+          "Check for a welcome",
+          "List accepted department names",
+          "Grade the introduction separately"
+        ],
+        "head": "Greeting review",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Did they say where you landed?"
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Can a friendly greeting leave callers wondering where they landed?\n\nAI grading instructions can define accepted department names. In this simulation both openings include a welcome. Only the second names repairs, so 3 of 4 checks pass (75%). Verify the AI’s decisions.\n\nBefore the next greeting review:\n\n1. Check for a welcome.\n2. List accepted department names.\n3. Grade the introduction separately.\n\nWhich short names would you accept for your department?\n\nContact center of tomorrow · 16\n\nSimulated example. Voice-over is AI-generated.\n\n#QualityAssurance #CallMonitoring #ContactCenter",
+    "youtube": {
+      "title": "How to Grade a Call Center Greeting With Two Checks #shorts",
+      "description": "Can a friendly greeting leave callers wondering where they landed? AI grading instructions can define accepted department names. In this simulation both openings include a welcome. Only the second names repairs, so 3 of 4 checks pass (75%). Verify the AI’s decisions.\n\nThe practice: Check for a welcome. List accepted department names. Grade the introduction separately.\n\nEpisode 16 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#QualityAssurance #CallMonitoring #ContactCenter #Shorts",
+      "tags": [
+        "call center greeting checklist",
+        "grade department introduction",
+        "greeting quality monitoring",
+        "AI grading instructions",
+        "call opening script",
+        "quality scorecard",
+        "call review",
+        "agent greeting",
+        "automated QA",
+        "quality assurance",
+        "call monitoring",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save these greeting checks for a warm welcome that leaves callers guessing. #qualityassurance #callmonitoring #contactcenter #callcenter #customerservice"
+  }
+}

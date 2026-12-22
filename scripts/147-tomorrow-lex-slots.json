@@ -1,0 +1,228 @@
+{
+  "id": "147-tomorrow-lex-slots",
+  "title": "I already gave you Friday!",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 18",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "I already gave you Friday!",
+      "show": {
+        "hook": "I already gave you Friday!",
+        "icon": "calendar",
+        "bg": "ink"
+      }
+    },
+    {
+      "say": "Friday, please. A table outside for the whole book club. Assuming anybody finished the book.",
+      "speaker": "caller",
+      "show": {
+        "voice": {
+          "badge": "Table booking",
+          "turns": [
+            [
+              "caller",
+              "Friday, please. A table outside for the whole book club. Assuming anybody finished the book."
+            ],
+            [
+              "ai",
+              "What day would you like to come in?"
+            ],
+            [
+              "caller",
+              "Friday. Still Friday."
+            ]
+          ],
+          "upto": 1
+        }
+      }
+    },
+    {
+      "say": "What day would you like to come in?",
+      "speaker": "ai",
+      "show": {
+        "voice": {
+          "badge": "Table booking",
+          "turns": [
+            [
+              "caller",
+              "Friday, please. A table outside for the whole book club. Assuming anybody finished the book."
+            ],
+            [
+              "ai",
+              "What day would you like to come in?"
+            ],
+            [
+              "caller",
+              "Friday. Still Friday."
+            ]
+          ],
+          "upto": 2
+        }
+      }
+    },
+    {
+      "say": "Friday. Still Friday.",
+      "speaker": "caller",
+      "show": {
+        "voice": {
+          "badge": "Table booking",
+          "turns": [
+            [
+              "caller",
+              "Friday, please. A table outside for the whole book club. Assuming anybody finished the book."
+            ],
+            [
+              "ai",
+              "What day would you like to come in?"
+            ],
+            [
+              "caller",
+              "Friday. Still Friday."
+            ]
+          ],
+          "upto": 3
+        }
+      }
+    },
+    {
+      "say": "In Amazon Lex, an intent holds slots for the values needed to fulfill a request.",
+      "show": {
+        "flow": {
+          "head": "Book a table",
+          "nodes": [
+            [
+              "Table",
+              "ticket"
+            ],
+            [
+              "Friday",
+              "calendar"
+            ],
+            [
+              "Outside",
+              "doc"
+            ],
+            [
+              "Party size",
+              "person"
+            ]
+          ],
+          "active": 1
+        }
+      }
+    },
+    {
+      "say": "The bot missed the point. Friday and outside are filled in. What's missing?",
+      "show": {
+        "flow": {
+          "head": "Book a table",
+          "nodes": [
+            [
+              "Table",
+              "ticket"
+            ],
+            [
+              "Friday",
+              "calendar"
+            ],
+            [
+              "Outside",
+              "doc"
+            ],
+            [
+              "Party size",
+              "person"
+            ]
+          ],
+          "active": 3,
+          "fail": 3
+        }
+      }
+    },
+    {
+      "say": "How many readers should I set the table for?",
+      "speaker": "ai",
+      "show": {
+        "voice": {
+          "badge": "Try again",
+          "turns": [
+            [
+              "ai",
+              "How many readers should I set the table for?"
+            ],
+            [
+              "caller",
+              "Do we count people who only saw the movie?"
+            ]
+          ],
+          "upto": 1
+        }
+      }
+    },
+    {
+      "say": "Do we count people who only saw the movie?",
+      "speaker": "caller",
+      "show": {
+        "voice": {
+          "badge": "Try again",
+          "turns": [
+            [
+              "ai",
+              "How many readers should I set the table for?"
+            ],
+            [
+              "caller",
+              "Do we count people who only saw the movie?"
+            ]
+          ],
+          "upto": 2
+        }
+      }
+    },
+    {
+      "say": "Save this redesign check. List required slots, mark what you already have, then ask for what's missing.",
+      "show": {
+        "list": [
+          "List required slots",
+          "Mark values already supplied",
+          "Ask for the missing value"
+        ],
+        "head": "Booking redesign",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Keep Friday. Ask how many."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why ask for Friday again when the booking needs a headcount?\n\nAmazon Lex intents contain slots for fulfillment parameters. In this simulated booking, the bot has the date and seating preference but asks for the date again. Party size is missing.\n\nBefore the next booking redesign:\n\n1. List required slots.\n2. Mark values already supplied.\n3. Ask for the missing value.\n\nWhich slot would you ask for next?\n\nContact center of tomorrow · 18\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonLex #VoiceAI #ContactCenter",
+    "youtube": {
+      "title": "Why an Amazon Lex Bot Asks for the Date Twice #shorts",
+      "description": "Why ask for Friday again when the booking needs a headcount? Amazon Lex intents contain slots for fulfillment parameters. In this simulated booking, the bot has the date and seating preference but asks for the date again. Party size is missing.\n\nThe practice: List required slots. Mark values already supplied. Ask for the missing value.\n\nEpisode 18 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonLex #VoiceAI #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Lex repeated question",
+        "Lex intent slots",
+        "Amazon Lex booking bot",
+        "missing slot value",
+        "slot elicitation",
+        "fulfillment parameters",
+        "Amazon Lex",
+        "voice bot testing",
+        "conversation design",
+        "booking assistant",
+        "voice AI",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this slot check for a bot that keeps asking for the date. #amazonlex #voiceai #contactcenter #callcenter #customerservice"
+  }
+}

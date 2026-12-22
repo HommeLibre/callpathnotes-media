@@ -1,0 +1,121 @@
+{
+  "id": "146-tomorrow-workload",
+  "title": "Same calls. Double the work.",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 17",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "Same calls. Double the work.",
+      "show": {
+        "hook": "Same calls. Double the work.",
+        "icon": "clock",
+        "bg": "cream"
+      }
+    },
+    {
+      "say": "Simulated example. ten returns calls take three minutes each.",
+      "show": {
+        "big": "10 calls × 3 minutes",
+        "sub": "Returns desk this morning"
+      },
+      "caption": "Simulated example. 10 returns calls take 3 minutes each."
+    },
+    {
+      "say": "That's thirty minutes of work for the returns desk.",
+      "show": {
+        "counter": {
+          "head": "Returns desk this morning",
+          "from": 0,
+          "to": 30,
+          "unit": " min",
+          "label": "Total handling time"
+        }
+      }
+    },
+    {
+      "say": "Replay the morning. Same ten calls, but each takes six minutes.",
+      "show": {
+        "big": "10 calls × 6 minutes",
+        "sub": "Same morning replayed"
+      }
+    },
+    {
+      "say": "Watch the workload jump to sixty minutes. The call count hasn't budged.",
+      "show": {
+        "counter": {
+          "head": "Returns desk this morning",
+          "from": 30,
+          "to": 60,
+          "unit": " min",
+          "label": "Total handling time"
+        }
+      }
+    },
+    {
+      "say": "Capacity plans show forecast volume and average handle time. You need both before you talk staffing.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "First run",
+            "lines": [
+              "10 calls × 3 minutes",
+              "30 minutes of work"
+            ]
+          },
+          "right": {
+            "head": "Replay",
+            "lines": [
+              "10 calls × 6 minutes",
+              "60 minutes of work"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "say": "Save this staffing calculation. Pick an interval, count the calls, then multiply by average handle time to get workload.",
+      "show": {
+        "list": [
+          "Choose a time interval",
+          "Count calls in that interval",
+          "Multiply by average handle time"
+        ],
+        "head": "Staffing review",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Count the minutes behind the calls"
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "How can the same call count mean twice the work?\n\nCapacity plans show forecast volume and average handle time. In this simulated morning, 10 calls × 3 minutes = 30 minutes of work. Replay it at 10 calls × 6 minutes = 60 minutes.\n\nBefore the next staffing review:\n\n1. Choose a time interval.\n2. Count calls in that interval.\n3. Multiply by average handle time.\n\nWhich interval would you recalculate first?\n\nContact center of tomorrow · 17\n\nSimulated example. Voice-over is AI-generated.\n\n#WorkforceManagement #CapacityPlanning #ContactCenter",
+    "youtube": {
+      "title": "How to Calculate Call Center Workload Before Staffing #shorts",
+      "description": "How can the same call count mean twice the work? Capacity plans show forecast volume and average handle time. In this simulated morning, 10 calls × 3 minutes = 30 minutes of work. Replay it at 10 calls × 6 minutes = 60 minutes.\n\nThe practice: Choose a time interval. Count calls in that interval. Multiply by average handle time.\n\nEpisode 17 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#WorkforceManagement #CapacityPlanning #ContactCenter #Shorts",
+      "tags": [
+        "call center workload formula",
+        "call volume times AHT",
+        "calculate workload minutes",
+        "average handle time",
+        "capacity plan forecast",
+        "call volume forecast",
+        "staffing calculation",
+        "call center staffing",
+        "capacity planning",
+        "WFM",
+        "workforce management",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save the workload formula for a shift where call counts stay flat but handle time doubles. #workforcemanagement #capacityplanning #contactcenter #callcenter #customerservice"
+  }
+}

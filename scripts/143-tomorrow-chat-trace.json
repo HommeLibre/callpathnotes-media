@@ -1,0 +1,197 @@
+{
+  "id": "143-tomorrow-chat-trace",
+  "title": "The chat lost my order.",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 14",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "The chat lost my order.",
+      "show": {
+        "hook": "The chat lost my order.",
+        "icon": "chat",
+        "bg": "coral"
+      }
+    },
+    {
+      "say": "Bea types, where's order PINE? The chat replies, order not found.",
+      "show": {
+        "tools": {
+          "head": "Find my parcel",
+          "center": "Chat AI",
+          "items": [
+            [
+              "Read message",
+              "chat"
+            ],
+            [
+              "Find order",
+              "search"
+            ],
+            [
+              "Reply",
+              "mail"
+            ]
+          ],
+          "active": [
+            2
+          ],
+          "result": "Order not found"
+        }
+      }
+    },
+    {
+      "say": "Rewind to the lookup. The AI searched for the word order.",
+      "show": {
+        "tools": {
+          "head": "Find my parcel",
+          "center": "Chat AI",
+          "items": [
+            [
+              "Read message",
+              "chat"
+            ],
+            [
+              "Find order",
+              "search"
+            ],
+            [
+              "Reply",
+              "mail"
+            ]
+          ],
+          "active": [
+            1
+          ],
+          "result": "Search term = order"
+        }
+      }
+    },
+    {
+      "say": "Now check the message. There's PINE, right where Bea put it.",
+      "show": {
+        "tools": {
+          "head": "Find my parcel",
+          "center": "Chat AI",
+          "items": [
+            [
+              "Read message",
+              "chat"
+            ],
+            [
+              "Find order",
+              "search"
+            ],
+            [
+              "Reply",
+              "mail"
+            ]
+          ],
+          "active": [
+            0
+          ],
+          "result": "Where’s order PINE?"
+        }
+      }
+    },
+    {
+      "say": "On December seventeenth, Amazon Connect added self-service chat traces and flow logs alongside transcripts.",
+      "show": {
+        "flow": {
+          "head": "Replay the chat",
+          "nodes": [
+            [
+              "Transcript",
+              "chat"
+            ],
+            [
+              "Lookup trace",
+              "search"
+            ],
+            [
+              "Flow error",
+              "doc"
+            ],
+            [
+              "Reply",
+              "mail"
+            ]
+          ],
+          "active": 0
+        }
+      }
+    },
+    {
+      "say": "Line them up. The lookup failed because the AI passed the wrong word.",
+      "show": {
+        "flow": {
+          "head": "Replay the chat",
+          "nodes": [
+            [
+              "Transcript",
+              "chat"
+            ],
+            [
+              "Lookup trace",
+              "search"
+            ],
+            [
+              "Flow error",
+              "doc"
+            ],
+            [
+              "Reply",
+              "mail"
+            ]
+          ],
+          "active": 1,
+          "fail": 1
+        }
+      }
+    },
+    {
+      "say": "Save this chat review. Copy the message, inspect what went into the tool, then match the error to the reply.",
+      "show": {
+        "list": [
+          "Copy the original input",
+          "Inspect the tool and its arguments",
+          "Match the error to the reply"
+        ],
+        "head": "Chat review",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Read what the tool received"
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why did chat miss an order number in plain sight?\n\nOn December 17, 2026, Amazon Connect added self-service chat traces and flow logs alongside transcripts. In this simulation the AI sent “order” to the lookup tool instead of “PINE”.\n\nBefore the next chat review:\n\n1. Copy the original input.\n2. Inspect the tool and its arguments.\n3. Match the error to the reply.\n\nWhere would you look for the first mismatch?\n\nContact center of tomorrow · 14\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AIAgents #ContactCenter",
+    "youtube": {
+      "title": "How to Trace a Failed Amazon Connect Self-Service Chat #shorts",
+      "description": "Why did chat miss an order number in plain sight? On December 17, 2026, Amazon Connect added self-service chat traces and flow logs alongside transcripts. In this simulation the AI sent “order” to the lookup tool instead of “PINE”.\n\nThe practice: Copy the original input. Inspect the tool and its arguments. Match the error to the reply.\n\nEpisode 14 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #AIAgents #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Connect self service chat traces",
+        "debug chat tool arguments",
+        "Amazon Connect flow logs",
+        "order lookup failure",
+        "AI agent trace",
+        "chat transcript review",
+        "chatbot debugging",
+        "tool call errors",
+        "self service chat",
+        "Amazon Connect",
+        "contact center AI",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this trace checklist for an order lookup that fails in chat. #amazonconnect #aiagents #contactcenter #callcenter #customerservice"
+  }
+}

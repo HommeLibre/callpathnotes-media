@@ -1,0 +1,213 @@
+{
+  "id": "150-tomorrow-awkward-pause",
+  "title": "The bot stole my turn!",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 21",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "The bot stole my turn!",
+      "show": {
+        "hook": "The bot stole my turn!",
+        "icon": "wave",
+        "bg": "cream"
+      }
+    },
+    {
+      "say": "Could you send the flowers to…",
+      "speaker": "caller",
+      "show": {
+        "voice": {
+          "badge": "High sensitivity",
+          "turns": [
+            [
+              "caller",
+              "Could you send the flowers to…"
+            ],
+            [
+              "ai",
+              "Your home address?"
+            ],
+            [
+              "caller",
+              "…the theatre. I'm in the play."
+            ]
+          ],
+          "upto": 1
+        }
+      }
+    },
+    {
+      "say": "Your home address?",
+      "speaker": "ai",
+      "show": {
+        "voice": {
+          "badge": "High sensitivity",
+          "turns": [
+            [
+              "caller",
+              "Could you send the flowers to…"
+            ],
+            [
+              "ai",
+              "Your home address?"
+            ],
+            [
+              "caller",
+              "…the theatre. I'm in the play."
+            ]
+          ],
+          "upto": 2
+        }
+      }
+    },
+    {
+      "say": "…the theatre. I'm in the play.",
+      "speaker": "caller",
+      "show": {
+        "voice": {
+          "badge": "High sensitivity",
+          "turns": [
+            [
+              "caller",
+              "Could you send the flowers to…"
+            ],
+            [
+              "ai",
+              "Your home address?"
+            ],
+            [
+              "caller",
+              "…the theatre. I'm in the play."
+            ]
+          ],
+          "upto": 3
+        }
+      }
+    },
+    {
+      "say": "Could you send the flowers to…",
+      "speaker": "caller",
+      "show": {
+        "voice": {
+          "badge": "Low sensitivity",
+          "turns": [
+            [
+              "caller",
+              "Could you send the flowers to…"
+            ],
+            [
+              "caller",
+              "…the theatre. I'm in the play."
+            ],
+            [
+              "ai",
+              "Which theatre should I send them to?"
+            ]
+          ],
+          "upto": 1
+        }
+      }
+    },
+    {
+      "say": "…the theatre. I'm in the play.",
+      "speaker": "caller",
+      "show": {
+        "voice": {
+          "badge": "Low sensitivity",
+          "turns": [
+            [
+              "caller",
+              "Could you send the flowers to…"
+            ],
+            [
+              "caller",
+              "…the theatre. I'm in the play."
+            ],
+            [
+              "ai",
+              "Which theatre should I send them to?"
+            ]
+          ],
+          "upto": 2
+        }
+      }
+    },
+    {
+      "say": "Which theatre should I send them to?",
+      "speaker": "ai",
+      "show": {
+        "voice": {
+          "badge": "Low sensitivity",
+          "turns": [
+            [
+              "caller",
+              "Could you send the flowers to…"
+            ],
+            [
+              "caller",
+              "…the theatre. I'm in the play."
+            ],
+            [
+              "ai",
+              "Which theatre should I send them to?"
+            ]
+          ],
+          "upto": 3
+        }
+      }
+    },
+    {
+      "say": "Nova two Sonic supports low, medium and high pause sensitivity. Here the AI jumped in on high. On low, it waited.",
+      "show": {
+        "big": "Pause sensitivity",
+        "sub": "Nova 2 Sonic · Low / Medium / High"
+      },
+      "caption": "Nova 2 Sonic supports low, medium and high pause sensitivity. Here the AI jumped in on high. On low, it waited."
+    },
+    {
+      "say": "Save this voice test. Replay the pause at each setting. Test background noise separately, then try interrupting.",
+      "show": {
+        "list": [
+          "Replay the same hesitation",
+          "Add background noise separately",
+          "Try a deliberate interruption"
+        ],
+        "head": "Voice test",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Leave room for the rest of the sentence"
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Did the caller finish speaking or just pause to think?\n\nNova 2 Sonic supports low, medium and high pause sensitivity. In this simulation the AI waits on low. On high it jumps in before the caller says “the theatre”. Replay the same hesitation across settings to check who speaks next.\n\nBefore the next voice test:\n\n1. Replay the same hesitation.\n2. Add background noise separately.\n3. Try a deliberate interruption.\n\nWhich pause in your test calls is easiest to misread?\n\nContact center of tomorrow · 21\n\nSimulated example. Voice-over is AI-generated.\n\n#VoiceAI #AmazonNova #ContactCenter",
+    "youtube": {
+      "title": "How to Test Pause Sensitivity in Nova 2 Sonic #shorts",
+      "description": "Did the caller finish speaking or just pause to think? Nova 2 Sonic supports low, medium and high pause sensitivity. In this simulation the AI waits on low. On high it jumps in before the caller says “the theatre”. Replay the same hesitation across settings to check who speaks next.\n\nThe practice: Replay the same hesitation. Add background noise separately. Try a deliberate interruption.\n\nEpisode 21 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#VoiceAI #AmazonNova #ContactCenter #Shorts",
+      "tags": [
+        "Nova 2 Sonic pause sensitivity",
+        "voice bot interrupts caller",
+        "test speech pauses",
+        "voice AI turn taking",
+        "Amazon Nova 2 Sonic",
+        "hesitation testing",
+        "interruption test",
+        "background noise test",
+        "speech to speech",
+        "voice agent testing",
+        "conversational AI",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this pause test for a voice bot that cuts callers off. #voiceai #amazonnova #contactcenter #callcenter #customerservice"
+  }
+}

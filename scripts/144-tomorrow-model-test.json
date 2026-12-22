@@ -1,0 +1,135 @@
+{
+  "id": "144-tomorrow-model-test",
+  "title": "Both models said yes. Oops.",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 15",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "Both models said yes. Oops.",
+      "show": {
+        "hook": "Both models said yes. Oops.",
+        "icon": "doc",
+        "bg": "ink"
+      }
+    },
+    {
+      "say": "Pick a text model in Amazon Bedrock. Ask, can I return engraved boots?",
+      "show": {
+        "models": {
+          "head": "Can I return engraved boots?",
+          "door": "Amazon Bedrock",
+          "items": [
+            "Amazon",
+            "Anthropic"
+          ],
+          "pick": 0
+        }
+      }
+    },
+    {
+      "say": "Switch providers. Bedrock lists Amazon and Anthropic. Keep the question and policy identical.",
+      "show": {
+        "models": {
+          "head": "Can I return engraved boots?",
+          "door": "Amazon Bedrock",
+          "items": [
+            "Amazon",
+            "Anthropic"
+          ],
+          "pick": 1
+        }
+      }
+    },
+    {
+      "say": "In our simulated test, both answers say yes. One even quotes the returns clause.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "Both answers",
+            "lines": [
+              "Yes, returns accepted"
+            ]
+          },
+          "right": {
+            "head": "Next line",
+            "lines": [
+              "Engraved items excluded"
+            ]
+          },
+          "show": "left"
+        }
+      }
+    },
+    {
+      "say": "Read the next line. Engraved items are excluded. Both models got it wrong.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "Both answers",
+            "lines": [
+              "Yes, returns accepted"
+            ]
+          },
+          "right": {
+            "head": "Next line",
+            "lines": [
+              "Engraved items excluded"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "say": "Would you pick the faster answer now?",
+      "show": {
+        "big": "Speed test?",
+        "sub": "Check the exception first"
+      }
+    },
+    {
+      "say": "Save this model test. Check the answer against the policy, time each reply, and compare costs on identical cases.",
+      "show": {
+        "list": [
+          "Check answers against the policy",
+          "Time each reply",
+          "Compare costs on identical cases"
+        ],
+        "head": "Model comparison",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Read the exception first"
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Would you trust two models that agree on a return?\n\nAmazon Bedrock lists providers including Amazon and Anthropic. In this fictional test both answers miss the engraving exclusion. These are simulated replies, not benchmark results.\n\nBefore the next model comparison:\n\n1. Check answers against the policy.\n2. Time each reply.\n3. Compare costs on identical cases.\n\nWhich policy exception would you put in the test?\n\nContact center of tomorrow · 15\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonBedrock #GenerativeAI #ContactCenter",
+    "youtube": {
+      "title": "How to Compare Amazon Bedrock Models on Policy Questions #shorts",
+      "description": "Would you trust two models that agree on a return? Amazon Bedrock lists providers including Amazon and Anthropic. In this fictional test both answers miss the engraving exclusion. These are simulated replies, not benchmark results.\n\nThe practice: Check answers against the policy. Time each reply. Compare costs on identical cases.\n\nEpisode 15 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonBedrock #GenerativeAI #ContactCenter #Shorts",
+      "tags": [
+        "compare Amazon Bedrock models",
+        "test policy answers",
+        "model evaluation cases",
+        "AI policy exceptions",
+        "grounded answers",
+        "model response time",
+        "model cost comparison",
+        "Amazon Bedrock",
+        "Anthropic",
+        "generative AI",
+        "contact center AI",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this model comparison for the day both answers miss the same exception. #amazonbedrock #generativeai #contactcenter #callcenter #customerservice"
+  }
+}

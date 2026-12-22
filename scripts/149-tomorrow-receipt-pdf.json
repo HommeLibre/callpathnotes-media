@@ -1,0 +1,186 @@
+{
+  "id": "149-tomorrow-receipt-pdf",
+  "title": "One letter. Wrong order.",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 20",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "One letter. Wrong order.",
+      "show": {
+        "hook": "One letter. Wrong order.",
+        "icon": "mail",
+        "bg": "ink"
+      }
+    },
+    {
+      "say": "Kim emails a photo of a cracked lamp. Where's the order ID? In the attached receipt.",
+      "show": {
+        "flow": {
+          "head": "The cracked lamp",
+          "nodes": [
+            [
+              "Email",
+              "mail"
+            ],
+            [
+              "Receipt: LIME",
+              "doc"
+            ],
+            [
+              "AI reads LINE",
+              "core"
+            ],
+            [
+              "Route case",
+              "ticket"
+            ]
+          ],
+          "active": 0
+        }
+      }
+    },
+    {
+      "say": "On December eighth, Amazon Connect extended information extraction to emails and attachments.",
+      "show": {
+        "flow": {
+          "head": "The cracked lamp",
+          "nodes": [
+            [
+              "Email",
+              "mail"
+            ],
+            [
+              "Receipt: LIME",
+              "doc"
+            ],
+            [
+              "AI reads LINE",
+              "core"
+            ],
+            [
+              "Route case",
+              "ticket"
+            ]
+          ],
+          "active": 1
+        }
+      }
+    },
+    {
+      "say": "Look closely. The receipt says LIME. Our simulated AI reads LINE.",
+      "show": {
+        "flow": {
+          "head": "The cracked lamp",
+          "nodes": [
+            [
+              "Email",
+              "mail"
+            ],
+            [
+              "Receipt: LIME",
+              "doc"
+            ],
+            [
+              "AI reads LINE",
+              "core"
+            ],
+            [
+              "Route case",
+              "ticket"
+            ]
+          ],
+          "active": 2,
+          "fail": 2
+        }
+      }
+    },
+    {
+      "say": "Here's the trap. LINE is a real order in our shop. It's a rug.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "Extracted ID",
+            "lines": [
+              "LINE",
+              "Rug"
+            ]
+          },
+          "right": {
+            "head": "Receipt",
+            "lines": [
+              "LIME",
+              "Lamp"
+            ]
+          },
+          "show": "left"
+        }
+      }
+    },
+    {
+      "say": "Compare the receipt with the order before routing. That rug has suffered enough.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "Extracted ID",
+            "lines": [
+              "LINE",
+              "Rug"
+            ]
+          },
+          "right": {
+            "head": "Receipt",
+            "lines": [
+              "LIME",
+              "Lamp"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "say": "Save this routing test. Read the original ID, match the order and item, and hold any mismatch for review.",
+      "show": {
+        "list": [
+          "Read the ID on the attachment",
+          "Match it to the order and item",
+          "Hold mismatches for review"
+        ],
+        "head": "Email routing test",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Check the letter before routing"
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "What if the wrong order ID also exists?\n\nOn December 8, 2026, Amazon Connect extended information extraction to email and attachments. In this simulated shop the AI reads LIME as LINE, turning a lamp complaint into a rug case.\n\nBefore the next email routing test:\n\n1. Read the ID on the attachment.\n2. Match it to the order and item.\n3. Hold mismatches for review.\n\nWhich field would catch that mix-up in your inbox?\n\nContact center of tomorrow · 20\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #EmailRouting #ContactCenter",
+    "youtube": {
+      "title": "How to Check Amazon Connect Email Attachment Extraction #shorts",
+      "description": "What if the wrong order ID also exists? On December 8, 2026, Amazon Connect extended information extraction to email and attachments. In this simulated shop the AI reads LIME as LINE, turning a lamp complaint into a rug case.\n\nThe practice: Read the ID on the attachment. Match it to the order and item. Hold mismatches for review.\n\nEpisode 20 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #EmailRouting #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Connect email attachment extraction",
+        "validate PDF order ID",
+        "email routing error",
+        "receipt information extraction",
+        "order ID mismatch",
+        "attachment data extraction",
+        "email case routing",
+        "Amazon Connect email",
+        "AI extraction",
+        "Amazon Connect",
+        "contact center AI",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this routing check for a PDF order ID that looks right but belongs to a rug. #amazonconnect #emailrouting #contactcenter #callcenter #customerservice"
+  }
+}

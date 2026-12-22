@@ -1,0 +1,157 @@
+{
+  "id": "141-tomorrow-forecast",
+  "title": "Fewer calls. Longer conversations.",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 12",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "Fewer calls. Longer conversations.",
+      "show": {
+        "hook": "Fewer calls. Longer conversations.",
+        "icon": "chart",
+        "bg": "ink"
+      }
+    },
+    {
+      "say": "In this simulated example, watch the returns desk after opening. See that hump each morning?",
+      "show": {
+        "forecast": {
+          "head": "Returns desk",
+          "label": "Calls per half hour",
+          "history": [
+            12,
+            28,
+            18,
+            12,
+            30,
+            16
+          ],
+          "predict": [
+            13,
+            29,
+            17
+          ],
+          "ticks": [
+            "Past shifts",
+            "Tomorrow"
+          ],
+          "step": 1
+        }
+      }
+    },
+    {
+      "say": "Tomorrow's call forecast puts the rush in the middle of the morning again.",
+      "show": {
+        "forecast": {
+          "head": "Returns desk",
+          "label": "Calls per half hour",
+          "history": [
+            12,
+            28,
+            18,
+            12,
+            30,
+            16
+          ],
+          "predict": [
+            13,
+            29,
+            17
+          ],
+          "ticks": [
+            "Past shifts",
+            "Tomorrow"
+          ],
+          "step": 2
+        }
+      }
+    },
+    {
+      "say": "Now plot average handle time. Look where that peak lands.",
+      "show": {
+        "forecast": {
+          "head": "Returns desk",
+          "label": "Average minutes per call by half hour",
+          "history": [
+            8,
+            4,
+            3,
+            9,
+            4,
+            3
+          ],
+          "predict": [
+            9,
+            4,
+            3
+          ],
+          "ticks": [
+            "Past shifts",
+            "Tomorrow"
+          ],
+          "step": 2
+        }
+      }
+    },
+    {
+      "say": "Right at opening. That's when the longest calls come in.",
+      "show": {
+        "big": "Opening",
+        "sub": "Fewer calls, longest average handle time"
+      }
+    },
+    {
+      "say": "Historical data feeds both forecasts. Looking at arrivals alone hides that early stretch.",
+      "show": {
+        "big": "Midmorning",
+        "sub": "Most calls, shorter average handle time",
+        "bg": "ink"
+      }
+    },
+    {
+      "say": "Save this forecast check. Line up the same intervals. Mark the busiest one and the one with the longest calls.",
+      "show": {
+        "list": [
+          "Match the time intervals",
+          "Find the peak in arrivals",
+          "Find the longest average handle time"
+        ],
+        "head": "Forecast review",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Two peaks on the morning shift"
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "When does the returns desk get busiest?\n\nHistorical data feeds forecasts for call volume and average handle time. In this simulation the longest calls come at opening, while arrivals peak later in the morning.\n\nBefore the next forecast review:\n\n1. Match the time intervals.\n2. Find the peak in arrivals.\n3. Find the longest average handle time.\n\nWhich peak would you miss on a volume chart?\n\nContact center of tomorrow · 12\n\nSimulated example. Voice-over is AI-generated.\n\n#WorkforceManagement #Forecasting #ContactCenter",
+    "youtube": {
+      "title": "How to Read a Call Center Forecast Before the Rush #shorts",
+      "description": "When does the returns desk get busiest? Historical data feeds forecasts for call volume and average handle time. In this simulation the longest calls come at opening, while arrivals peak later in the morning.\n\nThe practice: Match the time intervals. Find the peak in arrivals. Find the longest average handle time.\n\nEpisode 12 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#WorkforceManagement #Forecasting #ContactCenter #Shorts",
+      "tags": [
+        "call center volume forecast",
+        "forecast average handle time",
+        "forecast arrivals by interval",
+        "morning call rush",
+        "call volume history",
+        "handle time forecast",
+        "contact center forecasting",
+        "interval planning",
+        "workforce planning",
+        "WFM",
+        "workforce management",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this forecast check when long calls and busy phones peak at different times. #workforcemanagement #forecasting #contactcenter #callcenter #customerservice"
+  }
+}

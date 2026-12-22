@@ -1,0 +1,155 @@
+{
+  "id": "148-tomorrow-wrong-manual",
+  "title": "Right quote. Wrong country.",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 19",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "Right quote. Wrong country.",
+      "show": {
+        "hook": "Right quote. Wrong country.",
+        "icon": "search",
+        "bg": "coral"
+      }
+    },
+    {
+      "say": "Maeve asks about returning sale boots in Dublin. Watch the AI open the UK manual.",
+      "show": {
+        "rag": {
+          "question": "Can I return sale boots in Dublin?",
+          "docs": [
+            "UK retail",
+            "Ireland retail"
+          ],
+          "pick": 0,
+          "snippet": "Sale boots are final sale.",
+          "answer": "No returns on sale boots.",
+          "step": 1
+        }
+      }
+    },
+    {
+      "say": "It finds a perfect sentence. Sale boots are final sale.",
+      "show": {
+        "rag": {
+          "question": "Can I return sale boots in Dublin?",
+          "docs": [
+            "UK retail",
+            "Ireland retail"
+          ],
+          "pick": 0,
+          "snippet": "Sale boots are final sale.",
+          "answer": "No returns on sale boots.",
+          "step": 2
+        }
+      }
+    },
+    {
+      "say": "So the answer comes back no. Check the cover.",
+      "show": {
+        "rag": {
+          "question": "Can I return sale boots in Dublin?",
+          "docs": [
+            "UK retail",
+            "Ireland retail"
+          ],
+          "pick": 0,
+          "snippet": "Sale boots are final sale.",
+          "answer": "No returns on sale boots.",
+          "step": 3
+        }
+      }
+    },
+    {
+      "say": "Our fictional Irish shop actually accepts those returns.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "UK retail",
+            "lines": [
+              "Sale boots excluded"
+            ]
+          },
+          "right": {
+            "head": "Ireland retail",
+            "lines": [
+              "Sale boots accepted"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "say": "Amazon Connect can choose among retrieval tools, one per knowledge base. The AI can pick the wrong one.",
+      "show": {
+        "tools": {
+          "head": "Which knowledge base?",
+          "center": "Dublin",
+          "items": [
+            [
+              "UK retail",
+              "doc"
+            ],
+            [
+              "Ireland retail",
+              "doc"
+            ],
+            [
+              "Wholesale",
+              "db"
+            ]
+          ],
+          "active": [
+            1
+          ],
+          "result": "Ireland retail"
+        }
+      }
+    },
+    {
+      "say": "Save this knowledge base check. Name the country, say who the manual covers, and spell out what it excludes.",
+      "show": {
+        "list": [
+          "Name the jurisdiction",
+          "Specify the audience",
+          "List what the source excludes"
+        ],
+        "head": "Knowledge base review",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Check the cover before the quote"
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "What good is an exact quote from the wrong country’s manual?\n\nAmazon Connect can select among retrieval tools, one per knowledge base. In this simulation the AI picks the UK retail manual for Dublin. Only the fictional Irish shop accepts the sale boots.\n\nBefore the next knowledge base review:\n\n1. Name the jurisdiction.\n2. Specify the audience.\n3. List what the source excludes.\n\nWhich manuals could your AI mix up?\n\nContact center of tomorrow · 19\n\nSimulated example. Voice-over is AI-generated.\n\n#RAG #AmazonConnect #ContactCenter",
+    "youtube": {
+      "title": "Why RAG Quotes the Wrong Policy in Amazon Connect #shorts",
+      "description": "What good is an exact quote from the wrong country’s manual? Amazon Connect can select among retrieval tools, one per knowledge base. In this simulation the AI picks the UK retail manual for Dublin. Only the fictional Irish shop accepts the sale boots.\n\nThe practice: Name the jurisdiction. Specify the audience. List what the source excludes.\n\nEpisode 19 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#RAG #AmazonConnect #ContactCenter #Shorts",
+      "tags": [
+        "RAG wrong knowledge base",
+        "Amazon Connect multiple knowledge bases",
+        "retrieval tool selection",
+        "wrong country policy",
+        "RAG source selection",
+        "knowledge base segmentation",
+        "retrieval augmented generation",
+        "AI knowledge retrieval",
+        "Amazon Connect",
+        "RAG",
+        "contact center AI",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this source checklist when a convincing quote comes from the wrong manual. #rag #amazonconnect #contactcenter #callcenter #customerservice"
+  }
+}
