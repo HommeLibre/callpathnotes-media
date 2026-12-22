@@ -6,7 +6,7 @@
 
 An option left out keeps its last value. YouTube and TikTok figures and the plan come
 from the repository itself (stats/youtube.json, stats/tiktok.json written by
-tiktok_stats.py, buffer-plan.json, direct/queue.json). Nothing private goes in:
+tiktok_stats.py, stats/instagram.json written by instagram.py, buffer-plan.json, direct/queue.json). Nothing private goes in:
 the repository is public. Standard library only.
 """
 import argparse
@@ -30,7 +30,7 @@ def before_value(feed, *path):
     return feed or 0
 
 
-def day_list(scripts, yt, tiktok):
+def day_list(scripts, yt, tiktok, instagram):
     """One row per video, from 7 days back to 7 days ahead, for the widget's list by day.
 
     The slot is the planned one, else the moment YouTube released it (videos published by
@@ -51,6 +51,8 @@ def day_list(scripts, yt, tiktok):
         row = {"id": vid, "title": scripts.get(vid, {}).get("title", vid)[:80], **slot}
         if vid in tiktok:
             row["tt"] = tiktok[vid]["views"]
+        if vid in instagram:
+            row["ig"] = instagram[vid]["views"]
         out.append(row)
     return sorted(out, key=lambda r: (r["date"], r["time"], r["id"]))
 
@@ -89,16 +91,19 @@ def main():
     upcoming = [u for u in upcoming if u["date"] >= today][:8]
 
     tt = plan.load(plan.ROOT / "stats" / "tiktok.json", {})
+    ig = plan.load(plan.ROOT / "stats" / "instagram.json", {})
     feed = {
         "updatedAt": dt.datetime.now(plan.PARIS).isoformat(timespec="seconds"),
         "youtube": {"subscribers": ch.get("subscribers") or 0, "views": ch.get("views") or 0,
                     "videoViews": sum(v.get("views") or 0 for v in yt.get("videos", []))},
         "tiktok": {k: tt.get("total", {}).get(k, 0) for k in ("views", "likes", "posts")},
+        # None until Instagram has figures: the widget then leaves the network out.
+        "instagram": {k: ig["total"].get(k, 0) for k in ("views", "likes", "posts")} if ig.get("total") else None,
         "linkedin": {"reactions": keep(o.li_reactions, "linkedin", "reactions"),
                      "impressions": keep(o.li_impressions, "linkedin", "impressions")},
         "ideasPending": keep(o.ideas, "ideasPending"),
         "upcoming": upcoming,
-        "videos": day_list(scripts, yt, tt.get("videos", {})),
+        "videos": day_list(scripts, yt, tt.get("videos", {}), ig.get("videos", {})),
         "alert": before.get("alert") if o.alert is None else o.alert.strip()[:140] or None,
     }
     OUT.write_text(json.dumps(feed, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

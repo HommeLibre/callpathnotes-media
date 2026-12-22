@@ -1,1 +1,1 @@
-{"perDay": 5, "times": ["08:30", "11:00", "13:30", "17:00", "19:30"], "archPerDay": 2, "archTimes": ["15:30", "21:30"], "archSeries": "Inside the AWS contact center", "linkedinTimes": ["08:30"]}
+{"perDay": 5, "times": ["08:30", "11:00", "13:30", "17:00", "19:30"], "archPerDay": 2, "archTimes": ["15:30", "21:30"], "archSeries": "Inside the AWS contact center", "linkedinTimes": ["08:30"], "instagram": {"times": ["09:00", "10:30", "12:00", "13:30", "15:00", "16:30", "18:00", "19:30", "21:00"], "ramp": [[3, 3], [4, 6], [1, 9]]}}
