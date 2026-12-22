@@ -69,13 +69,15 @@
             "head": "UK retail",
             "lines": [
               "Sale boots excluded"
-            ]
+            ],
+            "mark": "bad"
           },
           "right": {
             "head": "Ireland retail",
             "lines": [
               "Sale boots accepted"
-            ]
+            ],
+            "mark": "good"
           }
         }
       }

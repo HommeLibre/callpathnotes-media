@@ -14,7 +14,7 @@
       }
     },
     {
-      "say": "Simulated example. ten returns calls take three minutes each.",
+      "say": "Simulated example. Ten returns calls take three minutes each.",
       "show": {
         "big": "10 calls × 3 minutes",
         "sub": "Returns desk this morning"

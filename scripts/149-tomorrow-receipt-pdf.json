@@ -104,14 +104,16 @@
             "lines": [
               "LINE",
               "Rug"
-            ]
+            ],
+            "mark": "bad"
           },
           "right": {
             "head": "Receipt",
             "lines": [
               "LIME",
               "Lamp"
-            ]
+            ],
+            "mark": "good"
           },
           "show": "left"
         }
@@ -126,14 +128,16 @@
             "lines": [
               "LINE",
               "Rug"
-            ]
+            ],
+            "mark": "bad"
           },
           "right": {
             "head": "Receipt",
             "lines": [
               "LIME",
               "Lamp"
-            ]
+            ],
+            "mark": "good"
           }
         }
       }

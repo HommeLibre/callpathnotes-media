@@ -66,9 +66,14 @@ jobs:
 
       - name: Install the renderer
         if: steps.todo.outputs.list != ''
+        timeout-minutes: 25
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-open-sans
+          # A package mirror sometimes hangs (22/12/2026: 20 minutes lost): cut and try again.
+          for i in 1 2 3; do
+            sudo timeout -k 10 180 apt-get update -qq && sudo timeout -k 10 240 apt-get install -y -qq ffmpeg fonts-open-sans && break
+            [ "$i" = 3 ] && exit 1
+            sleep 10
+          done
           # The template asks for Segoe UI (Windows). Open Sans is the closest free face:
           # without this alias the wider default font overflows the screen.
           mkdir -p ~/.config/fontconfig
