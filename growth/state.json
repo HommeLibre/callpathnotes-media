@@ -15,23 +15,25 @@
   "003-menu": "PLMkPHOF89Hfc",
   "004-bot": "PLMkPHOF89Hfc",
   "005-disconnect": "PLMkPHOF89Hfc",
-  "008-friday-change": "PLV2UMZUCkV9U"
+  "008-friday-change": "PLV2UMZUCkV9U",
+  "006-journey": "PLMkPHOF89Hfc",
+  "007-callback": "PLMkPHOF89Hfc",
+  "009-shared-greeting": "PLV2UMZUCkV9U",
+  "010-queue-map": "PLKcQxJjuDmqU",
+  "124-satisfying-flow": "PLOPSPhfvrihI",
+  "125-satisfying-sort": "PLZYh_iBTrJ6o",
+  "126-satisfying-fold": "PLOPSPhfvrihI",
+  "127-satisfying-rhythm": "PLZYh_iBTrJ6o"
  },
  "last_run": [
-  "channel: description, keywords and language updated",
-  "playlist created: Why your call goes wrong",
-  "playlist created: Broken customer journeys",
-  "playlist created: What a call really costs",
-  "playlist created: See it before the customer does",
-  "playlist created: Change without breaking",
-  "playlist created: From test to production",
-  "playlist created: Let the business change it safely",
-  "playlist created: Inside the AWS contact center (Amazon Connect)",
-  "added 001-loop to first shorts",
-  "added 002-repeat to first shorts",
-  "added 003-menu to first shorts",
-  "added 004-bot to first shorts",
-  "added 005-disconnect to first shorts",
-  "added 008-friday-change to Change without breaking"
+  "channel: already up to date",
+  "added 006-journey to first shorts",
+  "added 007-callback to first shorts",
+  "added 009-shared-greeting to Change without breaking",
+  "added 010-queue-map to From test to production",
+  "added 124-satisfying-flow to Broken customer journeys",
+  "added 125-satisfying-sort to See it before the customer does",
+  "added 126-satisfying-fold to Broken customer journeys",
+  "added 127-satisfying-rhythm to See it before the customer does"
  ]
 }
