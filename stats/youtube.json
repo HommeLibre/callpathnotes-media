@@ -1,5 +1,5 @@
 {
- "collected_at": "2026-12-22T00:40:20+01:00",
+ "collected_at": "2026-12-22T06:23:03+01:00",
  "channel": {
   "id": "UC8ZPdptQ0vMn690rjvIcy9Q",
   "title": "Call Path Notes",
@@ -8,6 +8,42 @@
   "videos": 10
  },
  "videos": [
+  {
+   "id": "012-callback-window",
+   "video_id": "IWR_hClhUbk",
+   "url": "https://www.youtube.com/shorts/IWR_hClhUbk",
+   "title": "Which Callback Is Due First? Check the Window #shorts",
+   "published_at": "2026-12-22T03:15:06Z",
+   "privacy": "private",
+   "publish_at": "2026-12-22T18:30:00Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "011-holiday-hours",
+   "video_id": "sAPNwZNH1xE",
+   "url": "https://www.youtube.com/shorts/sAPNwZNH1xE",
+   "title": "Why Friday Holiday Hours Closed the Line on Monday #shorts",
+   "published_at": "2026-12-22T03:15:04Z",
+   "privacy": "private",
+   "publish_at": "2026-12-22T16:00:00Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "018-aws-call-path",
+   "video_id": "SbsLrpJfreM",
+   "url": "https://www.youtube.com/shorts/SbsLrpJfreM",
+   "title": "What Happens Inside AWS When You Call a Contact Center #shorts",
+   "published_at": "2026-12-22T03:15:02Z",
+   "privacy": "private",
+   "publish_at": "2026-12-22T14:30:00Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
   {
    "id": "010-queue-map",
    "video_id": "n0G-JPF7kyg",
@@ -40,7 +76,7 @@
    "published_at": "2026-12-21T19:56:02Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 8,
+   "views": 10,
    "likes": 1,
    "comments": 0
   },
@@ -52,8 +88,8 @@
    "published_at": "2026-12-21T19:47:56Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 0,
-   "likes": 0,
+   "views": 6,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -64,7 +100,7 @@
    "published_at": "2026-12-21T18:30:31Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 6,
+   "views": 9,
    "likes": 1,
    "comments": 0
   },
@@ -76,7 +112,7 @@
    "published_at": "2026-12-21T16:00:30Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 4,
+   "views": 9,
    "likes": 1,
    "comments": 0
   },
@@ -88,7 +124,7 @@
    "published_at": "2026-12-21T12:30:36Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 13,
+   "views": 16,
    "likes": 1,
    "comments": 0
   },
@@ -100,7 +136,7 @@
    "published_at": "2026-12-21T10:00:09Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 8,
+   "views": 12,
    "likes": 1,
    "comments": 0
   },
@@ -136,7 +172,7 @@
    "published_at": "2026-12-20T12:11:55Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 46,
+   "views": 47,
    "likes": 1,
    "comments": 0
   },
@@ -148,7 +184,7 @@
    "published_at": "2026-12-20T11:52:48Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 157,
+   "views": 159,
    "likes": 1,
    "comments": 0
   }
