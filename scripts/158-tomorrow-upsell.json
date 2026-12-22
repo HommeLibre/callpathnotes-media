@@ -81,7 +81,7 @@
       }
     },
     {
-      "say": "Complaint heard, apology made, repair offered.",
+      "say": "Simulated example. Three out of four checks pass. Skipping the upgrade drops the score to seventy five percent.",
       "show": {
         "score": {
           "head": "Draft scorecard",
@@ -106,19 +106,19 @@
           "upto": 4,
           "score": 75
         }
-      }
-    },
-    {
-      "say": "Simulated example. Three out of four checks pass. Skipping the upgrade drops the score to seventy five percent.",
-      "show": {
-        "big": "Offer an armchair?",
-        "sub": "Complaint in progress",
-        "bg": "coral"
       },
       "caption": "Simulated example. 3 out of 4 checks pass. Skipping the upgrade drops the score to 75%."
     },
     {
       "say": "Would you sell a matching armchair right now?",
+      "show": {
+        "big": "Offer an armchair?",
+        "sub": "Complaint in progress",
+        "bg": "coral"
+      }
+    },
+    {
+      "say": "A complaint isn't a sales call. Mark that check not applicable.",
       "show": {
         "big": "Upgrade · N/A",
         "sub": "Complaint excluded",
