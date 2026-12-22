@@ -1,12 +1,14 @@
 {
- "updatedAt": "2026-12-22T06:25:03+01:00",
+ "updatedAt": "2026-12-22T17:25:11+01:00",
  "youtube": {
   "subscribers": 1,
-  "views": 213,
-  "videoViews": 292
+  "views": 286,
+  "videoViews": 328
  },
  "tiktok": {
-  "views": 0
+  "views": 2077,
+  "likes": 10,
+  "posts": 16
  },
  "linkedin": {
   "reactions": 0,
@@ -88,6 +90,426 @@
     "tiktok",
     "youtube"
    ]
+  }
+ ],
+ "videos": [
+  {
+   "id": "001-loop",
+   "title": "Why your call gets stuck in a loop",
+   "date": "2026-12-20",
+   "time": "12:52",
+   "tt": 0
+  },
+  {
+   "id": "002-repeat",
+   "title": "Why you repeat your account number",
+   "date": "2026-12-20",
+   "time": "12:55",
+   "tt": 0
+  },
+  {
+   "id": "003-menu",
+   "title": "The most expensive phone menu",
+   "date": "2026-12-21",
+   "time": "08:30",
+   "tt": 0
+  },
+  {
+   "id": "004-bot",
+   "title": "The bot that refused to transfer me",
+   "date": "2026-12-21",
+   "time": "11:00",
+   "tt": 1
+  },
+  {
+   "id": "005-disconnect",
+   "title": "Why your call suddenly disconnects",
+   "date": "2026-12-21",
+   "time": "13:30",
+   "tt": 612
+  },
+  {
+   "id": "006-journey",
+   "title": "What happens when you dial support?",
+   "date": "2026-12-21",
+   "time": "17:00",
+   "tt": 573
+  },
+  {
+   "id": "007-callback",
+   "title": "Why the promised callback never comes",
+   "date": "2026-12-21",
+   "time": "19:30",
+   "tt": 599
+  },
+  {
+   "id": "124-satisfying-flow",
+   "title": "Stuck in the menu?",
+   "date": "2026-12-21",
+   "time": "20:47",
+   "tt": 289
+  },
+  {
+   "id": "125-satisfying-sort",
+   "title": "100 calls. One queue.",
+   "date": "2026-12-21",
+   "time": "20:56",
+   "tt": 0
+  },
+  {
+   "id": "127-satisfying-rhythm",
+   "title": "12 missed calls. Everyone redials.",
+   "date": "2026-12-22",
+   "time": "06:28",
+   "tt": 0
+  },
+  {
+   "id": "126-satisfying-fold",
+   "title": "Why ask twice?",
+   "date": "2026-12-22",
+   "time": "07:33",
+   "tt": 1
+  },
+  {
+   "id": "008-friday-change",
+   "title": "One small change took the phone line down",
+   "date": "2026-12-22",
+   "time": "08:30",
+   "tt": 2
+  },
+  {
+   "id": "009-shared-greeting",
+   "title": "Test a greeting safely",
+   "date": "2026-12-22",
+   "time": "11:00",
+   "tt": 0
+  },
+  {
+   "id": "010-queue-map",
+   "title": "Why sales calls hit billing",
+   "date": "2026-12-22",
+   "time": "13:30",
+   "tt": 0
+  },
+  {
+   "id": "018-aws-call-path",
+   "title": "One call, seven AWS services",
+   "date": "2026-12-22",
+   "time": "15:30",
+   "tt": 0
+  },
+  {
+   "id": "011-holiday-hours",
+   "title": "Closed again on Monday?",
+   "date": "2026-12-22",
+   "time": "17:00",
+   "tt": 0
+  },
+  {
+   "id": "012-callback-window",
+   "title": "Which callback is due first?",
+   "date": "2026-12-22",
+   "time": "19:30"
+  },
+  {
+   "id": "019-aws-audio-path",
+   "title": "Where the audio of a call goes",
+   "date": "2026-12-22",
+   "time": "21:30"
+  },
+  {
+   "id": "013-resolution-cost",
+   "title": "Cheaper calls, costlier fixes",
+   "date": "2026-12-23",
+   "time": "08:30"
+  },
+  {
+   "id": "014-hold-estimate",
+   "title": "Two minutes, they said",
+   "date": "2026-12-23",
+   "time": "11:00"
+  },
+  {
+   "id": "015-no-input",
+   "title": "Why you reach the wrong team",
+   "date": "2026-12-23",
+   "time": "13:30"
+  },
+  {
+   "id": "090-aws-bot-handoff",
+   "title": "Why the agent asks again after the bot",
+   "date": "2026-12-23",
+   "time": "15:30"
+  },
+  {
+   "id": "016-time-zone",
+   "title": "Open, but the message says closed",
+   "date": "2026-12-23",
+   "time": "17:00"
+  },
+  {
+   "id": "017-greeting-log",
+   "title": "Who changed the greeting?",
+   "date": "2026-12-23",
+   "time": "19:30"
+  },
+  {
+   "id": "091-aws-routing-profiles",
+   "title": "Agents free, calls still waiting",
+   "date": "2026-12-23",
+   "time": "21:30"
+  },
+  {
+   "id": "079-transfer-context",
+   "title": "Start again, please",
+   "date": "2026-12-24",
+   "time": "08:30"
+  },
+  {
+   "id": "056-callback-attempts",
+   "title": "Three calls, one callback request",
+   "date": "2026-12-24",
+   "time": "11:00"
+  },
+  {
+   "id": "068-reopened-case",
+   "title": "Closed. Then reopened.",
+   "date": "2026-12-24",
+   "time": "13:30"
+  },
+  {
+   "id": "092-aws-proficiencies",
+   "title": "Waiting for an expert who went home",
+   "date": "2026-12-24",
+   "time": "15:30"
+  },
+  {
+   "id": "080-language-switch",
+   "title": "Wrong language, again",
+   "date": "2026-12-24",
+   "time": "17:00"
+  },
+  {
+   "id": "032-same-queue-name",
+   "title": "Same name, wrong queue",
+   "date": "2026-12-24",
+   "time": "19:30"
+  },
+  {
+   "id": "093-aws-last-agent",
+   "title": "Same agent as last time, until they're away",
+   "date": "2026-12-24",
+   "time": "21:30"
+  },
+  {
+   "id": "044-message-expiry",
+   "title": "Yesterday's warning is still playing",
+   "date": "2026-12-25",
+   "time": "08:30"
+  },
+  {
+   "id": "057-oldest-wait",
+   "title": "The average wait is hiding something",
+   "date": "2026-12-25",
+   "time": "11:00"
+  },
+  {
+   "id": "069-thirty-seconds",
+   "title": "Just thirty seconds?",
+   "date": "2026-12-25",
+   "time": "13:30"
+  },
+  {
+   "id": "094-aws-queue-transfer",
+   "title": "Please call the other number",
+   "date": "2026-12-25",
+   "time": "15:30"
+  },
+  {
+   "id": "081-transcript-word",
+   "title": "It missed one word",
+   "date": "2026-12-25",
+   "time": "17:00"
+  },
+  {
+   "id": "020-diff-review",
+   "title": "Review the change, not the whole flow",
+   "date": "2026-12-25",
+   "time": "19:30"
+  },
+  {
+   "id": "095-aws-callback-loop",
+   "title": "The callback that keeps calling back",
+   "date": "2026-12-25",
+   "time": "21:30"
+  },
+  {
+   "id": "033-missing-prompt",
+   "title": "The greeting is silent",
+   "date": "2026-12-26",
+   "time": "08:30"
+  },
+  {
+   "id": "045-prompt-preview",
+   "title": "Our hours are nine minus five",
+   "date": "2026-12-26",
+   "time": "11:00"
+  },
+  {
+   "id": "058-zero-calls",
+   "title": "Zero calls can be an incident",
+   "date": "2026-12-26",
+   "time": "13:30"
+  },
+  {
+   "id": "096-aws-bedrock-lambda",
+   "title": "Smart answer, eight seconds of silence",
+   "date": "2026-12-26",
+   "time": "15:30"
+  },
+  {
+   "id": "070-extra-transfer",
+   "title": "Another transfer, another wait",
+   "date": "2026-12-26",
+   "time": "17:00"
+  },
+  {
+   "id": "082-summary-promise",
+   "title": "The summary forgot the promise",
+   "date": "2026-12-26",
+   "time": "19:30"
+  },
+  {
+   "id": "097-aws-crm-lambda",
+   "title": "The CRM answer the flow forgot",
+   "date": "2026-12-26",
+   "time": "21:30"
+  },
+  {
+   "id": "021-queue-dependencies",
+   "title": "One queue, five dependencies",
+   "date": "2026-12-27",
+   "time": "08:30"
+  },
+  {
+   "id": "034-test-real-number",
+   "title": "Your test called a real customer",
+   "date": "2026-12-27",
+   "time": "11:00"
+  },
+  {
+   "id": "046-edit-rights",
+   "title": "Everyone has admin access",
+   "date": "2026-12-27",
+   "time": "13:30"
+  },
+  {
+   "id": "098-aws-step-by-step-guides",
+   "title": "The agent guide that never opened",
+   "date": "2026-12-27",
+   "time": "15:30"
+  },
+  {
+   "id": "059-online-unreachable",
+   "title": "Your agents are online but unreachable",
+   "date": "2026-12-27",
+   "time": "17:00"
+  },
+  {
+   "id": "071-calling-twice",
+   "title": "Same issue. Two calls.",
+   "date": "2026-12-27",
+   "time": "19:30"
+  },
+  {
+   "id": "099-aws-customer-profiles",
+   "title": "Loyal customer, unknown caller",
+   "date": "2026-12-27",
+   "time": "21:30"
+  },
+  {
+   "id": "083-quality-score",
+   "title": "Perfect score, unhappy callers",
+   "date": "2026-12-28",
+   "time": "08:30"
+  },
+  {
+   "id": "022-rollback-test",
+   "title": "Could you roll back this change?",
+   "date": "2026-12-28",
+   "time": "11:00"
+  },
+  {
+   "id": "035-smoke-test",
+   "title": "Five calls before every release",
+   "date": "2026-12-28",
+   "time": "13:30"
+  },
+  {
+   "id": "100-aws-cases",
+   "title": "One problem, three new cases",
+   "date": "2026-12-28",
+   "time": "15:30"
+  },
+  {
+   "id": "047-empty-cell",
+   "title": "One empty cell, the wrong team",
+   "date": "2026-12-28",
+   "time": "17:00"
+  },
+  {
+   "id": "060-test-call",
+   "title": "Can customers actually reach you?",
+   "date": "2026-12-28",
+   "time": "19:30"
+  },
+  {
+   "id": "101-aws-tasks",
+   "title": "The task nobody ever saw",
+   "date": "2026-12-28",
+   "time": "21:30"
+  },
+  {
+   "id": "072-failed-callback",
+   "title": "Nobody picked up",
+   "date": "2026-12-29",
+   "time": "08:30"
+  },
+  {
+   "id": "084-double-verification",
+   "title": "I already did that",
+   "date": "2026-12-29",
+   "time": "11:00"
+  },
+  {
+   "id": "023-backup-restore",
+   "title": "Is your contact center backup usable?",
+   "date": "2026-12-29",
+   "time": "13:30"
+  },
+  {
+   "id": "102-aws-chat-widget",
+   "title": "The chat bubble that shows an error",
+   "date": "2026-12-29",
+   "time": "15:30"
+  },
+  {
+   "id": "036-config-drift",
+   "title": "Approved, then outdated",
+   "date": "2026-12-29",
+   "time": "17:00"
+  },
+  {
+   "id": "048-bulk-import",
+   "title": "You fixed one row. The import changed more.",
+   "date": "2026-12-29",
+   "time": "19:30"
+  },
+  {
+   "id": "103-aws-sms",
+   "title": "Agents reply, customers get nothing",
+   "date": "2026-12-29",
+   "time": "21:30"
   }
  ],
  "alert": "Deux publications LinkedIn du 21/12 sont en erreur dans Buffer (limite LinkedIn) : à relancer ou supprimer."
