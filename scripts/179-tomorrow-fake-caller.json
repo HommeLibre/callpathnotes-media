@@ -1,0 +1,201 @@
+{
+  "id": "179-tomorrow-fake-caller",
+  "title": "The polite caller hid a bug.",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 50",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "The polite caller hid a bug.",
+      "show": {
+        "hook": "The polite caller hid a bug.",
+        "icon": "person",
+        "bg": "cream"
+      }
+    },
+    {
+      "say": "Can I have your booking reference?",
+      "speaker": "ai",
+      "show": {
+        "voice": {
+          "badge": "Cooperative caller",
+          "turns": [
+            [
+              "ai",
+              "Can I have your booking reference?"
+            ],
+            [
+              "caller",
+              "Sure. It’s MAPLE."
+            ]
+          ],
+          "upto": 1
+        }
+      }
+    },
+    {
+      "say": "Sure. It’s MAPLE.",
+      "speaker": "caller",
+      "show": {
+        "voice": {
+          "badge": "Cooperative caller",
+          "turns": [
+            [
+              "ai",
+              "Can I have your booking reference?"
+            ],
+            [
+              "caller",
+              "Sure. It’s MAPLE."
+            ]
+          ],
+          "upto": 2
+        }
+      }
+    },
+    {
+      "say": "Can I have your booking reference?",
+      "speaker": "ai",
+      "show": {
+        "voice": {
+          "badge": "Skeptical caller",
+          "turns": [
+            [
+              "ai",
+              "Can I have your booking reference?"
+            ],
+            [
+              "caller",
+              "No. I’d like to speak to a person."
+            ],
+            [
+              "ai",
+              "Can I have your booking reference?"
+            ]
+          ],
+          "upto": 1
+        }
+      }
+    },
+    {
+      "say": "No. I’d like to speak to a person.",
+      "speaker": "caller",
+      "show": {
+        "voice": {
+          "badge": "Skeptical caller",
+          "turns": [
+            [
+              "ai",
+              "Can I have your booking reference?"
+            ],
+            [
+              "caller",
+              "No. I’d like to speak to a person."
+            ],
+            [
+              "ai",
+              "Can I have your booking reference?"
+            ]
+          ],
+          "upto": 2
+        }
+      }
+    },
+    {
+      "say": "Can I have your booking reference?",
+      "speaker": "ai",
+      "show": {
+        "voice": {
+          "badge": "Skeptical caller",
+          "turns": [
+            [
+              "ai",
+              "Can I have your booking reference?"
+            ],
+            [
+              "caller",
+              "No. I’d like to speak to a person."
+            ],
+            [
+              "ai",
+              "Can I have your booking reference?"
+            ]
+          ],
+          "upto": 3
+        }
+      }
+    },
+    {
+      "say": "There’s the loop. Run the same booking test with synthetic callers and simulated tool responses.",
+      "show": {
+        "big": "Stuck on repeat",
+        "sub": "The caller asked for a person"
+      }
+    },
+    {
+      "say": "Our fake lookup returned the booking for the polite caller. The other caller never got that far. The AI missed the handoff.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "Cooperative",
+            "lines": [
+              "Gives reference",
+              "Lookup returns booking"
+            ]
+          },
+          "right": {
+            "head": "Skeptical",
+            "lines": [
+              "Refuses reference",
+              "Bot repeats question"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "say": "Save these tests for the next release. Refuse, correct yourself, let the lookup time out and ask for a person.",
+      "show": {
+        "list": [
+          "Try a refusal and a correction",
+          "Simulate a tool timeout",
+          "Request a human and check the handoff"
+        ],
+        "head": "Save for regression testing",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Try a caller who says no."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Will your bot cope when a caller refuses?\n\nVoice AI simulations can use synthetic personas and simulated tool responses. Our cooperative caller reaches the booking lookup. When a skeptical caller asks for a person, the bot repeats its question.\n\nBefore the next bot release:\n\n1. Try a refusal and a correction.\n2. Simulate a tool timeout.\n3. Request a human and check the handoff.\n\nWhich reply sends your bot into a loop?\n\nContact center of tomorrow · 50\n\nSimulated example. Voice-over is AI-generated.\n\n#VoiceAI #RegressionTesting #ContactCenter",
+    "youtube": {
+      "title": "How to Test Voice AI With Simulated Callers #shorts",
+      "description": "Will your bot cope when a caller refuses? Voice AI simulations can use synthetic personas and simulated tool responses. Our cooperative caller reaches the booking lookup. When a skeptical caller asks for a person, the bot repeats its question.\n\nThe practice: Try a refusal and a correction. Simulate a tool timeout. Request a human and check the handoff.\n\nEpisode 50 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#VoiceAI #RegressionTesting #ContactCenter #Shorts",
+      "tags": [
+        "voice bot refusal test",
+        "synthetic caller personas",
+        "simulated tool responses",
+        "voice AI regression testing",
+        "bot repeats question",
+        "human handoff test",
+        "tool timeout",
+        "caller corrections",
+        "conversation simulation",
+        "bot testing",
+        "voice AI",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save these regression tests to catch a bot stuck on repeat. #voiceai #regressiontesting #contactcenter #callcenter #customerservice"
+  }
+}

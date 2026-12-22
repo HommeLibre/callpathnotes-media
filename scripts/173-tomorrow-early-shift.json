@@ -1,0 +1,157 @@
+{
+  "id": "173-tomorrow-early-shift",
+  "title": "Two bids. One early shift.",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 44",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "Two bids. One early shift.",
+      "show": {
+        "hook": "Two bids. One early shift.",
+        "icon": "calendar",
+        "bg": "cream"
+      }
+    },
+    {
+      "say": "In this simulated example, Mina ranks early first and late second. She coaches football after work.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "Mina’s bid",
+            "lines": [
+              "1. Early",
+              "2. Late"
+            ]
+          },
+          "right": {
+            "head": "Sol’s bid",
+            "lines": [
+              "1. Early",
+              "2. Late"
+            ]
+          },
+          "show": "left"
+        }
+      }
+    },
+    {
+      "say": "Here comes Sol. Early first, late second. He plays on her team.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "Mina’s bid",
+            "lines": [
+              "1. Early",
+              "2. Late"
+            ]
+          },
+          "right": {
+            "head": "Sol’s bid",
+            "lines": [
+              "1. Early",
+              "2. Late"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "say": "Amazon Connect lets agents rank shift patterns during a bidding window.",
+      "show": {
+        "flow": {
+          "head": "Amazon Connect shift bidding",
+          "nodes": [
+            [
+              "Bidding opens",
+              "calendar"
+            ],
+            [
+              "Rank patterns",
+              "doc"
+            ],
+            [
+              "Bidding closes",
+              "clock"
+            ]
+          ],
+          "active": 1
+        }
+      }
+    },
+    {
+      "say": "Bidding closes. Who gets the early shift?",
+      "show": {
+        "flow": {
+          "head": "Amazon Connect shift bidding",
+          "nodes": [
+            [
+              "Bidding opens",
+              "calendar"
+            ],
+            [
+              "Rank patterns",
+              "doc"
+            ],
+            [
+              "Bidding closes",
+              "clock"
+            ]
+          ],
+          "active": 2
+        }
+      }
+    },
+    {
+      "say": "Our desk needs someone late. The rankings match, and we forgot to publish a tie breaker.",
+      "show": {
+        "big": "A perfect tie",
+        "sub": "Late desk still needs cover"
+      }
+    },
+    {
+      "say": "Save this for your next bidding window. Explain how rankings count, what needs covering and who wins a tie.",
+      "show": {
+        "list": [
+          "Explain how rankings count",
+          "Publish coverage requirements",
+          "State how ties are settled"
+        ],
+        "head": "Before shift bidding",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Settle ties before bids open."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Who gets the early shift when 2 agents want 1 opening?\n\nAmazon Connect lets agents rank shift patterns during a bidding window. In this simulation both rank early first and late second. Someone must cover late, and the team has no published tie breaker.\n\nBefore the next bidding window:\n\n1. Explain how rankings count.\n2. Publish coverage requirements.\n3. State how ties are settled.\n\nHow would your team settle this tie?\n\nContact center of tomorrow · 44\n\nSimulated example. Voice-over is AI-generated.\n\n#ShiftBidding #WorkforceManagement #ContactCenter",
+    "youtube": {
+      "title": "How to Handle Ties in Contact Center Shift Bidding #shorts",
+      "description": "Who gets the early shift when 2 agents want 1 opening? Amazon Connect lets agents rank shift patterns during a bidding window. In this simulation both rank early first and late second. Someone must cover late, and the team has no published tie breaker.\n\nThe practice: Explain how rankings count. Publish coverage requirements. State how ties are settled.\n\nEpisode 44 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ShiftBidding #WorkforceManagement #ContactCenter #Shorts",
+      "tags": [
+        "shift bidding tie breaker",
+        "early shift preference",
+        "Amazon Connect shift bidding",
+        "shift ranking rules",
+        "shift patterns",
+        "schedule preferences",
+        "bidding window",
+        "staffing coverage",
+        "agent scheduling",
+        "workforce management",
+        "Amazon Connect",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this checklist before two agents bid for the same early shift. #shiftbidding #workforcemanagement #contactcenter #callcenter #customerservice"
+  }
+}

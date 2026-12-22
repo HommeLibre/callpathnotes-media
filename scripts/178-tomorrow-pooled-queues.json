@@ -1,0 +1,204 @@
+{
+  "id": "178-tomorrow-pooled-queues",
+  "title": "Flat forecast. Repairs is swamped.",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 49",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "Flat forecast. Repairs is swamped.",
+      "show": {
+        "hook": "Flat forecast. Repairs is swamped.",
+        "icon": "chart",
+        "bg": "ink"
+      }
+    },
+    {
+      "say": "Start with yesterday’s calls to sales and repairs combined.",
+      "show": {
+        "forecast": {
+          "head": "Sales and repairs together",
+          "label": "Calls per hour",
+          "history": [
+            18,
+            22,
+            25,
+            24,
+            25
+          ],
+          "predict": [
+            25,
+            25,
+            25
+          ],
+          "ticks": [
+            "History",
+            "Forecast"
+          ],
+          "staff": "Combined team",
+          "step": 1
+        }
+      }
+    },
+    {
+      "say": "In this simulated example, the forecast for this morning stays flat.",
+      "show": {
+        "forecast": {
+          "head": "Sales and repairs together",
+          "label": "Calls per hour",
+          "history": [
+            18,
+            22,
+            25,
+            24,
+            25
+          ],
+          "predict": [
+            25,
+            25,
+            25
+          ],
+          "ticks": [
+            "History",
+            "Forecast"
+          ],
+          "staff": "Combined team",
+          "step": 2
+        }
+      }
+    },
+    {
+      "say": "At opening, sales expects twenty calls and repairs expects five.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "Opening hour",
+            "lines": [
+              "Sales · 20 calls",
+              "Repairs · 5 calls"
+            ]
+          },
+          "right": {
+            "head": "Next hour",
+            "lines": [
+              "Sales · 5 calls",
+              "Repairs · 20 calls"
+            ]
+          },
+          "show": "left"
+        }
+      }
+    },
+    {
+      "say": "Next hour they swap. Five sales calls, twenty repair calls. Still twenty five calls an hour.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "Opening hour",
+            "lines": [
+              "Sales · 20 calls",
+              "Repairs · 5 calls"
+            ]
+          },
+          "right": {
+            "head": "Next hour",
+            "lines": [
+              "Sales · 5 calls",
+              "Repairs · 20 calls"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "say": "Forecast groups combine queues and link to staffing groups.",
+      "show": {
+        "flow": {
+          "head": "Who can take repairs?",
+          "nodes": [
+            [
+              "Repair queue",
+              "phone"
+            ],
+            [
+              "Forecast group",
+              "chart"
+            ],
+            [
+              "Staffing group",
+              "person"
+            ]
+          ],
+          "active": 1
+        }
+      }
+    },
+    {
+      "say": "Here the sales team can’t take repairs. Try telling the broken boiler about our lovely flat line.",
+      "show": {
+        "flow": {
+          "head": "Who can take repairs?",
+          "nodes": [
+            [
+              "Repair queue",
+              "phone"
+            ],
+            [
+              "Forecast group",
+              "chart"
+            ],
+            [
+              "Staffing group",
+              "person"
+            ]
+          ],
+          "active": 2
+        }
+      }
+    },
+    {
+      "say": "Save this pooling test. Map the teams, check who can cover each queue and swap the call mix.",
+      "show": {
+        "list": [
+          "Map queues to staffing groups",
+          "Check who can cover each queue",
+          "Test a change in call mix"
+        ],
+        "head": "Before pooling queues",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Can the team follow the demand?"
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Can sales and repairs share a forecast?\n\nForecast groups aggregate queues and link to staffing groups. In this simulation 20 sales calls and 5 repair calls become 5 sales calls and 20 repair calls the next hour. The total stays at 25 calls per hour, but sales cannot cover repairs.\n\nBefore the next forecast review:\n\n1. Map queues to staffing groups.\n2. Check who can cover each queue.\n3. Test a change in call mix.\n\nWhich queues could actually share staff?\n\nContact center of tomorrow · 49\n\nSimulated example. Voice-over is AI-generated.\n\n#WorkforceManagement #Forecasting #ContactCenter",
+    "youtube": {
+      "title": "When to Split Contact Center Forecast Groups #shorts",
+      "description": "Can sales and repairs share a forecast? Forecast groups aggregate queues and link to staffing groups. In this simulation 20 sales calls and 5 repair calls become 5 sales calls and 20 repair calls the next hour. The total stays at 25 calls per hour, but sales cannot cover repairs.\n\nThe practice: Map queues to staffing groups. Check who can cover each queue. Test a change in call mix.\n\nEpisode 49 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#WorkforceManagement #Forecasting #ContactCenter #Shorts",
+      "tags": [
+        "forecast group queue pooling",
+        "staffing groups",
+        "queue skill mismatch",
+        "call mix forecast",
+        "contact center forecasting",
+        "call volume",
+        "agent skills",
+        "workforce planning",
+        "queue staffing",
+        "capacity planning",
+        "workforce management",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this pooling test when a flat forecast hides a busy queue. #workforcemanagement #forecasting #contactcenter #callcenter #customerservice"
+  }
+}

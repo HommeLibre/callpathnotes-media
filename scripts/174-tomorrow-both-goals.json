@@ -1,0 +1,171 @@
+{
+  "id": "174-tomorrow-both-goals",
+  "title": "Resolved? My suitcase is still missing.",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 45",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "Resolved? My suitcase is still missing.",
+      "show": {
+        "hook": "Resolved? My suitcase is still missing.",
+        "icon": "ticket",
+        "bg": "coral"
+      }
+    },
+    {
+      "say": "Please update my hotel and trace my suitcase.",
+      "speaker": "caller",
+      "show": {
+        "voice": {
+          "badge": "Lost luggage",
+          "turns": [
+            [
+              "caller",
+              "Please update my hotel and trace my suitcase."
+            ],
+            [
+              "ai",
+              "Your hotel is updated. Anything else?"
+            ],
+            [
+              "caller",
+              "Yes. The thing with all my clothes in it."
+            ]
+          ],
+          "upto": 1
+        }
+      }
+    },
+    {
+      "say": "Your hotel is updated. Anything else?",
+      "speaker": "ai",
+      "show": {
+        "voice": {
+          "badge": "Lost luggage",
+          "turns": [
+            [
+              "caller",
+              "Please update my hotel and trace my suitcase."
+            ],
+            [
+              "ai",
+              "Your hotel is updated. Anything else?"
+            ],
+            [
+              "caller",
+              "Yes. The thing with all my clothes in it."
+            ]
+          ],
+          "upto": 2
+        }
+      }
+    },
+    {
+      "say": "Yes. The thing with all my clothes in it.",
+      "speaker": "caller",
+      "show": {
+        "voice": {
+          "badge": "Lost luggage",
+          "turns": [
+            [
+              "caller",
+              "Please update my hotel and trace my suitcase."
+            ],
+            [
+              "ai",
+              "Your hotel is updated. Anything else?"
+            ],
+            [
+              "caller",
+              "Yes. The thing with all my clothes in it."
+            ]
+          ],
+          "upto": 3
+        }
+      }
+    },
+    {
+      "say": "Our AI grader says resolved. It missed the bag. You can write custom criteria for self service resolution.",
+      "show": {
+        "big": "Resolved?",
+        "sub": "Check each request"
+      }
+    },
+    {
+      "say": "In this simulated example, the hotel record changed. The baggage system shows no trace request.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "Hotel record",
+            "lines": [
+              "New hotel saved"
+            ]
+          },
+          "right": {
+            "head": "Baggage system",
+            "lines": [
+              "No trace opened"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "say": "Simulated example. One of two goals completed. That’s fifty percent, and our passenger still needs a toothbrush.",
+      "show": {
+        "counter": {
+          "head": "Goals completed",
+          "to": 50,
+          "unit": "%",
+          "label": "1 of 2 requests",
+          "from": 0
+        }
+      }
+    },
+    {
+      "say": "Save this for bot reviews. List every request, open the records and grade each outcome separately.",
+      "show": {
+        "list": [
+          "List every request",
+          "Check each source record",
+          "Grade each outcome separately"
+        ],
+        "head": "Review a multi-issue call",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Find the unfinished request."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Did the bot solve both problems?\n\nCustom AI evaluation criteria can check self-service resolution. Our simulated grader misses an unopened baggage trace. Only the hotel changed, so 1 of 2 goals was completed (50%).\n\nBefore the next resolution review:\n\n1. List every request.\n2. Check each source record.\n3. Grade each outcome separately.\n\nWhich request would your grader miss?\n\nContact center of tomorrow · 45\n\nSimulated example. Voice-over is AI-generated.\n\n#AIEvaluation #SelfService #ContactCenter",
+    "youtube": {
+      "title": "How to Score AI Resolution on Multi-Issue Calls #shorts",
+      "description": "Did the bot solve both problems? Custom AI evaluation criteria can check self-service resolution. Our simulated grader misses an unopened baggage trace. Only the hotel changed, so 1 of 2 goals was completed (50%).\n\nThe practice: List every request. Check each source record. Grade each outcome separately.\n\nEpisode 45 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AIEvaluation #SelfService #ContactCenter #Shorts",
+      "tags": [
+        "multi issue call resolution",
+        "bot resolution rate",
+        "AI missed second request",
+        "custom evaluation criteria",
+        "self service resolution",
+        "AI grading",
+        "goal completion",
+        "chatbot evaluation",
+        "voice bot QA",
+        "contact center quality",
+        "voice AI",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this resolution check for bots that miss a second request. #aievaluation #selfservice #contactcenter #callcenter #customerservice"
+  }
+}

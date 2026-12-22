@@ -1,0 +1,189 @@
+{
+  "id": "171-tomorrow-verify-again",
+  "title": "Why verify me twice?",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 42",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "Why verify me twice?",
+      "show": {
+        "hook": "Why verify me twice?",
+        "icon": "shield",
+        "bg": "coral"
+      }
+    },
+    {
+      "say": "Welcome to billing. Could you verify your identity?",
+      "speaker": "ai",
+      "show": {
+        "voice": {
+          "badge": "Billing transfer",
+          "turns": [
+            [
+              "ai",
+              "Welcome to billing. Could you verify your identity?"
+            ],
+            [
+              "caller",
+              "Again? I just did that. Same phone, same me."
+            ]
+          ],
+          "upto": 1
+        }
+      }
+    },
+    {
+      "say": "Again? I just did that. Same phone, same me.",
+      "speaker": "caller",
+      "show": {
+        "voice": {
+          "badge": "Billing transfer",
+          "turns": [
+            [
+              "ai",
+              "Welcome to billing. Could you verify your identity?"
+            ],
+            [
+              "caller",
+              "Again? I just did that. Same phone, same me."
+            ]
+          ],
+          "upto": 2
+        }
+      }
+    },
+    {
+      "say": "On December seventeenth, Amazon Connect added flow attributes that can persist within an interaction.",
+      "show": {
+        "flow": {
+          "head": "December 17 · Amazon Connect",
+          "nodes": [
+            [
+              "ID checked",
+              "shield"
+            ],
+            [
+              "Verified flag",
+              "key"
+            ],
+            [
+              "Billing",
+              "doc"
+            ],
+            [
+              "Hang up",
+              "phone"
+            ]
+          ],
+          "active": 1
+        }
+      }
+    },
+    {
+      "say": "Replay the transfer. Our billing module reads the verified flag and skips the repeat question.",
+      "show": {
+        "flow": {
+          "head": "December 17 · Amazon Connect",
+          "nodes": [
+            [
+              "ID checked",
+              "shield"
+            ],
+            [
+              "Verified flag",
+              "key"
+            ],
+            [
+              "Billing",
+              "doc"
+            ],
+            [
+              "Hang up",
+              "phone"
+            ]
+          ],
+          "active": 2
+        }
+      }
+    },
+    {
+      "say": "Now hang up. That flag ends with the interaction.",
+      "show": {
+        "flow": {
+          "head": "December 17 · Amazon Connect",
+          "nodes": [
+            [
+              "ID checked",
+              "shield"
+            ],
+            [
+              "Verified flag",
+              "key"
+            ],
+            [
+              "Billing",
+              "doc"
+            ],
+            [
+              "Hang up",
+              "phone"
+            ]
+          ],
+          "active": 3
+        }
+      }
+    },
+    {
+      "say": "She calls straight back. Same phone, same voice. Would your flow check again?",
+      "show": {
+        "big": "New call",
+        "sub": "No flag from the last call"
+      }
+    },
+    {
+      "say": "Save this transfer test. Pick which steps trust the flag, set its expiry, then call back.",
+      "show": {
+        "list": [
+          "Name the steps that trust the flag",
+          "Set when the flag expires",
+          "Test a fresh call"
+        ],
+        "head": "Verification at transfer",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Try hanging up and calling back."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why did billing ask for verification twice?\n\nOn December 17, Amazon Connect added flow attributes that can persist within an interaction. Our simulated billing module reads a verification flag after transfer. A fresh call starts without it.\n\nBefore the next transfer test:\n\n1. Name the steps that trust the flag.\n2. Set when the flag expires.\n3. Test a fresh call.\n\nWhere would you require a new check?\n\nContact center of tomorrow · 42\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #CallFlows #ContactCenter",
+    "youtube": {
+      "title": "How to Test Amazon Connect Verification Across Flows #shorts",
+      "description": "Why did billing ask for verification twice? On December 17, Amazon Connect added flow attributes that can persist within an interaction. Our simulated billing module reads a verification flag after transfer. A fresh call starts without it.\n\nThe practice: Name the steps that trust the flag. Set when the flag expires. Test a fresh call.\n\nEpisode 42 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #CallFlows #ContactCenter #Shorts",
+      "tags": [
+        "repeat caller verification",
+        "Amazon Connect persisted flow attributes",
+        "verification flag",
+        "billing transfer",
+        "contact flow modules",
+        "transfer testing",
+        "caller verification",
+        "Amazon Connect",
+        "IVR design",
+        "contact flows",
+        "call routing",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this transfer test for callers asked to verify twice. #amazonconnect #callflows #contactcenter #callcenter #customerservice"
+  }
+}

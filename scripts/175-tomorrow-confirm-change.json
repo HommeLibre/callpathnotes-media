@@ -1,0 +1,170 @@
+{
+  "id": "175-tomorrow-confirm-change",
+  "title": "Right address. Wrong field.",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 46",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "Right address. Wrong field.",
+      "show": {
+        "hook": "Right address. Wrong field.",
+        "icon": "crm",
+        "bg": "ink"
+      }
+    },
+    {
+      "say": "Jo types, send my parcel to the studio. Keep the bill at home.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "Jo’s request",
+            "lines": [
+              "Send parcel to studio",
+              "Keep billing at home"
+            ]
+          },
+          "right": {
+            "head": "Suggested change",
+            "lines": [
+              "Billing address",
+              "Home to studio"
+            ]
+          },
+          "show": "left"
+        }
+      }
+    },
+    {
+      "say": "The assistant suggests the studio. Read the tiny word above it. Billing.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "Jo’s request",
+            "lines": [
+              "Send parcel to studio",
+              "Keep billing at home"
+            ]
+          },
+          "right": {
+            "head": "Suggested change",
+            "lines": [
+              "Billing address",
+              "Home to studio"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "say": "Amazon Connect agent assist supports interactive cards, inputs and MCP actions.",
+      "show": {
+        "tools": {
+          "head": "Amazon Connect agent assist",
+          "center": "Agent assist",
+          "items": [
+            [
+              "Review card",
+              "doc"
+            ],
+            [
+              "Address input",
+              "crm"
+            ],
+            [
+              "MCP action",
+              "gear"
+            ]
+          ],
+          "active": [
+            0
+          ],
+          "done": [],
+          "result": "Review address"
+        }
+      }
+    },
+    {
+      "say": "In our simulation, the agent hits confirm. The tool changes billing. Where’s the parcel going?",
+      "show": {
+        "tools": {
+          "head": "Amazon Connect agent assist",
+          "center": "Agent assist",
+          "items": [
+            [
+              "Review card",
+              "doc"
+            ],
+            [
+              "Address input",
+              "crm"
+            ],
+            [
+              "MCP action",
+              "gear"
+            ]
+          ],
+          "active": [
+            2
+          ],
+          "done": [
+            0,
+            1
+          ],
+          "result": "Billing updated"
+        }
+      }
+    },
+    {
+      "say": "Still home. The AI picked the wrong field. Show the effect right on the button.",
+      "show": {
+        "big": "Update shipping",
+        "sub": "Home → Studio"
+      }
+    },
+    {
+      "say": "Save this card check. Show the field, the old and new values, and exactly what pressing confirm does.",
+      "show": {
+        "list": [
+          "Show the field and old value",
+          "Show the proposed value",
+          "Name the action on the button"
+        ],
+        "head": "Before anyone confirms",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "What will that button change?"
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "What changes when an agent clicks confirm?\n\nAmazon Connect agent assist supports interactive cards, inputs and MCP actions. In this simulation AI suggests the right address for the wrong field. Confirming updates billing and leaves shipping untouched.\n\nBefore the next card review:\n\n1. Show the field and old value.\n2. Show the proposed value.\n3. Name the action on the button.\n\nCould an agent spot the field before clicking?\n\nContact center of tomorrow · 46\n\nSimulated example. Voice-over is AI-generated.\n\n#AgentAssist #AmazonConnect #ContactCenter",
+    "youtube": {
+      "title": "How to Test Amazon Connect Agent Assist Confirmation Cards #shorts",
+      "description": "What changes when an agent clicks confirm? Amazon Connect agent assist supports interactive cards, inputs and MCP actions. In this simulation AI suggests the right address for the wrong field. Confirming updates billing and leaves shipping untouched.\n\nThe practice: Show the field and old value. Show the proposed value. Name the action on the button.\n\nEpisode 46 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AgentAssist #AmazonConnect #ContactCenter #Shorts",
+      "tags": [
+        "agent assist confirmation card",
+        "Amazon Connect interactive responses",
+        "address change error",
+        "MCP actions",
+        "interactive cards",
+        "agent assist inputs",
+        "agent workspace",
+        "shipping address",
+        "AI tool testing",
+        "Amazon Connect",
+        "agent assist",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this card check before confirm changes the wrong address. #agentassist #amazonconnect #contactcenter #callcenter #customerservice"
+  }
+}

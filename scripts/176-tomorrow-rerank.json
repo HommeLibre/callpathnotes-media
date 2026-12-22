@@ -1,0 +1,143 @@
+{
+  "id": "176-tomorrow-rerank",
+  "title": "The right answer came second.",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 47",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "The right answer came second.",
+      "show": {
+        "hook": "The right answer came second.",
+        "icon": "search",
+        "bg": "cream"
+      }
+    },
+    {
+      "say": "Nell asks if babies need cinema tickets. General admission comes first. Baby screenings comes second.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "Search order",
+            "lines": [
+              "1. Cinema admission",
+              "2. Baby screenings"
+            ]
+          },
+          "right": {
+            "head": "After reranking",
+            "lines": [
+              "1. Baby screenings",
+              "2. Cinema admission"
+            ]
+          },
+          "show": "left"
+        }
+      }
+    },
+    {
+      "say": "Rerank those passages for relevance. In this simulated search, baby screenings moves into first place.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "Search order",
+            "lines": [
+              "1. Cinema admission",
+              "2. Baby screenings"
+            ]
+          },
+          "right": {
+            "head": "After reranking",
+            "lines": [
+              "1. Baby screenings",
+              "2. Cinema admission"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "say": "Read the clause. Babies enter free with a baby ticket.",
+      "show": {
+        "rag": {
+          "question": "Does my baby need a ticket?",
+          "docs": [
+            "Baby screenings",
+            "Cinema admission"
+          ],
+          "pick": 0,
+          "snippet": "Babies enter free with a baby ticket.",
+          "answer": "No. Babies get in free.",
+          "step": 2
+        }
+      }
+    },
+    {
+      "say": "Now read the AI answer. No. Babies get in free. See what got lost?",
+      "show": {
+        "rag": {
+          "question": "Does my baby need a ticket?",
+          "docs": [
+            "Baby screenings",
+            "Cinema admission"
+          ],
+          "pick": 0,
+          "snippet": "Babies enter free with a baby ticket.",
+          "answer": "No. Babies get in free.",
+          "step": 3
+        }
+      }
+    },
+    {
+      "say": "Free tells you the price. You still need that ticket. Even with the right passage, AI can slip up.",
+      "show": {
+        "big": "Free ticket required",
+        "sub": "Price and admission are different"
+      }
+    },
+    {
+      "say": "Save this search test. Inspect the passages, compare their ranks, then check the answer against the winning clause.",
+      "show": {
+        "list": [
+          "Inspect the retrieved passages",
+          "Compare ranks after reranking",
+          "Check the answer against the clause"
+        ],
+        "head": "Before rewriting the prompt",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Read past the word free."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why did the AI miss the ticket requirement?\n\nReranking can reorder retrieved passages by relevance. In this simulation the baby screening rule moves from second to first. The AI still confuses free entry with entry without a ticket.\n\nBefore the next prompt edit:\n\n1. Inspect the retrieved passages.\n2. Compare ranks after reranking.\n3. Check the answer against the clause.\n\nWhich condition disappeared from your answer?\n\nContact center of tomorrow · 47\n\nSimulated example. Voice-over is AI-generated.\n\n#RAG #Reranking #ContactCenter",
+    "youtube": {
+      "title": "How to Test RAG Reranking Before Editing Your Prompt #shorts",
+      "description": "Why did the AI miss the ticket requirement? Reranking can reorder retrieved passages by relevance. In this simulation the baby screening rule moves from second to first. The AI still confuses free entry with entry without a ticket.\n\nThe practice: Inspect the retrieved passages. Compare ranks after reranking. Check the answer against the clause.\n\nEpisode 47 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#RAG #Reranking #ContactCenter #Shorts",
+      "tags": [
+        "wrong RAG answer",
+        "reranking retrieved passages",
+        "RAG relevance",
+        "knowledge base ranking",
+        "retrieval testing",
+        "source chunks",
+        "search relevance",
+        "AI answer evaluation",
+        "retrieval augmented generation",
+        "prompt testing",
+        "knowledge management",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this retrieval test when AI misses the fine print. #rag #reranking #contactcenter #callcenter #customerservice"
+  }
+}

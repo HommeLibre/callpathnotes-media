@@ -1,0 +1,197 @@
+{
+  "id": "180-tomorrow-pickup-case",
+  "title": "Transferred. Why start over?",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 51",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "Transferred. Why start over?",
+      "show": {
+        "hook": "Transferred. Why start over?",
+        "icon": "headset",
+        "bg": "coral"
+      }
+    },
+    {
+      "say": "My freezer’s broken. Please send someone after lunch. I work nights.",
+      "speaker": "caller",
+      "show": {
+        "voice": {
+          "badge": "The transfer request",
+          "turns": [
+            [
+              "caller",
+              "My freezer’s broken. Please send someone after lunch. I work nights."
+            ],
+            [
+              "ai",
+              "I’ll put you through to repairs."
+            ]
+          ],
+          "upto": 1
+        }
+      }
+    },
+    {
+      "say": "I’ll put you through to repairs.",
+      "speaker": "ai",
+      "show": {
+        "voice": {
+          "badge": "The transfer request",
+          "turns": [
+            [
+              "caller",
+              "My freezer’s broken. Please send someone after lunch. I work nights."
+            ],
+            [
+              "ai",
+              "I’ll put you through to repairs."
+            ]
+          ],
+          "upto": 2
+        }
+      }
+    },
+    {
+      "say": "Agentforce Voice supports live transfer with a transcript and a prefilled case.",
+      "show": {
+        "flow": {
+          "head": "Agentforce Voice",
+          "nodes": [
+            [
+              "Caller",
+              "phone"
+            ],
+            [
+              "Live transfer",
+              "doc"
+            ],
+            [
+              "Agent workspace",
+              "headset"
+            ]
+          ],
+          "active": 1
+        }
+      }
+    },
+    {
+      "say": "Both reach repairs. Ready to book?",
+      "show": {
+        "flow": {
+          "head": "Agentforce Voice",
+          "nodes": [
+            [
+              "Caller",
+              "phone"
+            ],
+            [
+              "Live transfer",
+              "doc"
+            ],
+            [
+              "Agent workspace",
+              "headset"
+            ]
+          ],
+          "active": 2
+        }
+      }
+    },
+    {
+      "say": "In our simulated case, the freezer made it across. The visit time didn’t.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "Prefilled case",
+            "lines": [
+              "Broken freezer",
+              "Visit time blank"
+            ]
+          },
+          "right": {
+            "head": "Transcript",
+            "lines": [
+              "Please send someone after lunch.",
+              "I work nights."
+            ]
+          },
+          "show": "left"
+        }
+      }
+    },
+    {
+      "say": "There’s the time in the transcript. After lunch. AI can miss a detail.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "Prefilled case",
+            "lines": [
+              "Broken freezer",
+              "Visit time blank"
+            ]
+          },
+          "right": {
+            "head": "Transcript",
+            "lines": [
+              "Please send someone after lunch.",
+              "I work nights."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "say": "Try asking, would tomorrow afternoon work for you?",
+      "show": {
+        "big": "Tomorrow afternoon?",
+        "sub": "Use the caller’s own request"
+      }
+    },
+    {
+      "say": "Save this pickup test. Open the transcript, compare the case and confirm the detail that went missing.",
+      "show": {
+        "list": [
+          "Open the transcript",
+          "Compare the prefilled case",
+          "Confirm the missing detail"
+        ],
+        "head": "At the next live transfer",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Bring the time window along."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Does the repair agent know when to visit?\n\nSalesforce documents Agentforce Voice live transfer with a transcript and a prefilled case. Our simulated case names the broken freezer but leaves the visit time blank. The transcript preserves the request for an afternoon visit.\n\nBefore the next live transfer test:\n\n1. Open the transcript.\n2. Compare the prefilled case.\n3. Confirm the missing detail.\n\nWhich detail would change your opening question?\n\nContact center of tomorrow · 51\n\nSimulated example. Voice-over is AI-generated.\n\n#AgentforceVoice #Salesforce #ContactCenter",
+    "youtube": {
+      "title": "How to Test an Agentforce Voice Live Transfer #shorts",
+      "description": "Does the repair agent know when to visit? Salesforce documents Agentforce Voice live transfer with a transcript and a prefilled case. Our simulated case names the broken freezer but leaves the visit time blank. The transcript preserves the request for an afternoon visit.\n\nThe practice: Open the transcript. Compare the prefilled case. Confirm the missing detail.\n\nEpisode 51 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AgentforceVoice #Salesforce #ContactCenter #Shorts",
+      "tags": [
+        "Agentforce Voice live transfer",
+        "prefilled case",
+        "Salesforce transfer transcript",
+        "AI to human handoff",
+        "missing case details",
+        "Salesforce Agentforce Voice",
+        "case review",
+        "agent workspace",
+        "voice transfer",
+        "Salesforce",
+        "voice AI",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this pickup test when a transfer loses a key detail. #agentforcevoice #salesforce #contactcenter #callcenter #customerservice"
+  }
+}

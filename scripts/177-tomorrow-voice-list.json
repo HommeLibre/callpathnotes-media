@@ -1,0 +1,153 @@
+{
+  "id": "177-tomorrow-voice-list",
+  "title": "More voices. All for Sonic?",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 48",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "More voices. All for Sonic?",
+      "show": {
+        "hook": "More voices. All for Sonic?",
+        "icon": "wave",
+        "bg": "coral"
+      }
+    },
+    {
+      "say": "Can I hear the airport welcome?",
+      "speaker": "caller",
+      "show": {
+        "voice": {
+          "badge": "Demo rehearsal",
+          "turns": [
+            [
+              "caller",
+              "Can I hear the airport welcome?"
+            ],
+            [
+              "ai",
+              "Welcome aboard. Where are we flying tonight?"
+            ]
+          ],
+          "upto": 1
+        }
+      }
+    },
+    {
+      "say": "Welcome aboard. Where are we flying tonight?",
+      "speaker": "ai",
+      "show": {
+        "voice": {
+          "badge": "Demo rehearsal",
+          "turns": [
+            [
+              "caller",
+              "Can I hear the airport welcome?"
+            ],
+            [
+              "ai",
+              "Welcome aboard. Where are we flying tonight?"
+            ]
+          ],
+          "upto": 2
+        }
+      }
+    },
+    {
+      "say": "On December twenty first, Amazon Connect added fifty voices for agentic self service.",
+      "show": {
+        "counter": {
+          "head": "December 21 · Amazon Connect",
+          "to": 50,
+          "unit": "",
+          "label": "New agentic self-service voices",
+          "from": 0
+        }
+      }
+    },
+    {
+      "say": "Those voices span thirty six existing locales. Our demo brief says, use that voice with Sonic.",
+      "show": {
+        "counter": {
+          "head": "Across the voice catalog",
+          "to": 36,
+          "unit": "",
+          "label": "Existing locales",
+          "from": 0
+        }
+      }
+    },
+    {
+      "say": "Hang on. Where does that announcement say our pick works with Sonic? It gives us a catalog total.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "Announcement",
+            "lines": [
+              "50 new voices",
+              "36 existing locales"
+            ]
+          },
+          "right": {
+            "head": "Demo setup",
+            "lines": [
+              "Model · Sonic",
+              "Voice · unconfirmed"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "say": "Before promising that airport welcome, find the voice on the provider’s own list.",
+      "show": {
+        "big": "Can we use it?",
+        "sub": "Check the provider’s voice list"
+      }
+    },
+    {
+      "say": "Save this demo check. Name the model and provider, find the voice for your locale, then rehearse that pairing.",
+      "show": {
+        "list": [
+          "Identify the model and provider",
+          "Find the voice for that locale",
+          "Rehearse the actual pairing"
+        ],
+        "head": "Before a voice demo",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Rehearse the voice you plan to use."
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Do all 50 new Amazon Connect voices work with Sonic?\n\nOn December 21 Amazon Connect added 50 agentic self-service voices across 36 existing locales. That total alone leaves the voice and model pairing in our simulated demo unconfirmed.\n\nBefore the next voice demo:\n\n1. Identify the model and provider.\n2. Find the voice for that locale.\n3. Rehearse the actual pairing.\n\nWhich pairing would you rehearse?\n\nContact center of tomorrow · 48\n\nSimulated example. Voice-over is AI-generated.\n\n#VoiceAI #AmazonConnect #ContactCenter",
+    "youtube": {
+      "title": "How to Check Amazon Connect Voice Options for a Sonic Demo #shorts",
+      "description": "Do all 50 new Amazon Connect voices work with Sonic? On December 21 Amazon Connect added 50 agentic self-service voices across 36 existing locales. That total alone leaves the voice and model pairing in our simulated demo unconfirmed.\n\nThe practice: Identify the model and provider. Find the voice for that locale. Rehearse the actual pairing.\n\nEpisode 48 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#VoiceAI #AmazonConnect #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Connect 50 voices",
+        "Sonic voice compatibility",
+        "agentic self service voices",
+        "36 existing locales",
+        "voice provider list",
+        "Sonic demo",
+        "voice catalog",
+        "voice model selection",
+        "Amazon Connect",
+        "voice bot testing",
+        "voice AI",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this voice pairing check before booking a Sonic demo. #voiceai #amazonconnect #contactcenter #callcenter #customerservice"
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "id": "172-tomorrow-slow-lookup",
+  "title": "The bot went quiet. Why?",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 43",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "The bot went quiet. Why?",
+      "show": {
+        "hook": "The bot went quiet. Why?",
+        "icon": "clock",
+        "bg": "ink"
+      }
+    },
+    {
+      "say": "Has my wedding dress shipped yet?",
+      "speaker": "caller",
+      "show": {
+        "voice": {
+          "badge": "Order tracking",
+          "turns": [
+            [
+              "caller",
+              "Has my wedding dress shipped yet?"
+            ],
+            [
+              "ai",
+              "Let me check that for you."
+            ]
+          ],
+          "upto": 1
+        }
+      }
+    },
+    {
+      "say": "Let me check that for you.",
+      "speaker": "ai",
+      "show": {
+        "voice": {
+          "badge": "Order tracking",
+          "turns": [
+            [
+              "caller",
+              "Has my wedding dress shipped yet?"
+            ],
+            [
+              "ai",
+              "Let me check that for you."
+            ]
+          ],
+          "upto": 2
+        }
+      }
+    },
+    {
+      "say": "Simulated example. The model takes one second.",
+      "show": {
+        "counter": {
+          "head": "Model time",
+          "to": 1,
+          "unit": " s",
+          "label": "Wedding dress query",
+          "from": 0
+        }
+      }
+    },
+    {
+      "say": "The order lookup takes six seconds. Long enough to reconsider the wedding.",
+      "show": {
+        "counter": {
+          "head": "Order lookup",
+          "to": 6,
+          "unit": " s",
+          "label": "Waiting for shipping status",
+          "from": 0
+        }
+      }
+    },
+    {
+      "say": "Those steps ran back to back. Seven seconds. Would a faster model fix that lookup?",
+      "show": {
+        "big": "7 seconds",
+        "sub": "1 s model + 6 s lookup"
+      }
+    },
+    {
+      "say": "You can see average latency for agents, prompts and tools. An average can hide this particular delay.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "Averages",
+            "lines": [
+              "AI agents",
+              "Prompts",
+              "Tools"
+            ]
+          },
+          "right": {
+            "head": "This turn",
+            "lines": [
+              "Model · 1 s",
+              "Lookup · 6 s"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "say": "Save this check before switching models. Trace the whole turn, time each part and retest the slow step.",
+      "show": {
+        "list": [
+          "Trace the whole turn",
+          "Time the model and tool separately",
+          "Retest the slow step"
+        ],
+        "head": "Before switching models",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Which step kept the caller waiting?"
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why did the voice bot pause for 7 seconds?\n\nAverage latency is available for AI agents, prompts and tools. In this simulated turn the model takes 1 second and the order lookup takes 6 seconds in sequence.\n\nBefore the next model change:\n\n1. Trace the whole turn.\n2. Time the model and tool separately.\n3. Retest the slow step.\n\nWhich tool would you time first?\n\nContact center of tomorrow · 43\n\nSimulated example. Voice-over is AI-generated.\n\n#VoiceAI #Latency #ContactCenter",
+    "youtube": {
+      "title": "Why Voice AI Goes Silent During an Order Lookup #shorts",
+      "description": "Why did the voice bot pause for 7 seconds? Average latency is available for AI agents, prompts and tools. In this simulated turn the model takes 1 second and the order lookup takes 6 seconds in sequence.\n\nThe practice: Trace the whole turn. Time the model and tool separately. Retest the slow step.\n\nEpisode 43 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#VoiceAI #Latency #ContactCenter #Shorts",
+      "tags": [
+        "voice bot long pause",
+        "order lookup latency",
+        "voice AI silence",
+        "tool latency",
+        "model response time",
+        "slow chatbot",
+        "AI agent latency",
+        "prompt latency",
+        "voice bot testing",
+        "call tracing",
+        "conversational AI",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this timing check for a voice bot that goes quiet. #voiceai #latency #contactcenter #callcenter #customerservice"
+  }
+}
