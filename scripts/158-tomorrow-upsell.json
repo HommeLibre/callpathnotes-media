@@ -1,0 +1,174 @@
+{
+  "id": "158-tomorrow-upsell",
+  "title": "Penalized for skipping the upsell?",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 29",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "Penalized for skipping the upsell?",
+      "show": {
+        "hook": "Penalized for skipping the upsell?",
+        "icon": "star",
+        "bg": "ink"
+      }
+    },
+    {
+      "say": "My new sofa just swallowed a spring. I found it the hard way.",
+      "show": {
+        "voice": {
+          "badge": "Complaint line",
+          "turns": [
+            [
+              "caller",
+              "My new sofa just swallowed a spring. I found it the hard way."
+            ],
+            [
+              "ai",
+              "I'm sorry about that spring. Can we send someone to repair the sofa?"
+            ]
+          ],
+          "upto": 1
+        }
+      },
+      "speaker": "caller"
+    },
+    {
+      "say": "I'm sorry about that spring. Can we send someone to repair the sofa?",
+      "show": {
+        "voice": {
+          "badge": "Complaint line",
+          "turns": [
+            [
+              "caller",
+              "My new sofa just swallowed a spring. I found it the hard way."
+            ],
+            [
+              "ai",
+              "I'm sorry about that spring. Can we send someone to repair the sofa?"
+            ]
+          ],
+          "upto": 2
+        }
+      },
+      "speaker": "ai"
+    },
+    {
+      "say": "Complaint heard, apology made, repair offered. So far, so good.",
+      "show": {
+        "score": {
+          "head": "Draft scorecard",
+          "items": [
+            [
+              "Heard complaint",
+              true
+            ],
+            [
+              "Apologized",
+              true
+            ],
+            [
+              "Offered repair",
+              true
+            ],
+            [
+              "Offered upgrade",
+              false
+            ]
+          ],
+          "upto": 3
+        }
+      }
+    },
+    {
+      "say": "Complaint heard, apology made, repair offered.",
+      "show": {
+        "score": {
+          "head": "Draft scorecard",
+          "items": [
+            [
+              "Heard complaint",
+              true
+            ],
+            [
+              "Apologized",
+              true
+            ],
+            [
+              "Offered repair",
+              true
+            ],
+            [
+              "Offered upgrade",
+              false
+            ]
+          ],
+          "upto": 4,
+          "score": 75
+        }
+      }
+    },
+    {
+      "say": "Simulated example. Three out of four checks pass. Skipping the upgrade drops the score to seventy five percent.",
+      "show": {
+        "big": "Offer an armchair?",
+        "sub": "Complaint in progress",
+        "bg": "coral"
+      },
+      "caption": "Simulated example. 3 out of 4 checks pass. Skipping the upgrade drops the score to 75%."
+    },
+    {
+      "say": "Would you sell a matching armchair right now?",
+      "show": {
+        "big": "Upgrade · N/A",
+        "sub": "Complaint excluded",
+        "bg": "cream"
+      }
+    },
+    {
+      "say": "Save this scoring rule. Check eligibility and attempts. Track acceptance only for offers made.",
+      "show": {
+        "list": [
+          "Check eligibility first",
+          "Score attempts on eligible calls",
+          "Track acceptance for offers made"
+        ],
+        "head": "Offer scoring",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Was an offer appropriate?",
+        "bg": "ink"
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Should skipping an upsell on a complaint cost an agent points?\n\nIn this simulation the agent passes 3 of 4 equal checks for 75% because the draft scorecard expects an upgrade offer. Automated evaluation criteria can specify N/A for complaints, so review AI eligibility decisions before grading attempts and acceptance.\n\nBefore the next scorecard review:\n\n1. Check eligibility first.\n2. Score attempts on eligible calls.\n3. Track acceptance for offers made.\n\nWhich complaints would you exclude from offer scoring?\n\nContact center of tomorrow · 29\n\nSimulated example. Voice-over is AI-generated.\n\n#QualityAssurance #Upselling #ContactCenter",
+    "youtube": {
+      "title": "Why a Missed Upsell Can Distort a Call Quality Score #shorts",
+      "description": "Should skipping an upsell on a complaint cost an agent points? In this simulation the agent passes 3 of 4 equal checks for 75% because the draft scorecard expects an upgrade offer. Automated evaluation criteria can specify N/A for complaints, so review AI eligibility decisions before grading attempts and acceptance.\n\nThe practice: Check eligibility first. Score attempts on eligible calls. Track acceptance for offers made.\n\nEpisode 29 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#QualityAssurance #Upselling #ContactCenter #Shorts",
+      "tags": [
+        "upsell call quality score",
+        "N/A evaluation criteria",
+        "complaint call scoring",
+        "upsell eligibility",
+        "offer acceptance",
+        "sales attempt",
+        "automated call evaluation",
+        "agent quality score",
+        "AI grading",
+        "quality assurance",
+        "call monitoring",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save the upsell check behind this 75% complaint score. #qualityassurance #upselling #contactcenter #callcenter #customerservice"
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "id": "160-tomorrow-case-handoff",
+  "title": "Transferred. Wrong ticket.",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 31",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "Transferred. Wrong ticket.",
+      "show": {
+        "hook": "Transferred. Wrong ticket.",
+        "icon": "headset",
+        "bg": "coral"
+      }
+    },
+    {
+      "say": "I'm calling about the leaking tap. The boiler's fine now.",
+      "show": {
+        "voice": {
+          "badge": "Before transfer",
+          "turns": [
+            [
+              "caller",
+              "I'm calling about the leaking tap. The boiler's fine now."
+            ],
+            [
+              "ai",
+              "The tap. I'll put you through to repairs."
+            ]
+          ],
+          "upto": 1
+        }
+      },
+      "speaker": "caller"
+    },
+    {
+      "say": "The tap. I'll put you through to repairs.",
+      "show": {
+        "voice": {
+          "badge": "Before transfer",
+          "turns": [
+            [
+              "caller",
+              "I'm calling about the leaking tap. The boiler's fine now."
+            ],
+            [
+              "ai",
+              "The tap. I'll put you through to repairs."
+            ]
+          ],
+          "upto": 2
+        }
+      },
+      "speaker": "ai"
+    },
+    {
+      "say": "ServiceNow Voice for CSM added voice service ID handoff for inbound Amazon Connect flows.",
+      "show": {
+        "flow": {
+          "head": "Inbound Amazon Connect call",
+          "nodes": [
+            [
+              "Bot",
+              "core"
+            ],
+            [
+              "Voice ID · OAK",
+              "key"
+            ],
+            [
+              "Repairs",
+              "headset"
+            ],
+            [
+              "Open case",
+              "ticket"
+            ]
+          ],
+          "active": 1
+        }
+      }
+    },
+    {
+      "say": "Watch OAK reach repairs in this simulated transfer.",
+      "show": {
+        "flow": {
+          "head": "Inbound Amazon Connect call",
+          "nodes": [
+            [
+              "Bot",
+              "core"
+            ],
+            [
+              "Voice ID · OAK",
+              "key"
+            ],
+            [
+              "Repairs",
+              "headset"
+            ],
+            [
+              "Open case",
+              "ticket"
+            ]
+          ],
+          "active": 2
+        }
+      }
+    },
+    {
+      "say": "Before transfer, OAK went with a leaking tap.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "Before transfer",
+            "lines": [
+              "Voice ID · OAK",
+              "Leaking tap"
+            ]
+          },
+          "right": {
+            "head": "After transfer",
+            "lines": [
+              "Voice ID · OAK",
+              "Boiler repair"
+            ]
+          },
+          "show": "left"
+        }
+      }
+    },
+    {
+      "say": "The agent has OAK too. But look at the ticket. Boiler repair!",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "Before transfer",
+            "lines": [
+              "Voice ID · OAK",
+              "Leaking tap"
+            ]
+          },
+          "right": {
+            "head": "After transfer",
+            "lines": [
+              "Voice ID · OAK",
+              "Boiler repair"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "say": "An ID match alone doesn't tell you which ticket opened.",
+      "show": {
+        "big": "Check the case",
+        "sub": "Caller needs a tap repair",
+        "bg": "ink"
+      }
+    },
+    {
+      "say": "Save this transfer test. Match the ID on both sides, then open the case and check the actual problem.",
+      "show": {
+        "list": [
+          "Record the ID before transfer",
+          "Match it after transfer",
+          "Open the case and verify the issue"
+        ],
+        "head": "Transfer test",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Same ID. Check the ticket.",
+        "bg": "ink"
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Did the right case follow the caller to repairs?\n\nServiceNow Voice for CSM added voice service ID handoff for inbound Amazon Connect flows. In this simulated transfer the ID matches but the agent sees a boiler ticket for a leaking tap, so verify the linked case as well.\n\nBefore the next transfer test:\n\n1. Record the ID before transfer.\n2. Match it after transfer.\n3. Open the case and verify the issue.\n\nWhich case would you expect the agent to see?\n\nContact center of tomorrow · 31\n\nSimulated example. Voice-over is AI-generated.\n\n#ServiceNow #AmazonConnect #ContactCenter",
+    "youtube": {
+      "title": "How to Check a ServiceNow Voice Case After Transfer #shorts",
+      "description": "Did the right case follow the caller to repairs? ServiceNow Voice for CSM added voice service ID handoff for inbound Amazon Connect flows. In this simulated transfer the ID matches but the agent sees a boiler ticket for a leaking tap, so verify the linked case as well.\n\nThe practice: Record the ID before transfer. Match it after transfer. Open the case and verify the issue.\n\nEpisode 31 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ServiceNow #AmazonConnect #ContactCenter #Shorts",
+      "tags": [
+        "ServiceNow Voice case handoff",
+        "voice service ID transfer",
+        "ServiceNow Voice for CSM",
+        "Amazon Connect inbound flows",
+        "wrong case after transfer",
+        "bot to agent transfer",
+        "ServiceNow ticket",
+        "case linking",
+        "transfer test",
+        "agent workspace",
+        "call routing",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this transfer test for calls that open the wrong ticket. #servicenow #amazonconnect #contactcenter #callcenter #customerservice"
+  }
+}

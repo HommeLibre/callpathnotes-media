@@ -1,0 +1,144 @@
+{
+  "id": "153-tomorrow-shrinkage",
+  "title": "Fully staffed. Still short.",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 24",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "Fully staffed. Still short.",
+      "show": {
+        "hook": "Fully staffed. Still short.",
+        "icon": "calendar",
+        "bg": "cream"
+      }
+    },
+    {
+      "say": "Simulated example. Returns needs eight full-time equivalents available.",
+      "show": {
+        "big": "8 FTEs",
+        "sub": "Net coverage needed",
+        "bg": "ink"
+      },
+      "caption": "Simulated example. Returns needs 8 full-time equivalents available."
+    },
+    {
+      "say": "Training and absences take twenty percent of scheduled time. That's shrinkage.",
+      "show": {
+        "counter": {
+          "head": "Returns desk",
+          "from": 0,
+          "to": 20,
+          "unit": "%",
+          "label": "Scheduled time lost to training and absence"
+        }
+      }
+    },
+    {
+      "say": "One hundred percent minus twenty percent leaves eighty percent available.",
+      "show": {
+        "counter": {
+          "head": "Returns desk",
+          "from": 0,
+          "to": 80,
+          "unit": "%",
+          "label": "100% − 20% lost to shrinkage"
+        }
+      }
+    },
+    {
+      "say": "Here's the trick. Divide eight by zero point eight. You need ten full-time equivalents.",
+      "show": {
+        "big": "8 ÷ 0.8 = 10",
+        "sub": "Planned FTEs with shrinkage",
+        "bg": "coral"
+      }
+    },
+    {
+      "say": "Hiring plans can show staffing needs with and without shrinkage.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "Without shrinkage",
+            "lines": [
+              "8 FTEs needed"
+            ]
+          },
+          "right": {
+            "head": "With shrinkage",
+            "lines": [
+              "10 FTEs scheduled",
+              "8 FTEs available"
+            ]
+          },
+          "show": "left"
+        }
+      }
+    },
+    {
+      "say": "Check it backwards. Eighty percent of ten gets you back to eight.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "Without shrinkage",
+            "lines": [
+              "8 FTEs needed"
+            ]
+          },
+          "right": {
+            "head": "With shrinkage",
+            "lines": [
+              "10 FTEs scheduled",
+              "8 FTEs available"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "say": "Save this for uniform shrinkage. Start with net coverage, find the available share, then divide by that share.",
+      "show": {
+        "list": [
+          "Start with net FTEs needed",
+          "Subtract shrinkage from 100%",
+          "Divide net FTEs by the available share"
+        ],
+        "head": "Uniform shrinkage",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Work backwards from coverage",
+        "bg": "ink"
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "How many full-time equivalents cover 8 FTEs of work with 20% shrinkage?\n\nHiring plans can show required FTEs with and without shrinkage. With uniform losses, 100% minus 20% leaves 80% available, so 8 ÷ 0.8 = 10 scheduled FTEs.\n\nBefore the next staffing review:\n\n1. Start with net FTEs needed.\n2. Subtract shrinkage from 100%.\n3. Divide net FTEs by the available share.\n\nWhich figure is on your roster?\n\nContact center of tomorrow · 24\n\nSimulated example. Voice-over is AI-generated.\n\n#WorkforceManagement #Shrinkage #ContactCenter",
+    "youtube": {
+      "title": "How to Calculate Staffing With 20% Shrinkage #shorts",
+      "description": "How many full-time equivalents cover 8 FTEs of work with 20% shrinkage? Hiring plans can show required FTEs with and without shrinkage. With uniform losses, 100% minus 20% leaves 80% available, so 8 ÷ 0.8 = 10 scheduled FTEs.\n\nThe practice: Start with net FTEs needed. Subtract shrinkage from 100%. Divide net FTEs by the available share.\n\nEpisode 24 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#WorkforceManagement #Shrinkage #ContactCenter #Shorts",
+      "tags": [
+        "20 percent shrinkage calculation",
+        "FTE shrinkage formula",
+        "net staffing requirement",
+        "gross staffing",
+        "available time",
+        "training time",
+        "call center shrinkage",
+        "FTE planning",
+        "hiring plan",
+        "workforce management",
+        "capacity planning",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save the shrinkage formula that turns 8 net FTEs into 10 at 20% loss. #workforcemanagement #shrinkage #contactcenter #callcenter #customerservice"
+  }
+}

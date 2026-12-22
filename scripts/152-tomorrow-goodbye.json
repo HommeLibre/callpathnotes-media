@@ -1,0 +1,176 @@
+{
+  "id": "152-tomorrow-goodbye",
+  "title": "Disconnected. Failed for no goodbye?",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 23",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "Disconnected. Failed for no goodbye?",
+      "show": {
+        "hook": "Disconnected. Failed for no goodbye?",
+        "icon": "phone",
+        "bg": "coral"
+      }
+    },
+    {
+      "say": "Could you check if my watch is ready?",
+      "show": {
+        "voice": {
+          "badge": "Call recording",
+          "turns": [
+            [
+              "caller",
+              "Could you check if my watch is ready?"
+            ],
+            [
+              "ai",
+              "Hi! It's ready for pickup. We're open until…"
+            ]
+          ],
+          "upto": 1
+        }
+      },
+      "speaker": "caller"
+    },
+    {
+      "say": "Hi! It's ready for pickup. We're open until…",
+      "show": {
+        "voice": {
+          "badge": "Call recording",
+          "turns": [
+            [
+              "caller",
+              "Could you check if my watch is ready?"
+            ],
+            [
+              "ai",
+              "Hi! It's ready for pickup. We're open until…"
+            ]
+          ],
+          "upto": 2
+        }
+      },
+      "speaker": "ai"
+    },
+    {
+      "say": "Click. In this simulated example, the connection dropped mid-sentence.",
+      "show": {
+        "big": "Caller disconnected",
+        "sub": "Playback ends mid-sentence",
+        "bg": "ink"
+      }
+    },
+    {
+      "say": "Watch the automated review. Greeting, pickup status, goodbye. That last cross stings.",
+      "show": {
+        "score": {
+          "head": "First review",
+          "items": [
+            [
+              "Greeting",
+              true
+            ],
+            [
+              "Pickup status",
+              true
+            ],
+            [
+              "Goodbye",
+              false
+            ]
+          ],
+          "upto": 3
+        }
+      }
+    },
+    {
+      "say": "The AI can get this wrong. Did the agent even get a chance to finish?",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "First review",
+            "lines": [
+              "Goodbye missing",
+              "Fail"
+            ]
+          },
+          "right": {
+            "head": "Revised review",
+            "lines": [
+              "Call dropped",
+              "N/A"
+            ]
+          },
+          "show": "left"
+        }
+      }
+    },
+    {
+      "say": "Evaluation instructions can define when a question doesn't apply. Exclude dropped calls and internal transfers here.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "First review",
+            "lines": [
+              "Goodbye missing",
+              "Fail"
+            ]
+          },
+          "right": {
+            "head": "Revised review",
+            "lines": [
+              "Call dropped",
+              "N/A"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "say": "Save this closing check. Look at how the call ended, apply the exclusions, then grade the goodbye.",
+      "show": {
+        "list": [
+          "Check how the call ended",
+          "Exclude drops and internal transfers",
+          "Grade eligible goodbyes only"
+        ],
+        "head": "Closing review",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Check who ended the call",
+        "bg": "ink"
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Should an agent lose credit for a goodbye after the caller disconnected?\n\nAn automated review can flag the missing goodbye even when the recording cuts off mid-sentence. Evaluation instructions can define when the closing question is inapplicable, so spell out the exclusions.\n\nBefore the next call review:\n\n1. Check how the call ended.\n2. Exclude drops and internal transfers.\n3. Grade eligible goodbyes only.\n\nWhich endings would you mark N/A?\n\nContact center of tomorrow · 23\n\nSimulated example. Voice-over is AI-generated.\n\n#QualityAssurance #CallAnalytics #ContactCenter",
+    "youtube": {
+      "title": "Why a Dropped Call Can Fail a Goodbye Check #shorts",
+      "description": "Should an agent lose credit for a goodbye after the caller disconnected? An automated review can flag the missing goodbye even when the recording cuts off mid-sentence. Evaluation instructions can define when the closing question is inapplicable, so spell out the exclusions.\n\nThe practice: Check how the call ended. Exclude drops and internal transfers. Grade eligible goodbyes only.\n\nEpisode 23 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#QualityAssurance #CallAnalytics #ContactCenter #Shorts",
+      "tags": [
+        "dropped call goodbye score",
+        "call closing evaluation",
+        "caller disconnected",
+        "call quality N/A",
+        "internal transfer",
+        "agent scorecard",
+        "automated call review",
+        "AI grading errors",
+        "quality monitoring",
+        "call center QA",
+        "contact center analytics",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this closing check before grading a dropped call. #qualityassurance #callanalytics #contactcenter #callcenter #customerservice"
+  }
+}

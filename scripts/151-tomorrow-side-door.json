@@ -1,0 +1,223 @@
+{
+  "id": "151-tomorrow-side-door",
+  "title": "The summary lost a door.",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 22",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "The summary lost a door.",
+      "show": {
+        "hook": "The summary lost a door.",
+        "icon": "doc",
+        "bg": "ink"
+      }
+    },
+    {
+      "say": "Please leave the piano at the side door. The front has stairs.",
+      "show": {
+        "voice": {
+          "badge": "Live transcript",
+          "turns": [
+            [
+              "caller",
+              "Please leave the piano at the side door. The front has stairs."
+            ],
+            [
+              "ai",
+              "Side door. Got it. Should we call ahead?"
+            ],
+            [
+              "caller",
+              "Please do. My back thanks you."
+            ]
+          ],
+          "upto": 1
+        }
+      },
+      "speaker": "caller"
+    },
+    {
+      "say": "Side door. Got it. Should we call ahead?",
+      "show": {
+        "voice": {
+          "badge": "Live transcript",
+          "turns": [
+            [
+              "caller",
+              "Please leave the piano at the side door. The front has stairs."
+            ],
+            [
+              "ai",
+              "Side door. Got it. Should we call ahead?"
+            ],
+            [
+              "caller",
+              "Please do. My back thanks you."
+            ]
+          ],
+          "upto": 2
+        }
+      },
+      "speaker": "ai"
+    },
+    {
+      "say": "Please do. My back thanks you.",
+      "show": {
+        "voice": {
+          "badge": "Live transcript",
+          "turns": [
+            [
+              "caller",
+              "Please leave the piano at the side door. The front has stairs."
+            ],
+            [
+              "ai",
+              "Side door. Got it. Should we call ahead?"
+            ],
+            [
+              "caller",
+              "Please do. My back thanks you."
+            ]
+          ],
+          "upto": 3
+        }
+      },
+      "speaker": "caller"
+    },
+    {
+      "say": "Here's the live transcript in Salesforce Contact Center with Amazon Connect.",
+      "show": {
+        "flow": {
+          "head": "Salesforce Contact Center",
+          "nodes": [
+            [
+              "Call",
+              "phone"
+            ],
+            [
+              "Transcript",
+              "doc"
+            ],
+            [
+              "Call ahead",
+              "gear"
+            ],
+            [
+              "Summary",
+              "ticket"
+            ]
+          ],
+          "active": 1
+        }
+      }
+    },
+    {
+      "say": "It also supports recommendations like calling ahead, and summaries after the call.",
+      "show": {
+        "flow": {
+          "head": "Salesforce Contact Center",
+          "nodes": [
+            [
+              "Call",
+              "phone"
+            ],
+            [
+              "Transcript",
+              "doc"
+            ],
+            [
+              "Call ahead",
+              "gear"
+            ],
+            [
+              "Summary",
+              "ticket"
+            ]
+          ],
+          "active": 2
+        }
+      }
+    },
+    {
+      "say": "In this simulation, the AI summary keeps the callback. What's missing?",
+      "show": {
+        "flow": {
+          "head": "Salesforce Contact Center",
+          "nodes": [
+            [
+              "Call",
+              "phone"
+            ],
+            [
+              "Transcript",
+              "doc"
+            ],
+            [
+              "Call ahead",
+              "gear"
+            ],
+            [
+              "Summary",
+              "ticket"
+            ]
+          ],
+          "active": 3
+        }
+      }
+    },
+    {
+      "say": "The door! AI can miss the detail that matters to the movers.",
+      "show": {
+        "big": "Which door?",
+        "sub": "Transcript says side door",
+        "bg": "coral"
+      }
+    },
+    {
+      "say": "Save this handoff check. Find the access notes, confirm the entrance, then check the summary against the notes.",
+      "show": {
+        "list": [
+          "Check the transcript for access notes",
+          "Confirm the entrance with the caller",
+          "Compare the summary with those notes"
+        ],
+        "head": "Delivery handoff",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Keep the side door in the handoff",
+        "bg": "ink"
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Would the movers know which door to use from the call summary?\n\nSalesforce Contact Center with Amazon Connect supports live transcripts, recommendations and post-contact summaries. In this example the AI summary keeps the callback but drops the side entrance, so check delivery details against the transcript.\n\nBefore the next delivery handoff:\n\n1. Check the transcript for access notes.\n2. Confirm the entrance with the caller.\n3. Compare the summary with those notes.\n\nWhich detail would you confirm aloud?\n\nContact center of tomorrow · 22\n\nSimulated example. Voice-over is AI-generated.\n\n#Salesforce #AmazonConnect #ContactCenter",
+    "youtube": {
+      "title": "How to Check Salesforce Call Summaries for Missing Details #shorts",
+      "description": "Would the movers know which door to use from the call summary? Salesforce Contact Center with Amazon Connect supports live transcripts, recommendations and post-contact summaries. In this example the AI summary keeps the callback but drops the side entrance, so check delivery details against the transcript.\n\nThe practice: Check the transcript for access notes. Confirm the entrance with the caller. Compare the summary with those notes.\n\nEpisode 22 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#Salesforce #AmazonConnect #ContactCenter #Shorts",
+      "tags": [
+        "Salesforce call summary missing details",
+        "Salesforce Contact Center with Amazon Connect",
+        "live call transcript",
+        "post contact summary",
+        "agent recommendations",
+        "delivery instructions",
+        "AI summary errors",
+        "call summary review",
+        "agent assistance",
+        "Salesforce service",
+        "contact center AI",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this handoff check for delivery details AI can miss. #salesforce #amazonconnect #contactcenter #callcenter #customerservice"
+  }
+}

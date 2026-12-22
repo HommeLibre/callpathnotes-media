@@ -1,0 +1,204 @@
+{
+  "id": "156-tomorrow-two-issues",
+  "title": "Parcel found. Address still wrong.",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 27",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "Parcel found. Address still wrong.",
+      "show": {
+        "hook": "Parcel found. Address still wrong.",
+        "icon": "truck",
+        "bg": "cream"
+      }
+    },
+    {
+      "say": "Where's my parcel? And can you change my address for future orders?",
+      "show": {
+        "voice": {
+          "badge": "Delivery desk",
+          "turns": [
+            [
+              "caller",
+              "Where's my parcel? And can you change my address for future orders?"
+            ],
+            [
+              "ai",
+              "Your parcel's at the bakery next door."
+            ],
+            [
+              "caller",
+              "Lovely. And the address? I'm moving, not opening a bakery."
+            ]
+          ],
+          "upto": 1
+        }
+      },
+      "speaker": "caller"
+    },
+    {
+      "say": "Your parcel's at the bakery next door.",
+      "show": {
+        "voice": {
+          "badge": "Delivery desk",
+          "turns": [
+            [
+              "caller",
+              "Where's my parcel? And can you change my address for future orders?"
+            ],
+            [
+              "ai",
+              "Your parcel's at the bakery next door."
+            ],
+            [
+              "caller",
+              "Lovely. And the address? I'm moving, not opening a bakery."
+            ]
+          ],
+          "upto": 2
+        }
+      },
+      "speaker": "ai"
+    },
+    {
+      "say": "Lovely. And the address? I'm moving, not opening a bakery.",
+      "show": {
+        "voice": {
+          "badge": "Delivery desk",
+          "turns": [
+            [
+              "caller",
+              "Where's my parcel? And can you change my address for future orders?"
+            ],
+            [
+              "ai",
+              "Your parcel's at the bakery next door."
+            ],
+            [
+              "caller",
+              "Lovely. And the address? I'm moving, not opening a bakery."
+            ]
+          ],
+          "upto": 3
+        }
+      },
+      "speaker": "caller"
+    },
+    {
+      "say": "In this simulated example, the workspace groups tracking guidance and the parcel app together.",
+      "show": {
+        "tools": {
+          "head": "Requests on this call",
+          "center": "Service",
+          "items": [
+            [
+              "Tracking guide",
+              "doc"
+            ],
+            [
+              "Parcel app",
+              "truck"
+            ],
+            [
+              "Address book",
+              "crm"
+            ],
+            [
+              "Moving guide",
+              "doc"
+            ]
+          ],
+          "active": [
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "say": "Switch to the move. A workspace can group guidance and apps by issue. There's the address book.",
+      "show": {
+        "tools": {
+          "head": "Requests on this call",
+          "center": "Service",
+          "items": [
+            [
+              "Tracking guide",
+              "doc"
+            ],
+            [
+              "Parcel app",
+              "truck"
+            ],
+            [
+              "Address book",
+              "crm"
+            ],
+            [
+              "Moving guide",
+              "doc"
+            ]
+          ],
+          "active": [
+            2,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "say": "The AI found the parcel. It missed the move.",
+      "show": {
+        "big": "Address still open",
+        "sub": "Confirm the new address",
+        "bg": "coral"
+      }
+    },
+    {
+      "say": "Save this wrap-up check. Name each request, match it to an app, then confirm each outcome aloud.",
+      "show": {
+        "list": [
+          "List each request separately",
+          "Match each issue to its app",
+          "Confirm each outcome before wrap-up"
+        ],
+        "head": "Multi-issue calls",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Did both requests get answers?",
+        "bg": "ink"
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "What happens to an address change when the caller also asks about a parcel?\n\nAn agent workspace can group guidance and applications around each problem. Here the AI answers the tracking question and misses the move, so confirm the outcome of each request before wrapping up.\n\nBefore the next multi-issue call:\n\n1. List each request separately.\n2. Match each issue to its app.\n3. Confirm each outcome before wrap-up.\n\nWhich follow-up request gets overlooked most often?\n\nContact center of tomorrow · 27\n\nSimulated example. Voice-over is AI-generated.\n\n#AgentWorkspace #CustomerService #ContactCenter",
+    "youtube": {
+      "title": "How to Handle Two Issues on One Support Call #shorts",
+      "description": "What happens to an address change when the caller also asks about a parcel? An agent workspace can group guidance and applications around each problem. Here the AI answers the tracking question and misses the move, so confirm the outcome of each request before wrapping up.\n\nThe practice: List each request separately. Match each issue to its app. Confirm each outcome before wrap-up.\n\nEpisode 27 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AgentWorkspace #CustomerService #ContactCenter #Shorts",
+      "tags": [
+        "two issues on one call",
+        "multi issue call handling",
+        "address change request",
+        "parcel tracking call",
+        "agent workspace",
+        "agent guidance",
+        "support applications",
+        "call wrap up",
+        "unresolved issue",
+        "agent desktop",
+        "customer support",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this wrap-up check when a caller asks for two things. #agentworkspace #callhandling #contactcenter #callcenter #customerservice"
+  }
+}

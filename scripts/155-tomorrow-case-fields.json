@@ -1,0 +1,178 @@
+{
+  "id": "155-tomorrow-case-fields",
+  "title": "Why show billing to dispatch?",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 26",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "Why show billing to dispatch?",
+      "show": {
+        "hook": "Why show billing to dispatch?",
+        "icon": "ticket",
+        "bg": "ink"
+      }
+    },
+    {
+      "say": "Dispatch types PINE. Our old screen looks up the case ID, then fetches the case.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "Old lookup",
+            "lines": [
+              "Reference PINE",
+              "Find case ID",
+              "Fetch case"
+            ]
+          },
+          "right": {
+            "head": "By reference",
+            "lines": [
+              "PINE → GetCase",
+              "Case returned"
+            ]
+          },
+          "show": "left"
+        }
+      }
+    },
+    {
+      "say": "Watch that extra lookup disappear. Here we request the case directly by reference.",
+      "show": {
+        "versus": {
+          "left": {
+            "head": "Old lookup",
+            "lines": [
+              "Reference PINE",
+              "Find case ID",
+              "Fetch case"
+            ]
+          },
+          "right": {
+            "head": "By reference",
+            "lines": [
+              "PINE → GetCase",
+              "Case returned"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "say": "On December twenty first, Amazon Connect simplified its Cases APIs.",
+      "show": {
+        "big": "Dec 21",
+        "sub": "Amazon Connect Cases",
+        "bg": "cream"
+      },
+      "caption": "On December 21, Amazon Connect simplified its Cases APIs."
+    },
+    {
+      "say": "Here's the surprise. GetCase now returns all fields by default.",
+      "show": {
+        "flow": {
+          "head": "GetCase defaults",
+          "nodes": [
+            [
+              "PINE",
+              "key"
+            ],
+            [
+              "GetCase",
+              "gear"
+            ],
+            [
+              "All fields",
+              "doc"
+            ],
+            [
+              "Dispatch",
+              "truck"
+            ]
+          ],
+          "active": 2
+        }
+      }
+    },
+    {
+      "say": "In this simulated example, dispatch gets the billing notes along with the gate code.",
+      "show": {
+        "flow": {
+          "head": "GetCase defaults",
+          "nodes": [
+            [
+              "PINE",
+              "key"
+            ],
+            [
+              "GetCase",
+              "gear"
+            ],
+            [
+              "All fields",
+              "doc"
+            ],
+            [
+              "Dispatch",
+              "truck"
+            ]
+          ],
+          "active": 3
+        }
+      }
+    },
+    {
+      "say": "What does the driver actually need?",
+      "show": {
+        "big": "Gate code",
+        "sub": "Leave billing notes out",
+        "bg": "ink"
+      }
+    },
+    {
+      "say": "Save this screen review. Use the reference, request only the fields you need, then inspect the response.",
+      "show": {
+        "list": [
+          "Request the case by reference",
+          "Select only the fields dispatch needs",
+          "Inspect the response for extra data"
+        ],
+        "head": "Case screen review",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Check what comes back",
+        "bg": "ink"
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Why did a dispatch screen receive billing notes with the gate code?\n\nOn December 21 Amazon Connect simplified its Cases APIs and made GetCase return all fields by default. In this example dispatch can request the case by reference and limit the response to the fields it needs.\n\nBefore the next case screen change:\n\n1. Request the case by reference.\n2. Select only the fields dispatch needs.\n3. Inspect the response for extra data.\n\nWhich field would surprise your dispatch team?\n\nContact center of tomorrow · 26\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #CaseManagement #ContactCenter",
+    "youtube": {
+      "title": "Why Amazon Connect GetCase Returns Extra Fields #shorts",
+      "description": "Why did a dispatch screen receive billing notes with the gate code? On December 21 Amazon Connect simplified its Cases APIs and made GetCase return all fields by default. In this example dispatch can request the case by reference and limit the response to the fields it needs.\n\nThe practice: Request the case by reference. Select only the fields dispatch needs. Inspect the response for extra data.\n\nEpisode 26 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #CaseManagement #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Connect GetCase all fields",
+        "case reference lookup",
+        "Amazon Connect Cases API",
+        "GetCase response fields",
+        "case ID lookup",
+        "case field selection",
+        "dispatch screen",
+        "case data review",
+        "agent desktop",
+        "case management",
+        "customer support tools",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this GetCase check for unexpected billing fields. #amazonconnect #casemanagement #contactcenter #callcenter #customerservice"
+  }
+}

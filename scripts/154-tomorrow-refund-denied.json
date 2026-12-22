@@ -1,0 +1,186 @@
+{
+  "id": "154-tomorrow-refund-denied",
+  "title": "Receipt found. Refund denied.",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 25",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "Receipt found. Refund denied.",
+      "show": {
+        "hook": "Receipt found. Refund denied.",
+        "icon": "shield",
+        "bg": "coral"
+      }
+    },
+    {
+      "say": "Mina types, can you refund my skates? Watch the assistant pull up her receipt.",
+      "show": {
+        "tools": {
+          "head": "Return request",
+          "center": "AI agent",
+          "items": [
+            [
+              "Read receipt",
+              "doc"
+            ],
+            [
+              "Issue refund",
+              "card"
+            ],
+            [
+              "Open ticket",
+              "ticket"
+            ]
+          ],
+          "active": [
+            0
+          ],
+          "result": "Receipt found"
+        }
+      }
+    },
+    {
+      "say": "Same request. Now the AI tries to put money back on her card.",
+      "show": {
+        "tools": {
+          "head": "Return request",
+          "center": "AI agent",
+          "items": [
+            [
+              "Read receipt",
+              "doc"
+            ],
+            [
+              "Issue refund",
+              "card"
+            ],
+            [
+              "Open ticket",
+              "ticket"
+            ]
+          ],
+          "active": [
+            1
+          ],
+          "result": "Refund requested"
+        }
+      }
+    },
+    {
+      "say": "Denied. In this simulated example, the assistant only has permission to read.",
+      "show": {
+        "big": "Read only",
+        "sub": "Refund blocked",
+        "bg": "ink"
+      }
+    },
+    {
+      "say": "AgentCore Policy controls tool access outside the agent's code.",
+      "show": {
+        "flow": {
+          "head": "AgentCore Policy",
+          "nodes": [
+            [
+              "AI agent",
+              "core"
+            ],
+            [
+              "Policy",
+              "shield"
+            ],
+            [
+              "Inputs",
+              "doc"
+            ],
+            [
+              "Refund",
+              "card"
+            ]
+          ],
+          "active": 1
+        }
+      }
+    },
+    {
+      "say": "It can also validate inputs. Try requesting more than your policy allows.",
+      "show": {
+        "flow": {
+          "head": "AgentCore Policy",
+          "nodes": [
+            [
+              "AI agent",
+              "core"
+            ],
+            [
+              "Policy",
+              "shield"
+            ],
+            [
+              "Inputs",
+              "doc"
+            ],
+            [
+              "Refund",
+              "card"
+            ]
+          ],
+          "active": 2
+        }
+      }
+    },
+    {
+      "say": "AI can ask for the wrong thing. Check what actually went through.",
+      "show": {
+        "big": "Refund ledger",
+        "sub": "No new entry",
+        "bg": "cream"
+      }
+    },
+    {
+      "say": "Save this permissions test. Allow the lookup, block the refund at execution, then check the ledger.",
+      "show": {
+        "list": [
+          "Allow the receipt lookup",
+          "Deny the refund at execution",
+          "Verify the ledger stayed unchanged"
+        ],
+        "head": "Refund permissions",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Who can move money?",
+        "bg": "ink"
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Can your assistant read a receipt without being allowed to issue a refund?\n\nAgentCore Policy controls tool access and validates inputs outside the agent code. In this simulation the AI attempts a restricted refund, so check that execution was blocked and the ledger stayed unchanged.\n\nBefore the next permissions test:\n\n1. Allow the receipt lookup.\n2. Deny the refund at execution.\n3. Verify the ledger stayed unchanged.\n\nWhich tool would you test with a denied request?\n\nContact center of tomorrow · 25\n\nSimulated example. Voice-over is AI-generated.\n\n#AIAgents #AgentCore #ContactCenter",
+    "youtube": {
+      "title": "How to Test AI Refund Permissions With AgentCore Policy #shorts",
+      "description": "Can your assistant read a receipt without being allowed to issue a refund? AgentCore Policy controls tool access and validates inputs outside the agent code. In this simulation the AI attempts a restricted refund, so check that execution was blocked and the ledger stayed unchanged.\n\nThe practice: Allow the receipt lookup. Deny the refund at execution. Verify the ledger stayed unchanged.\n\nEpisode 25 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AIAgents #AgentCore #ContactCenter #Shorts",
+      "tags": [
+        "AgentCore Policy refund permissions",
+        "deny AI tool access",
+        "refund execution test",
+        "read only AI agent",
+        "tool input validation",
+        "Amazon Bedrock AgentCore",
+        "AI permissions",
+        "AI tool use",
+        "refund workflow",
+        "agent testing",
+        "contact center AI",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this permissions test for an AI that tries to spend money. #aiagents #agentcore #contactcenter #callcenter #customerservice"
+  }
+}

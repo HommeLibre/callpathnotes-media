@@ -1,0 +1,182 @@
+{
+  "id": "157-tomorrow-outage",
+  "title": "That quiet Monday was an outage.",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 28",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "That quiet Monday was an outage.",
+      "show": {
+        "hook": "That quiet Monday was an outage.",
+        "icon": "chart",
+        "bg": "coral"
+      }
+    },
+    {
+      "say": "Watch the returns desk. Calls fall off a cliff, then bounce straight back.",
+      "show": {
+        "forecast": {
+          "head": "Recorded calls",
+          "label": "Returns calls per Monday",
+          "history": [
+            72,
+            75,
+            71,
+            5,
+            74
+          ],
+          "predict": [
+            61,
+            62,
+            63
+          ],
+          "ticks": [
+            "History",
+            "Forecast"
+          ],
+          "step": 1
+        }
+      }
+    },
+    {
+      "say": "In this simulated example, keep that dip and the forecast comes out low.",
+      "show": {
+        "forecast": {
+          "head": "Recorded calls",
+          "label": "Returns calls per Monday",
+          "history": [
+            72,
+            75,
+            71,
+            5,
+            74
+          ],
+          "predict": [
+            61,
+            62,
+            63
+          ],
+          "ticks": [
+            "History",
+            "Forecast"
+          ],
+          "step": 2
+        }
+      }
+    },
+    {
+      "say": "Check the incident log. The phones were down. Was demand really that low?",
+      "show": {
+        "big": "Monday outage",
+        "sub": "Demand unknown",
+        "bg": "ink"
+      }
+    },
+    {
+      "say": "Historical imports can override unusual patterns. Try an estimate from nearby Mondays.",
+      "show": {
+        "forecast": {
+          "head": "Adjusted history",
+          "label": "Returns calls per Monday",
+          "history": [
+            72,
+            75,
+            71,
+            73,
+            74
+          ],
+          "predict": [
+            73,
+            74,
+            73
+          ],
+          "ticks": [
+            "History",
+            "Forecast"
+          ],
+          "step": 1
+        }
+      }
+    },
+    {
+      "say": "Our revised forecast comes out higher. Better? We don't know yet.",
+      "show": {
+        "forecast": {
+          "head": "Adjusted history",
+          "label": "Returns calls per Monday",
+          "history": [
+            72,
+            75,
+            71,
+            73,
+            74
+          ],
+          "predict": [
+            73,
+            74,
+            73
+          ],
+          "ticks": [
+            "History",
+            "Forecast"
+          ],
+          "step": 2
+        }
+      }
+    },
+    {
+      "say": "Wait for Monday's actual calls and compare both errors.",
+      "show": {
+        "big": "Which was closer?",
+        "sub": "Compare each forecast with actuals",
+        "bg": "coral"
+      }
+    },
+    {
+      "say": "Save this forecast check. Log the outage, document your estimate, then score both forecasts against actual calls.",
+      "show": {
+        "list": [
+          "Log the outage and affected interval",
+          "Record the replacement and why",
+          "Compare both errors against actuals"
+        ],
+        "head": "Forecast corrections",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "Keep the original forecast",
+        "bg": "ink"
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Should a phone outage shape next Monday’s call forecast?\n\nHistorical imports can override abnormal contact patterns. Replacing the outage dip with an estimate raises this simulated forecast, but only actual calls can tell us which version came closer.\n\nBefore the next forecast adjustment:\n\n1. Log the outage and affected interval.\n2. Record the replacement and why.\n3. Compare both errors against actuals.\n\nWhat evidence would justify replacing a dip?\n\nContact center of tomorrow · 28\n\nSimulated example. Voice-over is AI-generated.\n\n#WorkforceManagement #Forecasting #ContactCenter",
+    "youtube": {
+      "title": "How to Check a Call Forecast After an Outage #shorts",
+      "description": "Should a phone outage shape next Monday’s call forecast? Historical imports can override abnormal contact patterns. Replacing the outage dip with an estimate raises this simulated forecast, but only actual calls can tell us which version came closer.\n\nThe practice: Log the outage and affected interval. Record the replacement and why. Compare both errors against actuals.\n\nEpisode 28 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#WorkforceManagement #Forecasting #ContactCenter #Shorts",
+      "tags": [
+        "call forecast after outage",
+        "override historical call data",
+        "abnormal contact patterns",
+        "forecast correction",
+        "Monday call volumes",
+        "forecast error",
+        "actual versus forecast",
+        "historical imports",
+        "demand planning",
+        "workforce forecasting",
+        "workforce management",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this forecast check before replacing an outage dip. #workforcemanagement #forecasting #contactcenter #callcenter #customerservice"
+  }
+}

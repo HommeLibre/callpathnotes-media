@@ -1,0 +1,219 @@
+{
+  "id": "159-tomorrow-order-gateway",
+  "title": "My order took a detour.",
+  "series": "Contact center of tomorrow",
+  "episode": "Contact center of tomorrow · 30",
+  "template": "tomorrow.html",
+  "scenes": [
+    {
+      "say": "My order took a detour.",
+      "show": {
+        "hook": "My order took a detour.",
+        "icon": "gear",
+        "bg": "cream"
+      }
+    },
+    {
+      "say": "Has my tent shipped? The order reference is ACORN.",
+      "show": {
+        "voice": {
+          "badge": "Order lookup",
+          "turns": [
+            [
+              "caller",
+              "Has my tent shipped? The order reference is ACORN."
+            ],
+            [
+              "ai",
+              "Let me check ACORN for you."
+            ]
+          ],
+          "upto": 1
+        }
+      },
+      "speaker": "caller"
+    },
+    {
+      "say": "Let me check ACORN for you.",
+      "show": {
+        "voice": {
+          "badge": "Order lookup",
+          "turns": [
+            [
+              "caller",
+              "Has my tent shipped? The order reference is ACORN."
+            ],
+            [
+              "ai",
+              "Let me check ACORN for you."
+            ]
+          ],
+          "upto": 2
+        }
+      },
+      "speaker": "ai"
+    },
+    {
+      "say": "Watch the AI pick the order lookup tool. It needs that reference.",
+      "show": {
+        "tools": {
+          "head": "Find the tent",
+          "center": "AI agent",
+          "items": [
+            [
+              "Order lookup",
+              "search"
+            ],
+            [
+              "Returns",
+              "doc"
+            ],
+            [
+              "Store hours",
+              "clock"
+            ]
+          ],
+          "active": [
+            0
+          ],
+          "result": "Input · ACORN"
+        }
+      }
+    },
+    {
+      "say": "AgentCore Gateway can expose APIs and Lambda functions as MCP tools for Amazon Connect.",
+      "show": {
+        "flow": {
+          "head": "Behind the lookup",
+          "nodes": [
+            [
+              "Amazon Connect",
+              "phone"
+            ],
+            [
+              "MCP tool",
+              "gear"
+            ],
+            [
+              "AgentCore Gateway",
+              "key"
+            ],
+            [
+              "Order API",
+              "db"
+            ]
+          ],
+          "active": 1
+        }
+      }
+    },
+    {
+      "say": "Here the gateway passes ACORN to the order service.",
+      "show": {
+        "flow": {
+          "head": "Behind the lookup",
+          "nodes": [
+            [
+              "Amazon Connect",
+              "phone"
+            ],
+            [
+              "MCP tool",
+              "gear"
+            ],
+            [
+              "AgentCore Gateway",
+              "key"
+            ],
+            [
+              "Order API",
+              "db"
+            ]
+          ],
+          "active": 2
+        }
+      }
+    },
+    {
+      "say": "The lookup times out. Does that mean the tent hasn't shipped?",
+      "show": {
+        "flow": {
+          "head": "Behind the lookup",
+          "nodes": [
+            [
+              "Amazon Connect",
+              "phone"
+            ],
+            [
+              "MCP tool",
+              "gear"
+            ],
+            [
+              "AgentCore Gateway",
+              "key"
+            ],
+            [
+              "Order API",
+              "db"
+            ]
+          ],
+          "active": 3,
+          "fail": 3
+        }
+      }
+    },
+    {
+      "say": "No. The AI could guess wrong. The shipping status is unknown.",
+      "show": {
+        "big": "Lookup timed out",
+        "sub": "Shipping status unknown",
+        "bg": "coral"
+      }
+    },
+    {
+      "say": "Save this tool checklist. Write down its purpose, the input it needs, and what to say on failure.",
+      "show": {
+        "list": [
+          "Describe what the tool checks",
+          "Name the required input",
+          "Write the timeout response"
+        ],
+        "head": "MCP tool notes",
+        "upto": 3
+      }
+    },
+    {
+      "say": "Follow Call Path Notes for the contact center of tomorrow.",
+      "show": {
+        "big": "Call Path Notes",
+        "sub": "A timeout leaves status unknown",
+        "bg": "ink"
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "Does a lookup timeout mean the tent hasn’t shipped?\n\nAgentCore Gateway exposes APIs and Lambda functions as MCP tools for Amazon Connect. Here the lookup sends order reference ACORN but times out, so the AI should report that shipping status is unknown.\n\nBefore the next tool review:\n\n1. Describe what the tool checks.\n2. Name the required input.\n3. Write the timeout response.\n\nWhat would you tell the caller after a timeout?\n\nContact center of tomorrow · 30\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #MCP #ContactCenter",
+    "youtube": {
+      "title": "How Amazon Connect Uses MCP Tools for Order Lookups #shorts",
+      "description": "Does a lookup timeout mean the tent hasn’t shipped? AgentCore Gateway exposes APIs and Lambda functions as MCP tools for Amazon Connect. Here the lookup sends order reference ACORN but times out, so the AI should report that shipping status is unknown.\n\nThe practice: Describe what the tool checks. Name the required input. Write the timeout response.\n\nEpisode 30 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #MCP #ContactCenter #Shorts",
+      "tags": [
+        "Amazon Connect MCP order lookup",
+        "AgentCore Gateway MCP tools",
+        "order API timeout",
+        "Lambda as MCP tool",
+        "Amazon Bedrock AgentCore Gateway",
+        "order status API",
+        "tool failure response",
+        "MCP gateway",
+        "AI tool inputs",
+        "voice AI",
+        "AI agents",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Save this MCP tool checklist for order lookups that time out. #amazonconnect #mcp #contactcenter #callcenter #customerservice"
+  }
+}
