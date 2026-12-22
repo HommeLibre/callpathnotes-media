@@ -1,0 +1,28 @@
+{
+  "id": "128-satisfying-domino",
+  "title": "One step fails. Watch the rest.",
+  "series": "See it before the customer does",
+  "template": "domino.html",
+  "oneOff": true,
+  "fps": 60,
+  "seconds": 34,
+  "scenes": [
+    {"at": 0.35, "say": "One step fails. Watch the rest.", "caption": "One step fails.|*Watch the rest.*"},
+    {"at": 4.0, "say": "Each step was counting on the one before.", "caption": "Each step counts on|*the one before.*"},
+    {"at": 8.6, "say": "One cause. The whole path goes down.", "caption": "One cause.|*The whole path falls.*"},
+    {"at": 13.0, "say": "And the caller is gone.", "caption": "And the caller|*is gone.*"},
+    {"at": 15.5, "say": "Rewind. Add one fallback.", "caption": "Rewind.|Add *one fallback.*"},
+    {"at": 19.8, "say": "Same failure.", "caption": "Same failure.|*Watch.*"},
+    {"at": 24.1, "say": "It stops here. The caller gets through.", "caption": "It stops here.|*The caller gets through.*"},
+    {"at": 28.6, "say": "Follow Call Path Notes for the whole series.", "caption": "Follow for the *whole series*", "show": {"big": "Call Path Notes"}}
+  ],
+  "post": {
+    "linkedin": "What happens to a call when one step fails?\n\nA lookup times out. The menu was waiting for its answer, so the menu fails too. The queue never receives the call, and the caller hears silence. One small cause, and the whole path goes down.\n\nBefore the next release, check this:\n\n1. List every step that waits for an answer from another system.\n2. Give each one a time limit and an error branch.\n3. Send the error branch somewhere useful: a default queue, a callback or a clear message.\n4. Break the step on purpose in a test call, and listen to what the caller hears.\n\nWhich step of your call path has no fallback today?\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #Resilience #CustomerService",
+    "youtube": {
+      "title": "One Domino Falls: Can One Block Stop It? #shorts",
+      "description": "One step fails and the whole call path goes down, domino after domino, until the caller is gone. Then we rewind, add one fallback, and start the same failure again.\n\nIn a contact center, each step of a call waits for the one before: the menu, the customer lookup, the routing, the queue. Give each step that can fail a time limit and an error branch, so one failure stays one failure.\n\nCall Path Notes explains what happens inside a contact center, one call path at a time.\n\nSimulated example. Voice-over is AI-generated. Call Path Notes is an independent publication.\n\n#Dominoes #ContactCenter #Satisfying #Shorts",
+      "tags": ["satisfying dominoes", "domino chain reaction", "domino animation", "satisfying animation", "satisfying loop", "chain reaction", "single point of failure", "fallback routing", "error handling", "call flow design", "ivr error", "call routing", "contact center", "call center", "customer service", "Call Path Notes"]
+    },
+    "tiktok": "One domino takes down the whole call path. Then we add one block and try again. Save it for your next call flow test. Simulated example. Voice-over is AI-generated. #satisfying #dominoes #chainreaction #callcenter #contactcenter"
+  }
+}

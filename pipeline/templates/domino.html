@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+body{margin:0}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// A spiral of dominoes, one per step of a call path, ends on the caller. The first run takes everything
+// down. The film rewinds, one domino becomes a fallback block, and the second run stops there. The fallen
+// ones stand up again and the block leaves, which is the first frame (seamless loop).
+// Contract with render.mjs: setup(timeline), setTime(seconds), frame() -> JPEG data URL, sounds().
+const INK='#17202E', CREAM='#F4EEE3', CORAL='#E4613F', TEAL='#2FA39B';
+const W=76, H=122, D=16, STEP=40;                    // domino width, height, thickness; distance between two
+const BLOCK={w:104,h:150,d:33}, CALLER={w:168,h:236,d:40};
+const TOUCH=Math.asin((STEP-D)/H);                   // tilt at which a domino touches the next one
+const REST=Math.acos(D/STEP);                        // tilt once everything ahead is down
+const canvas=document.getElementById('c'), ctx=canvas.getContext('2d',{alpha:false});
+const shade=document.createElement('canvas');shade.width=270;shade.height=480;const sh=shade.getContext('2d');
+const clamp=x=>Math.max(0,Math.min(1,x)), mix=(a,b,p)=>a+(b-a)*p;
+const smooth=x=>{x=clamp(x);return x*x*x*(x*(6*x-15)+10)};
+const ramp=(t,a,d)=>smooth((t-a)/d);
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const blend=(a,b,p)=>a.map((v,i)=>mix(v,b[i],p));
+const css=(c,l=1)=>`rgb(${c.map(v=>Math.round(Math.min(255,v*l))).join(',')})`;
+const NAVY=rgb('#2C3E5C'), RED=rgb(CORAL), HOT=rgb('#FF9A5C'), GREEN=rgb(TEAL), PALE=rgb('#FBF8F1');
+
+let tl,T,path,N,F,soundList,cams;
+
+// ---- Path: spiral from the outside to the centre, then a short straight line towards the camera.
+function buildPath(){
+  const raw=[], turns=2.93, a0=Math.PI*.60;          // starts at the bottom, a little left
+  for(let i=0;i<=1400;i++){const u=i/1400,a=a0+u*turns*2*Math.PI,k=mix(1,.40,u);raw.push([432*k*Math.cos(a),668*k*Math.sin(a)])}
+  while(raw.length&&!(raw[raw.length-1][1]<-200&&raw[raw.length-1][0]<-70))raw.pop();
+  const [ex,ez]=raw[raw.length-1];
+  for(let i=1;i<=40;i++)raw.push([mix(ex,0,i/40),mix(ez,ez-6,i/40)]);
+  for(let i=1;i<=60;i++)raw.push([0,mix(ez-6,-40,i/60)]);
+  const even=(pts,step)=>{const out=[pts[0]];let need=step;
+    for(let i=1;i<pts.length;i++){let [x,z]=pts[i-1];const [X,Z]=pts[i];let d=Math.hypot(X-x,Z-z);
+      while(d>=need){x+=(X-x)*need/d;z+=(Z-z)*need/d;out.push([x,z]);d=Math.hypot(X-x,Z-z);need=step}need-=d}return out};
+  let p=even(raw,4);
+  for(let pass=0;pass<3;pass++)p=p.map((q,i)=>{const r=Math.min(12,i,p.length-1-i);let x=0,z=0;for(let j=-r;j<=r;j++){x+=p[i+j][0];z+=p[i+j][1]}return [x/(2*r+1),z/(2*r+1)]});
+  p.reverse();p=even(p,STEP).reverse();              // the last one stands exactly at the end of the line
+  return p.map((q,i)=>{const a=p[Math.max(0,i-1)],b=p[Math.min(p.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]);return {x:q[0],z:q[1],dx:(b[0]-a[0])/l,dz:(b[1]-a[1])/l}});
+}
+
+// ---- Progress of the fall: front(t) = index of the domino that is falling, plus its share of the way.
+const powIn=(x,e)=>x<=0?0:x**e;
+function front(t){
+  if(t<T.go)return 0;
+  if(t<T.rewind){const x=clamp((t-T.go)/(T.hit-T.go));return N*(.22*x+.78*powIn(x,1.75))}
+  if(t<T.go2)return N*(1-smooth((t-T.rewind)/(T.rewound-T.rewind)));
+  if(t<T.rise){const x=clamp((t-T.go2)/(T.stop-T.go2));return F*(.45*x+.55*x**1.5)}
+  return F*(1-smooth((t-T.rise)/(T.risen-T.rise)));
+}
+// Tilt of every domino. The one in front falls freely; each one behind leans exactly on its neighbour.
+function tilts(p,limit){
+  const a=new Float64Array(N), n=Math.min(Math.floor(p),limit-1), f=p>=limit?1:p-n;
+  if(p<=0)return a;
+  a[n]=TOUCH*f**1.35;
+  for(let i=n-1;i>=0;i--)a[i]=Math.min(REST,a[i+1]+Math.asin(Math.max(-1,Math.min(1,(STEP*Math.cos(a[i+1])-D)/H))));
+  return a;
+}
+function callerTilt(t){
+  if(t>=T.rewind)return Math.PI/2*(1-smooth((t-T.rewind)/.55));
+  const x=(t-T.hit)/(T.down-T.hit); if(x<=0)return 0; if(x<1)return Math.PI/2*x**2.6;
+  const y=t-T.down;return Math.PI/2-.13*Math.exp(-y*7)*Math.abs(Math.sin(y*13));
+}
+
+window.setup=async timeline=>{
+  tl=timeline; const s=tl.scenes, E=tl.duration;
+  await Promise.all(['600 80px Fraunces','600 40px Inter'].map(f=>document.fonts.load(f)));
+  path=buildPath(); N=path.length;
+  T={go:.55,hit:s[3].start-.95,down:s[3].start-.2,rewind:s[4].start-.1,rewound:s[4].start+2.1,
+     swap:s[4].start+2.15,land:s[4].start+2.95,go2:s[5].start-.15,stop:s[6].start-.45,card:s[7].start-.15,rise:s[7].start+.5,risen:s[7].start+2.9,back:s[7].start+2.9,end:E};
+  // The fallback stands on the near side of the second lap, facing the camera's right.
+  let best=1e9;for(let i=30;i<N*.62;i++){const q=path[i],v=Math.abs(q.x)+(q.z>200&&i>N*.3?0:1e6);if(v<best){best=v;F=i}}
+  const first=path[0], q=path[F], start={x:first.x+60,z:first.z-150,s:2.05,e:.62,y:.42,f:0}, full={x:0,z:6,s:1,e:.93,y:0,f:0};
+  cams=[{t:0,...start},{t:.7,...start},{t:2.6,x:0,z:0,s:1.95,e:.68,y:.2,f:1},{t:5.2,x:0,z:0,s:1.55,e:.8,y:-.22,f:1},{t:8.3,...full},{t:T.hit-1.2,...full},
+    {t:T.down-.05,x:0,z:60,s:1.62,e:.76,y:0,f:0},{t:T.rewind-.1,x:0,z:60,s:1.55,e:.8,y:0,f:0},{t:T.rewind+1.1,...full},{t:T.rewound-.5,...full},
+    {t:T.land-.25,x:q.x,z:q.z-110,s:2,e:.6,y:-.3,f:0},{t:T.go2+.3,x:q.x,z:q.z-110,s:1.95,e:.62,y:-.26,f:0},{t:T.stop+.75,x:q.x,z:q.z-110,s:1.75,e:.66,y:-.12,f:0},
+    {t:T.stop+2.5,...full},{t:T.back-.1,...full},{t:E-.15,...start},{t:E+9,...start}];
+  makeSounds(); window.setTime(0);
+};
+
+function makeSounds(){
+  const S=tl.scenes; soundList=[];
+  const scale=i=>45+12*Math.floor(i/5)+[0,2,4,7,9][((i%5)+5)%5];
+  const pan=i=>path[Math.min(N-1,i)].x/620;
+  // One click a domino, and a note that climbs the scale as the fall goes on.
+  const pass=(from,to,limit,back)=>{let last=front(from),since=-1;
+    for(let t=from;t<to;t+=1/960){const p=front(t);
+      const i=Math.floor(p),j=Math.floor(last);
+      if(i!==j){const k=Math.max(i,j)-1;if(k>=0&&k<limit){soundList.push({t,kind:'click',gain:back?.22:.42,pan:pan(k)});
+        if(t-since>.1){since=t;soundList.push({t,kind:'note',midi:scale(Math.round(k/N*17)+2)+(back?12:0),gain:back?.2:.34,pan:pan(k)})}}}
+      last=p}};
+  pass(T.go,T.rewind,N);pass(T.rewind,T.go2,N,true);pass(T.go2,T.rise,F);pass(T.rise,T.end,F,true);
+  soundList.push({t:T.go-.02,kind:'thud',gain:.5},{t:T.hit,kind:'thud',gain:.7},{t:T.down,kind:'thud',gain:1.3},{t:T.down+.015,kind:'thud',gain:1},{t:T.down+.24,kind:'thud',gain:.4},
+    {t:T.rewind-.1,kind:'whoosh',gain:.9},{t:T.rewind+.9,kind:'whoosh',gain:.7},{t:T.land-.75,kind:'whoosh',gain:.5},
+    {t:T.land,kind:'thud',gain:1.2},{t:T.land,kind:'bell',midi:60,gain:.3},{t:T.stop,kind:'thud',gain:1},{t:T.stop+.01,kind:'click',gain:.7},{t:T.back+.05,kind:'whoosh',gain:.5});
+  [60,64,67,72,76].forEach((m,i)=>soundList.push({t:T.stop+.5+i*.09,kind:'bell',midi:m,gain:.24,pan:(i-2)/4}));
+  // The caller's phone rings: it still works.
+  for(const r of [0,.55])for(let i=0;i<4;i++)soundList.push({t:T.stop+2.55+r+i*.07,kind:'bell',midi:i%2?88:84,gain:.1});
+  for(const q of soundList)if(q.kind!=='thud'&&S.some((c,i)=>q.t>c.start-.1&&q.t<(i+1<S.length?c.end-.3:c.start+2.5)))q.gain*=.42;
+}
+window.sounds=()=>soundList.filter(s=>s.t>=0&&s.t<T.end);
+
+// ---- Camera: orthographic, with a keyframed centre, scale, elevation and yaw. f = share of "follow the fall".
+let C;
+function camera(t){
+  let i=0;while(i<cams.length-2&&cams[i+1].t<=t)i++;
+  const a=cams[i],b=cams[i+1],u=smooth((t-a.t)/(b.t-a.t)),m=k=>mix(a[k],b[k],u);
+  let fx=0,fz=0,n=0;for(let d=-.5;d<=.5;d+=.05){const p=front(Math.max(T.go,Math.min(T.hit,t+d)))-1,q=path[Math.max(0,Math.min(N-1,Math.floor(p)))],r=path[Math.max(0,Math.min(N-1,Math.floor(p)+1))],g=clamp(p-Math.floor(p));fx+=mix(q.x,r.x,g);fz+=mix(q.z,r.z,g);n++}
+  const f=m('f'),pt=k=>[k.x*(1-k.f)+k.f*fx/n,k.z*(1-k.f)+k.f*fz/n],A=pt(a),B=pt(b);
+  const y=m('y'),e=m('e');C={x:mix(A[0],B[0],u),z:mix(A[1],B[1],u),s:m('s'),cy:Math.cos(y),sy:Math.sin(y),se:Math.sin(e),ce:Math.cos(e),oy:mix(1010,975,clamp(2-m('s')))};
+  C.v=[C.sy*C.ce,C.se,C.cy*C.ce];                    // direction towards the camera
+}
+const proj=(x,y,z)=>{x-=C.x;z-=C.z;return [540+C.s*(x*C.cy-z*C.sy),C.oy+C.s*((x*C.sy+z*C.cy)*C.se-y*C.ce)]};
+const depth=(x,z)=>x*C.sy+z*C.cy;
+
+// ---- Solids: a box standing at (x,z), facing (dx,dz), tilted about its front lower edge, lifted by `up`.
+function solid(o){
+  const {x,z,dx,dz,w,h,d,tilt=0,up=0}=o, c=Math.cos(tilt), s=Math.sin(tilt), rx=-dz, rz=dx;
+  const P=(r,b,l)=>{const f=-b*c+l*s, y=b*s+l*c+up;return [x+rx*r+dx*f,y,z+rz*r+dz*f]};
+  o.v=[];for(const l of [0,h])for(const b of [0,d])for(const r of [-w/2,w/2])o.v.push(P(r,b,l));
+  o.p=o.v.map(q=>proj(...q));
+  o.n={front:[dx*c,-s,dz*c],top:[dx*s,c,dz*s],right:[rx,0,rz]};
+  o.box=[Math.min(...o.p.map(q=>q[0])),Math.min(...o.p.map(q=>q[1])),Math.max(...o.p.map(q=>q[0])),Math.max(...o.p.map(q=>q[1]))];
+  const m=o.v.reduce((a,q)=>a+depth(q[0],q[2]),0)/8;o.z=m;return o;
+}
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const LIGHT=(()=>{const l=[-.5,.78,.38],m=Math.hypot(...l);return l.map(v=>v/m)})();
+const FACES=[['front',1,[1,0,4,5]],['front',-1,[7,6,2,3]],['top',1,[4,5,7,6]],['top',-1,[0,1,3,2]],['right',1,[1,3,7,5]],['right',-1,[2,0,4,6]]];
+function drawSolid(o){
+  ctx.globalAlpha=o.alpha??1;ctx.lineJoin='round';
+  for(const [name,sign,ids] of FACES){
+    const n=o.n[name].map(v=>v*sign); if(dot(n,C.v)<=.002)continue;
+    const light=.66+.46*Math.max(0,dot(n,LIGHT)), fill=css(o.color,light*(o.glow??1));
+    ctx.fillStyle=ctx.strokeStyle=fill;ctx.lineWidth=2.4*C.s;ctx.beginPath();ids.forEach((k,i)=>i?ctx.lineTo(...o.p[k]):ctx.moveTo(...o.p[k]));ctx.closePath();ctx.fill();ctx.stroke();
+    if(name==='front'&&o.face){                      // artwork drawn in the plane of the large face
+      const [A,B,,Q]=ids.map(k=>o.p[k]); ctx.save();ctx.transform((B[0]-A[0])/o.w,(B[1]-A[1])/o.w,(A[0]-Q[0])/o.h,(A[1]-Q[1])/o.h,Q[0],Q[1]);o.face(o,sign);ctx.restore();
+    }
+  }
+  ctx.globalAlpha=1;
+}
+function pips(o){
+  ctx.fillStyle='rgba(251,248,241,.9)';ctx.fillRect(o.w*.16,o.h/2-1.6,o.w*.68,3.2);
+  const spots=[[],[[.5,.5]],[[.28,.28],[.72,.72]],[[.28,.28],[.5,.5],[.72,.72]],[[.28,.28],[.72,.28],[.28,.72],[.72,.72]],[[.28,.28],[.72,.28],[.5,.5],[.28,.72],[.72,.72]],[[.28,.24],[.72,.24],[.28,.5],[.72,.5],[.28,.76],[.72,.76]]];
+  ctx.beginPath();[o.a,o.b].forEach((n,half)=>spots[n].forEach(([u,v])=>{const x=u*o.w,y=(half+v)*o.h/2;ctx.moveTo(x+5.4,y);ctx.arc(x,y,5.4,0,7)}));ctx.fill();
+}
+function handset(x,y,s,color,angle=-.75){
+  ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.rotate(angle);ctx.strokeStyle=ctx.fillStyle=color;ctx.lineWidth=17;ctx.lineCap='butt';
+  ctx.beginPath();ctx.arc(0,44,60,-Math.PI*.83,-Math.PI*.17);ctx.stroke();
+  for(const q of [-1,1]){ctx.save();ctx.translate(q*51,14);ctx.rotate(q*.18);ctx.beginPath();ctx.roundRect(-17,-13,34,34,9);ctx.fill();ctx.restore()}
+  ctx.restore();
+}
+function callerFace(o,sign){
+  ctx.textAlign='center';
+  if(sign>0){handset(o.w/2,88,.92,'#FBF8F1',-.75+(o.ring||0));ctx.fillStyle='#FBF8F1';ctx.font='600 34px Inter';ctx.fillText('Caller',o.w/2,186);return}
+  // The back shows once the block lies face down; it is read from the camera's side.
+  handset(o.w/2,82,.86,'#FBF8F1',0);ctx.fillStyle='#FBF8F1';ctx.font='600 34px Inter';ctx.fillText('Call lost',o.w/2,182);
+}
+const hull=p=>{p=[...p].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const half=q=>{const o=[];for(const r of q){while(o.length>1&&(o[o.length-1][0]-o[o.length-2][0])*(r[1]-o[o.length-2][1])-(o[o.length-1][1]-o[o.length-2][1])*(r[0]-o[o.length-2][0])<=0)o.pop();o.push(r)}o.pop();return o};return half(p).concat(half(p.reverse()))};
+
+// Back to front. Two neighbours are parted by the plane of the back face of the one ahead; others by depth.
+function order(list){
+  const n=list.length, next=list.map(()=>[]), wait=new Int32Array(n);
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+    const a=list[i],b=list[j]; if(a.box[2]+3<b.box[0]||b.box[2]+3<a.box[0]||a.box[3]+3<b.box[1]||b.box[3]+3<a.box[1])continue;
+    const later=Math.abs(a.i-b.i)<=8?dot(b.n.front,C.v)>0:b.z>a.z;     // is b in front of a?
+    if(later){next[i].push(j);wait[j]++}else{next[j].push(i);wait[i]++}
+  }
+  const out=[],done=new Uint8Array(n);
+  for(let k=0;k<n;k++){let best=-1,free=false;
+    for(let i=0;i<n;i++){if(done[i])continue;const f=wait[i]<=0;if(best<0||(f&&!free)||(f===free&&list[i].z<list[best].z)){best=i;free=f}}
+    done[best]=1;out.push(list[best]);for(const j of next[best])wait[j]--}
+  return out;
+}
+function rich(text,y,size,alpha,font='Fraunces'){
+  if(alpha<=0)return; ctx.globalAlpha=alpha;ctx.font=`600 ${size}px ${font}`;ctx.textAlign='left';
+  text.split('|').forEach((line,i)=>{
+    const parts=line.split('*'); let x=540-ctx.measureText(parts.join('')).width/2;
+    parts.forEach((p,j)=>{ctx.fillStyle=j%2?'#D9502E':INK;ctx.fillText(p,x,y+i*size*1.12);x+=ctx.measureText(p).width});
+  }); ctx.globalAlpha=1;
+}
+function scrim(y0,y1){const g=ctx.createLinearGradient(0,y0,0,y1);g.addColorStop(.8,'rgba(244,238,227,1)');g.addColorStop(1,'rgba(244,238,227,0)');ctx.fillStyle=g;ctx.fillRect(0,Math.min(y0,y1),1080,Math.abs(y1-y0))}
+
+window.setTime=t=>{
+  camera(t); const p=front(t), second=t>=T.swap&&t<T.back+.4, a=tilts(p,t>=T.go2?F:N), list=[];
+  // Swap: the domino leaves upwards while the block comes down, and the reverse at the end.
+  const out=second?(t<T.back?ramp(t,T.swap,.45):1-ramp(t,T.back+.02,.38)):0;
+  const x=(t-T.swap-.3)/(T.land-T.swap-.3), y=t-T.land;
+  const drop=t<T.land?620*(1-clamp(x)**2):16*Math.exp(-y*8)*Math.abs(Math.sin(y*15))+620*powIn(clamp((t-T.back)/.36),2);
+  const squeeze=t>T.stop?.05*Math.exp(-(t-T.stop)*5)*Math.sin((t-T.stop)*30):0;
+  for(let i=0;i<N;i++){
+    const q=path[i], k=a[i]/REST; if(i===F&&out>=1)continue;
+    const fresh=p-i, hot=t<T.rewind||(t>=T.go2&&t<T.rise)?Math.exp(-Math.max(0,fresh-1)/5)*clamp(k*2.4):0;
+    list.push(solid({i,...q,w:W,h:H,d:D,tilt:a[i],up:i===F?300*out:0,alpha:i===F?1-out:1,color:blend(blend(NAVY,RED,smooth(k*1.7)),HOT,.6*hot),face:pips,a:(i*5+3)%7,b:(i*3+1)%7}));
+  }
+  if(second&&x>0&&drop<600){const q=path[F];list.push(solid({i:F,x:q.x+q.dx*(BLOCK.d-D),z:q.z+q.dz*(BLOCK.d-D),dx:q.dx,dz:q.dz,...BLOCK,tilt:Math.max(-.05,squeeze),up:drop,color:GREEN,glow:1+.35*Math.exp(-Math.abs(t-T.stop)*3)*(t>T.stop),alpha:clamp((600-drop)/160)}))}
+  const ct=callerTilt(t), saved=t>T.stop?ramp(t,T.stop+.5,.6)*(1-ramp(t,T.back-.3,.6)):0, ringT=t-T.stop-2.55, ring=ringT>0&&ringT<1.1?.16*Math.sin(ringT*48)*(ringT%.55<.32):0;
+  const last=path[N-1], gap=STEP-D+CALLER.d;
+  list.push(solid({i:N,x:last.x+last.dx*gap,z:last.z+last.dz*gap,dx:0,dz:1,...CALLER,tilt:ct,color:blend(blend(NAVY,RED,smooth(ct*1.4)),GREEN,saved),face:callerFace,ring}));
+
+  // Floor and soft shadows (quarter size, blurred once).
+  ctx.globalAlpha=1;ctx.fillStyle=CREAM;ctx.fillRect(0,0,1080,1920);
+  const g=ctx.createRadialGradient(480,860,80,540,960,1150);g.addColorStop(0,'#FBF7EE');g.addColorStop(.55,CREAM);g.addColorStop(1,'#E3D9C6');ctx.fillStyle=g;ctx.fillRect(0,0,1080,1920);
+  sh.setTransform(1,0,0,1,0,0);sh.clearRect(0,0,270,480);sh.fillStyle='#4A3B2A';sh.beginPath();
+  for(const o of list){if((o.alpha??1)<.3)continue;const h=hull(o.v.map(q=>proj(q[0]-LIGHT[0]/LIGHT[1]*q[1]*.8,0,q[2]-LIGHT[2]/LIGHT[1]*q[1]*.8)));h.forEach((q,i)=>i?sh.lineTo(q[0]/4,q[1]/4):sh.moveTo(q[0]/4,q[1]/4));sh.closePath()}
+  sh.fill();ctx.save();ctx.globalAlpha=.26;ctx.imageSmoothingQuality='high';ctx.filter=`blur(${3.5*C.s}px)`;ctx.drawImage(shade,0,0,1080,1920);ctx.restore();
+  // Rings on the floor: impact of the caller, landing of the block, the stop.
+  for(const [at,o,color,size] of [[T.down,{x:0,z:120},CORAL,520],[T.land,path[F],TEAL,300],[T.stop,path[F],TEAL,420],[T.stop+2.55,{x:0,z:0},TEAL,420],[T.stop+3.1,{x:0,z:0},TEAL,420]]){
+    const u=(t-at)/.9;if(u<=0||u>=1)continue;const c=proj(o.x,0,o.z),r=size*(1-(1-u)**3)*C.s;ctx.strokeStyle=color;ctx.globalAlpha=.6*(1-u)**2;ctx.lineWidth=(18*(1-u)+2)*C.s;ctx.beginPath();ctx.ellipse(c[0],c[1],r,r*C.se,0,0,7);ctx.stroke()}
+  ctx.globalAlpha=1;
+  const visible=list.filter(o=>o.box[2]>-20&&o.box[0]<1100&&o.box[3]>-20&&o.box[1]<1940);
+  for(const o of order(visible))drawSolid(o);
+
+  // Name tag of the block.
+  const tag=ramp(t,T.land+.1,.3)*(1-ramp(t,T.card-.2,.3));
+  if(tag>0){const q=path[F],c=proj(q.x+q.dx*12,BLOCK.h,q.z+q.dz*12),yy=c[1]-46-12*(1-tag);ctx.globalAlpha=tag;ctx.fillStyle=TEAL;ctx.beginPath();ctx.roundRect(c[0]-102,yy-38,204,60,30);ctx.moveTo(c[0]-13,yy+21);ctx.lineTo(c[0]+13,yy+21);ctx.lineTo(c[0],yy+36);ctx.fill();
+    ctx.fillStyle='#FBF8F1';ctx.font='600 34px Inter';ctx.textAlign='center';ctx.fillText('Fallback',c[0],yy+4);ctx.globalAlpha=1}
+
+  scrim(0,450);scrim(1920,1470);
+  ctx.fillStyle=INK;ctx.textAlign='left';ctx.font='600 34px Inter';ctx.fillText('Call Path Notes',95,130);
+  // Counter under the board: steps down, then steps saved.
+  const down=Math.min(N,Math.floor(p+1e-6)), count=ramp(t,T.go,.3)*(1-ramp(t,T.card-.1,.3))*(1-ramp(t,T.rewound-.2,.3)*(1-ramp(t,T.go2,.3))), ok=ramp(t,T.stop+.55,.3);
+  ctx.textAlign='center';
+  for(const [al,n,label,color] of [[count*(1-ok),down,down===1?'step down':'steps down','#D9502E'],[count*ok,N-F,'steps still standing','#1F857E']]){
+    if(al<=0)continue;ctx.globalAlpha=al;ctx.fillStyle=color;ctx.font='600 92px Fraunces';ctx.fillText(n,540,1620);ctx.fillStyle=INK;ctx.font='600 32px Inter';ctx.fillText(label,540,1668)}
+  ctx.globalAlpha=.66;ctx.fillStyle=INK;ctx.font='600 30px Inter';ctx.fillText(`Simulated example. ${N} steps.`,540,1735);ctx.globalAlpha=1;
+  // Text: one message at a time. The first caption is back for the loop.
+  const S=tl.scenes, end=S[S.length-1];
+  S.forEach((s,i)=>{if(i===S.length-1)return;
+    const from=i?s.start-.2:-1, to=i+1===S.length-1?T.card:S[i+1].start-.35, al=ramp(t,from,.3)*(1-ramp(t,to-.05,.2));
+    rich(s.caption,240+14*(1-ramp(t,from,.35)),80,al)});
+  const al=ramp(t,T.card+.1,.4)*(1-ramp(t,T.end-.7,.25));
+  rich(end.show.big,262+16*(1-al),104,al);rich(end.caption,336+16*(1-al),42,al,'Inter');
+  rich(S[0].caption,240,80,ramp(t,T.end-.42,.32));
+};
+window.frame=()=>canvas.toDataURL('image/jpeg',.93);
+</script></html>
