@@ -1,0 +1,27 @@
+{
+  "id": "127-satisfying-rhythm",
+  "title": "12 missed calls. Everyone redials.",
+  "series": "See it before the customer does",
+  "template": "rhythm.html",
+  "oneOff": true,
+  "fps": 60,
+  "seconds": 30,
+  "scenes": [
+    {"at": 0.4, "say": "Twelve missed calls. Now everyone redials.", "caption": "12 missed calls.|*Everyone redials.*"},
+    {"at": 4.1, "say": "Each caller has their own rhythm. It almost sounds calm.", "caption": "Each caller has|their *own rhythm.*"},
+    {"at": 8.7, "say": "But watch the line.", "caption": "But watch|*the line.*"},
+    {"at": 15.6, "say": "Twelve calls. The same second.", "caption": "*12 calls.*|The same second."},
+    {"at": 18.0, "say": "Now give each caller their own callback slot.", "caption": "Give each caller|*their own slot.*"},
+    {"at": 21.9, "say": "Same twelve callers. No pile-up.", "caption": "Same 12 callers.|*No pile-up.*"},
+    {"at": 26.0, "say": "Follow Call Path Notes for the whole series.", "caption": "Follow for the *whole series*", "show": {"big": "Call Path Notes"}}
+  ],
+  "post": {
+    "linkedin": "12 missed calls. What happens when everyone redials?\n\nCallers who could not get through try again, each at their own pace. Most of the time the calls spread out. Then several land in the same moment, and the hotline is full again.\n\nBefore the next busy period, try this:\n\n1. Count repeat callers separately from new callers.\n2. Offer a callback before people hang up.\n3. Give each callback its own time slot, not one shared deadline.\n\nDo you know how many of your calls are second attempts?\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #Callback #CustomerService",
+    "youtube": {
+      "title": "12 Callers Redial at Once: Watch the Line #shorts",
+      "description": "12 missed calls, 12 people redialing, each at their own rhythm. Every note is a call reaching the hotline. Watch the patterns form until all 12 hit the line in the same second.\n\nRepeat calls can pile up even when each caller seems to be spread out. Offer a callback and give each caller their own time slot: same callers, no pile-up.\n\nCall Path Notes explains what happens inside a contact center, one call path at a time.\n\nSimulated example. Voice-over is AI-generated. Call Path Notes is an independent publication.\n\n#Callback #ContactCenter #Satisfying #Shorts",
+      "tags": ["satisfying polyrhythm", "polyrhythm animation", "satisfying animation", "satisfying loop", "visual rhythm", "repeat calls", "callback queue", "callback scheduling", "call center peak", "call volume spike", "missed calls", "queue management", "contact center", "call center", "customer service", "Call Path Notes"]
+    },
+    "tiktok": "12 missed calls, 12 people redialing. Wait for the moment they all hit the line, then save the fix: one callback slot each. Simulated example. Voice-over is AI-generated. #satisfying #polyrhythm #callcenter #contactcenter #customerservice"
+  }
+}

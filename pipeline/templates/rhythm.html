@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+body{margin:0}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Twelve callers on twelve rings. Each one redials at its own pace and plays a note when it crosses
+// the line, until all twelve cross together. They are then released one slot apart, turn as an even
+// spiral, and park one by one on the line, which is the first frame again (seamless loop).
+// Contract with render.mjs: setup(timeline), setTime(seconds), frame() -> JPEG data URL, sounds().
+const INK='#17202E', CREAM='#F4EEE3', CORAL='#E4613F';
+const N=12, CX=540, CY=950, R0=176, GAP=25.5, TAU=2*Math.PI;
+const radius=k=>R0+GAP*(N-1-k);              // ring 0 is the outside one: slowest, lowest note
+const TURNS=k=>4+k;                          // full turns before the pile-up: neighbours differ by one
+const SLOT=.2, LAPS=4, EASE=.5;              // one slot apart, so twelve slots make one full turn
+const STOPS=['#E4613F','#F08A4B','#F2B84B','#F4EEE3','#6CC6BC','#2FA39B'];
+const canvas=document.getElementById('c'), ctx=canvas.getContext('2d',{alpha:false});
+const clamp=x=>Math.max(0,Math.min(1,x)), mix=(a,b,p)=>a+(b-a)*p;
+const smooth=x=>{x=clamp(x);return x*x*x*(x*(6*x-15)+10)};
+const ramp=(t,a,d)=>smooth((t-a)/d);
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const COLOR=Array.from({length:N},(_,k)=>{const u=k/(N-1)*(STOPS.length-1),i=Math.min(STOPS.length-2,Math.floor(u)),a=rgb(STOPS[i]),b=rgb(STOPS[i+1]);
+  return a.map((v,j)=>Math.round(mix(v,b[j],u-i))).join(',')});
+const NOTE=k=>48+12*Math.floor(k/5)+[0,2,4,7,9][k%5];   // C major pentatonic
+
+let tl,T,bg,hits,columns,soundList;
+
+// Common clock of the first act: 0 at the start, 1 when every ring has done its whole number of turns.
+// It starts from rest, slows down before the meeting (suspense) and stops dead on the line.
+const RISE=.7, SLOW=2.6, LOW=.3;
+function clock(t){
+  const P=T.peak, x=Math.max(0,Math.min(P,t)), b=P-SLOW, area=P-RISE/2-SLOW*(1-LOW)/2;
+  let s=x<RISE?x*x/2/RISE:Math.min(x,b)-RISE/2;
+  if(x>b){const d=x-b;s+=d-(1-LOW)*d*d/2/SLOW}
+  return s/area;
+}
+// Turns done x seconds after release in the second act: ease in, steady, ease out after LAPS turns.
+const PERIOD=N*SLOT, RUN=LAPS*PERIOD+EASE;
+function lap(x){
+  x=Math.max(0,Math.min(RUN,x)); const half=y=>y<EASE?y*y/2/EASE:y-EASE/2;
+  return (x<RUN/2?half(x):LAPS*PERIOD-half(RUN-x))/PERIOD;
+}
+const turn=(k,t)=>t<=T.peak?TURNS(k)*clock(t):lap(t-T.slots-k*SLOT);
+
+window.setup=async timeline=>{
+  tl=timeline; const s=tl.scenes, E=tl.duration;
+  await Promise.all(['600 80px Fraunces','600 40px Inter'].map(f=>document.fonts.load(f)));
+  T={peak:s[3].start-.25,end:E,slots:E-.15-RUN-(N-1)*SLOT,card:s[6].start-.15};
+  hits=COLOR.map(()=>[]);
+  for(let k=0;k<N;k++){
+    let last=0;
+    for(let i=1;i<=E*480;i++){const t=i/480;
+      if(Math.abs(t-T.peak)<.02){if(hits[k][hits[k].length-1]!==T.peak)hits[k].push(T.peak);last=0;continue}
+      if(t>T.peak&&t<T.slots)continue;
+      if(t>=T.slots+k*SLOT&&!hits[k].includes(T.slots+k*SLOT))hits[k].push(T.slots+k*SLOT);   // the release is a call too
+      const n=Math.floor(turn(k,t)+1e-6); if(n>last)hits[k].push(t); last=n;
+    }
+  }
+  // Calls grouped by tenth of a second, for the strip chart under the rings.
+  columns=new Map();
+  hits.forEach((list,k)=>list.forEach(t=>{const key=Math.round(t*10);if(!columns.has(key))columns.set(key,{t:key/10,calls:[]});columns.get(key).calls.push([t,k])}));
+  soundList=[{t:.02,kind:'thud',gain:.6}];
+  for(let k=0;k<N;k++){
+    soundList.push({t:.02+.012*k,kind:'note',midi:NOTE(k),gain:.2,pan:(k-5.5)/9});
+    for(const t of hits[k]){
+      const peak=t===T.peak, even=t>=T.slots;
+      soundList.push({t:peak?t+.004*k:t,kind:even||peak?'bell':'note',midi:NOTE(k)+(even?12:0),gain:peak?.2:even?.2:.36,pan:(k-5.5)/8});
+    }
+  }
+  soundList.push({t:T.peak,kind:'thud',gain:1},{t:T.peak+.02,kind:'thud',gain:.8},{t:Math.max(0,T.peak-1.25),kind:'whoosh',gain:.7},
+    {t:T.slots-.25,kind:'click',gain:.8});
+  // Notes step back while the voice speaks (the renderer ends each scene just after its line).
+  for(const q of soundList)if(q.t!==T.peak&&s.some((c,i)=>q.t>c.start-.15&&q.t<(i+1<s.length?c.end-.3:c.start+2.5)))q.gain*=.36;
+  background(); window.setTime(0);
+};
+window.sounds=()=>soundList.filter(s=>s.t<T.end);
+
+function background(){
+  bg=document.createElement('canvas');bg.width=1080;bg.height=1920;const g=bg.getContext('2d');
+  g.fillStyle=INK;g.fillRect(0,0,1080,1920);
+  const l=g.createRadialGradient(CX,CY,60,CX,CY,980);l.addColorStop(0,'#2A3850');l.addColorStop(.5,'#1C2738');l.addColorStop(1,'#121A26');
+  g.fillStyle=l;g.fillRect(0,0,1080,1920);
+  g.textAlign='left';g.font='600 34px Inter';g.fillStyle=CREAM;g.fillText('Call Path Notes',95,130);
+  g.fillStyle='rgba(244,238,227,.62)';g.font='600 30px Inter';g.textAlign='center';g.fillText('Simulated example. 12 callers.',CX,1735);
+}
+const glows=new Map();
+function glow(k){
+  if(glows.has(k))return glows.get(k);
+  const s=document.createElement('canvas');s.width=s.height=120;const g=s.getContext('2d'),l=g.createRadialGradient(60,60,4,60,60,60);
+  l.addColorStop(0,`rgba(${COLOR[k]},.75)`);l.addColorStop(.35,`rgba(${COLOR[k]},.22)`);l.addColorStop(1,`rgba(${COLOR[k]},0)`);
+  g.fillStyle=l;g.fillRect(0,0,120,120);glows.set(k,s);return s;
+}
+function rich(text,y,size,alpha,font='Fraunces'){
+  // Centred lines split on "|", *stars* in coral.
+  if(alpha<=0)return; ctx.globalAlpha=alpha;ctx.font=`600 ${size}px ${font}`;ctx.textAlign='left';
+  text.split('|').forEach((line,i)=>{
+    const parts=line.split('*'); let x=CX-ctx.measureText(parts.join('')).width/2;
+    parts.forEach((p,j)=>{ctx.fillStyle=j%2?'#F0714E':CREAM;ctx.fillText(p,x,y+i*size*1.12);x+=ctx.measureText(p).width});
+  }); ctx.globalAlpha=1;
+}
+const since=(k,t)=>{let d=9;for(const h of hits[k])if(h<=t)d=Math.min(d,t-h);return t<9&&!hits[k].some(h=>h<=t)?t:d};
+const at=(k,turns)=>{const a=turns*TAU-Math.PI/2,r=radius(k);return [CX+r*Math.cos(a),CY+r*Math.sin(a)]};
+
+function drawPhone(x,y,s,a,angle){
+  // Handset drawn as a thick arc with two pads.
+  if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.translate(x,y);ctx.scale(s,s);ctx.rotate(-.75+angle);
+  ctx.strokeStyle=CREAM;ctx.fillStyle=CREAM;ctx.lineWidth=17;ctx.lineCap='butt';
+  ctx.beginPath();ctx.arc(0,44,60,-Math.PI*.83,-Math.PI*.17);ctx.stroke();
+  for(const q of [-1,1]){ctx.save();ctx.translate(q*51,14);ctx.rotate(q*.18);ctx.beginPath();ctx.roundRect(-17,-13,34,34,9);ctx.fill();ctx.restore()}
+  ctx.restore();
+}
+function drawCentre(t,near){
+  const hold=ramp(t,T.peak,.12)*(1-ramp(t,T.slots-.2,.3)), slots=ramp(t,T.slots+.25,.35)*(1-ramp(t,T.card,.35));
+  const pulse=Math.exp(-near*9);
+  drawPhone(CX,CY-12,1+.1*pulse,Math.max(0,1-hold-slots),.13*pulse*Math.sin(near*70));
+  const pop=t>T.peak?.5*Math.exp(-(t-T.peak)*6):0;
+  ctx.textAlign='center';
+  for(const [a,n,label,color,s] of [[hold,'12','at once','#F0714E',1+pop],[slots,'1','at a time','#6CC6BC',1+.07*pulse]]){
+    if(a<=0)continue;ctx.save();ctx.globalAlpha=a;ctx.translate(CX,CY);ctx.scale(s,s);
+    ctx.fillStyle=color;ctx.font='600 136px Fraunces';ctx.fillText(n,0,26);ctx.fillStyle=CREAM;ctx.font='600 32px Inter';ctx.fillText(label,0,80);ctx.restore();
+  }
+  ctx.globalAlpha=1;
+}
+function drawStrip(t){
+  // The last seconds of calls scroll to the left: a random comb, one tower, then an even comb.
+  const a=ramp(t,.5,.5)*(1-ramp(t,T.end-.9,.5)); if(a<=0)return;
+  const L=170,W=740,SPAN=7,Y=1575,H=11.5;
+  ctx.fillStyle='rgba(244,238,227,.62)';ctx.font='600 28px Inter';ctx.textAlign='center';ctx.globalAlpha=a;ctx.fillText('Calls on the line',CX,Y+46);
+  ctx.strokeStyle='rgba(244,238,227,.3)';ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(L,Y+5);ctx.lineTo(L+W,Y+5);ctx.stroke();
+  for(const c of columns.values()){
+    const age=t-c.t; if(age<-.1||age>SPAN)continue;
+    const x=L+W*(1-Math.max(0,age)/SPAN), edge=clamp((SPAN-age)/.6);
+    c.calls.filter(q=>q[0]<=t).forEach(([h,k],i)=>{const g=1-.5*Math.exp(-(t-h)*18);ctx.globalAlpha=a*edge;ctx.fillStyle=`rgb(${COLOR[k]})`;
+      ctx.beginPath();ctx.roundRect(x-4.5,Y-(i+1)*H,9,(H-2)*g,3);ctx.fill()});
+  }
+  ctx.globalAlpha=1;
+}
+window.setTime=t=>{
+  ctx.globalAlpha=1;ctx.drawImage(bg,0,0);
+  const d=t-T.peak, held=d>=0&&t<T.slots, shake=d>=0?15*Math.exp(-d*6):0;
+  const ages=COLOR.map((_,k)=>since(k,t)), near=Math.min(...ages);
+  ctx.save();ctx.translate(shake*Math.sin(d*85),shake*Math.cos(d*67));
+  // Shock wave of the pile-up.
+  if(d>=0&&d<1.3)for(let i=0;i<3;i++){const u=(d-i*.12)/1.1;if(u<=0||u>=1)continue;
+    ctx.strokeStyle=`rgba(228,97,63,${.6*(1-u)**2})`;ctx.lineWidth=22*(1-u)+2;ctx.beginPath();ctx.arc(CX,CY,470+420*(1-(1-u)**3),0,TAU);ctx.stroke()}
+  // Rings light up when their caller crosses the line.
+  for(let k=0;k<N;k++){
+    const f=Math.exp(-ages[k]*4.5);
+    ctx.strokeStyle='rgba(244,238,227,.11)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(CX,CY,radius(k),0,TAU);ctx.stroke();
+    if(f>.02){ctx.strokeStyle=`rgba(${COLOR[k]},${.75*f})`;ctx.lineWidth=2+5*f;ctx.beginPath();ctx.arc(CX,CY,radius(k),0,TAU);ctx.stroke()}
+  }
+  // The line every call must cross.
+  const top=CY-radius(0)-34, bottom=CY-radius(N-1)+22, flash=Math.exp(-near*10), heat=held?.75+.25*Math.sin(d*16):0;
+  ctx.lineCap='round';ctx.strokeStyle=held?`rgba(228,97,63,${heat})`:`rgba(244,238,227,${.5+.4*flash})`;ctx.lineWidth=held?12:6;
+  ctx.beginPath();ctx.moveTo(CX,top);ctx.lineTo(CX,bottom);ctx.stroke();
+  ctx.fillStyle=held?CORAL:CREAM;ctx.beginPath();ctx.roundRect(CX-88,top-58,176,54,27);ctx.fill();
+  ctx.fillStyle=held?CREAM:INK;ctx.font='600 30px Inter';ctx.textAlign='center';ctx.fillText('Hotline',CX,top-20);
+  // Thread between neighbours: it makes the hidden pattern visible.
+  const p=COLOR.map((_,k)=>at(k,turn(k,t)));
+  ctx.lineWidth=3;for(let k=1;k<N;k++){const g=ctx.createLinearGradient(...p[k-1],...p[k]);g.addColorStop(0,`rgba(${COLOR[k-1]},.42)`);g.addColorStop(1,`rgba(${COLOR[k]},.42)`);
+    ctx.strokeStyle=g;ctx.beginPath();ctx.moveTo(...p[k-1]);ctx.lineTo(...p[k]);ctx.stroke()}
+  // Trails follow the real path of the last moments, then the callers themselves.
+  ctx.lineCap='butt';
+  for(let k=0;k<N;k++){
+    const now=turn(k,t), from=t>T.slots?turn(k,Math.max(T.slots,t-.42)):t>T.peak?TURNS(k)*(clock(T.peak)-0):turn(k,Math.max(0,t-.42));
+    const span=Math.min(.45,now-from); if(span>.002){const M=16;
+      for(let i=0;i<M;i++){const a=(now-span*(1-i/M))*TAU-Math.PI/2,b=(now-span*(1-(i+1)/M))*TAU-Math.PI/2;
+        ctx.strokeStyle=`rgba(${COLOR[k]},${.6*((i+1)/M)**2})`;ctx.lineWidth=3+11*(i+1)/M;ctx.beginPath();ctx.arc(CX,CY,radius(k),a,b+.004);ctx.stroke()}}
+  }
+  for(let k=0;k<N;k++){
+    const f=Math.exp(-ages[k]*7), jit=held?2.5*Math.exp(-d*.8):0, x=p[k][0]+jit*Math.sin(t*90+k*2), y=p[k][1], r=10.5+4*f;
+    const g=70+60*f;ctx.drawImage(glow(k),x-g/2,y-g/2,g,g);
+    ctx.fillStyle=`rgb(${COLOR[k]})`;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,.5)';ctx.beginPath();ctx.arc(x-r*.28,y-r*.3,r*.3,0,TAU);ctx.fill();
+  }
+  drawCentre(t,near); drawStrip(t); ctx.restore();
+  if(d>=0&&d<.35){ctx.fillStyle=`rgba(244,238,227,${.16*(1-d/.35)**2})`;ctx.fillRect(0,0,1080,1920)}
+  // Text: one message at a time, above the action. The first caption is back for the loop.
+  const S=tl.scenes, last=S[S.length-1];
+  S.forEach((s,i)=>{
+    if(i===S.length-1)return;
+    const from=i===3?T.peak-.08:i?s.start-.2:-1, to=i===2?T.peak-.3:i+1===S.length-1?T.card:S[i+1].start-.35;
+    const a=ramp(t,from,i===3?.12:.3)*(1-ramp(t,to-.05,.2));
+    rich(s.caption,240+14*(1-ramp(t,from,.35)),80,a);
+  });
+  const a=ramp(t,T.card+.1,.4)*(1-ramp(t,T.end-.6,.25));
+  rich(last.show.big,262+16*(1-a),104,a); rich(last.caption,336+16*(1-a),42,a,'Inter');
+  rich(S[0].caption,240,80,ramp(t,T.end-.35,.3));
+};
+window.frame=()=>canvas.toDataURL('image/jpeg',.93);
+</script></html>
