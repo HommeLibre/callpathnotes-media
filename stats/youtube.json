@@ -1,13 +1,73 @@
 {
- "collected_at": "2026-12-23T13:29:51+01:00",
+ "collected_at": "2026-12-23T23:01:13+01:00",
  "channel": {
   "id": "UC8ZPdptQ0vMn690rjvIcy9Q",
   "title": "Call Path Notes",
   "subscribers": 1,
-  "views": 415,
-  "videos": 23
+  "views": 1216,
+  "videos": 28
  },
  "videos": [
+  {
+   "id": "017-greeting-log",
+   "video_id": "xOIp6I_iqZc",
+   "url": "https://www.youtube.com/shorts/xOIp6I_iqZc",
+   "title": "Who Changed the IVR Greeting? Keep a Change Log #shorts",
+   "published_at": "2026-12-23T18:30:04Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 1,
+   "likes": 1,
+   "comments": 0
+  },
+  {
+   "id": "131-tomorrow-tuesday",
+   "video_id": "rslwW9hjLXU",
+   "url": "https://www.youtube.com/shorts/rslwW9hjLXU",
+   "title": "How to Test Voice AI Interruptions During Booking #shorts",
+   "published_at": "2026-12-23T17:15:25Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 4,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "016-time-zone",
+   "video_id": "HetP4dS4B24",
+   "url": "https://www.youtube.com/shorts/HetP4dS4B24",
+   "title": "Why the Phone Line Says Closed When You're Open #shorts",
+   "published_at": "2026-12-23T16:00:04Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 2,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "090-aws-bot-handoff",
+   "video_id": "mZbzbonv6uE",
+   "url": "https://www.youtube.com/shorts/mZbzbonv6uE",
+   "title": "Why the Agent Asks Again After the Chatbot #shorts",
+   "published_at": "2026-12-23T14:30:12Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "015-no-input",
+   "video_id": "E5dg7EEiVY8",
+   "url": "https://www.youtube.com/shorts/E5dg7EEiVY8",
+   "title": "Why Your Call Goes to the Wrong Department #shorts",
+   "published_at": "2026-12-23T12:30:25Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
   {
    "id": "130-tomorrow-press-one",
    "video_id": "ymUtORHgxuw",
@@ -28,7 +88,7 @@
    "published_at": "2026-12-23T10:00:38Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1,
+   "views": 5,
    "likes": 0,
    "comments": 0
   },
@@ -41,66 +101,6 @@
    "privacy": "public",
    "publish_at": "",
    "views": 4,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "017-greeting-log",
-   "video_id": "xOIp6I_iqZc",
-   "url": "https://www.youtube.com/shorts/xOIp6I_iqZc",
-   "title": "Who Changed the IVR Greeting? Keep a Change Log #shorts",
-   "published_at": "2026-12-23T03:16:14Z",
-   "privacy": "private",
-   "publish_at": "2026-12-23T18:30:00Z",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "131-tomorrow-tuesday",
-   "video_id": "rslwW9hjLXU",
-   "url": "https://www.youtube.com/shorts/rslwW9hjLXU",
-   "title": "How to Test Voice AI Interruptions During Booking #shorts",
-   "published_at": "2026-12-23T03:16:12Z",
-   "privacy": "private",
-   "publish_at": "2026-12-23T17:15:00Z",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "016-time-zone",
-   "video_id": "HetP4dS4B24",
-   "url": "https://www.youtube.com/shorts/HetP4dS4B24",
-   "title": "Why the Phone Line Says Closed When You're Open #shorts",
-   "published_at": "2026-12-23T03:16:09Z",
-   "privacy": "private",
-   "publish_at": "2026-12-23T16:00:00Z",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "090-aws-bot-handoff",
-   "video_id": "mZbzbonv6uE",
-   "url": "https://www.youtube.com/shorts/mZbzbonv6uE",
-   "title": "Why the Agent Asks Again After the Chatbot #shorts",
-   "published_at": "2026-12-22T22:56:51Z",
-   "privacy": "private",
-   "publish_at": "2026-12-23T14:30:00Z",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "015-no-input",
-   "video_id": "E5dg7EEiVY8",
-   "url": "https://www.youtube.com/shorts/E5dg7EEiVY8",
-   "title": "Why Your Call Goes to the Wrong Department #shorts",
-   "published_at": "2026-12-22T22:56:49Z",
-   "privacy": "private",
-   "publish_at": "2026-12-23T12:30:00Z",
-   "views": 0,
    "likes": 0,
    "comments": 0
   },
@@ -136,7 +136,7 @@
    "published_at": "2026-12-22T20:14:54Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 746,
+   "views": 820,
    "likes": 6,
    "comments": 0
   },
@@ -328,7 +328,7 @@
    "published_at": "2026-12-20T12:11:55Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 47,
+   "views": 53,
    "likes": 1,
    "comments": 0
   },
