@@ -23,17 +23,25 @@
   "124-satisfying-flow": "PLOPSPhfvrihI",
   "125-satisfying-sort": "PLZYh_iBTrJ6o",
   "126-satisfying-fold": "PLOPSPhfvrihI",
-  "127-satisfying-rhythm": "PLZYh_iBTrJ6o"
+  "127-satisfying-rhythm": "PLZYh_iBTrJ6o",
+  "011-holiday-hours": "PLBau1aV6OLqA",
+  "012-callback-window": "PLZYh_iBTrJ6o",
+  "013-resolution-cost": "PLCBF_RYAn3FU",
+  "014-hold-estimate": "PLOPSPhfvrihI",
+  "018-aws-call-path": "PLYcOyvY299lE",
+  "019-aws-audio-path": "PLYcOyvY299lE",
+  "128-satisfying-domino": "PLZYh_iBTrJ6o",
+  "129-satisfying-weave": "PLZYh_iBTrJ6o"
  },
  "last_run": [
   "channel: already up to date",
-  "added 006-journey to first shorts",
-  "added 007-callback to first shorts",
-  "added 009-shared-greeting to Change without breaking",
-  "added 010-queue-map to From test to production",
-  "added 124-satisfying-flow to Broken customer journeys",
-  "added 125-satisfying-sort to See it before the customer does",
-  "added 126-satisfying-fold to Broken customer journeys",
-  "added 127-satisfying-rhythm to See it before the customer does"
+  "added 011-holiday-hours to Let the business change it safely",
+  "added 012-callback-window to See it before the customer does",
+  "added 013-resolution-cost to What a call really costs",
+  "added 014-hold-estimate to Broken customer journeys",
+  "added 018-aws-call-path to Inside the AWS contact center",
+  "added 019-aws-audio-path to Inside the AWS contact center",
+  "added 128-satisfying-domino to See it before the customer does",
+  "added 129-satisfying-weave to See it before the customer does"
  ]
 }
