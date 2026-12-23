@@ -1,13 +1,49 @@
 {
- "collected_at": "2026-12-23T07:13:04+01:00",
+ "collected_at": "2026-12-23T13:29:51+01:00",
  "channel": {
   "id": "UC8ZPdptQ0vMn690rjvIcy9Q",
   "title": "Call Path Notes",
   "subscribers": 1,
   "views": 415,
-  "videos": 20
+  "videos": 23
  },
  "videos": [
+  {
+   "id": "130-tomorrow-press-one",
+   "video_id": "ymUtORHgxuw",
+   "url": "https://www.youtube.com/shorts/ymUtORHgxuw",
+   "title": "Nobody Presses 1 Anymore: Speech to Speech AI #shorts",
+   "published_at": "2026-12-23T11:15:11Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "014-hold-estimate",
+   "video_id": "eJ5S3kZfyaY",
+   "url": "https://www.youtube.com/shorts/eJ5S3kZfyaY",
+   "title": "Why the Estimated Wait Time Is Wrong #shorts",
+   "published_at": "2026-12-23T10:00:38Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 1,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "013-resolution-cost",
+   "video_id": "8Uc1P88WGp4",
+   "url": "https://www.youtube.com/shorts/8Uc1P88WGp4",
+   "title": "Cost per Call Fell. Cost per Resolution Rose. #shorts",
+   "published_at": "2026-12-23T07:30:03Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 4,
+   "likes": 0,
+   "comments": 0
+  },
   {
    "id": "017-greeting-log",
    "video_id": "xOIp6I_iqZc",
@@ -69,42 +105,6 @@
    "comments": 0
   },
   {
-   "id": "130-tomorrow-press-one",
-   "video_id": "ymUtORHgxuw",
-   "url": "https://www.youtube.com/shorts/ymUtORHgxuw",
-   "title": "Nobody Presses 1 Anymore: Speech to Speech AI #shorts",
-   "published_at": "2026-12-22T22:56:46Z",
-   "privacy": "private",
-   "publish_at": "2026-12-23T11:15:00Z",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "014-hold-estimate",
-   "video_id": "eJ5S3kZfyaY",
-   "url": "https://www.youtube.com/shorts/eJ5S3kZfyaY",
-   "title": "Why the Estimated Wait Time Is Wrong #shorts",
-   "published_at": "2026-12-22T22:56:44Z",
-   "privacy": "private",
-   "publish_at": "2026-12-23T10:00:00Z",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "013-resolution-cost",
-   "video_id": "8Uc1P88WGp4",
-   "url": "https://www.youtube.com/shorts/8Uc1P88WGp4",
-   "title": "Cost per Call Fell. Cost per Resolution Rose. #shorts",
-   "published_at": "2026-12-22T22:56:42Z",
-   "privacy": "private",
-   "publish_at": "2026-12-23T07:30:00Z",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
    "id": "129-satisfying-weave",
    "video_id": "sUxQxgBgu9M",
    "url": "https://www.youtube.com/shorts/sUxQxgBgu9M",
@@ -112,7 +112,7 @@
    "published_at": "2026-12-22T21:55:43Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 2,
+   "views": 4,
    "likes": 1,
    "comments": 0
   },
@@ -124,7 +124,7 @@
    "published_at": "2026-12-22T20:30:30Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 4,
+   "views": 5,
    "likes": 0,
    "comments": 0
   },
@@ -136,7 +136,7 @@
    "published_at": "2026-12-22T20:14:54Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 604,
+   "views": 746,
    "likes": 6,
    "comments": 0
   },
@@ -172,7 +172,7 @@
    "published_at": "2026-12-22T14:30:38Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 12,
+   "views": 13,
    "likes": 0,
    "comments": 0
   },
@@ -232,7 +232,7 @@
    "published_at": "2026-12-21T19:56:02Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 18,
+   "views": 19,
    "likes": 1,
    "comments": 0
   },
