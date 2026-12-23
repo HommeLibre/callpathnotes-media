@@ -1,16 +1,15 @@
 {
- "updatedAt": "2026-12-23T07:14:32+01:00",
+ "updatedAt": "2026-12-23T12:19:40+01:00",
  "youtube": {
   "subscribers": 1,
   "views": 415,
   "videoViews": 1032
  },
  "tiktok": {
-  "views": 2077,
-  "likes": 10,
-  "posts": 21
+  "views": 2354,
+  "likes": 21,
+  "posts": 23
  },
- "instagram": null,
  "linkedin": {
   "reactions": 0,
   "impressions": 42
@@ -133,28 +132,28 @@
    "title": "What happens when you dial support?",
    "date": "2026-12-21",
    "time": "17:00",
-   "tt": 573
+   "tt": 575
   },
   {
    "id": "007-callback",
    "title": "Why the promised callback never comes",
    "date": "2026-12-21",
    "time": "19:30",
-   "tt": 599
+   "tt": 603
   },
   {
    "id": "124-satisfying-flow",
    "title": "Stuck in the menu?",
    "date": "2026-12-21",
    "time": "20:47",
-   "tt": 289
+   "tt": 529
   },
   {
    "id": "125-satisfying-sort",
    "title": "100 calls. One queue.",
    "date": "2026-12-21",
    "time": "20:56",
-   "tt": 0
+   "tt": 1
   },
   {
    "id": "127-satisfying-rhythm",
@@ -168,89 +167,91 @@
    "title": "Why ask twice?",
    "date": "2026-12-22",
    "time": "07:33",
-   "tt": 1
+   "tt": 2
   },
   {
    "id": "008-friday-change",
    "title": "One small change took the phone line down",
    "date": "2026-12-22",
    "time": "08:30",
-   "tt": 2
+   "tt": 4
   },
   {
    "id": "009-shared-greeting",
    "title": "Test a greeting safely",
    "date": "2026-12-22",
    "time": "11:00",
-   "tt": 0
+   "tt": 1
   },
   {
    "id": "010-queue-map",
    "title": "Why sales calls hit billing",
    "date": "2026-12-22",
    "time": "13:30",
-   "tt": 0
+   "tt": 3
   },
   {
    "id": "018-aws-call-path",
    "title": "One call, seven AWS services",
    "date": "2026-12-22",
    "time": "15:30",
-   "tt": 0
+   "tt": 4
   },
   {
    "id": "011-holiday-hours",
    "title": "Closed again on Monday?",
    "date": "2026-12-22",
    "time": "17:00",
-   "tt": 0
+   "tt": 2
   },
   {
    "id": "012-callback-window",
    "title": "Which callback is due first?",
    "date": "2026-12-22",
    "time": "19:30",
-   "tt": 0
+   "tt": 8
   },
   {
    "id": "128-satisfying-domino",
    "title": "One step fails. Watch the rest.",
    "date": "2026-12-22",
    "time": "20:58",
-   "tt": 0
+   "tt": 1
   },
   {
    "id": "019-aws-audio-path",
    "title": "Where the audio of a call goes",
    "date": "2026-12-22",
    "time": "21:30",
-   "tt": 0
+   "tt": 3
   },
   {
    "id": "129-satisfying-weave",
    "title": "Why the wait?",
    "date": "2026-12-22",
    "time": "22:52",
-   "tt": 0
+   "tt": 3
   },
   {
    "id": "013-resolution-cost",
    "title": "Cheaper calls, costlier fixes",
    "date": "2026-12-23",
-   "time": "08:30"
+   "time": "08:30",
+   "tt": 1
   },
   {
    "id": "014-hold-estimate",
    "title": "Two minutes, they said",
    "date": "2026-12-23",
-   "time": "11:00"
+   "time": "11:00",
+   "tt": 0
   },
   {
    "id": "130-tomorrow-press-one",
    "title": "Nobody presses 1 anymore",
    "date": "2026-12-23",
    "time": "12:15",
-   "tt": 0
+   "tt": 1
   },
   {
    "id": "015-no-input",
