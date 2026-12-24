@@ -1,14 +1,14 @@
 {
- "updatedAt": "2026-12-23T12:19:40+01:00",
+ "updatedAt": "2026-12-24T14:03:55+01:00",
  "youtube": {
-  "subscribers": 1,
-  "views": 415,
-  "videoViews": 1032
+  "subscribers": 2,
+  "views": 1277,
+  "videoViews": 1659
  },
  "tiktok": {
-  "views": 2354,
+  "views": 2396,
   "likes": 21,
-  "posts": 23
+  "posts": 30
  },
  "linkedin": {
   "reactions": 0,
@@ -17,9 +17,9 @@
  "ideasPending": 0,
  "upcoming": [
   {
-   "id": "013-resolution-cost",
-   "title": "Cheaper calls, costlier fixes",
-   "date": "2026-12-23",
+   "id": "079-transfer-context",
+   "title": "Start again, please",
+   "date": "2026-12-24",
    "time": "08:30",
    "networks": [
     "linkedin",
@@ -27,67 +27,66 @@
    ]
   },
   {
-   "id": "014-hold-estimate",
-   "title": "Two minutes, they said",
-   "date": "2026-12-23",
+   "id": "056-callback-attempts",
+   "title": "Three calls, one callback request",
+   "date": "2026-12-24",
    "time": "11:00",
    "networks": [
     "tiktok"
    ]
   },
   {
-   "id": "015-no-input",
-   "title": "Why you reach the wrong team",
-   "date": "2026-12-23",
+   "id": "133-tomorrow-occupancy",
+   "title": "Everyone’s busy. Who answers?",
+   "date": "2026-12-24",
+   "time": "12:15",
+   "networks": [
+    "tiktok"
+   ]
+  },
+  {
+   "id": "068-reopened-case",
+   "title": "Closed. Then reopened.",
+   "date": "2026-12-24",
    "time": "13:30",
    "networks": [
     "tiktok"
    ]
   },
   {
-   "id": "090-aws-bot-handoff",
-   "title": "Why the agent asks again after the bot",
-   "date": "2026-12-23",
+   "id": "092-aws-proficiencies",
+   "title": "Waiting for an expert who went home",
+   "date": "2026-12-24",
    "time": "15:30",
    "networks": [
     "tiktok"
    ]
   },
   {
-   "id": "016-time-zone",
-   "title": "Open, but the message says closed",
-   "date": "2026-12-23",
+   "id": "080-language-switch",
+   "title": "Wrong language, again",
+   "date": "2026-12-24",
    "time": "17:00",
    "networks": [
     "tiktok"
    ]
   },
   {
-   "id": "131-tomorrow-tuesday",
-   "title": "Wait! Make that Tuesday!",
-   "date": "2026-12-23",
+   "id": "134-tomorrow-brand-check",
+   "title": "Wrong speaker. Full marks?",
+   "date": "2026-12-24",
    "time": "18:15",
    "networks": [
     "tiktok"
    ]
   },
   {
-   "id": "017-greeting-log",
-   "title": "Who changed the greeting?",
-   "date": "2026-12-23",
+   "id": "032-same-queue-name",
+   "title": "Same name, wrong queue",
+   "date": "2026-12-24",
    "time": "19:30",
    "networks": [
     "tiktok"
-   ]
-  },
-  {
-   "id": "132-tomorrow-refund-proof",
-   "title": "Refunded? The ledger’s empty.",
-   "date": "2026-12-23",
-   "time": "20:30",
-   "networks": [
-    "tiktok",
-    "youtube"
    ]
   }
  ],
@@ -132,14 +131,14 @@
    "title": "What happens when you dial support?",
    "date": "2026-12-21",
    "time": "17:00",
-   "tt": 575
+   "tt": 576
   },
   {
    "id": "007-callback",
    "title": "Why the promised callback never comes",
    "date": "2026-12-21",
    "time": "19:30",
-   "tt": 603
+   "tt": 604
   },
   {
    "id": "124-satisfying-flow",
@@ -244,7 +243,7 @@
    "title": "Two minutes, they said",
    "date": "2026-12-23",
    "time": "11:00",
-   "tt": 0
+   "tt": 1
   },
   {
    "id": "130-tomorrow-press-one",
@@ -257,43 +256,50 @@
    "id": "015-no-input",
    "title": "Why you reach the wrong team",
    "date": "2026-12-23",
-   "time": "13:30"
+   "time": "13:30",
+   "tt": 4
   },
   {
    "id": "090-aws-bot-handoff",
    "title": "Why the agent asks again after the bot",
    "date": "2026-12-23",
-   "time": "15:30"
+   "time": "15:30",
+   "tt": 1
   },
   {
    "id": "016-time-zone",
    "title": "Open, but the message says closed",
    "date": "2026-12-23",
-   "time": "17:00"
+   "time": "17:00",
+   "tt": 0
   },
   {
    "id": "131-tomorrow-tuesday",
    "title": "Wait! Make that Tuesday!",
    "date": "2026-12-23",
-   "time": "18:15"
+   "time": "18:15",
+   "tt": 0
   },
   {
    "id": "017-greeting-log",
    "title": "Who changed the greeting?",
    "date": "2026-12-23",
-   "time": "19:30"
+   "time": "19:30",
+   "tt": 4
   },
   {
    "id": "132-tomorrow-refund-proof",
    "title": "Refunded? The ledger’s empty.",
    "date": "2026-12-23",
-   "time": "20:30"
+   "time": "20:30",
+   "tt": 3
   },
   {
    "id": "091-aws-routing-profiles",
    "title": "Agents free, calls still waiting",
    "date": "2026-12-23",
-   "time": "21:30"
+   "time": "21:30",
+   "tt": 27
   },
   {
    "id": "079-transfer-context",
@@ -713,6 +719,66 @@
    "id": "105-aws-contact-records",
    "title": "Where every call leaves a record",
    "date": "2026-12-30",
+   "time": "21:30"
+  },
+  {
+   "id": "049-approval-levels",
+   "title": "A typo waits. A routing change skips.",
+   "date": "2026-12-31",
+   "time": "08:30"
+  },
+  {
+   "id": "062-wrong-language",
+   "title": "The right queue, the wrong language",
+   "date": "2026-12-31",
+   "time": "11:00"
+  },
+  {
+   "id": "154-tomorrow-refund-denied",
+   "title": "Receipt found. Refund denied.",
+   "date": "2026-12-31",
+   "time": "12:15"
+  },
+  {
+   "id": "074-old-recordings",
+   "title": "Still storing last year?",
+   "date": "2026-12-31",
+   "time": "13:30"
+  },
+  {
+   "id": "106-aws-agent-events",
+   "title": "The wallboard that froze",
+   "date": "2026-12-31",
+   "time": "15:30"
+  },
+  {
+   "id": "086-ticket-closed",
+   "title": "Closed without a fix",
+   "date": "2026-12-31",
+   "time": "17:00"
+  },
+  {
+   "id": "155-tomorrow-case-fields",
+   "title": "Why show billing to dispatch?",
+   "date": "2026-12-31",
+   "time": "18:15"
+  },
+  {
+   "id": "025-emergency-change",
+   "title": "The emergency change nobody documented",
+   "date": "2026-12-31",
+   "time": "19:30"
+  },
+  {
+   "id": "156-tomorrow-two-issues",
+   "title": "Parcel found. Address still wrong.",
+   "date": "2026-12-31",
+   "time": "20:30"
+  },
+  {
+   "id": "107-aws-transfer-records",
+   "title": "One caller, two contact records",
+   "date": "2026-12-31",
    "time": "21:30"
   }
  ],
