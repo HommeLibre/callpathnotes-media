@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24T14:03:55+01:00",
+ "updatedAt": "2026-12-24T14:05:42+01:00",
  "youtube": {
   "subscribers": 2,
   "views": 1277,
@@ -12,7 +12,7 @@
  },
  "linkedin": {
   "reactions": 0,
-  "impressions": 42
+  "impressions": 91
  },
  "ideasPending": 0,
  "upcoming": [
@@ -782,5 +782,5 @@
    "time": "21:30"
   }
  ],
- "alert": "YouTube a refusé 2 vidéos de ce soir (limite d'envois sur 24 h) : nouvel essai automatique, retard possible."
+ "alert": "YouTube : limite d'envois atteinte, les vidéos de 20 h 30 et 21 h 30 partiront en retard cette nuit."
 }
