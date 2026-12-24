@@ -1,13 +1,133 @@
 {
- "collected_at": "2026-12-23T23:01:13+01:00",
+ "collected_at": "2026-12-24T13:38:15+01:00",
  "channel": {
   "id": "UC8ZPdptQ0vMn690rjvIcy9Q",
   "title": "Call Path Notes",
-  "subscribers": 1,
-  "views": 1216,
-  "videos": 28
+  "subscribers": 2,
+  "views": 1277,
+  "videos": 34
  },
  "videos": [
+  {
+   "id": "068-reopened-case",
+   "video_id": "V3XxJ4MQFxY",
+   "url": "https://www.youtube.com/shorts/V3XxJ4MQFxY",
+   "title": "The Hidden Cost of Reopened Cases #shorts",
+   "published_at": "2026-12-24T12:30:03Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "133-tomorrow-occupancy",
+   "video_id": "gGsFybXRNx0",
+   "url": "https://www.youtube.com/shorts/gGsFybXRNx0",
+   "title": "What 100% Call Center Occupancy Means for the Next Call #shorts",
+   "published_at": "2026-12-24T11:15:09Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "056-callback-attempts",
+   "video_id": "lMclLA4gegk",
+   "url": "https://www.youtube.com/shorts/lMclLA4gegk",
+   "title": "Callback Attempts vs Requests: Count Customers, Not Retries #shorts",
+   "published_at": "2026-12-24T10:00:16Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "079-transfer-context",
+   "video_id": "YBJGvlEZz8k",
+   "url": "https://www.youtube.com/shorts/YBJGvlEZz8k",
+   "title": "Why Call Transfers Make You Repeat Yourself #shorts",
+   "published_at": "2026-12-24T07:30:06Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "032-same-queue-name",
+   "video_id": "5QJxlBvd9X8",
+   "url": "https://www.youtube.com/shorts/5QJxlBvd9X8",
+   "title": "Same Queue Name, Different Destination: Why Calls Go Astray #shorts",
+   "published_at": "2026-12-24T03:09:01Z",
+   "privacy": "private",
+   "publish_at": "2026-12-24T18:30:00Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "134-tomorrow-brand-check",
+   "video_id": "7LvTPcAhTpw",
+   "url": "https://www.youtube.com/shorts/7LvTPcAhTpw",
+   "title": "How to Test AI Call Grading for Brand Greetings #shorts",
+   "published_at": "2026-12-24T03:08:59Z",
+   "privacy": "private",
+   "publish_at": "2026-12-24T17:15:00Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "080-language-switch",
+   "video_id": "vGGrd3FdvPI",
+   "url": "https://www.youtube.com/shorts/vGGrd3FdvPI",
+   "title": "Why the Bot Switches to the Wrong Language #shorts",
+   "published_at": "2026-12-24T03:08:55Z",
+   "privacy": "private",
+   "publish_at": "2026-12-24T16:00:00Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "132-tomorrow-refund-proof",
+   "video_id": "HcKZ-kjj2Mk",
+   "url": "https://www.youtube.com/shorts/HcKZ-kjj2Mk",
+   "title": "How to Check If an AI Refund Actually Happened #shorts",
+   "published_at": "2026-12-23T22:49:55Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 186,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "091-aws-routing-profiles",
+   "video_id": "h_lfo-uVujE",
+   "url": "https://www.youtube.com/shorts/h_lfo-uVujE",
+   "title": "Why Calls Wait While Agents Are Available #shorts",
+   "published_at": "2026-12-23T22:49:51Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 1,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "092-aws-proficiencies",
+   "video_id": "uPi0-f4fRmw",
+   "url": "https://www.youtube.com/shorts/uPi0-f4fRmw",
+   "title": "Why Callers Wait for an Expert Who Is Offline #shorts",
+   "published_at": "2026-12-23T22:49:37Z",
+   "privacy": "private",
+   "publish_at": "2026-12-24T14:30:00Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
   {
    "id": "017-greeting-log",
    "video_id": "xOIp6I_iqZc",
@@ -28,7 +148,7 @@
    "published_at": "2026-12-23T17:15:25Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 4,
+   "views": 5,
    "likes": 0,
    "comments": 0
   },
@@ -64,7 +184,7 @@
    "published_at": "2026-12-23T12:30:25Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -124,7 +244,7 @@
    "published_at": "2026-12-22T20:30:30Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 5,
+   "views": 7,
    "likes": 0,
    "comments": 0
   },
@@ -136,7 +256,7 @@
    "published_at": "2026-12-22T20:14:54Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 820,
+   "views": 1013,
    "likes": 6,
    "comments": 0
   },
