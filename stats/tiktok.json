@@ -1,10 +1,10 @@
 {
- "collected_at": "2026-12-24T14:05:42+01:00",
- "metrics_updated_at": "2026-12-24T08:38:29.270Z",
+ "collected_at": "2026-12-25T06:25:23+01:00",
+ "metrics_updated_at": "2026-12-24T15:24:11.139Z",
  "source": "Buffer (refreshed once a day)",
  "total": {
-  "posts": 30,
-  "views": 2396,
+  "posts": 40,
+  "views": 2472,
   "likes": 21,
   "comments": 0,
   "shares": 0
@@ -47,7 +47,7 @@
    "shares": 0
   },
   "007-callback": {
-   "views": 604,
+   "views": 605,
    "likes": 1,
    "comments": 0,
    "shares": 0
@@ -101,13 +101,13 @@
    "shares": 0
   },
   "016-time-zone": {
-   "views": 0,
+   "views": 2,
    "likes": 0,
    "comments": 0,
    "shares": 0
   },
   "017-greeting-log": {
-   "views": 4,
+   "views": 44,
    "likes": 0,
    "comments": 0,
    "shares": 0
@@ -124,6 +124,36 @@
    "comments": 0,
    "shares": 0
   },
+  "032-same-queue-name": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0
+  },
+  "056-callback-attempts": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0
+  },
+  "068-reopened-case": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0
+  },
+  "079-transfer-context": {
+   "views": 5,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0
+  },
+  "080-language-switch": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0
+  },
   "090-aws-bot-handoff": {
    "views": 1,
    "likes": 0,
@@ -131,7 +161,19 @@
    "shares": 0
   },
   "091-aws-routing-profiles": {
-   "views": 27,
+   "views": 52,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0
+  },
+  "092-aws-proficiencies": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0
+  },
+  "093-aws-last-agent": {
+   "views": 0,
    "likes": 0,
    "comments": 0,
    "shares": 0
@@ -179,13 +221,31 @@
    "shares": 0
   },
   "131-tomorrow-tuesday": {
-   "views": 0,
+   "views": 2,
    "likes": 0,
    "comments": 0,
    "shares": 0
   },
   "132-tomorrow-refund-proof": {
    "views": 3,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0
+  },
+  "133-tomorrow-occupancy": {
+   "views": 1,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0
+  },
+  "134-tomorrow-brand-check": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0
+  },
+  "135-tomorrow-pickup": {
+   "views": 0,
    "likes": 0,
    "comments": 0,
    "shares": 0

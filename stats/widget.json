@@ -1,14 +1,14 @@
 {
- "updatedAt": "2026-12-24T14:05:42+01:00",
+ "updatedAt": "2026-12-25T06:26:03+01:00",
  "youtube": {
   "subscribers": 2,
-  "views": 1277,
-  "videoViews": 1659
+  "views": 1645,
+  "videoViews": 1650
  },
  "tiktok": {
-  "views": 2396,
+  "views": 2472,
   "likes": 21,
-  "posts": 30
+  "posts": 40
  },
  "linkedin": {
   "reactions": 0,
@@ -17,9 +17,9 @@
  "ideasPending": 0,
  "upcoming": [
   {
-   "id": "079-transfer-context",
-   "title": "Start again, please",
-   "date": "2026-12-24",
+   "id": "044-message-expiry",
+   "title": "Yesterday's warning is still playing",
+   "date": "2026-12-25",
    "time": "08:30",
    "networks": [
     "linkedin",
@@ -27,63 +27,63 @@
    ]
   },
   {
-   "id": "056-callback-attempts",
-   "title": "Three calls, one callback request",
-   "date": "2026-12-24",
+   "id": "057-oldest-wait",
+   "title": "The average wait is hiding something",
+   "date": "2026-12-25",
    "time": "11:00",
    "networks": [
     "tiktok"
    ]
   },
   {
-   "id": "133-tomorrow-occupancy",
-   "title": "Everyone’s busy. Who answers?",
-   "date": "2026-12-24",
+   "id": "136-tomorrow-wrong-tool",
+   "title": "I only asked for status!",
+   "date": "2026-12-25",
    "time": "12:15",
    "networks": [
     "tiktok"
    ]
   },
   {
-   "id": "068-reopened-case",
-   "title": "Closed. Then reopened.",
-   "date": "2026-12-24",
+   "id": "069-thirty-seconds",
+   "title": "Just thirty seconds?",
+   "date": "2026-12-25",
    "time": "13:30",
    "networks": [
     "tiktok"
    ]
   },
   {
-   "id": "092-aws-proficiencies",
-   "title": "Waiting for an expert who went home",
-   "date": "2026-12-24",
+   "id": "094-aws-queue-transfer",
+   "title": "Please call the other number",
+   "date": "2026-12-25",
    "time": "15:30",
    "networks": [
     "tiktok"
    ]
   },
   {
-   "id": "080-language-switch",
-   "title": "Wrong language, again",
-   "date": "2026-12-24",
+   "id": "081-transcript-word",
+   "title": "It missed one word",
+   "date": "2026-12-25",
    "time": "17:00",
    "networks": [
     "tiktok"
    ]
   },
   {
-   "id": "134-tomorrow-brand-check",
-   "title": "Wrong speaker. Full marks?",
-   "date": "2026-12-24",
+   "id": "137-tomorrow-refund-clause",
+   "title": "That refund deadline expired.",
+   "date": "2026-12-25",
    "time": "18:15",
    "networks": [
     "tiktok"
    ]
   },
   {
-   "id": "032-same-queue-name",
-   "title": "Same name, wrong queue",
-   "date": "2026-12-24",
+   "id": "020-diff-review",
+   "title": "Review the change, not the whole flow",
+   "date": "2026-12-25",
    "time": "19:30",
    "networks": [
     "tiktok"
@@ -138,7 +138,7 @@
    "title": "Why the promised callback never comes",
    "date": "2026-12-21",
    "time": "19:30",
-   "tt": 604
+   "tt": 605
   },
   {
    "id": "124-satisfying-flow",
@@ -271,21 +271,21 @@
    "title": "Open, but the message says closed",
    "date": "2026-12-23",
    "time": "17:00",
-   "tt": 0
+   "tt": 2
   },
   {
    "id": "131-tomorrow-tuesday",
    "title": "Wait! Make that Tuesday!",
    "date": "2026-12-23",
    "time": "18:15",
-   "tt": 0
+   "tt": 2
   },
   {
    "id": "017-greeting-log",
    "title": "Who changed the greeting?",
    "date": "2026-12-23",
    "time": "19:30",
-   "tt": 4
+   "tt": 44
   },
   {
    "id": "132-tomorrow-refund-proof",
@@ -299,67 +299,77 @@
    "title": "Agents free, calls still waiting",
    "date": "2026-12-23",
    "time": "21:30",
-   "tt": 27
+   "tt": 52
   },
   {
    "id": "079-transfer-context",
    "title": "Start again, please",
    "date": "2026-12-24",
-   "time": "08:30"
+   "time": "08:30",
+   "tt": 5
   },
   {
    "id": "056-callback-attempts",
    "title": "Three calls, one callback request",
    "date": "2026-12-24",
-   "time": "11:00"
+   "time": "11:00",
+   "tt": 0
   },
   {
    "id": "133-tomorrow-occupancy",
    "title": "Everyone’s busy. Who answers?",
    "date": "2026-12-24",
-   "time": "12:15"
+   "time": "12:15",
+   "tt": 1
   },
   {
    "id": "068-reopened-case",
    "title": "Closed. Then reopened.",
    "date": "2026-12-24",
-   "time": "13:30"
+   "time": "13:30",
+   "tt": 0
   },
   {
    "id": "092-aws-proficiencies",
    "title": "Waiting for an expert who went home",
    "date": "2026-12-24",
-   "time": "15:30"
+   "time": "15:30",
+   "tt": 0
   },
   {
    "id": "080-language-switch",
    "title": "Wrong language, again",
    "date": "2026-12-24",
-   "time": "17:00"
+   "time": "17:00",
+   "tt": 0
   },
   {
    "id": "134-tomorrow-brand-check",
    "title": "Wrong speaker. Full marks?",
    "date": "2026-12-24",
-   "time": "18:15"
+   "time": "18:15",
+   "tt": 0
   },
   {
    "id": "032-same-queue-name",
    "title": "Same name, wrong queue",
    "date": "2026-12-24",
-   "time": "19:30"
+   "time": "19:30",
+   "tt": 0
   },
   {
    "id": "135-tomorrow-pickup",
    "title": "Please don’t make me repeat that.",
    "date": "2026-12-24",
-   "time": "20:30"
+   "time": "20:30",
+   "tt": 0
   },
   {
    "id": "093-aws-last-agent",
    "title": "Same agent as last time, until they're away",
    "date": "2026-12-24",
-   "time": "21:30"
+   "time": "21:30",
+   "tt": 0
   },
   {
    "id": "044-message-expiry",
@@ -780,7 +790,67 @@
    "title": "One caller, two contact records",
    "date": "2026-12-31",
    "time": "21:30"
+  },
+  {
+   "id": "038-half-release",
+   "title": "Only half went live",
+   "date": "2027-01-01",
+   "time": "08:30"
+  },
+  {
+   "id": "050-undo-update",
+   "title": "Bring yesterday back",
+   "date": "2027-01-01",
+   "time": "11:00"
+  },
+  {
+   "id": "157-tomorrow-outage",
+   "title": "That quiet Monday was an outage.",
+   "date": "2027-01-01",
+   "time": "12:15"
+  },
+  {
+   "id": "063-alert-fatigue",
+   "title": "Why nobody responds to alerts",
+   "date": "2027-01-01",
+   "time": "13:30"
+  },
+  {
+   "id": "108-aws-athena-partitions",
+   "title": "The query that read a whole year",
+   "date": "2027-01-01",
+   "time": "15:30"
+  },
+  {
+   "id": "075-shared-costs",
+   "title": "Whose bill is this?",
+   "date": "2027-01-01",
+   "time": "17:00"
+  },
+  {
+   "id": "158-tomorrow-upsell",
+   "title": "Penalized for skipping the upsell?",
+   "date": "2027-01-01",
+   "time": "18:15"
+  },
+  {
+   "id": "087-real-resolution",
+   "title": "Was it really solved?",
+   "date": "2027-01-01",
+   "time": "19:30"
+  },
+  {
+   "id": "159-tomorrow-order-gateway",
+   "title": "My order took a detour.",
+   "date": "2027-01-01",
+   "time": "20:30"
+  },
+  {
+   "id": "109-aws-cloudwatch-alarms",
+   "title": "Every dashboard green, callers stuck",
+   "date": "2027-01-01",
+   "time": "21:30"
   }
  ],
- "alert": "YouTube : limite d'envois atteinte, les vidéos de 20 h 30 et 21 h 30 partiront en retard cette nuit."
+ "alert": "Limite YouTube : les vidéos de 20 h 30 et 21 h 30 sortiront dans la nuit (nouvel essai automatique)."
 }
