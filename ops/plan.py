@@ -25,6 +25,8 @@ SCHEDULE = ROOT / "buffer-plan.json"   # LinkedIn + TikTok posts (07:03 task); s
 PARIS = ZoneInfo("Europe/Paris")
 _SETTINGS = json.loads((ROOT / "ops" / "settings.json").read_text(encoding="utf-8")) if (ROOT / "ops" / "settings.json").exists() else {}
 LINKEDIN_TIMES = set(_SETTINGS.get("linkedinTimes", ["08:30"]))
+# Videos on hold (ops/paused.json): kept, but never given a slot while listed.
+PAUSED = set(json.loads((ROOT / "ops" / "paused.json").read_text(encoding="utf-8")).get("ids", [])) if (ROOT / "ops" / "paused.json").exists() else set()
 EXTRA = {e["series"]: e["times"] for e in _SETTINGS.get("extraSeries", []) if e.get("times")}
 # Rhythm agreed with the owner on 20/12/2026: one video every two days until
 # 6 January 2027, then one per working day.
@@ -110,7 +112,7 @@ def cmd_schedule(opts):
     last = max(dates, default=today)
     added = []
     for vid in sorted(scripts()):
-        if vid in planned or vid in done or not (ROOT / "videos" / f"{vid}.mp4").exists():
+        if vid in PAUSED or vid in planned or vid in done or not (ROOT / "videos" / f"{vid}.mp4").exists():
             continue
         # Never today: the 07:03 scheduling task may already have run.
         weekdays_from = dt.date.fromisoformat(opts.weekdays_from) if opts.weekdays_from else None
@@ -143,7 +145,7 @@ def schedule_slots(opts):
     start = day
     for vid, script in sorted(scripts().items(), key=rotation_key):
         # oneOff: published at once by hand or by Astra, never given a slot.
-        if script.get("oneOff") or vid in planned or vid in done or not (ROOT / "videos" / f"{vid}.mp4").exists():
+        if script.get("oneOff") or vid in PAUSED or vid in planned or vid in done or not (ROOT / "videos" / f"{vid}.mp4").exists():
             continue
         # Architecture episodes have their own daily slots, on top of the others.
         # So has every series of "extraSeries" in ops/settings.json.
@@ -207,7 +209,7 @@ def cmd_snapshot(_):
                     "views": ch.get("views"), "videos": ch.get("videos"), "publicVideos": len(by_id)},
         "history": history[-120:],
         "videos": videos,
-        "unscheduled": [v["id"] for v in videos if v["stage"] == "rendered"],
+        "unscheduled": [v["id"] for v in videos if v["stage"] == "rendered" and v["id"] not in PAUSED],
         "missing_video": [v["id"] for v in videos if v["stage"] == "script"],
         "last_planned": max((e["date"] for e in plan.values()), default=""),
     }, ensure_ascii=False, indent=1))

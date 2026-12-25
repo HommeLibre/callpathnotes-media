@@ -10,6 +10,10 @@ on:
         description: "Video ids separated by spaces (e.g. 001-loop 002-repeat). Empty = every video online"
         required: false
         default: ""
+      hold:
+        description: "Instead of updating: keep these uploaded videos private, with no release date"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -21,7 +25,9 @@ jobs:
     env:
       YT_CREDENTIALS: ${{ secrets.YT_CREDENTIALS }}
       IN_IDS: ${{ inputs.ids }}
+      IN_HOLD: ${{ inputs.hold }}
     steps:
       - uses: actions/checkout@v4
       - name: Update
-        run: python3 ops/metadata.py $IN_IDS
+        run: |
+          if [ "${IN_HOLD:-false}" = "true" ]; then python3 ops/hold.py $IN_IDS; else python3 ops/metadata.py $IN_IDS; fi

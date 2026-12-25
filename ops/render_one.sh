@@ -4,6 +4,7 @@ set -euo pipefail
 id="$1"
 python3 ops/validate.py "scripts/$id.json"
 node pipeline/render.mjs "scripts/$id.json"
+bash ops/loudness.sh "videos/$id.mp4"
 info="$(ffprobe -v error -show_entries stream=codec_name,width,height -show_entries format=duration -of json "videos/$id.mp4")"
 echo "$info" | python3 -c '
 import json, sys
