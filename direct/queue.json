@@ -51,8 +51,6 @@
   {"id": "070-extra-transfer", "date": "2026-12-26", "time": "17:00", "networks": ["youtube"]},
   {"id": "140-tomorrow-specialist", "date": "2026-12-26", "time": "18:15", "networks": ["youtube"]},
   {"id": "082-summary-promise", "date": "2026-12-26", "time": "19:30", "networks": ["youtube"]},
-  {"id": "141-tomorrow-forecast", "date": "2026-12-26", "time": "20:30", "networks": ["youtube"]},
-  {"id": "097-aws-crm-lambda", "date": "2026-12-26", "time": "21:30", "networks": ["youtube"]},
   {"id": "021-queue-dependencies", "date": "2026-12-27", "time": "08:30", "networks": ["youtube"]},
   {"id": "034-test-real-number", "date": "2026-12-27", "time": "11:00", "networks": ["youtube"]},
   {"id": "142-tomorrow-booking-approval", "date": "2026-12-27", "time": "12:15", "networks": ["youtube"]},
@@ -182,5 +180,7 @@
   {"id": "187-aws-microphone", "date": "2027-01-09", "time": "21:30", "networks": ["youtube"]},
   {"id": "188-aws-recording-event", "date": "2027-01-10", "time": "15:30", "networks": ["youtube"]},
   {"id": "189-aws-refund-retry", "date": "2027-01-10", "time": "21:30", "networks": ["youtube"]},
-  {"id": "190-aws-expired-cache", "date": "2027-01-11", "time": "15:30", "networks": ["youtube"]}
+  {"id": "190-aws-expired-cache", "date": "2027-01-11", "time": "15:30", "networks": ["youtube"]},
+  {"id": "097-aws-crm-lambda", "date": "2027-01-11", "time": "21:30", "networks": ["youtube"]},
+  {"id": "141-tomorrow-forecast", "date": "2027-01-12", "time": "20:30", "networks": ["youtube"]}
 ]
