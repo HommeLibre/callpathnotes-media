@@ -33,7 +33,9 @@ const ins = [], fl = [];
 scenes.forEach((s, i) => { ins.push('-i', path.join(work, `s${String(i).padStart(2, '0')}.wav`)); const ms = Math.round(s.audioAt * 1000); fl.push(`[${i + 1}]adelay=${ms}|${ms}[a${i}]`); });
 const labels = scenes.map((_, i) => `[a${i}]`);
 if (own.sounds) { const list = path.join(work, 'sounds.json'), wav = path.join(work, 'sfx.wav'); fs.writeFileSync(list, JSON.stringify(own.sounds)); execFileSync(py, [path.join(here, 'sfx.py'), list, String(duration), wav], { stdio: 'inherit' });
-  scenes.forEach((_, i) => { fl[i] = fl[i].replace(/\[a\d+\]$/, `,aresample=48000,pan=stereo|c0=c0|c1=c0[a${i}]`); }); ins.push('-i', wav); fl.push(`[${scenes.length + 1}]anull[fx]`); labels.push('[fx]'); }
+  scenes.forEach((_, i) => { fl[i] = fl[i].replace(/\[a\d+\]$/, `,aresample=48000,pan=stereo|c0=c0|c1=c0[a${i}]`); }); ins.push('-i', wav);
+  // The effects step back while someone speaks, so the voice is always understood.
+  fl.push(`${labels.join('')}amix=inputs=${labels.length}:normalize=0,apad=whole_dur=${duration.toFixed(3)},asplit=2[vo][key]`, `[${scenes.length + 1}][key]sidechaincompress=threshold=0.015:ratio=9:attack=15:release=280[fx]`); labels.splice(0, labels.length, '[vo]', '[fx]'); }
 const mix = fl.join(';') + ';' + labels.join('') + `amix=inputs=${labels.length}:normalize=0,${own.sounds ? 'alimiter=limit=0.9:level=0,' : ''}apad=whole_dur=${duration.toFixed(3)}[o]`;
 const out = path.join(root, 'videos', `${script.id}.mp4`); fs.mkdirSync(path.dirname(out), { recursive: true });
 execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(FPS), '-i', path.join(frames, '%05d.jpg'), ...ins, '-filter_complex', mix, '-map', '0:v', '-map', '[o]',

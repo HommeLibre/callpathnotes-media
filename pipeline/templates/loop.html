@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+body{margin:0}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script>
+// A marble machine whose track closes on itself. The coral call goes round, others join, then a small
+// door opens in the last ramp and each call drops to a person. Motion is a pure function of time.
+const R=25;let S,END,SND=[],T,LAP,TAB,EXIT,balls=[],P=[],LEN=[0];
+const PTS=[[170,560],[900,680],[935,716],[935,800],[905,838],[190,950],[150,985],[150,1070],[185,1106],[940,1210],[1000,1170],[1010,1100],[1010,560],[985,500],[930,480],[150,480],[118,500],[125,540],[170,560]];
+const DOOR=600,HUM={x:600,y:1530};
+const ST=[['Menu',470,609,'#3D4F73'],['Queue',560,892,'#1F7A78'],['Transfer',340,1127,'#EDAE3D']];
+function build(){                                                       // dense path, then time along it
+  for(let i=0;i<PTS.length-1;i++){const [a,b]=[PTS[i],PTS[i+1]],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/4);for(let k=0;k<n;k++)P.push([mix(a[0],b[0],k/n),mix(a[1],b[1],k/n)])}
+  let v=500,time=0;TAB=[0];for(let i=1;i<P.length;i++){const d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]),dy=P[i][1]-P[i-1][1],lift=P[i][0]>995||(P[i][1]<500&&P[i][0]>140);
+    if(lift)v+=(1150-v)*.05;else{v=Math.sqrt(Math.max(380**2,v*v+2*900*dy-.9*v*d));v=Math.min(v,1000)}time+=d/v;TAB.push(time)}
+  LAP=time;const i=P.findIndex((p,k)=>p[1]>1100&&p[1]<1215&&p[0]>=DOOR);EXIT=TAB[i]}
+const place=u=>{u=((u%LAP)+LAP)%LAP;let a=0,b=TAB.length-1;while(b-a>1){const m=(a+b)>>1;TAB[m]<=u?a=m:b=m}const p=clamp((u-TAB[a])/((TAB[b]-TAB[a])||1));return[mix(P[a][0],P[b][0],p),mix(P[a][1],P[b][1],p)]};
+const warp=t=>t<T.fast?t:t+.45*(t-T.fast)*clamp((t-T.fast)/2);           // the machine speeds up
+window.setup=async tl=>{TL=tl;S=tl.scenes;END=tl.duration;await fonts();T={fast:S[3].start,open:S[5].start+1.0};build();
+  const seq=['#3D4F73','#1F7A78','#EDAE3D','#5C6F96','#1F8F85'];
+  for(let k=0;k<13;k++){const w0=k?warp(S[3].start+.2)+LAP*.0+(k-1)*.34:-.35;balls.push({k,w0,c:k?seq[k%5]:CORAL})}
+  // Keep the newcomers from landing on the coral ball: shift any that would share its place on the track.
+  balls.forEach(b=>{let last=null;for(let f=0;f<END*120;f++){const t=f/120,u=warp(t)-b.w0;if(u<0)continue;const q=u%LAP;
+    if(last!==null){for(const [m,z] of [[.55,60],[TAB[P.findIndex(p=>p[1]>845&&p[0]<800)],64],[TAB[P.findIndex(p=>p[1]>1110&&p[0]>300)],67]])if(last<m&&q>=m)SND.push({t,kind:'note',midi:z+(b.k?12*(b.k%2):12),gain:b.k?.09:.3,pan:(place(m)[0]-540)/700});
+      if(!b.k&&last<LAP*.72&&q>=LAP*.72)SND.push({t,kind:'whoosh',gain:.16});
+      if(t>=T.open+.2&&!b.out&&last<EXIT&&q>=EXIT)b.out=t}last=q;if(b.out)break}
+    if(b.out){SND.push({t:b.out+.42,kind:'bell',midi:[72,74,76,79,81,84][balls.filter(q=>q.out&&q.out<=b.out).length%6],gain:.17})}});
+  SND.push({t:T.open,kind:'thud',gain:.7},{t:T.open+.04,kind:'bell',midi:84,gain:.25});
+  const outs=balls.map(b=>b.out||99);T.done=Math.max(...outs);window.info={LAP,EXIT,open:T.open,first:Math.min(...outs),done:T.done,hero:balls[0].out};
+  window.setTime(0)};
+window.sounds=()=>SND.filter(s=>s.t>=0&&s.t<END);
+const poly=(pts,c,w)=>line(pts,c,w);
+function track(){
+  const off=q=>q.map(p=>[p[0],p[1]+R+9]);
+  poly(PTS.slice(9,18),'rgba(61,79,115,.16)',84);poly(PTS.slice(9,18),'rgba(255,255,255,.55)',66);       // glass return pipe
+  poly(off([[60,542],PTS[0],PTS[1]]),INK,14);poly([[972,700],[972,800],[945,858]],INK,14);poly(off([[950,832],PTS[5]]),INK,14);poly([[112,970],[112,1075],[150,1128]],INK,14);
+  poly(off([[150,1101],[DOOR-52,1163]]),INK,14);poly(off([[DOOR+52,1177],PTS[9]]),INK,14)}
+function door(t){const p=spring(t,T.open,.5)*(1-ramp(t,END-.6,.4));x.save();x.translate(DOOR-52,1163+R+9);x.rotate(.137+p*1.3);line([[0,0],[104,0]],p>.1?TEAL:CORAL,16);x.restore();dot(DOOR-52,1163+R+9,11,INK)}
+function human(t){const got=t>END-.4?[]:balls.filter(b=>b.out&&t>=b.out+.42),near=got.reduce((m,b)=>Math.min(m,t-b.out-.42),9),beat=Math.exp(-near*10),happy=got.length>0&&t<END-.3;
+  at(HUM.x,HUM.y,1+.06*beat,()=>{shadow(true,30,12);dot(0,0,120,TEAL);shadow(false);dot(0,10,86,'#F6D9BE');x.fillStyle=TEAL;x.beginPath();x.arc(0,-10,88,Math.PI*1.06,-Math.PI*.06);x.quadraticCurveTo(0,-58,-86,-24);x.fill();
+    const look=happy?0:Math.sin(t*1.3)*7,bl=(t%2.7)<.1?.15:1;for(const s of [-1,1]){x.fillStyle=INK;x.beginPath();x.ellipse(s*31+look,12,9,12*bl,0,0,TAU);x.fill()}
+    x.beginPath();if(happy)x.arc(0,34,28,.15,Math.PI-.15);else{x.moveTo(-14,50);x.lineTo(14,50)}x.strokeStyle=INK;x.lineWidth=8;x.lineCap='round';x.stroke();
+    line([[-90,2],[-90,38]],CORAL,28);line([[90,2],[90,38]],CORAL,28);x.beginPath();x.arc(0,0,100,Math.PI*1.03,-Math.PI*.03);x.strokeStyle=CORAL;x.lineWidth=13;x.stroke()});
+  for(const b of got){const d=t-b.out-.42;if(d<.6)for(let i=0;i<8;i++){const a=-Math.PI*(i+.5)/8;x.save();x.globalAlpha=1-d/.6;dot(HUM.x+Math.cos(a)*(130+190*d),HUM.y-20+Math.sin(a)*(110+190*d),9,b.c);x.restore()}}
+  rich(got.length?`${got.length} answered`:'a human, waiting',HUM.x,1705,42,{font:'Inter'})}
+window.setTime=t=>{x.fillStyle=CREAM;x.fillRect(0,0,1080,1920);const l=x.createRadialGradient(540,900,100,540,950,1200);l.addColorStop(0,'rgba(255,253,248,.95)');l.addColorStop(1,'rgba(226,214,194,.65)');x.fillStyle=l;x.fillRect(0,0,1080,1920);
+  track();door(t);human(t);
+  ST.forEach(([n,X,Y,c],i)=>{const ang=i===1?-.155:i===0?.163:.137;at(X,Y+R+52,1,()=>{box(-118,-34,236,68,34,c);rich(n,0,3,40,{font:'Inter',color:i===2?INK:'#fff'})},ang)});
+  const w=warp(t),draw=(b,p,z=1)=>at(p[0],p[1],z,()=>{marble(0,0,b.k?R-2:R+5,b.c);if(!b.k){for(const s of [-1,1]){dot(s*9,-4,7,'#fff');dot(s*9+2,-3,3.5,INK)}}});
+  const lap=Math.floor((w-balls[0].w0)/LAP)+1,shown=balls[0].out?Math.min(lap,Math.floor((warp(balls[0].out)-balls[0].w0)/LAP)+1):lap;
+  for(const b of [...balls].reverse()){if(b.out&&t>=b.out){const d=t-b.out,p0=place(warp(b.out)-b.w0);if(d<.42){const q=d/.42;draw(b,[mix(p0[0],HUM.x,q),mix(p0[1],HUM.y-90,q*q)],1-.3*q)}continue}
+    const u=w-b.w0;if(u<0){if(u>-.5)draw(b,[mix(170,-60,-u/.5),mix(560,522,-u/.5)]);continue}draw(b,place(u))}
+  const u=t-END;if(u>-.6)draw(balls[0],(q=>q<0?[mix(170,-60,-q/.5),mix(560,522,-q/.5)]:place(q))(u+.35));   // next call: same start as frame 0
+  if(t<END-.4){rich('Lap '+shown,235,1470,96,{color:shown>1?CORAL:INK});rich('and counting',235,1550,34,{font:'Inter',a:shown>1&&t<T.open?1:0})}
+  else rich('Lap 1',235,1470,96);
+  headlines(t,285,116,{W:980});signature(INK,'Simulated example · AI-generated voice')};
+</script></html>

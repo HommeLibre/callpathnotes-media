@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+body{margin:0}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script>
+// A choir of nine notes, low to high. On the phone, doors shut on the outer ones and the middle ones
+// get squeezed. Scene fields: "tune" = seconds of music after the line, "phone", "labels", "squeeze".
+const FLOOR=1330,N=9,W=100,COL=['#2F4266','#3D4F73','#1F7A78','#1F8F85','#EDAE3D','#E98A45','#E4613F','#E88B7A','#F0B3A2'];let S,END,SND=[],MUS=[];
+const HT=k=>610-k*46,WD=k=>112-k*5.5,BEAT=.25;
+const MEL=[8,0,8,8,0,8,8,7,8,0,8,7,0,8,7,7];
+window.setup=async tl=>{TL=tl;S=tl.scenes;END=tl.duration;await fonts();
+  S.forEach((s,i)=>{if(s.tune){const a=speechEnd(s)-.0;MUS.push({a,len:s.tune,phone:!!s.phone})}});
+  MUS.push({a:0,len:S[1].start-.05,phone:true,gain:.3},{a:S[3].start-.1,len:S[5].start-S[3].start,phone:true,gain:.13},{a:S[5].start,len:END-S[5].start-.05,phone:false,gain:.28});
+  MUS.forEach(m=>SND.push({t:m.a,kind:'tune',len:m.len,phone:m.phone,gain:m.gain||.85}));
+  S.forEach((s,i)=>{if(i&&!!s.phone!==!!S[i-1].phone)SND.push({t:s.start-.05,kind:'whoosh',gain:.25},{t:s.start+.3,kind:'thud',gain:.5})});window.setTime(0)};
+window.sounds=()=>SND.filter(s=>s.t<END);
+const cur=t=>{let i=0;S.forEach((s,k)=>{if(t>=s.start-.05)i=k});return i};
+function state(t,f){const i=cur(t),v=i=>S[i][f]?1:0;if(!i)return v(0);return mix(v(i-1),v(i),ramp(t,S[i].start-.05,.4))}
+function sing(k,t){const m=MUS.find(m=>t>=m.a&&t<m.a+m.len);if(!m)return .08;const b=(t-m.a)/BEAT,i=Math.floor(b),u=b-i,e=(1-u)*(1-u);
+  if(k<2)return i%2===0?e:.55*(1-u);if(k<6)return [0,3].includes(i%4)?e:.35*(1-u);return MEL[i%16]&&(MEL[i%16]===k||(i+k)%3===0)?e:.15}
+function note(k,t,phone,sq){
+  const X=540+(k-4)*W*(1)+(k-4)*8,out=k<3||k>5,hit=sing(k,t),off=out?phone:0,sad=out?phone:phone*.6;
+  const h=HT(k)*(1+.09*hit*(1-off))*(1-.1*off)*(out?1:1-.32*sq),w=WD(k)*(1-.05*hit)*(out?1:1+.1*sq),y=FLOOR;
+  const col=blend(COL[k],'#9AA0A8',off*.8),jit=!out&&phone?phone*(3+5*sq)*Math.sign(Math.sin(t*41+k*2)):0;
+  x.save();x.translate(X+jit,y);x.rotate(.03*Math.sin(t*4+k)*(1-off));
+  if(!out&&phone>.5){const st=22;for(let i=0;i<h;i+=st){const d=((Math.floor(t*14)+i/st*7+k*3)%5-2)*3.2*phone;box(-w/2+d,-h+i,w,st+1,i?0:6,col)}}   // broken into blocks
+  else box(-w/2,-h,w,h,w/2,col);
+  const ey=-h+w*.62,r=w*.15;for(const s of [-1,1]){if(off>.5)line([[s*w*.2-9,ey],[s*w*.2+9,ey]],INK,6);else{dot(s*w*.2,ey,r,'#fff');dot(s*w*.2,ey+(sad>.3?2:-1),r*.55,INK)}}
+  x.fillStyle=INK;x.beginPath();if(off>.5){x.restore();return}
+  if(!out&&phone>.5){line([[-w*.22,ey+w*.45],[-w*.08,ey+w*.38],[w*.08,ey+w*.48],[w*.22,ey+w*.4]],INK,7)}else{x.ellipse(0,ey+w*.45,w*.15,3+w*.2*hit,0,0,TAU);x.fill()}
+  x.restore()}
+window.setTime=t=>{
+  const phone=state(t,'phone'),lab=state(t,'labels'),sq=state(t,'squeeze');
+  x.fillStyle=blend('#F4EEE3','#CBD3DC',phone);x.fillRect(0,0,1080,1920);
+  const g=x.createRadialGradient(540,900,80,540,900,760);g.addColorStop(0,`rgba(255,226,160,${.75*(1-phone)})`);g.addColorStop(1,'rgba(255,226,160,0)');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+  x.fillStyle=blend('#D9B98C','#7C8796',phone);x.fillRect(0,FLOOR-10,1080,70);x.fillStyle=blend('#C39F6E','#66707F',phone);x.fillRect(0,FLOOR+60,1080,18);
+  for(let k=0;k<N;k++)note(k,t,phone,sq);
+  // The phone line: two doors that shut on the low and the high notes, half transparent so we still see them.
+  const inner=172,open=700,d=mix(open,inner,phone);
+  for(const s of [-1,1]){x.save();x.globalAlpha=.8;const X=540+s*d;x.fillStyle=INK;s<0?x.fillRect(X-900,560,900,FLOOR-560):x.fillRect(X,560,900,FLOOR-560);x.restore();x.fillStyle=CORAL;x.fillRect(X-(s<0?14:0),560,14,FLOOR-560)}
+  if(phone>.02){x.save();x.globalAlpha=phone;rich('the phone line',540,600,40,{font:'Inter',color:INK,W:330});x.restore()}
+  if(lab>.02||sq>.02){const a=Math.max(lab,sq);rich('LOW',180,900,66,{color:'#fff',a});rich('HIGH',900,900,66,{color:'#fff',a});rich('cut',180,975,50,{color:'#F07B5A',a});rich('cut',900,975,50,{color:'#F07B5A',a})}
+  // What you hear, as a wave: round for the tune, ragged on the line.
+  const pts=[];for(let i=0;i<=108;i++){const q=i/108,amp=sing(4,t)*.6+sing(1,t)*.6+.12;let y=Math.sin(q*22+t*9)*.5+Math.sin(q*51-t*13)*.3+Math.sin(q*9+t*5)*.4*(1-phone);if(phone>.5){y=Math.round(Math.sin(Math.floor(q*40)*1.9+Math.floor(t*14)*2.3)*3)/3*.75}pts.push([90+900*q,1555+y*105*amp*Math.sin(Math.PI*q)**.5])}
+  line(pts,phone>.5?CORAL:TEAL,11);
+  headlines(t,310,116,{W:980});signature(INK,'Simulated effect · AI-generated voice')};
+</script></html>

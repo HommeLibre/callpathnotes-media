@@ -1,0 +1,68 @@
+{
+  "id": "195-machine-lost-call",
+  "title": "Watch one call get lost",
+  "series": "The machine",
+  "episode": "The machine · 2",
+  "template": "loop.html",
+  "fps": 60,
+  "seconds": 22,
+  "scenes": [
+    {
+      "at": 0.05,
+      "say": "Watch this call look for a human.",
+      "caption": "Watch one call|*get lost.*"
+    },
+    {
+      "at": 2.6,
+      "say": "Menu. Queue. Transfer.",
+      "caption": "Menu. Queue.|*Transfer.*"
+    },
+    {
+      "at": 5.6,
+      "say": "And back to the menu.",
+      "caption": "And back|*to the menu.*"
+    },
+    {
+      "at": 7.7,
+      "say": "Again. And now it has company.",
+      "caption": "Again.|*With company.*"
+    },
+    {
+      "at": 10.6,
+      "say": "Every step works. Nobody built a way out.",
+      "caption": "Every step works.|*There is no exit.*"
+    },
+    {
+      "at": 14.4,
+      "say": "So open one small door.",
+      "caption": "Open|*one small door.*"
+    },
+    {
+      "at": 17.4,
+      "say": "And everyone finds a human.",
+      "caption": "Everyone finds|*a human.*"
+    }
+  ],
+  "post": {
+    "linkedin": "Every step works. The caller is still lost.\n\nMenu, queue, transfer, and back to the menu. Each team tested its own part, and nobody tested the whole trip.\n\nTo find these loops, look for calls that reach the same menu twice. Then give the second visit a different path: straight to a person.\n\nCould a call go round twice in your flow?\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #CallRouting #CustomerExperience",
+    "youtube": {
+      "title": "Watch One Call Get Lost Forever #shorts",
+      "description": "Menu. Queue. Transfer. And back to the menu.\n\nEvery step of this machine works. Nobody built a way out. One small door is enough to send everyone to a person.\n\nSimulated example. Voice-over is AI-generated. Call Path Notes is an independent publication.\n\n#MarbleRun #Satisfying #CallCenter #Shorts",
+      "tags": [
+        "marble run",
+        "marble machine",
+        "satisfying loop",
+        "satisfying animation",
+        "infinite loop",
+        "rube goldberg",
+        "call transfer",
+        "call routing",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Follow the red one. It just wants a human. Simulated example. Voice-over is AI-generated. #marblerun #satisfying #loop #callcenter #customerservice"
+  }
+}

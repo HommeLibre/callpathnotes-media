@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+body{margin:0}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script>
+// One thousand callers (marbles) pour into one waiting line served by three agents. The line spills
+// over. A fourth agent opens and the line empties. Real particle simulation, then a seamless loop:
+// the last frames start the same pour as frame 0.
+const R=19,D=2*R,FPS=60,SUB=8,G=2300;
+const B={l:170,r:910,top:690,peak:1050,hole:1112},CELL=(B.r-B.l)/4,HOLES=[0,1,2,3].map(k=>B.l+CELL*(k+.5));
+const PIPE={y:560,v:880,lane:39},AGENT_Y=1385,TUBE=1290,RATE=28,LATE=3;   // the 4th agent (index 3) arrives late
+const COLORS=['#3D4F73','#1F7A78','#EDAE3D','#5C6F96'];
+let balls=[],T,END,SND=[],bg,stats=[];
+
+// Arrivals per second, chosen to add up to exactly 1,000 callers.
+const FLOW=[[0,4,132],[4,12.5,60]],LEAD=.85;   // LEAD: seconds of pour before frame 0
+function arrivals(){const out=[];let acc=0,n=0;for(let i=0;i<17*600;i++){const t=i/600,f=FLOW.find(q=>t<q[1])||[0,0,0];acc+=f[2]/600;while(acc>=1&&n<1000){acc--;out.push(t-LEAD);n++}}while(n<1000){out.push(12.5-LEAD);n++}return out}
+
+function simulate(seconds){
+  // Arrivals begin before frame 0, so marbles are already in the air on frame 0.
+  const start=arrivals(),live=[];let k=0;const segs=[[B.l,B.top,B.l,B.hole-50],[B.r,B.top,B.r,B.hole-50]];
+  for(let i=0;i<4;i++){const h=HOLES[i],a=B.l+CELL*i,b=a+CELL;segs.push([a,B.peak,h,B.hole],[h,B.hole,b,B.peak])}
+  const next=[0,0,0,0],dt=1/FPS/SUB,fr0=-Math.round(LEAD*FPS),total=Math.round(seconds*FPS);
+  for(let f=fr0;f<total;f++){
+    const t=f/FPS;
+    while(k<start.length&&start[k]<=t){const side=k%2,ln=(k>>1)%3;const late=t-start[k];
+      live.push(balls[k]={i:k,x:(side?1110:-30)+(side?-1:1)*(PIPE.v*late),y:PIPE.y+(ln-1)*PIPE.lane,vx:(side?-1:1)*PIPE.v*(.97+.06*rnd()),vy:0,side,f0:f,tr:[],color:COLORS[Math.floor(rnd()*4)],out:-1,door:-1,lost:-1});k++}
+    for(let i=0;i<4;i++){ if(i===LATE&&t<T.fourth+.35)continue;if(t<next[i])continue;
+      let best=null,bd=34;for(const b of live){if(b.lost>=0)continue;const d=Math.hypot(b.x-HOLES[i],b.y-(B.hole-R*1.5));if(d<bd){bd=d;best=b}}
+      if(best){best.out=t;best.door=i;best.ox=best.x;best.oy=best.y;live.splice(live.indexOf(best),1);next[i]=Math.max(next[i]+1/RATE,t-.02);if(next[i]<t-.02)next[i]=t+1/RATE}}
+    for(const b of live)b.tr.push(b.x,b.y);
+    for(let s=0;s<SUB;s++){
+      for(const b of live){b.px=b.x;b.py=b.y;if(b.side?b.x<930:b.x>150)b.free=1;if(b.free)b.vy+=G*dt;b.x+=b.vx*dt;b.y+=b.vy*dt}
+      for(let it=0;it<3;it++){
+        const grid=new Map();for(const b of live){const key=((b.x/D|0)+50)*1000+(b.y/D|0);const g=grid.get(key);g?g.push(b):grid.set(key,[b]);b.key=key}
+        for(const a of live)for(const o of [0,1,1000,1001,999]){const g=grid.get(a.key+o);if(!g)continue;for(const b of g){if(o===0&&b.i<=a.i)continue;const dx=b.x-a.x,dy=b.y-a.y,q=dx*dx+dy*dy;if(q<D*D&&q>.01){const l=Math.sqrt(q),m=(D-l)/2/l*.92;a.x-=dx*m;a.y-=dy*m;b.x+=dx*m;b.y+=dy*m}}}
+        for(const b of live){if(b.y<B.top-60||b.y>B.hole+60)continue;for(const q of segs){const ex=q[2]-q[0],ey=q[3]-q[1],u=clamp(((b.x-q[0])*ex+(b.y-q[1])*ey)/(ex*ex+ey*ey)),cx=q[0]+ex*u,cy=q[1]+ey*u;let dx=b.x-cx,dy=b.y-cy;const l=Math.hypot(dx,dy)||1;if(l<R+5){const m=(R+5-l)/l;b.x+=dx*m;b.y+=dy*m}}}
+      }
+      for(const b of live)if(!b.free){b.x=b.px+(b.side?-1:1)*PIPE.v*dt;b.y=b.py}          // still inside the pipe: on rails
+      for(const b of live){const lim=2200;b.vx=Math.max(-lim,Math.min(lim,(b.x-b.px)/dt))*.9985;b.vy=Math.max(-lim,Math.min(lim,(b.y-b.py)/dt))*.9985}
+    }
+    for(let i=live.length-1;i>=0;i--){const b=live[i];if(b.lost<0&&b.y>B.top+40&&(b.x<B.l-4||b.x>B.r+4)){b.lost=t;}if(b.y>2050){live.splice(i,1)}}
+    let w=0,lost=0;for(const b of balls){if(b.lost>=0)lost++;}for(const b of live)if(b.lost<0&&b.x>B.l-30&&b.x<B.r+30)w++;
+    if(f>=0)stats.push([w,lost,balls.reduce((n,b)=>n+(b.out>=0?1:0),0)]);
+  }
+  return live.filter(b=>b.lost<0).length}
+
+window.setup=async tl=>{TL=tl;END=tl.duration;reseed(9);await fonts();T={fourth:tl.scenes[3].start+.25};
+  window.left=simulate(END);window.stats=stats;
+  let lastC=-1;balls.forEach((b,i)=>{
+    if(b.out>=0&&i%2===0)SND.push({t:b.out+.2,kind:'note',midi:[60,64,67,72][b.door]+(i%8===0?12:0),gain:.1,pan:(b.door-1.5)*.45});
+    if(b.lost>=0&&b.lost-lastC>.08){lastC=b.lost;SND.push({t:b.lost,kind:'thud',gain:.35,pan:b.x<540?-.7:.7})}});
+  for(let t=0;t<13;t+=.045)SND.push({t:t+.01*Math.sin(t*70),kind:'click',gain:.09+.09*(t<4),pan:Math.sin(t*9)*.6});
+  SND.push({t:T.fourth+.05,kind:'whoosh',gain:.4});[60,64,67,72,76].forEach((m,j)=>SND.push({t:T.fourth+.35+.04*j,kind:'bell',midi:m+12,gain:.24}));
+  T.clear=stats.findIndex((s,i)=>i>T.fourth*FPS&&s[0]===0)/FPS;if(T.clear>0)[60,67,72,76,79,84].forEach((m,j)=>SND.push({t:T.clear+.06*j,kind:'bell',midi:m,gain:.3}));
+  background();window.info={fourth:T.fourth,clear:T.clear,left:window.left};window.setTime(0)};
+window.sounds=()=>SND.filter(s=>s.t>=0&&s.t<END);
+
+function background(){bg=document.createElement('canvas');bg.width=1080;bg.height=1920;const g=bg.getContext('2d');g.fillStyle=CREAM;g.fillRect(0,0,1080,1920);
+  const l=g.createRadialGradient(540,850,100,540,900,1200);l.addColorStop(0,'rgba(255,253,248,.95)');l.addColorStop(1,'rgba(226,214,194,.6)');g.fillStyle=l;g.fillRect(0,0,1080,1920)}
+function pipes(){for(const s of [0,1]){x.save();if(s){x.translate(1080,0);x.scale(-1,1)}
+  const g=x.createLinearGradient(0,PIPE.y-75,0,PIPE.y+75);g.addColorStop(0,'#2A3850');g.addColorStop(.35,'#4A5D82');g.addColorStop(1,'#17202E');
+  box(-40,PIPE.y-72,175,144,10,g);box(110,PIPE.y-84,42,168,12,g);x.restore()}}
+function agent(k,t){
+  const born=k===LATE?spring(t,T.fourth,.6)*(1-ramp(t,END-.5,.35)):1,X=HOLES[k];
+  const near=balls.reduce((m,b)=>b.door===k&&t-b.out-.24>=0?Math.min(m,t-b.out-.24):m,9),beat=Math.exp(-near*18);
+  const busy=clamp(((stats[Math.min(stats.length-1,Math.floor(t*FPS))]||[0])[0]-40)/160),c=k===LATE?TEAL:INK;
+  x.save();x.globalAlpha=k===LATE?.25+.75*clamp(born):1;                                  // glass tube
+  x.fillStyle='rgba(255,255,255,.55)';x.fillRect(X-R-7,B.hole+4,D+14,TUBE-B.hole);
+  line([[X-R-9,B.hole+2],[X-R-9,TUBE]],c,7);line([[X+R+9,B.hole+2],[X+R+9,TUBE]],c,7);x.restore();
+  if(born<=0){x.save();x.setLineDash([12,14]);x.beginPath();x.arc(X,AGENT_Y,66,0,TAU);x.strokeStyle='rgba(23,32,46,.3)';x.lineWidth=5;x.stroke();x.restore();return}
+  const shake=busy*3*Math.sin(t*47+k*2);
+  at(X+shake,AGENT_Y,born*(1+.035*beat),()=>{shadow(true,24,10);dot(0,0,70,c);shadow(false);
+    dot(0,6,50,'#F6D9BE');x.fillStyle=c;x.beginPath();x.arc(0,-6,51,Math.PI*1.06,-Math.PI*.06);x.quadraticCurveTo(0,-34,-50,-14);x.fill();   // face and hair
+    const by=8,sq=1-.45*busy;for(const s of [-1,1]){x.fillStyle=INK;x.beginPath();x.ellipse(s*18,by,5.5,7.5*sq+1,0,0,TAU);x.fill();if(busy>.35)line([[s*27,by-16-3*busy],[s*11,by-19+6*busy]],INK,4)}
+    x.beginPath();if(busy>.45)x.ellipse(0,34,9,5+5*beat,0,0,TAU);else x.arc(0,24,13,.25,Math.PI-.25);if(busy>.45){x.fillStyle=INK;x.fill()}else{x.strokeStyle=INK;x.lineWidth=5;x.lineCap='round';x.stroke()}
+    line([[-52,2],[-52,22]],CORAL,17);line([[52,2],[52,22]],CORAL,17);x.beginPath();x.arc(0,0,58,Math.PI*1.03,-Math.PI*.03);x.strokeStyle=CORAL;x.lineWidth=8;x.stroke();line([[52,26],[42,46],[18,46]],CORAL,5);
+    if(busy>.4){const d=(t*1.3+k*.4)%1;x.globalAlpha*=(1-d)*busy;x.fillStyle='#7CC4E8';x.beginPath();x.arc(58,-32+50*d,7,0,TAU);x.moveTo(51,-34+50*d);x.lineTo(58,-50+50*d);x.lineTo(65,-34+50*d);x.fill()}})}
+function pos(b,f){const n=b.tr.length/2,u=f-b.f0;if(u<0||u>n-1+.999)return null;const i=Math.min(n-1,Math.floor(u)),j=Math.min(n-1,i+1),p=u-i;return[mix(b.tr[2*i],b.tr[2*j],p),mix(b.tr[2*i+1],b.tr[2*j+1],p)]}
+function drawBalls(t){const f=t*FPS;
+  for(const b of balls){if(b.out>=0&&t>=b.out){const d=t-b.out;if(d<.26){const p=d/.26;marble(mix(b.ox,HOLES[b.door],clamp(p*3)),mix(b.oy,TUBE+20,p*(.4+.6*p)),R,b.color)}continue}
+    const p=pos(b,f);if(!p)continue;marble(p[0],p[1],R,b.lost>=0&&t>=b.lost?CORAL:b.color)}}
+function bin(){const w=10;x.save();x.beginPath();x.moveTo(B.l,B.top);x.lineTo(B.l,B.peak);for(const h of HOLES){x.lineTo(h-R-8,B.hole-4);x.moveTo(h+R+8,B.hole-4);x.lineTo(h+CELL/2,B.peak)}x.lineTo(B.r,B.top);x.strokeStyle=INK;x.lineWidth=w;x.lineCap=x.lineJoin='round';x.stroke();x.restore()}
+function hatch(t){const p=ramp(t,T.fourth+.1,.3)*(1-ramp(t,END-.5,.35)),h=HOLES[LATE];x.save();x.translate(h-R-8,B.hole);x.rotate(p*1.5);line([[0,0],[2*R+16,0]],CORAL,11);x.restore()}
+function counters(t){const s=stats[Math.min(stats.length-1,Math.floor(t*FPS))]||[0,0,0];
+  const pulse=1+.04*Math.sin(t*12)*clamp((s[0]-150)/60);
+  at(330,1560,pulse,()=>{rich(String(s[0]),0,0,120,{color:s[0]>150?CORAL:INK})});rich('waiting',330,1642,38,{font:'Inter'});
+  rich(String(s[1]),750,1560,120,{color:s[1]?CORAL:'#B9AF9E'});rich('hung up',750,1642,38,{font:'Inter',color:s[1]?INK:'#8E8676'})}
+window.setTime=t=>{x.drawImage(bg,0,0);x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.moveTo(B.l,B.top);x.lineTo(B.l,B.peak);for(const h of HOLES){x.lineTo(h,B.hole);x.lineTo(h+CELL/2,B.peak)}x.lineTo(B.r,B.top);x.fill();
+  for(let k=0;k<4;k++)agent(k,t);drawBalls(t);
+  // The next pour starts exactly as frame 0 did.
+  const u=t-END;if(u>-LEAD)for(const b of balls){if(b.f0>0)break;const p=pos(b,u*FPS);if(p)marble(p[0],p[1],R,b.color)}
+  pipes();bin();hatch(t);counters(t);headlines(t,248,102);signature()};
+</script></html>

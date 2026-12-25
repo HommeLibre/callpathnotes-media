@@ -1,0 +1,91 @@
+{
+  "id": "193-call-endless-menu",
+  "title": "The menu that never ends",
+  "series": "The call",
+  "episode": "The call · 2",
+  "template": "keypad.html",
+  "scenes": [
+    {
+      "speaker": "ai",
+      "say": "For sales, press one.",
+      "caption": "For sales,|press *1.*",
+      "keys": 9,
+      "hot": 1,
+      "at": 0.05
+    },
+    {
+      "speaker": "ai",
+      "say": "For support, press two.",
+      "caption": "For support,|press *2.*",
+      "keys": 9,
+      "hot": 2
+    },
+    {
+      "speaker": "ai",
+      "say": "If you forgot option one, press fourteen.",
+      "caption": "Forgot option 1?|Press *14.*",
+      "keys": 16,
+      "hot": 14
+    },
+    {
+      "speaker": "ai",
+      "say": "If your thumb hurts, press twenty two.",
+      "caption": "Thumb hurts?|Press *22.*",
+      "keys": 24,
+      "hot": 22
+    },
+    {
+      "speaker": "ai",
+      "say": "If you miss your family, press thirty eight.",
+      "caption": "Miss your family?|Press *38.*",
+      "keys": 40,
+      "hot": 38
+    },
+    {
+      "speaker": "ai",
+      "say": "To speak to a human, press forty six.",
+      "caption": "For a human,|press *46.*",
+      "keys": 47,
+      "hot": 46
+    },
+    {
+      "speaker": "caller",
+      "say": "Yes! Forty six!",
+      "caption": "Yes!|*46!*",
+      "keys": 47,
+      "hot": 46,
+      "press": 45,
+      "pressAt": 1.2
+    },
+    {
+      "speaker": "ai",
+      "say": "You pressed forty five. Let's start again.",
+      "caption": "You pressed 45.|*Let's start again.*",
+      "keys": 9,
+      "hot": 0,
+      "reset": 1.7
+    }
+  ],
+  "post": {
+    "linkedin": "For a human, press 46.\n\nNobody designs a menu like this. It grows, one reasonable option at a time.\n\nA quick test: call your own number, close your eyes, and repeat the options back. What you cannot repeat, your callers did not hear either.\n\nHow many options does your main menu have?\n\nSimulated menu. Voice-over is AI-generated.\n\n#ContactCenter #IVR #CustomerExperience",
+    "youtube": {
+      "title": "Press 46 for a Human (Don't Miss) #shorts",
+      "description": "For sales, press 1. If your thumb hurts, press 22. For a human, press 46. Good luck.\n\nEvery option added to a phone menu looks reasonable on its own. The caller hears all of them.\n\nSimulated menu. Voice-over is AI-generated. Call Path Notes is an independent publication.\n\n#CustomerService #PhoneMenu #Funny #Shorts",
+      "tags": [
+        "phone menu",
+        "press one",
+        "funny customer service",
+        "ivr",
+        "phone tree",
+        "customer service comedy",
+        "funny animation",
+        "talk to a human",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "For a human, press 46. Do not miss. Which option would you press? Simulated menu. Voice-over is AI-generated. #customerservice #funny #phonemenu #relatable #callcenter"
+  }
+}

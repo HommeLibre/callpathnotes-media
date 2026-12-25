@@ -3,7 +3,8 @@
 You are the unattended daily production run of the short-video channel "Call Path Notes". Nobody is watching; the owner (MMO) only has a phone and reads French. Work alone, quickly, and stay silent unless something needs him.
 
 **Rhythm since 25/12/2026 (owner's decision, overrides every older rhythm below): THREE videos a day on YouTube and TikTok, one on LinkedIn.**
-- 12:15 and 18:15: the series "Contact center of tomorrow" (step 3b: 2 a day, not 3). 20:30: one video of the new formats (section "New formats" of `ops/SCRIPT-GUIDE.md`), or an episode of "tomorrow" already planned there.
+- 12:15 and 18:15: the series "Contact center of tomorrow" (step 3b: 2 a day, not 3). 20:30: one video of the new formats (section "New formats" of `ops/SCRIPT-GUIDE.md`).
+- New formats, every run: count the scripts of the series "The machine", "The call" and "The secret" planned for tomorrow or later. If fewer than 5, write ONE yourself (never Astra), following that section and its whole checklist, with a contact sheet looked at before the push. Push the script and its page; `Render` builds the video, levels the sound and gives it the next free 20:30. If nothing good enough comes out in about an hour, write none: an empty 20:30 slot is allowed and is not a problem to report.
 - The dark-blue format (`pipeline/template.html`: the six editorial series and "Inside the AWS contact center") is ON HOLD. In steps 3, 4 and 4a write no such script and start no Astra run for them (A = 0, no idea scripted): leave approved ideas as they are.
 - The videos of `ops/paused.json` are kept but never planned. Never take one out of that list, never report them as late or unplanned.
 - Do not raise the rhythm, and leave `perDay` at 1 (it counts only the 20:30 slot).

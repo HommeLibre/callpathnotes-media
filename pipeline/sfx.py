@@ -17,9 +17,55 @@ def hz(midi):
     return 440.0 * 2 ** ((midi - 69) / 12)
 
 
+def tune(length, phone):
+    """A short original tune (bass, chords, bright bells, hat). phone=True squeezes it like a phone line."""
+    n, beat = int(SR * length), 0.25
+    out = np.zeros(n)
+
+    def add(at, s):
+        i = int(SR * at)
+        out[i:i + len(s)] += s[: max(0, n - i)]
+
+    def tone(midi, seconds, decay, partials):
+        t = np.arange(int(SR * seconds)) / SR
+        return sum(g * np.sin(2 * np.pi * hz(midi) * k * t) for k, g in partials) * np.exp(-t * decay) * np.minimum(1, t / 0.004)
+
+    chords = ((36, (60, 64, 67)), (33, (57, 60, 64)), (41, (60, 65, 69)), (43, (59, 62, 67)))
+    melody = (84, 0, 88, 91, 0, 88, 84, 86, 88, 0, 84, 81, 0, 84, 86, 83)
+    for i in range(int(length / beat) + 1):
+        bass, chord = chords[(i // 4) % 4]
+        if i % 2 == 0:
+            add(i * beat, 0.5 * tone(bass, 0.6, 5, ((1, 1), (2, 0.35))))
+        if i % 4 in (0, 3):
+            for m in chord:
+                add(i * beat, 0.13 * tone(m, 0.7, 4, ((1, 1), (2, 0.5), (3, 0.3), (5, 0.12))))
+        if melody[i % 16]:
+            add(i * beat, 0.2 * tone(melody[i % 16], 0.6, 6, ((1, 1), (3, 0.25), (4, 0.3))))
+        hat = np.diff(rng.normal(size=int(SR * 0.05) + 1)) * np.exp(-np.arange(int(SR * 0.05)) / SR * 90)
+        add(i * beat, 0.06 * hat)
+    if phone:
+        # Voice band only, then a crude low-bitrate effect: each short window keeps its few loudest tones.
+        size, hop = 1920, 960
+        win, padded, res = np.hanning(size + 1)[:-1], np.concatenate([out, np.zeros(size)]), np.zeros(n + size)
+        freq = np.fft.rfftfreq(size, 1 / SR)
+        for i in range(0, n, hop):
+            spec = np.fft.rfft(padded[i:i + size] * win)
+            spec[(freq < 300) | (freq > 3000)] = 0
+            level = np.abs(spec)
+            spec[level < np.sort(level)[-7]] = 0
+            res[i:i + size] += np.fft.irfft(spec, size) * (0.55 if rng.random() < 0.18 else 1)
+        out = np.tanh(res[:n] * 5) * 0.32
+        out = np.round(out * 24) / 24
+        out *= 0.9
+    t = np.arange(n) / SR
+    return out * np.minimum(1, np.minimum(t, length - t) / 0.03)
+
+
 def voice(event):
     kind = event["kind"]
-    length = {"note": 0.9, "bell": 2.2, "click": 0.05, "thud": 0.35, "whoosh": 1.3}[kind]
+    if kind == "tune":
+        return tune(event["len"], event.get("phone")) * event.get("gain", 0.8)
+    length = {"note": 0.9, "bell": 2.2, "click": 0.05, "thud": 0.35, "whoosh": 1.3, "beep": 0.32}[kind]
     t = np.arange(int(SR * length)) / SR
     if kind in ("note", "bell"):
         f = hz(event["midi"])
@@ -31,6 +77,8 @@ def voice(event):
     elif kind == "click":
         f = rng.uniform(1500, 2600)
         s = np.sin(2 * np.pi * f * t) * np.exp(-t * 130) * np.minimum(1, t / 0.0008)
+    elif kind == "beep":  # telephone key: two pure tones
+        s = 0.5 * sum(np.sin(2 * np.pi * f * t) for f in event["f"]) * np.minimum(1, np.minimum(t, length - t) / 0.004)
     elif kind == "thud":
         s = np.sin(2 * np.pi * (90 * t - 60 * t ** 2)) * np.exp(-t * 14) * np.minimum(1, t / 0.003)
     else:  # whoosh: smoothed noise that swells and fades

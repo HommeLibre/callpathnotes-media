@@ -1,0 +1,63 @@
+{
+  "id": "191-machine-thousand-callers",
+  "title": "1,000 callers. 3 agents.",
+  "series": "The machine",
+  "episode": "The machine · 1",
+  "template": "crowd.html",
+  "fps": 60,
+  "seconds": 18.5,
+  "scenes": [
+    {
+      "at": 0.05,
+      "say": "One thousand callers. Three agents.",
+      "caption": "1,000 callers.|*3 agents.*"
+    },
+    {
+      "at": 3.2,
+      "say": "They answer as fast as they can.",
+      "caption": "They can't|*go any faster.*"
+    },
+    {
+      "at": 5.7,
+      "say": "People start hanging up.",
+      "caption": "People start|*hanging up.*"
+    },
+    {
+      "at": 8.0,
+      "say": "Now add one agent. Just one.",
+      "caption": "Now add|*just one.*"
+    },
+    {
+      "at": 11.0,
+      "say": "Same crowd. Watch the line.",
+      "caption": "Same crowd.|*Watch the line.*"
+    },
+    {
+      "at": 15.0,
+      "say": "One person changed everything.",
+      "caption": "One person.|*No more line.*"
+    }
+  ],
+  "post": {
+    "linkedin": "One agent more. Same crowd. A completely different line.\n\nIn this simulation, 1,000 callers reach three agents. The line spills over and people hang up. A fourth agent joins, and the line disappears.\n\nThat is how waiting lines behave when a team is nearly full: a small gap in staffing makes a very large wait.\n\nBefore you cut or add a shift, look at how full your agents are in the busiest half hour, not on the daily average.\n\nWhat is your busiest half hour?\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #WorkforceManagement #CustomerService",
+    "youtube": {
+      "title": "1,000 Callers vs 3 Agents: Watch the Line #shorts",
+      "description": "1,000 callers, 3 agents. The line spills over and people hang up. Then one more agent sits down, with the same crowd.\n\nWaiting lines do not grow in a straight line. When a team is almost full, one person more or less can change everything.\n\nSimulated example. Voice-over is AI-generated. Call Path Notes is an independent publication.\n\n#Satisfying #Simulation #CallCenter #Shorts",
+      "tags": [
+        "marble simulation",
+        "satisfying simulation",
+        "marble run",
+        "satisfying loop",
+        "physics simulation",
+        "queue theory",
+        "waiting line",
+        "staffing",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "1,000 callers. 3 agents. Then we add just one person. Watch the counter. Simulated example. Voice-over is AI-generated. #satisfying #simulation #marbles #callcenter #customerservice"
+  }
+}

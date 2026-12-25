@@ -1,0 +1,124 @@
+{
+  "id": "192-call-sorry-bot",
+  "title": "The bot that says sorry",
+  "series": "The call",
+  "episode": "The call · 1",
+  "template": "bot.html",
+  "scenes": [
+    {
+      "at": 0.05,
+      "speaker": "caller",
+      "say": "Can I talk to a human?",
+      "caption": "Can I talk|to a *human?*",
+      "act": {
+        "bot": "normal",
+        "anger": 0
+      }
+    },
+    {
+      "speaker": "ai",
+      "say": "I'm so sorry. I didn't get that.",
+      "caption": "I'm *so sorry.*|I didn't get that.",
+      "act": {
+        "bot": "sorry",
+        "anger": 0.1
+      }
+    },
+    {
+      "speaker": "caller",
+      "say": "A human.",
+      "caption": "A *human.*",
+      "act": {
+        "bot": "sorry",
+        "anger": 0.4
+      }
+    },
+    {
+      "speaker": "ai",
+      "say": "I am deeply, deeply sorry.",
+      "caption": "I am deeply,|*deeply* sorry.",
+      "act": {
+        "bot": "cry",
+        "anger": 0.45
+      }
+    },
+    {
+      "speaker": "caller",
+      "say": "Human! Please!",
+      "caption": "*HUMAN!*|Please!",
+      "act": {
+        "bot": "cry",
+        "anger": 1
+      }
+    },
+    {
+      "speaker": "ai",
+      "say": "I brought you flowers.",
+      "caption": "I brought you|*flowers.*",
+      "act": {
+        "bot": "flowers",
+        "anger": 0.8
+      }
+    },
+    {
+      "speaker": "caller",
+      "say": "I don't want flowers!",
+      "caption": "I don't want|*flowers!*",
+      "act": {
+        "bot": "flowers",
+        "anger": 1
+      }
+    },
+    {
+      "speaker": "ai",
+      "say": "Now it's raining in the server room.",
+      "caption": "Now it's raining|in the *server room.*",
+      "act": {
+        "bot": "rain",
+        "anger": 0.4
+      }
+    },
+    {
+      "speaker": "caller",
+      "say": "Wait. Are you okay?",
+      "caption": "Wait.|Are you *okay?*",
+      "act": {
+        "bot": "rain",
+        "anger": 0,
+        "soft": true
+      }
+    },
+    {
+      "speaker": "ai",
+      "say": "No. Can I talk to a human?",
+      "caption": "No. Can *I* talk|to a *human?*",
+      "act": {
+        "bot": "lost",
+        "anger": 0,
+        "soft": true
+      }
+    }
+  ],
+  "post": {
+    "linkedin": "\"Can I talk to a human?\"\n\nThe bot apologizes. Then it apologizes more. The caller still has no answer.\n\nA simple rule for any voice bot: the second time someone asks for a person, stop apologizing and transfer the call, with the context.\n\nHow many times does a caller have to ask in your flow?\n\nSimulated call. Voices are AI-generated.\n\n#CustomerExperience #ConversationalAI #ContactCenter",
+    "youtube": {
+      "title": "The Bot That Won't Stop Apologizing #shorts",
+      "description": "\"Can I talk to a human?\" The bot is sorry. Deeply sorry. It brought flowers.\n\nAn apology is not an answer. If a caller asks twice for a person, the kindest thing a bot can do is hand over the call.\n\nSimulated call. Voices are AI-generated. Call Path Notes is an independent publication.\n\n#CustomerService #Chatbot #Funny #Shorts",
+      "tags": [
+        "funny customer service",
+        "chatbot fail",
+        "talk to a human",
+        "ai customer service",
+        "robot comedy",
+        "animated comedy",
+        "voice bot",
+        "funny animation",
+        "contact center",
+        "call center",
+        "customer service",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Can I talk to a human? Wait for the last line. Simulated call. Voices are AI-generated. #customerservice #chatbot #funny #robot #callcenter"
+  }
+}

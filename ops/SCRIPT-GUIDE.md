@@ -50,6 +50,32 @@ Every video must be worth saving: it names a problem people in or around contact
 
 A script with `"template": "<name>.html"` (a page of `pipeline/templates/`) and `"oneOff": true` draws its own animation and never takes a slot in the plan. Optional: `"fps": 60`, `"seconds"` (exact length, for a seamless loop), `"at"` on a scene (exact start of its line). The page implements `setup(timeline)` and `setTime(seconds)`; it may add `frame()` (JPEG data URL of its canvas) and `sounds()` (timed effects, synthesised by `pipeline/sfx.py`, no music licence). Example: `125-satisfying-sort` with `marbles.html`, in the v2 brand colours.
 
+## New formats
+
+Since 25/12/2026 the 20:30 slot belongs to these three series (MMO's choice after the audience review: a few careful videos, not many alike). They replace the rules above on length, structure and visuals.
+
+| Series | What it is | Models |
+|---|---|---|
+| `The machine` | A physical machine that shows one idea: marbles, a track, a door. Satisfying first, lesson second. | `191-machine-thousand-callers` (crowd.html), `195-machine-lost-call` (loop.html) |
+| `The call` | A tiny comedy between a caller and an absurd system. The last line leads back into the first. | `192-call-sorry-bot` (bot.html), `193-call-endless-menu` (keypad.html) |
+| `The secret` | One everyday thing people noticed and never understood, shown and heard. Check the fact in two sources and say "often" when it is not always true. | `194-secret-hold-music` (hold.html) |
+
+One script a day, the series in turn. No `oneOff`, so the plan gives it the next free 20:30. A new idea deserves a new page: start from `pipeline/templates/kit.js` (colours, marbles, headlines, easing) and never publish the same picture twice with other words. `bot.html` and `keypad.html` can be reused with new dialogue, one time in three at most.
+
+Checklist, all of it before the push:
+
+1. Length 15 to 28 seconds, 35 to 65 spoken words, `"at": 0.05` on the first scene.
+2. Frame 0 is already complete: headline of at most 6 words, main object visible, something about to happen.
+3. Something changes every 2 to 3 seconds, and there is one turn that nobody expects.
+4. A person who has never worked in a call center understands it with the sound off, and with the eyes closed for the jokes.
+5. The last second leads into frame 0 (loop). No "follow", no "save this", no logo at the end.
+6. Text stays between y = 120 and y = 1500 when it matters, and nothing passes over the headline.
+7. The words "simulated" and "AI-generated voice" are on the picture or in the post text.
+8. Look at a contact sheet of about 18 frames before the full render, then run `ops/render_one.sh <id>`: it checks the file and brings the sound to -14 LUFS.
+9. Push the script and its page. The `Render` job builds the video and gives it the next free 20:30.
+
+If no idea passes the checklist that day, publish nothing at 20:30. An empty slot costs less than a weak video.
+
 ## Contact center of tomorrow
 
 This series replaces the rules above on length, structure and visuals. Model to copy: `scripts/130-tomorrow-press-one.json`.
