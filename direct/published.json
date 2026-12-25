@@ -313,5 +313,93 @@
    "publishAt": "2026-12-24T19:30:00+01:00",
    "at": "2026-12-24T04:09:04+01:00"
   }
+ },
+ "135-tomorrow-pickup": {
+  "youtube": {
+   "id": "mDWDQSvRRhM",
+   "url": "https://www.youtube.com/shorts/mDWDQSvRRhM",
+   "privacy": "public",
+   "at": "2026-12-25T03:59:26+01:00"
+  }
+ },
+ "093-aws-last-agent": {
+  "youtube": {
+   "id": "PQeIaDnlEWw",
+   "url": "https://www.youtube.com/shorts/PQeIaDnlEWw",
+   "privacy": "public",
+   "at": "2026-12-25T03:59:28+01:00"
+  }
+ },
+ "044-message-expiry": {
+  "youtube": {
+   "id": "ipoxeYSB6hM",
+   "url": "https://www.youtube.com/shorts/ipoxeYSB6hM",
+   "privacy": "private",
+   "publishAt": "2026-12-25T08:30:00+01:00",
+   "at": "2026-12-25T03:59:29+01:00"
+  }
+ },
+ "057-oldest-wait": {
+  "youtube": {
+   "id": "2OvamkafBmc",
+   "url": "https://www.youtube.com/shorts/2OvamkafBmc",
+   "privacy": "private",
+   "publishAt": "2026-12-25T11:00:00+01:00",
+   "at": "2026-12-25T03:59:31+01:00"
+  }
+ },
+ "136-tomorrow-wrong-tool": {
+  "youtube": {
+   "id": "X-7Hds8y0DM",
+   "url": "https://www.youtube.com/shorts/X-7Hds8y0DM",
+   "privacy": "private",
+   "publishAt": "2026-12-25T12:15:00+01:00",
+   "at": "2026-12-25T03:59:33+01:00"
+  }
+ },
+ "069-thirty-seconds": {
+  "youtube": {
+   "id": "ghXjaFZZRkA",
+   "url": "https://www.youtube.com/shorts/ghXjaFZZRkA",
+   "privacy": "private",
+   "publishAt": "2026-12-25T13:30:00+01:00",
+   "at": "2026-12-25T03:59:35+01:00"
+  }
+ },
+ "094-aws-queue-transfer": {
+  "youtube": {
+   "id": "AjhnilNXv_c",
+   "url": "https://www.youtube.com/shorts/AjhnilNXv_c",
+   "privacy": "private",
+   "publishAt": "2026-12-25T15:30:00+01:00",
+   "at": "2026-12-25T03:59:36+01:00"
+  }
+ },
+ "081-transcript-word": {
+  "youtube": {
+   "id": "YWlJEYYKW1c",
+   "url": "https://www.youtube.com/shorts/YWlJEYYKW1c",
+   "privacy": "private",
+   "publishAt": "2026-12-25T17:00:00+01:00",
+   "at": "2026-12-25T03:59:39+01:00"
+  }
+ },
+ "137-tomorrow-refund-clause": {
+  "youtube": {
+   "id": "I8umLMgwUl4",
+   "url": "https://www.youtube.com/shorts/I8umLMgwUl4",
+   "privacy": "private",
+   "publishAt": "2026-12-25T18:15:00+01:00",
+   "at": "2026-12-25T03:59:40+01:00"
+  }
+ },
+ "020-diff-review": {
+  "youtube": {
+   "id": "gcL9_uadtpk",
+   "url": "https://www.youtube.com/shorts/gcL9_uadtpk",
+   "privacy": "private",
+   "publishAt": "2026-12-25T19:30:00+01:00",
+   "at": "2026-12-25T03:59:43+01:00"
+  }
  }
 }
