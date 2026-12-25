@@ -1,13 +1,37 @@
 {
- "collected_at": "2026-12-25T13:24:45+01:00",
+ "collected_at": "2026-12-25T23:00:12+01:00",
  "channel": {
   "id": "UC8ZPdptQ0vMn690rjvIcy9Q",
   "title": "Call Path Notes",
   "subscribers": 2,
-  "views": 1645,
-  "videos": 43
+  "views": 1653,
+  "videos": 45
  },
  "videos": [
+  {
+   "id": "137-tomorrow-refund-clause",
+   "video_id": "I8umLMgwUl4",
+   "url": "https://www.youtube.com/shorts/I8umLMgwUl4",
+   "title": "How to Check RAG Citations for Outdated Refund Policies #shorts",
+   "published_at": "2026-12-25T17:15:25Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 1,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "069-thirty-seconds",
+   "video_id": "ghXjaFZZRkA",
+   "url": "https://www.youtube.com/shorts/ghXjaFZZRkA",
+   "title": "The Hidden Cost of Thirty Extra Seconds per Call #shorts",
+   "published_at": "2026-12-25T12:30:32Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 2,
+   "likes": 0,
+   "comments": 0
+  },
   {
    "id": "136-tomorrow-wrong-tool",
    "video_id": "X-7Hds8y0DM",
@@ -75,19 +99,7 @@
    "title": "Review the Change, Not the Whole IVR Flow #shorts",
    "published_at": "2026-12-25T02:59:40Z",
    "privacy": "private",
-   "publish_at": "2026-12-25T18:30:00Z",
-   "views": 1,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "137-tomorrow-refund-clause",
-   "video_id": "I8umLMgwUl4",
-   "url": "https://www.youtube.com/shorts/I8umLMgwUl4",
-   "title": "How to Check RAG Citations for Outdated Refund Policies #shorts",
-   "published_at": "2026-12-25T02:59:39Z",
-   "privacy": "private",
-   "publish_at": "2026-12-25T17:15:00Z",
+   "publish_at": "",
    "views": 1,
    "likes": 0,
    "comments": 0
@@ -99,7 +111,7 @@
    "title": "Why One Missing Word Breaks a Call Transcript #shorts",
    "published_at": "2026-12-25T02:59:36Z",
    "privacy": "private",
-   "publish_at": "2026-12-25T16:00:00Z",
+   "publish_at": "",
    "views": 1,
    "likes": 0,
    "comments": 0
@@ -111,20 +123,8 @@
    "title": "Why Agents Can't Transfer a Call to Another Queue #shorts",
    "published_at": "2026-12-25T02:59:35Z",
    "privacy": "private",
-   "publish_at": "2026-12-25T14:30:00Z",
+   "publish_at": "",
    "views": 1,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "069-thirty-seconds",
-   "video_id": "ghXjaFZZRkA",
-   "url": "https://www.youtube.com/shorts/ghXjaFZZRkA",
-   "title": "The Hidden Cost of Thirty Extra Seconds per Call #shorts",
-   "published_at": "2026-12-25T02:59:33Z",
-   "privacy": "private",
-   "publish_at": "2026-12-25T12:30:00Z",
-   "views": 2,
    "likes": 0,
    "comments": 0
   },
@@ -256,7 +256,7 @@
    "published_at": "2026-12-23T18:30:04Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 4,
+   "views": 3,
    "likes": 1,
    "comments": 0
   },
@@ -292,7 +292,7 @@
    "published_at": "2026-12-23T14:30:12Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1,
+   "views": 0,
    "likes": 0,
    "comments": 0
   },
@@ -460,7 +460,7 @@
    "published_at": "2026-12-22T05:28:20Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 7,
+   "views": 8,
    "likes": 0,
    "comments": 0
   },
