@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+body{margin:0}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="flags.js"></script>
+<script src="kit.js"></script>
+<script>
+// 32 countries bounce in a ring with one moving gap. Whoever leaves is out, the last one inside wins.
+// data.seed fixes the run. window.trial(seed) returns the elimination times, to pick a run with good pacing.
+const CX=540,CY=985,RING=430,FPS=60,SUB=4,G=1700,NC=FLAGS.length;
+let END,SND=[],SIM,FL=[];
+const radius=n=>n>16?mix(56,43,(n-16)/16):n>4?mix(78,56,(n-4)/12):n>1?mix(88,78,(n-1)/3):88;
+const speed=(n,t)=>mix(1050,620,clamp((n-2)/26));
+const gapHalf=(n)=>mix(.36,.235,clamp((n-2)/24));
+function run(seed,maxT){
+  reseed(seed);const B=[],order=[...Array(NC).keys()];for(let i=NC-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+  const rings=[[1,0],[7,140],[12,255],[12,345]];let k=0;for(const [n,r] of rings)for(let j=0;j<n&&k<NC;j++){const a=j/n*TAU+r,v=rnd()*TAU;B.push({c:order[k++],x:CX+Math.cos(a)*r,y:CY+Math.sin(a)*r,vx:Math.cos(v)*620,vy:Math.sin(v)*620,out:-1,rot:0,w:(rnd()-.5)*2})}
+  let n=NC,R=radius(n),gap=-Math.PI/2,win=-1,dir=1;const T=[],hits=[],near=[],outs=[],dt=1/FPS/SUB;
+  for(let f=0;f<maxT*FPS;f++){const t=f/FPS;
+    R+=(radius(n)-R)*.06;T.push({p:B.map(b=>[b.x,b.y,b.rot]),R,gap,n,h:gapHalf(n)});
+    if(win>=0&&t>win+3.4)break;
+    for(let s=0;s<SUB;s++){
+      if(win<0)gap+=dt*(1.15+.55*Math.sin(t*.7+seed));const gh=gapHalf(n);
+      for(const b of B){if(b.out>=0){b.vy+=G*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.rot+=b.w*3*dt;continue}
+        const sp=speed(n,t),v=Math.hypot(b.vx,b.vy)||1,q=win>=0?Math.max(0,1-(t-win)*1.2):1;const k=1+(sp*q/v-1)*(win>=0?.05:.03);b.vx*=k;b.vy*=k;b.x+=b.vx*dt;b.y+=b.vy*dt;b.rot+=b.w*dt;
+        if(win>=0){b.x+=(CX-b.x)*.004;b.y+=(CY-b.y)*.004;}
+        const dx=b.x-CX,dy=b.y-CY,d=Math.hypot(dx,dy);
+        if(d>RING-R){const a=Math.atan2(dy,dx),da=Math.atan2(Math.sin(a-gap),Math.cos(a-gap)),fit=gh-R/RING*.62;
+          if(win<0&&n>1&&Math.abs(da)<fit||b.pass){b.pass=1;if(d>RING+R*.4){b.out=t;b.vx*=1.1;b.vy*=1.1;b.w=(b.x<CX?-1:1)*(1.5+rnd()*2);n--;outs.push([t,b.c,b.x,b.y]);if(n===1)win=t}}
+          else{const ux=dx/d,uy=dy/d,vn=b.vx*ux+b.vy*uy;if(vn>0){b.vx-=2*vn*ux;b.vy-=2*vn*uy;const j=(rnd()-.5)*.16,c=Math.cos(j),s2=Math.sin(j);[b.vx,b.vy]=[b.vx*c-b.vy*s2,b.vx*s2+b.vy*c];hits.push([t,a,vn/900]);b.w=(rnd()-.5)*3;if(Math.abs(da)<gh+.2)near.push(t)}b.x=CX+ux*(RING-R);b.y=CY+uy*(RING-R)}}}
+      for(let i=0;i<NC;i++){const a=B[i];if(a.out>=0||a.pass)continue;for(let j=i+1;j<NC;j++){const b=B[j];if(b.out>=0||b.pass)continue;const dx=b.x-a.x,dy=b.y-a.y,q=dx*dx+dy*dy;if(q<4*R*R&&q>0){const d=Math.sqrt(q),ux=dx/d,uy=dy/d,m=(2*R-d)/2;a.x-=ux*m;a.y-=uy*m;b.x+=ux*m;b.y+=uy*m;const vn=(a.vx-b.vx)*ux+(a.vy-b.vy)*uy;if(vn>0){a.vx-=vn*ux;a.vy-=vn*uy;b.vx+=vn*ux;b.vy+=vn*uy;if(vn>250)hits.push([t,null,vn/1800])}}}}
+    }}
+  const w=B.findIndex(b=>b.out<0);return{B,T,hits,outs,near,win,winner:w<0?-1:B[w].c,wi:w}}
+window.trial=seed=>{const r=run(seed,40);return{seed,win:r.win,winner:r.winner<0?'':FLAGS[r.winner][0],outs:r.outs.map(o=>[+o[0].toFixed(2),FLAGS[o[1]][0]])}};
+
+window.setup=async tl=>{TL=tl;END=tl.duration;await fonts();
+  await Promise.all(FLAGS.map(async([n,src],i)=>{const im=new Image();im.src=src;await im.decode();const s=document.createElement('canvas');s.width=s.height=208;const g=s.getContext('2d');
+    g.save();g.beginPath();g.arc(104,104,98,0,7);g.clip();g.drawImage(im,4,4,200,200);const l=g.createRadialGradient(72,62,6,104,104,104);l.addColorStop(0,'rgba(255,255,255,.42)');l.addColorStop(.4,'rgba(255,255,255,.05)');l.addColorStop(.75,'rgba(0,0,0,0)');l.addColorStop(1,'rgba(0,0,0,.42)');g.fillStyle=l;g.fillRect(0,0,208,208);g.restore();g.beginPath();g.arc(104,104,98,0,7);g.strokeStyle='#fff';g.lineWidth=7;g.stroke();
+    const d=document.createElement('canvas');d.width=d.height=208;const h=d.getContext('2d');h.filter='grayscale(1) brightness(.5)';h.drawImage(s,0,0);FL[i]=[s,d]}));
+  SIM=run(tl.data.seed||1,END+1);sound();window.info={win:SIM.win,winner:FLAGS[SIM.winner]&&FLAGS[SIM.winner][0],need:SIM.win+3.2};window.setTime(0)};
+function sound(){const s=(t,kind,o)=>{if(t<END)SND.push({t,kind,...o})};s(0,'pad',{gain:.015});
+  const P=[57,60,62,64,67,69,72,74,76,79,81,84];let last=-1;
+  for(const h of SIM.hits){if(h[0]-last<.045)continue;last=h[0];const out=SIM.outs.filter(o=>o[0]<h[0]).length;s(h[0],'note',{midi:P[Math.floor((h[1]===null?rnd():(Math.sin(h[1])*-.5+.5))*7.99)+Math.min(4,Math.floor(out/7))],gain:.07+.1*clamp(h[2]),pan:h[1]===null?0:Math.cos(h[1])*.6})}
+  SIM.outs.forEach((o,i)=>{const p=i/31;s(o[0],'pop',{midi:50+i*.6,gain:.4});s(o[0],'thud',{gain:.35+.3*p});if(i>26)s(o[0],'slam',{gain:.3+.08*(i-26),power:.3+.1*(i-26)})});
+  // a heartbeat that gets faster as the ring empties
+  for(let t=.2;t<SIM.win;){const n=NC-SIM.outs.filter(o=>o[0]<t).length;s(t,'thud',{gain:n<6?.5:.28});if(n<4)s(t+.16,'thud',{gain:.32});t+=n>16?.62:n>5?.5:n>2?.44:.36}
+  const f=SIM.outs[29][0];s(f,'riser',{len:Math.max(.6,SIM.win-f-.05),from:60,to:300,gain:.2});
+  s(SIM.win,'boom',{gain:.7});[60,64,67,72,76,79,84].forEach((m,j)=>s(SIM.win+.12+.08*j,'bell',{midi:m,gain:.24}));[72,76,79,84,88].forEach((m,j)=>s(SIM.win+.9+.05*j,'bell',{midi:m,gain:.16}))}
+window.sounds=()=>SND.filter(s=>s.t>=0);
+let bg;function back(){if(!bg){bg=document.createElement('canvas');bg.width=1080;bg.height=1920;const g=bg.getContext('2d');g.fillStyle='#0C1018';g.fillRect(0,0,1080,1920);const l=g.createRadialGradient(CX,CY,60,CX,CY,980);l.addColorStop(0,'#27365A');l.addColorStop(.45,'#172036');l.addColorStop(1,'#0B0F18');g.fillStyle=l;g.fillRect(0,0,1080,1920)}x.drawImage(bg,0,0)}
+function flag(i,X,Y,r,rot=0,dead=0,a=1){x.save();x.globalAlpha*=a;x.translate(X,Y);x.rotate(.3*Math.sin(rot));   // never far from upright: a French flag on its side is a Dutch one
+  const k=r*208/196;x.drawImage(FL[i][dead],-k,-k,2*k,2*k);x.restore()}
+const slot=i=>[540+(i%16-7.5)*62,1500+Math.floor(i/16)*64];
+window.setTime=t=>{const f=t*FPS,T=SIM.T,i=Math.min(T.length-1,Math.floor(f)),j=Math.min(T.length-1,i+1),u=clamp(f-i),A=T[i],B=T[j];
+  let k=0;SIM.outs.forEach((o,q)=>{const d=t-o[0];if(d>=0)k+=(q<20?4:q<30?11:34)*Math.exp(-d*9)});
+  back();x.save();x.translate(k*Math.sin(t*111),k*Math.cos(t*127));
+  const lastOut=SIM.outs.filter(o=>o[0]<=t).pop(),n=NC-SIM.outs.filter(o=>o[0]<=t).length,won=t>=SIM.win;
+  // Name of the country that has just left, large, behind the balls.
+  if(lastOut&&!won){const d=t-lastOut[0];const a=ramp(d,0,.08)*(1-ramp(d,.75,.4));if(a>0){at(CX,CY-46,.9+.1*spring(d,0,.3),()=>{rich(FLAGS[lastOut[1]][0],0,0,120,{color:'#fff',font:'Inter',W:760});rich('is out',0,104,74,{color:'#FF6B52',font:'Inter'})},0,a*(n<4?.95:.5))}}
+  // Ring
+  const gap=mix(A.gap,B.gap,u),h=A.h,close=won?ramp(t,SIM.win+.1,.4):0,g0=gap+h*(1-close),g1=gap-h*(1-close)+TAU;
+  const hue=n>16?'#5CC8FF':n>6?'#FFC24B':n>2?'#FF8A4B':'#FF5548',c=won?'#FFD75E':hue;
+  x.lineCap='round';for(const [w,a] of [[46,.1],[30,.18],[15,1]]){x.beginPath();x.arc(CX,CY,RING+7,g0,g1);x.strokeStyle=c;x.globalAlpha=a;x.lineWidth=w;x.stroke()}x.globalAlpha=1;
+  const flash=SIM.hits.filter(q=>q[1]!==null&&t-q[0]>=0&&t-q[0]<.18);for(const q of flash){x.beginPath();x.arc(CX,CY,RING+7,q[1]-.09,q[1]+.09);x.strokeStyle='#fff';x.globalAlpha=1-(t-q[0])/.18;x.lineWidth=17;x.stroke()}x.globalAlpha=1;
+  // Exit burst
+  for(const o of SIM.outs){const d=t-o[0];if(d>=0&&d<.5){for(let q=0;q<12;q++){const a=q/12*TAU+o[1],r=30+260*d;dot(o[2]+Math.cos(a)*r,o[3]+Math.sin(a)*r,9*(1-d/.5),c)}}}
+  if(won){const d=t-SIM.win;x.save();x.translate(CX,CY);x.rotate(d*.35);for(let q=0;q<14;q++){x.rotate(TAU/14);x.beginPath();x.moveTo(0,0);x.lineTo(-52,-RING);x.lineTo(52,-RING);x.fillStyle=`rgba(255,215,94,${.13*ramp(d,.1,.5)})`;x.fill()}x.restore()}
+  SIM.B.forEach((b,q)=>{const p=A.p[q],w=B.p[q];if(q===SIM.wi&&won){const s=spring(t,SIM.win+.15,.7);flag(b.c,mix(mix(p[0],w[0],u),CX,clamp(s)),mix(mix(p[1],w[1],u),CY,clamp(s)),mix(A.R,205,s),mix(p[2],0,clamp(s)));return}
+    if(b.out>=0&&t>b.out+1.4)return;const Y=mix(p[1],w[1],u);if(Y>2050)return;flag(b.c,mix(p[0],w[0],u),Y,A.R,mix(p[2],w[2],u))});
+  x.restore();
+  // Board of the 32 countries
+  for(let q=0;q<NC;q++){const [X,Y]=slot(q),o=SIM.outs.find(v=>v[1]===q),dead=o&&t>=o[0]?1:0,d=dead?t-o[0]:9;flag(q,X,Y,27*(1+.5*Math.exp(-d*8)),0,dead,dead?.6:1);if(dead){line([[X-15,Y-15],[X+15,Y+15]],'#FF5548',6);line([[X+15,Y-15],[X-15,Y+15]],'#FF5548',6)}}
+  // Headline
+  const H=[[0,'32 countries.|*1 survives.*']];const tn=m=>SIM.outs[NC-m-1][0];H.push([tn(24)+.05,'Is yours|*still in?*']);H.push([tn(10)+.05,'Only 10|*still alive*']);H.push([tn(5)+.05,'*Final 5*']);H.push([tn(3)+.05,'*Final 3*']);H.push([tn(2)+.05,`${FLAGS[SIM.B.find(b=>b.out>SIM.win-.001&&b.c!==SIM.winner).c][0]}|*vs ${FLAGS[SIM.winner][0]}*`]);H.push([SIM.win+.05,`*${FLAGS[SIM.winner][0]}*|wins!`]);H.push([SIM.win+1.9,'Your country lost?|*Ask for a rematch*']);
+  if(tn(2)>0){const flip=SIM.winner%2;if(flip)H[5][1]=`${FLAGS[SIM.winner][0]}|*vs ${H[5][1].split('|')[0]}*`}
+  const hd=H.filter(q=>q[0]<=t).pop(),p=hd[0]===0?1:spring(t,hd[0],.4),two=hd[1].includes('|');
+  x.save();x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=20;at(540,two?262:310,.8+.2*p,()=>rich(hd[1],0,-(two?50:0),92,{color:'#fff',hot:'#FFD75E',font:'Inter'}));
+  if(!won){const d=lastOut?t-lastOut[0]:9;at(540,450,1+.25*Math.exp(-d*8),()=>rich(`${n} left`,0,0,74,{color:'#fff',font:'Inter'}))}x.restore();
+  signature('#FFFFFF','')};
+</script></html>

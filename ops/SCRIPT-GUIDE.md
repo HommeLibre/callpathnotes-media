@@ -62,6 +62,8 @@ Since 25/12/2026 the 20:30 slot belongs to these three series (MMO's choice afte
 
 One script a day, the series in turn. No `oneOff`, so the plan gives it the next free 20:30. A new idea deserves a new page: start from `pipeline/templates/kit.js` (colours, marbles, headlines, easing) and never publish the same picture twice with other words. `bot.html` and `keypad.html` can be reused with new dialogue, one time in three at most.
 
+Trend remakes (26/12/2026, `oneOff`, universal subjects): `196-crush-seven` (crush.html, the "crushing tube" trend), `197-trillion-tower` (tower.html), `198-days-left` (lights.html), `199-last-country` (arena.html, `data.seed` picks the run; `window.trial(seed)` lists the eliminations). `"voice": false` makes a video with effects only. `CPN_JOBS=4 bash ops/render_one.sh <id>` films four times faster for templates whose setTime() can jump to any instant.
+
 Checklist, all of it before the push:
 
 1. Length 15 to 28 seconds, 35 to 65 spoken words, `"at": 0.05` on the first scene.

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+body{margin:0}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script>
+// A stack of $100 bills grows from one million to one trillion dollars while the camera pulls back.
+// Every height is drawn at the same true scale; only the width of the stack is kept visible.
+// Sources: a US note is 0.0043 in thick (BEP). $1M = 10,000 notes = 1.09 m; $1T = 1,092 km.
+const M=1.0922,GY=1560,TOPY=950,SPAN=GY-TOPY,EARTH=6371000;
+let END,SND=[],K,bill,stars=[];
+// Height of the stack (metres) against time: long holds on the milestones, steep climbs between them.
+const keys=()=>[[0,0],[K[1]-.35,0],[K[1]+2.0,2.0],[K[2]-.1,2.0],[K[2]+1.5,3],[K[3]+.1,3],[K[4]+2.2,5.0],[K[5]+1.9,6],[END-1.05,6],[END-.12,0],[END+1,0]];
+function logH(t){const k=keys();for(let i=1;i<k.length;i++)if(t<k[i][0]){const a=k[i-1],b=k[i];return mix(a[1],b[1],smooth((t-a[0])/(b[0]-a[0])))}return 0}
+const height=t=>M*Math.pow(10,logH(t));
+
+// The first million is still being piled up on frame 0: something moves from the start.
+const B0=.5,built=t=>t<1.2?B0+(1-B0)*Math.floor(t/1.2*10)/10:t>END-.3?mix(1,B0,ramp(t,END-.3,.25)):1;
+
+window.setup=async tl=>{TL=tl;END=tl.duration;K=tl.scenes.map(s=>s.start);tl.scenes.push({start:END-.55,end:END,caption:tl.scenes[0].caption}); // back to the first headline for the loop
+  await fonts();reseed(4);
+  for(let i=0;i<420;i++)stars.push([rnd()*1080,rnd()*1500,.6+1.7*rnd()*rnd(),rnd()*TAU]);
+  const s=(t,kind,o)=>SND.push({t,kind,...o});s(0,'pad',{gain:.02});
+  s(0,'drone',{midi:36,len:K[1],gain:.05});
+  for(let i=0;i<10;i++)s(.12*(i+1),'thud',{gain:.3}),s(.12*(i+1),'pop',{midi:52+i*2,gain:.16});
+  s(K[1]-.3,'riser',{len:2.3,from:60,to:240,gain:.16});s(K[2]-.05,'riser',{len:1.55,from:90,to:420,gain:.2});
+  s(K[2]+1.5,'slam',{gain:.35,power:.4});
+  s(K[3]+.1,'riser',{len:K[4]+2.2-K[3]-.1,from:50,to:500,gain:.26});s(K[4]+2.2,'riser',{len:K[5]+1.9-K[4]-2.2,from:120,to:900,gain:.24});
+  s(K[5]+1.9,'boom',{gain:.75});[48,60,67,72,76].forEach((m,j)=>s(K[5]+1.95+.05*j,'bell',{midi:m,gain:.2}));
+  s(END-1.05,'whoosh',{gain:.55});s(END-.14,'thud',{gain:.6});
+  for(let i=1;i<40;i++)s(K[6]+.35+i*.038,'pop',{midi:60+[0,2,4,7,9][i%5]+12*Math.floor(i/14),gain:.13,pan:(i%2?-1:1)*i/50});
+  for(let t=K[1];t<K[5]+1.9;t+=.06){const v=(logH(t+.03)-logH(t))/.03;if(v>.15)s(t,'click',{gain:.05+.05*Math.min(1,v),pan:Math.sin(t*5)*.4})}
+  window.info={K,END,keys:keys()};window.setTime(0)};
+window.sounds=()=>SND.filter(s=>s.t>=0&&s.t<END);
+
+const fmtM=h=>h<1000?`${h<10?h.toFixed(1):Math.round(h)} m`:`${h<10000?(h/1000).toFixed(1):Math.round(h/1000).toLocaleString('en-US')} km`;
+const fmtFt=h=>h<1609?`${Math.round(h/.3048).toLocaleString('en-US')} ft`:`${h<16093?(h/1609.344).toFixed(1):Math.round(h/1609.344).toLocaleString('en-US')} miles`;
+const money=h=>{const v=h/M;return v<999.5?`$${v<9.95?v.toFixed(v<1.05?0:1):Math.round(v)} million`:v<999500?`$${v<9950?(v/1000).toFixed(v<1050?0:1):Math.round(v/1000)} billion`:'$1 trillion'};
+
+// Landmarks at true height: [metres, side offset px, label, painter(size px)]. Painted when 14 px to 2,600 px tall.
+const ink='#101828';
+const LM=[
+ {h:1.75,at:-250,n:'You',d:s=>{const u=s/100;x.fillStyle=ink;dot(0,-91*u,9*u,ink);box(-13*u,-79*u,26*u,42*u,11*u,ink);box(-12*u,-45*u,11*u,45*u,5*u,ink);box(1*u,-45*u,11*u,45*u,5*u,ink);line([[-12*u,-72*u],[-21*u,-42*u]],ink,7*u);line([[12*u,-72*u],[21*u,-42*u]],ink,7*u)}},
+ {h:5.5,at:235,n:'Giraffe',d:s=>{const u=s/100;x.fillStyle='#C98A2E';for(const q of [-22,-14,8,16])x.fillRect(q*u,-36*u,5*u,36*u);x.beginPath();x.ellipse(-2*u,-44*u,26*u,13*u,-.12,0,TAU);x.fill();x.beginPath();x.moveTo(12*u,-46*u);x.lineTo(24*u,-94*u);x.lineTo(31*u,-94*u);x.lineTo(26*u,-40*u);x.fill();x.beginPath();x.ellipse(33*u,-94*u,11*u,5*u,.25,0,TAU);x.fill();line([[27*u,-97*u],[26*u,-100*u]],'#7A4E14',2*u);x.fillStyle='#8A5A1A';for(const q of [[-14,-46],[-4,-50],[5,-42],[-8,-38],[20,-62],[24,-76],[17,-54]])dot(q[0]*u,q[1]*u,3.4*u,'#8A5A1A')}},
+ {h:93,at:-285,n:'Statue of Liberty',d:s=>{const u=s/100;x.fillStyle='#8B8F98';x.fillRect(-15*u,-12*u,30*u,12*u);x.fillRect(-10*u,-50*u,20*u,40*u);x.fillStyle='#3E9C87';x.beginPath();x.moveTo(-8*u,-50*u);x.lineTo(-5*u,-80*u);x.lineTo(5*u,-80*u);x.lineTo(8*u,-50*u);x.fill();dot(0,-84*u,3.4*u,'#3E9C87');for(let i=-2;i<=2;i++)line([[i*1.6*u,-87*u],[i*3*u,-91*u]],'#3E9C87',1*u);line([[4*u,-78*u],[8*u,-95*u]],'#3E9C87',3*u);dot(8*u,-97*u,2.6*u,'#FFC24B')}},
+ {h:330,at:270,n:'Eiffel Tower',d:s=>{const u=s/100,c='#6E5138';x.strokeStyle=c;x.lineCap='butt';for(const m of [-1,1]){x.beginPath();x.moveTo(m*19*u,0);x.quadraticCurveTo(m*6*u,-38*u,m*1.2*u,-92*u);x.lineWidth=5*u;x.stroke()}x.fillStyle=c;x.fillRect(-13*u,-20*u,26*u,3*u);x.fillRect(-8*u,-38*u,16*u,2.6*u);x.fillRect(-2.4*u,-90*u,4.8*u,3*u);x.fillRect(-.6*u,-100*u,1.2*u,10*u);x.beginPath();x.arc(0,-3*u,10*u,Math.PI,0);x.lineWidth=1.6*u;x.stroke();for(let i=0;i<9;i++){const a=i/9,w=mix(15,2,Math.pow(a,.6))*u,y=-(22+i*7.4)*u;line([[-w*.55,y],[w*.55,y-6*u]],c,.8*u);line([[w*.55,y],[-w*.55,y-6*u]],c,.8*u)}}},
+ {h:828,at:-255,n:'Burj Khalifa',d:s=>{const u=s/100;const g=x.createLinearGradient(-9*u,0,9*u,0);g.addColorStop(0,'#5B6E8C');g.addColorStop(.5,'#D5E2F2');g.addColorStop(1,'#4A5B77');x.fillStyle=g;[[9,18],[7.6,32],[6.2,46],[4.8,58],[3.4,69],[2.1,78],[1.1,88],[.45,100]].forEach(q=>x.fillRect(-q[0]*u,-q[1]*u,2*q[0]*u,q[1]*u))}},
+ {h:8849,at:300,n:'Mount Everest',d:s=>{const u=s/100;x.fillStyle='#55617A';x.beginPath();x.moveTo(-95*u,0);x.lineTo(-48*u,-52*u);x.lineTo(-34*u,-46*u);x.lineTo(0,-100*u);x.lineTo(26*u,-62*u);x.lineTo(38*u,-68*u);x.lineTo(95*u,0);x.fill();x.fillStyle='#F4F7FB';x.beginPath();x.moveTo(-17*u,-73*u);x.lineTo(0,-100*u);x.lineTo(19*u,-72*u);x.lineTo(9*u,-77*u);x.lineTo(2*u,-66*u);x.lineTo(-7*u,-77*u);x.fill()}},
+];
+// Things that float at one altitude: [metres, x, label, painter].
+const FL=[
+ {h:11000,at:-290,n:'Airliners',lo:9000,hi:160000,d:()=>{x.fillStyle='#F4F7FB';x.beginPath();x.ellipse(0,0,46,8,0,0,TAU);x.fill();x.beginPath();x.moveTo(6,0);x.lineTo(-18,26);x.lineTo(-6,26);x.lineTo(20,2);x.fill();x.beginPath();x.moveTo(-34,-2);x.lineTo(-52,-22);x.lineTo(-42,-22);x.lineTo(-24,-4);x.fill()}},
+ {h:408000,at:285,n:'Space Station',lo:300000,hi:9e9,d:()=>{x.fillStyle='#C9D3E0';x.fillRect(-54,-3,108,6);box(-15,-12,30,24,6,'#EEF3F9');x.fillStyle='#E0A93A';for(const q of [-54,-36,24,42])for(const v of [-32,6])x.fillRect(q,v,13,26)}},
+];
+function sky(H,s){ // colour follows the altitude at the top of the frame
+  const a=clamp((Math.log10(H)-3.6)/1.7),sp=clamp((Math.log10(H)-4.3)/1.0);
+  const g=x.createLinearGradient(0,0,0,GY);g.addColorStop(0,blend('#5EA9E8','#03050C',a));g.addColorStop(.65,blend('#A9D5F5','#070C1C',clamp(a*1.15-.1)));g.addColorStop(1,blend('#E6F3FB','#2F6FB5',clamp(a)));x.fillStyle=g;x.fillRect(0,0,1080,1920);
+  if(sp>0){x.save();x.globalAlpha=sp;for(const q of stars){x.fillStyle='#fff';x.globalAlpha=sp*(.45+.4*Math.sin(q[3]));x.fillRect(q[0],q[1],q[2]*2.2,q[2]*2.2)}x.restore()}
+  // Blue air above the ground: 100 km deep at the true scale.
+  if(H>30000){const y=100000*s,gg=x.createLinearGradient(0,GY,0,GY-y*1.6);gg.addColorStop(0,'rgba(120,190,255,.75)');gg.addColorStop(1,'rgba(120,190,255,0)');x.save();x.globalAlpha=sp;x.beginPath();const R=EARTH*s;if(R<4e6){x.arc(540,GY+R,R+y*1.6,-Math.PI/2-.6,-Math.PI/2+.6);x.arc(540,GY+R,R,-Math.PI/2+.6,-Math.PI/2-.6,true);x.fillStyle=gg;x.fill()}x.restore()}}
+function ground(H,s){const R=EARTH*s,f=clamp((Math.log10(H)-3.9)/1.2);x.beginPath();if(R<4e6)x.arc(540,GY+R,R,0,TAU);else x.rect(-100,GY,1300,700);
+  const g=x.createLinearGradient(0,GY,0,1920);g.addColorStop(0,blend('#6FA65A','#2A6FB0',f));g.addColorStop(1,blend('#3F7440','#0C2B57',f));x.fillStyle=g;x.fill();
+  if(f>.2&&R<4e6){x.save();x.globalAlpha=(f-.2)*.8;x.clip();x.fillStyle='#4E8F57';for(const q of [[180,1610,230,46],[720,1580,190,34],[930,1720,260,70],[420,1790,300,60]]){x.beginPath();x.ellipse(q[0],q[1],q[2],q[3],.08,0,TAU);x.fill()}x.fillStyle='rgba(255,255,255,.55)';for(const q of [[330,1560,170,9],[800,1650,240,13],[120,1720,190,14],[620,1730,150,10]]){x.beginPath();x.ellipse(q[0],q[1],q[2],q[3],-.05,0,TAU);x.fill()}x.restore()}}
+function clouds(H,s){const y=GY-2600*s;const a=ramp(Math.log10(H),2.7,.5)*(1-ramp(Math.log10(H),4.7,.5));if(a<=0)return;x.save();x.globalAlpha=a*.9;const k=clamp(s*7000)*1.0;for(const q of [[150,0,1],[880,-60,1.2],[480,50,.8],[1010,90,.7],[40,-120,.7]])for(const c of [[-60,8,34],[-20,-10,46],[30,-4,40],[70,10,28]])dot(q[0]+c[0]*q[2]*k,y+q[1]*k+c[1]*q[2]*k,c[2]*q[2]*k,'rgba(255,255,255,.92)');x.restore()}
+function stack(H,t){const SP=SPAN*built(t),y=GY-SP,w=mix(170,34,clamp(Math.log10(H/M)/3.2)),X=540-w/2;
+  const glow=clamp(Math.log10(H/M)/2-1);if(glow>0){const g=x.createLinearGradient(540-150,0,540+150,0);g.addColorStop(0,'rgba(120,255,170,0)');g.addColorStop(.5,`rgba(120,255,170,${.42*glow})`);g.addColorStop(1,'rgba(120,255,170,0)');x.fillStyle=g;x.fillRect(390,y,300,SP)}
+  const g=x.createLinearGradient(X,0,X+w,0);[[0,'#5E8F63'],[.18,'#CFE8C9'],[.5,'#9CCB9B'],[.85,'#7FB383'],[1,'#466F4C']].forEach(q=>g.addColorStop(...q));x.fillStyle=g;x.fillRect(X,y,w,SP);
+  // Straps of $10,000 bundles; they stream down while the stack grows.
+  const n=9.15,off=(logH(t)*26)%1;x.save();x.beginPath();x.rect(X,y,w,SP);x.clip();for(let i=-1;i<101;i++){const yy=y+(i+off)*n;x.fillStyle=i%2?'rgba(30,70,40,.22)':'rgba(255,255,255,.13)';x.fillRect(X,yy,w,2)}
+  for(let i=-1;i<12;i++){const yy=y+(i+(off*4)%1)*83;x.fillStyle='#E9D9A6';x.fillRect(X,yy,w,15);if(w>90){x.fillStyle='#7A5F22';x.font='600 13px Inter';x.textAlign='center';x.textBaseline='middle';x.fillText('$10,000',540,yy+8)}}x.restore();
+  // the next bundle falls on the pile
+  if(t<1.2){const u=(t/1.2*10)%1,by=mix(y-330,y-31,u*u);x.fillStyle=g;x.fillRect(X,by,w,31);x.fillStyle='#E9D9A6';x.fillRect(X,by+8,w,15);x.fillStyle='#E4F3DC';x.beginPath();x.ellipse(540,by,w/2,w*.1,0,0,TAU);x.fill()}
+  // top note
+  x.fillStyle='#E4F3DC';x.beginPath();x.ellipse(540,y,w/2,w*.1,0,0,TAU);x.fill();if(w>60){x.fillStyle='#4C7B53';x.font=`600 ${w*.17}px Fraunces`;x.textAlign='center';x.textBaseline='middle';x.save();x.translate(540,y);x.scale(1,.55);x.fillText('100',0,2);x.restore()}}
+// More than forty stacks: they rise one after another on both sides of the first.
+function many(t){const t0=K[6]+.35,out=1-ramp(t,END-1.25,.25);if(t<t0||out<=0)return;const R=40;
+  for(let i=1;i<R;i++){const side=i%2?-1:1,k=Math.ceil(i/2),X=540+side*(24+k*25.5),p=spring(t,t0+i*.038,.4);if(p<=0)continue;const h=SPAN*p,y0=GY+Math.pow(X-540,2)/(2*EARTH*SPAN/height(t))+4;
+    x.save();x.globalAlpha=out;x.fillStyle='rgba(120,255,170,.16)';x.fillRect(X-12,y0-h,24,h);const g=x.createLinearGradient(X-7,0,X+7,0);g.addColorStop(0,'#5E8F63');g.addColorStop(.4,'#CFE8C9');g.addColorStop(1,'#466F4C');x.fillStyle=g;x.fillRect(X-7,y0-h,14,h);x.restore()}}
+function tag(txt,X,Y,a,dark){if(a<=0)return;x.save();x.globalAlpha=a;x.font='600 36px Inter';const w=x.measureText(txt).width+38;X=Math.max(w/2+24,Math.min(1080-w/2-24,X));box(X-w/2,Y-30,w,60,30,dark?'rgba(255,255,255,.94)':'rgba(16,24,40,.86)');x.fillStyle=dark?ink:'#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,X,Y+1);x.restore()}
+window.setTime=t=>{const H=height(t),s=SPAN/H,lg=Math.log10(H);
+  sky(H,s);clouds(H,s);
+  for(const q of LM){const z=q.h*s;if(z<10||z>5200)continue;const a=ramp(z,10,30);{x.save();x.globalAlpha=a*(q.n==='You'?1:1-ramp(z,SPAN*1.45,SPAN*.5));if(x.globalAlpha>0.01){const side=q.at<0?-1:1,push=Math.max(0,z*({'You':.0,'Mount Everest':.62}[q.n]??.06)-90);x.translate(540+q.at+side*push,GY+2);q.d(z)}x.restore()}}
+  ground(H,s);
+  // Ground must not hide feet of the landmarks: labels last.
+  many(t);stack(H,t);
+  if(H>70000){const y=GY-100000*s,a=ramp(lg,4.95,.15);x.save();x.globalAlpha=a*.8;x.setLineDash([16,14]);const R=EARTH*s+100000*s;x.beginPath();x.arc(540,GY+EARTH*s,R,-Math.PI/2-.12,-Math.PI/2+.12);x.strokeStyle='#fff';x.lineWidth=3;x.stroke();x.restore();tag('Space starts here',250,y-46,a,true)}
+  for(const q of FL){const y=GY-q.h*s;const a=ramp(H,q.lo,q.lo*.35)*(1-ramp(H,q.hi,q.hi*.5));if(a<=0||y<TOPY-40)continue;at(540+q.at,y,1.15,q.d,0,a);tag(q.n,540+q.at,y+70,a,true)}
+  for(const q of LM){const z=q.h*s;const a=ramp(z,62,24)*(1-ramp(z,SPAN*1.05,120));if(a>0){const side=q.at<0?-1:1,push=Math.max(0,z*({'You':.0,'Mount Everest':.62}[q.n]??.06)-90);tag(q.n,540+q.at+side*push*(q.n==='Mount Everest'?.55:1),GY-z-48,a,H>20000)}}
+  // Amount and height ride on top of the stack.
+  const up=t>K[6]+.35&&t<END-1.05?1+Math.min(39,Math.floor((t-K[6]-.35)/.038)):1,m=up>1?`$${up} trillion`:built(t)<1?`$${Math.round(built(t)*20)*50},000`:money(H),pop=1+.05*Math.exp(-Math.max(0,t-(K[5]+1.9))*4)*(t>K[5]+1.9?4:0);
+  x.save();x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=22;at(540,440,pop,()=>rich(m,0,0,124,{color:'#fff',font:'Inter'}));
+  rich(built(t)<1?`${fmtFt(M*built(t))} · ${fmtM(M*built(t))}`:up>1?'679 miles each':`${fmtFt(H)} · ${fmtM(H)}`,540,528,42,{color:'#fff',font:'Inter'});headlines(t,265,84,{color:'#fff',hot:'#FFD75E',font:'Inter'});x.restore();
+  signature('#FFFFFF','In $100 bills. Heights to scale, width of the stack not to scale.')};
+</script></html>

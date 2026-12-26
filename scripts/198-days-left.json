@@ -1,0 +1,68 @@
+{
+ "id": "198-days-left",
+ "title": "94% of your time with your parents",
+ "series": "The secret",
+ "episode": "",
+ "template": "lights.html",
+ "oneOff": true,
+ "fps": 60,
+ "seconds": 18.2,
+ "scenes": [
+  {
+   "at": 0.05,
+   "say": "At eighteen, you've already used ninety-four percent of your time with your parents.",
+   "caption": "At 18, you've used|*94% of your time*|with your parents"
+  },
+  {
+   "at": 4.7,
+   "say": "Every light was one day together.",
+   "caption": "Every light was|*one day together*"
+  },
+  {
+   "at": 6.8,
+   "say": "Then you move out. Ten days a year.",
+   "caption": "Then you move out.|*10 days a year*"
+  },
+  {
+   "at": 9.8,
+   "say": "This is all that's left.",
+   "caption": "This is|*all that's left*"
+  },
+  {
+   "at": 11.7,
+   "say": "And they are going out, too.",
+   "caption": "And they keep|*going out*"
+  },
+  {
+   "at": 14.7,
+   "say": "Call them today.",
+   "caption": "*Call them.*"
+  }
+ ],
+ "post": {
+  "linkedin": "At 18, you have already used about 94% of the days you will ever spend with your parents.\n\n6,570 days before you move out. Then about 10 a year. If you are lucky, 400 are left.\n\nCall them.\n\nIdea popularised by Tim Urban (The Tail End). Our figures: 365 days a year until 18, then 10 days a year for 40 years. Voice-over is AI-generated.\n\n#Family #Time #DataVisualization",
+  "youtube": {
+   "title": "94% of Your Time With Your Parents Is Already Gone 💔 #shorts",
+   "description": "Every light is one day with your parents. At 18, about 94% of them are already gone. Watch what is left, then call them.\n\nHow it is computed: 365 days a year until 18 (6,570 days), then 10 days a year for 40 more years (400 days). The idea was popularised by Tim Urban in The Tail End. Your own number may be different: see them more often and it changes.\n\nOriginal animation and music by Call Path Notes. Voice-over is AI-generated.\n\n#parents #family #life #Shorts",
+   "tags": [
+    "time with your parents",
+    "call your parents",
+    "94 percent",
+    "the tail end",
+    "life in weeks",
+    "family",
+    "parents",
+    "mom and dad",
+    "time flies",
+    "emotional video",
+    "life perspective",
+    "sad facts",
+    "data visualization",
+    "growing up",
+    "motivation",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "Every light is one day with your parents. Send this to someone who should call them today 💛 Voice-over is AI-generated. #parents #family #life #time #emotional"
+ }
+}

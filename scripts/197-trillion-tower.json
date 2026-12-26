@@ -1,0 +1,73 @@
+{
+ "id": "197-trillion-tower",
+ "title": "What $1 trillion really looks like",
+ "series": "The machine",
+ "episode": "",
+ "template": "tower.html",
+ "oneOff": true,
+ "fps": 60,
+ "seconds": 21.8,
+ "scenes": [
+  {
+   "at": 0.05,
+   "say": "This is one million dollars.",
+   "caption": "How tall is|*$1 trillion?*"
+  },
+  {
+   "at": 1.95,
+   "say": "A hundred million is taller than the Statue of Liberty.",
+   "caption": "$100 million?|*Taller than Liberty*"
+  },
+  {
+   "at": 5.2,
+   "say": "One billion. Taller than the tallest building on Earth.",
+   "caption": "$1 billion|*beats every tower*"
+  },
+  {
+   "at": 8.5,
+   "say": "Now, one trillion.",
+   "caption": "Now go to|*$1 trillion*"
+  },
+  {
+   "at": 9.9,
+   "say": "Past Everest. Past every plane. Into space.",
+   "caption": "Past Everest.|*Into space.*"
+  },
+  {
+   "at": 13.6,
+   "say": "Past the space station. And still climbing.",
+   "caption": "Past the|*space station*"
+  },
+  {
+   "at": 16.9,
+   "say": "The United States owes more than forty of these.",
+   "caption": "The U.S. owes|*more than this*"
+  }
+ ],
+ "post": {
+  "linkedin": "One million dollars in $100 bills comes up to your waist. How high is one trillion?\n\n679 miles, or 1,092 km. Past every tower, past Everest, past the space station.\n\nA million, a billion and a trillion sound like neighbours. They are not.\n\nHow it is computed: a US note is 0.0043 inch thick; notes stacked flat, no compression. The US national debt passed $40 trillion in 2026.\n\nVoice-over is AI-generated.\n\n#Money #Scale #DataVisualization",
+  "youtube": {
+   "title": "How Tall Is $1 Trillion in $100 Bills? 😳 #shorts",
+   "description": "One million dollars in $100 bills comes up to your waist. One billion beats the tallest building on Earth. One trillion? Watch where it ends.\n\nHow it is computed: a US note is 0.0043 inch thick (0.109 mm). $1 million = 10,000 notes = 1.09 m. $1 trillion = 10 billion notes = 1,092 km (679 miles). Heights are to scale, the width of the stack is not. The US national debt passed $40 trillion in 2026.\n\nOriginal animation by Call Path Notes. Voice-over is AI-generated.\n\n#money #trillion #scale #Shorts",
+   "tags": [
+    "1 trillion dollars",
+    "how big is a trillion",
+    "million vs billion vs trillion",
+    "trillion dollars visualized",
+    "billion dollars visualized",
+    "size comparison",
+    "scale comparison",
+    "us national debt",
+    "100 dollar bills",
+    "money stack",
+    "how tall",
+    "burj khalifa",
+    "mount everest",
+    "international space station",
+    "money facts",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "$1 million reaches your waist. Now watch $1 trillion 😳 Voice-over is AI-generated. #money #trillion #sizecomparison #didyouknow #space"
+ }
+}

@@ -87,5 +87,8 @@
   {"id": "171-tomorrow-verify-again", "date": "2027-01-13", "time": "18:15", "networks": ["youtube"]},
   {"id": "174-tomorrow-both-goals", "date": "2027-01-14", "time": "12:15", "networks": ["youtube"]},
   {"id": "177-tomorrow-voice-list", "date": "2027-01-14", "time": "18:15", "networks": ["youtube"]},
-  {"id": "180-tomorrow-pickup-case", "date": "2027-01-15", "time": "12:15", "networks": ["youtube"]}
+  {"id": "180-tomorrow-pickup-case", "date": "2027-01-15", "time": "12:15", "networks": ["youtube"]},
+  {"id": "197-trillion-tower", "date": "2026-12-26", "time": "22:30", "networks": ["youtube"]},
+  {"id": "198-days-left", "date": "2026-12-27", "time": "15:00", "networks": ["youtube"]},
+  {"id": "199-last-country", "date": "2026-12-27", "time": "22:15", "networks": ["youtube"]}
 ]

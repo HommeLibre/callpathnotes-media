@@ -1,0 +1,67 @@
+{
+ "id": "199-last-country",
+ "title": "32 countries. 1 survives.",
+ "series": "The machine",
+ "episode": "",
+ "template": "arena.html",
+ "oneOff": true,
+ "voice": false,
+ "fps": 60,
+ "seconds": 25,
+ "data": {
+  "seed": 1338
+ },
+ "scenes": [
+  {
+   "at": 0,
+   "say": "Thirty-two countries, one survives.",
+   "caption": "32 countries.|*1 survives.*"
+  },
+  {
+   "at": 5,
+   "say": "Is yours still in?",
+   "caption": "Is yours still in?"
+  },
+  {
+   "at": 12,
+   "say": "Only ten left.",
+   "caption": "Only 10 left"
+  },
+  {
+   "at": 18,
+   "say": "The final.",
+   "caption": "The final"
+  },
+  {
+   "at": 26,
+   "say": "The winner.",
+   "caption": "The winner"
+  }
+ ],
+ "post": {
+  "linkedin": "32 countries in a ring with one gap. Whoever leaves is out. One survives.\n\nComputer simulation, no ranking intended.\n\n#Simulation #Physics #Countries",
+  "youtube": {
+   "title": "32 Countries, 1 Survivor: Is Yours Still In? 🌍 #shorts",
+   "description": "32 countries bounce inside a ring with one moving gap. Fall out and you are eliminated. The last flag inside wins.\n\nDid your country lose too early? Write it in the comments for the rematch.\n\nComputer simulation, just for fun. Images and sounds by Call Path Notes. Flags: flag-icons (MIT).\n\n#countries #flags #simulation #Shorts",
+   "tags": [
+    "country elimination",
+    "countries simulation",
+    "flag battle",
+    "marble race countries",
+    "last country standing",
+    "country ball",
+    "flags",
+    "elimination race",
+    "ball simulation",
+    "satisfying simulation",
+    "argentina vs france",
+    "usa",
+    "india",
+    "brazil",
+    "which country wins",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "32 countries. 1 survives. Did yours make the final? 🌍 Comment your country for the rematch #countries #flags #simulation #marblerace #satisfying"
+ }
+}
