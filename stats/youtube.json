@@ -1,13 +1,61 @@
 {
- "collected_at": "2026-12-26T06:23:28+01:00",
+ "collected_at": "2026-12-26T06:25:40+01:00",
  "channel": {
   "id": "UC8ZPdptQ0vMn690rjvIcy9Q",
   "title": "Call Path Notes",
   "subscribers": 2,
   "views": 1655,
-  "videos": 45
+  "videos": 46
  },
  "videos": [
+  {
+   "id": "138-tomorrow-summary-language",
+   "video_id": "nsS_xz4WnUA",
+   "url": "https://www.youtube.com/shorts/nsS_xz4WnUA",
+   "title": "How Amazon Connect Picks a Multilingual Call Summary Language #shorts",
+   "published_at": "2026-12-26T05:24:31Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "141-tomorrow-forecast",
+   "video_id": "PZG0AuW_v9c",
+   "url": "https://www.youtube.com/shorts/PZG0AuW_v9c",
+   "title": "How to Read a Call Center Forecast Before the Rush #shorts",
+   "published_at": "2026-12-26T05:24:09Z",
+   "privacy": "private",
+   "publish_at": "2026-12-26T19:30:00Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "140-tomorrow-specialist",
+   "video_id": "V3Owye6rQfE",
+   "url": "https://www.youtube.com/shorts/V3Owye6rQfE",
+   "title": "Amazon Connect AI Agent Handoff vs Delegation #shorts",
+   "published_at": "2026-12-26T05:24:06Z",
+   "privacy": "private",
+   "publish_at": "2026-12-26T17:15:00Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "139-tomorrow-callback-fields",
+   "video_id": "CMFtezWB41I",
+   "url": "https://www.youtube.com/shorts/CMFtezWB41I",
+   "title": "How to Find Callback Promises With Missing Dates #shorts",
+   "published_at": "2026-12-26T05:24:04Z",
+   "privacy": "private",
+   "publish_at": "2026-12-26T11:15:00Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
   {
    "id": "137-tomorrow-refund-clause",
    "video_id": "I8umLMgwUl4",
