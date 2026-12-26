@@ -45,15 +45,11 @@
   "057-oldest-wait": "PLZYh_iBTrJ6o",
   "080-language-switch": "PLOPSPhfvrihI",
   "092-aws-proficiencies": "PLYcOyvY299lE",
-  "093-aws-last-agent": "PLYcOyvY299lE"
+  "093-aws-last-agent": "PLYcOyvY299lE",
+  "069-thirty-seconds": "PLCBF_RYAn3FU"
  },
  "last_run": [
   "channel: already up to date",
-  "added 032-same-queue-name to From test to production",
-  "added 044-message-expiry to Let the business change it safely",
-  "added 057-oldest-wait to See it before the customer does",
-  "added 080-language-switch to Broken customer journeys",
-  "added 092-aws-proficiencies to Inside the AWS contact center",
-  "added 093-aws-last-agent to Inside the AWS contact center"
+  "added 069-thirty-seconds to What a call really costs"
  ]
 }
