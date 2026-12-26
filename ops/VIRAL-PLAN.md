@@ -43,3 +43,5 @@ One line per episode still in the old format, in the order of the calendar. The 
 | 174-tomorrow-both-goals | New page: two boxes to tick, a suitcase falls off the belt while the AI celebrates RESOLVED | |
 | 177-tomorrow-voice-list | arena with voices instead of flags: fifty go in, how many work with the demo? | |
 | 180-tomorrow-pickup-case | New page: a caller climbs a tower of transfers; the last one drops them back to the ground floor, "please start over" | |
+
+The first version of 142 (YouTube TUnhtpS1xCI) stays on the channel, private, with no release date.
