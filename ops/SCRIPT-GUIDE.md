@@ -70,13 +70,24 @@ Checklist, all of it before the push:
 2. Frame 0 is already complete: headline of at most 6 words, main object visible, something about to happen.
 3. Something changes every 2 to 3 seconds, and there is one turn that nobody expects.
 4. A person who has never worked in a call center understands it with the sound off, and with the eyes closed for the jokes.
-5. The last second leads into frame 0 (loop). No "follow", no "save this", no logo at the end.
+5. The last second leads into frame 0 (loop). The subscribe badge (`follow`), no "save this", no logo at the end.
 6. Text stays between y = 120 and y = 1500 when it matters, and nothing passes over the headline.
 7. The words "simulated" and "AI-generated voice" are on the picture or in the post text.
 8. Look at a contact sheet of about 18 frames before the full render, then run `ops/render_one.sh <id>`: it checks the file and brings the sound to -14 LUFS.
 9. Push the script and its page. The `Render` job builds the video and gives it the next free 20:30.
 
 If no idea passes the checklist that day, publish nothing at 20:30. An empty slot costs less than a weak video.
+
+## A reason to subscribe, on every video
+
+Owner's decision, 26/12/2026: every video must win as many subscribers as possible. It overrides every "no follow" rule of this file.
+1. Every new script has `"follow": "<promise>|every day. Follow!"` at top level: `render.mjs` draws a red badge over the last 3.2 seconds (page built on `kit.js`; `"followAt"` = earlier start, `"followY"` = other height when it hides something that matters, 1545 by default). Two lines, 64 characters at most.
+2. The promise says what comes next, never "follow for more": "A new AI fail every day", "A new simulation every day", or better the next episode by name ("Your 2027 superpower is tomorrow"). Promise only what is really in the calendar.
+3. When the length allows it, a last spoken line after the question: "Follow for the next one." Videos built as a loop keep the badge alone.
+4. The YouTube description has a line "Subscribe: <the same promise>." before the hashtags, and the TikTok text "Follow: <the same promise>." before the hashtags.
+5. Look at the last frame on the contact sheet: the badge hides neither the headline nor the result.
+
+Daily series "Pause on 2027" (`pause.html`, `oneOff`, ids 200 to 204, planned by hand until 31/12): the remake of the "pause on 2027" Short that made 16 million views in 3 days.
 
 ## Viral contact center videos
 
@@ -88,7 +99,7 @@ Owner's decision, 26/12/2026. It replaces the length, structure and visuals of "
 3. One thing to follow with the eyes (a crowd, a word, a flag, a counter) and tension that grows: more balls, faster beat, cracks, fewer survivors.
 4. A crash, a spill, a loss or a reveal between 55 and 75 % of the length.
 5. Then the lesson in one short line, seen and not explained: one rule, one number, one guilty machine.
-6. The last line is a question people want to answer in the comments ("Which side is your Monday?"). No "follow", no "save this", no logo at the end.
+6. The last headline is a question people want to answer in the comments ("Which side is your Monday?"). No "save this", no logo at the end.
 7. No product name in the picture or the voice. Product names, the practice and the checklist go into the description, the tags and the LinkedIn text.
 8. Title: the hook, then one emoji, then ` #shorts`. Description: what happens, the question, the series line, the disclaimer. TikTok: hook, question, disclaimer, 5 hashtags, with broad ones first (#simulation, #satisfying, #ai, #fail) and one or two of the trade.
 9. Never the same page two slots in a row. Three uses of a page a week at most; otherwise draw a new one from `kit.js` and `viral.js` (night stage, headline, emoji, agent face, marble physics).

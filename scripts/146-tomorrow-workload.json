@@ -49,13 +49,17 @@
    "at": 18.6,
    "say": "Which side is your Monday?",
    "caption": "Which side is|*your Monday?*"
+  },
+  {
+   "at": 20.2,
+   "say": "Follow for the next one."
   }
  ],
  "post": {
   "linkedin": "Same number of calls. Double the work.\n\nIn this simulation two agents receive exactly the same calls. One takes three minutes a call and keeps up. The other takes six, and the line spills over. The call count alone never shows it.\n\nBefore the next staffing review:\n\n1. Choose a time interval.\n2. Count calls in that interval.\n3. Multiply by average handle time.\n\nWhich interval would you recalculate first?\n\nContact center of tomorrow · 17\n\nSimulated example. Voice-over is AI-generated.\n\n#WorkforceManagement #CapacityPlanning #ContactCenter",
   "youtube": {
    "title": "Same Calls. Why Is One Side Drowning? 😰 #shorts",
-   "description": "Two agents get exactly the same calls, at the same moment. One stays calm, the other drowns. The only difference is how long each call takes: three minutes or six.\n\nWhich side is your Monday? Tell us in the comments.\n\nEpisode 17 of the series Contact center of tomorrow. Simulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#Simulation #WorkforceManagement #CapacityPlanning #ContactCenter #Shorts",
+   "description": "Two agents get exactly the same calls, at the same moment. One stays calm, the other drowns. The only difference is how long each call takes: three minutes or six.\n\nWhich side is your Monday? Tell us in the comments.\n\nEpisode 17 of the series Contact center of tomorrow. Simulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\nSubscribe: a new simulation every day.\n\n#Simulation #WorkforceManagement #CapacityPlanning #ContactCenter #Shorts",
    "tags": [
     "satisfying simulation",
     "marble simulation",
@@ -77,6 +81,8 @@
     "Call Path Notes"
    ]
   },
-  "tiktok": "Same calls. One side drowns 😰 Which side is your Monday? Simulated example. Voice-over is AI-generated. #satisfying #simulation #work #monday #callcenter"
- }
+  "tiktok": "Same calls. One side drowns 😰 Which side is your Monday? Simulated example. Voice-over is AI-generated. Follow: a new simulation every day. #satisfying #simulation #work #monday #callcenter"
+ },
+ "follow": "A new simulation|every day. Follow!",
+ "followY": 600
 }

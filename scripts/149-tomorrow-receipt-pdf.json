@@ -5,7 +5,7 @@
  "episode": "Contact center of tomorrow · 20",
  "template": "relay.html",
  "fps": 60,
- "seconds": 21.5,
+ "seconds": 22,
  "data": {
   "who": "A customer writes:",
   "start": "Broken lamp.|Order *LIME*",
@@ -80,13 +80,17 @@
    "at": 18.7,
    "say": "Did you catch it?",
    "caption": "Did you|*catch it?*"
+  },
+  {
+   "at": 19.9,
+   "say": "Follow for the next one."
   }
  ],
  "post": {
   "linkedin": "One letter. Wrong parcel.\n\nIn this simulation the AI reader turns order LIME into LINE. LINE exists too, so no system raises an error, and a rubber duck ships instead of a lamp.\n\nBefore the next email routing test:\n\n1. Read the ID on the attachment.\n2. Match it to the order and item.\n3. Hold mismatches for review.\n\nWhich field would catch that mix-up in your inbox?\n\nContact center of tomorrow · 20\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #EmailRouting #ContactCenter",
   "youtube": {
    "title": "1 Letter Broke This Order. Can You Spot It? 🦆 #shorts",
-   "description": "A customer asks for a new lamp. Four machines say everything is fine. One letter changed on the way, and a duck ships instead. Can you spot it before the rewind?\n\nDid you catch it the first time? Be honest in the comments.\n\nEpisode 20 of the series Contact center of tomorrow. Simulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#Simulation #AmazonConnect #EmailRouting #ContactCenter #Shorts",
+   "description": "A customer asks for a new lamp. Four machines say everything is fine. One letter changed on the way, and a duck ships instead. Can you spot it before the rewind?\n\nDid you catch it the first time? Be honest in the comments.\n\nEpisode 20 of the series Contact center of tomorrow. Simulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\nSubscribe: a new AI fail every day.\n\n#Simulation #AmazonConnect #EmailRouting #ContactCenter #Shorts",
    "tags": [
     "spot the difference",
     "spot the mistake",
@@ -108,6 +112,7 @@
     "Call Path Notes"
    ]
   },
-  "tiktok": "1 letter broke this order. Did you spot it before the duck? 🦆 Simulated example. Voice-over is AI-generated. #spotthedifference #ai #fail #puzzle #customerservice"
- }
+  "tiktok": "1 letter broke this order. Did you spot it before the duck? 🦆 Simulated example. Voice-over is AI-generated. Follow: a new AI fail every day. #spotthedifference #ai #fail #puzzle #customerservice"
+ },
+ "follow": "A new AI fail|every day. Follow!"
 }

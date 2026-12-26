@@ -1,0 +1,126 @@
+{
+ "id": "203-pause-misses",
+ "title": "Pause on 2027: Who Secretly Misses You? 💔",
+ "series": "Pause on 2027",
+ "episode": "",
+ "template": "pause.html",
+ "oneOff": true,
+ "fps": 60,
+ "seconds": 9,
+ "follow": "Your first call of 2027?|Tomorrow. Follow!",
+ "followAt": 0,
+ "data": {
+  "items": [
+   [
+    "💔",
+    "Your ex"
+   ],
+   [
+    "😍",
+    "Your crush"
+   ],
+   [
+    "👵",
+    "Your grandma"
+   ],
+   [
+    "🐕",
+    "A dog"
+   ],
+   [
+    "👻",
+    "Nobody"
+   ],
+   [
+    "🏦",
+    "Your bank"
+   ],
+   [
+    "👩‍🏫",
+    "Your old teacher"
+   ],
+   [
+    "🧑‍💼",
+    "Your boss"
+   ],
+   [
+    "👯",
+    "Your best friend"
+   ],
+   [
+    "🍕",
+    "The pizza guy"
+   ],
+   [
+    "🎧",
+    "Customer service"
+   ],
+   [
+    "🤖",
+    "ChatGPT"
+   ],
+   [
+    "🐈",
+    "Your neighbor's cat"
+   ],
+   [
+    "🧑‍🤝‍🧑",
+    "An old friend"
+   ],
+   [
+    "👩",
+    "Your mom"
+   ],
+   [
+    "🏋️",
+    "Your gym"
+   ],
+   [
+    "🌟",
+    "A celebrity"
+   ],
+   [
+    "🚪",
+    "Your neighbor"
+   ]
+  ],
+  "seed": 3,
+  "card": "Who misses you",
+  "ask": "Comment what you got 👇"
+ },
+ "scenes": [
+  {
+   "at": 0.05,
+   "say": "Pause on twenty twenty-seven. Who secretly misses you?",
+   "caption": "Pause on *2027* 🎆|Who misses you?"
+  },
+  {
+   "at": 4.0,
+   "say": "Comment what you got."
+  },
+  {
+   "at": 5.7,
+   "say": "And follow: tomorrow, your first call of the year."
+  }
+ ],
+ "post": {
+  "linkedin": "Pause on 2027. Who did you get?\n\nJust for fun. Voice-over is AI-generated.\n\n#2027 #NewYear",
+  "youtube": {
+   "title": "Pause on 2027: Who Secretly Misses You? 💔 #shorts",
+   "description": "The years spin. Pause exactly on 2027 to reveal yours. Who did you get? Write it in the comments.\n\nSubscribe: a new challenge every day until New Year, then a new simulation every day.\n\nJust for fun, results are random. AI-generated voice-over. Images and sounds by Call Path Notes.\n\n#2027 #NewYear #PauseChallenge #Shorts",
+   "tags": [
+    "pause challenge",
+    "pause on 2027",
+    "who misses you",
+    "crush",
+    "new year 2027",
+    "happy new year",
+    "2027 challenge",
+    "screenshot challenge",
+    "fun challenge",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "Pause on 2027 🎆 Who did you get? 💔 Follow for tomorrow's challenge. Voice-over is AI-generated. #2027 #newyear #pausechallenge #crush #fyp"
+ }
+}

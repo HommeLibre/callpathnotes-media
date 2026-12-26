@@ -5,7 +5,7 @@
  "episode": "Contact center of tomorrow · 14",
  "template": "relay.html",
  "fps": 60,
- "seconds": 21.5,
+ "seconds": 22,
  "data": {
   "who": "A customer types:",
   "start": "Where is order|*PINE*?",
@@ -82,13 +82,17 @@
    "at": 18.9,
    "say": "Did you catch it?",
    "caption": "Did you|*catch it?*"
+  },
+  {
+   "at": 20.05,
+   "say": "Follow for the next one."
   }
  ],
  "post": {
   "linkedin": "\"Order not found.\" Which machine is guilty?\n\nIn this simulation a customer's message crosses four systems. The last one shows the error, so it gets the blame. The word PINE disappeared one step earlier, when the AI agent wrote the search.\n\nBefore the next chat review:\n\n1. Copy the original input.\n2. Inspect the tool and its arguments.\n3. Match the error to the reply.\n\nWhere would you look for the first mismatch?\n\nContact center of tomorrow · 14\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #AIAgents #ContactCenter",
   "youtube": {
    "title": "4 Machines, 1 Message: Which One Loses It? 👀 #shorts",
-   "description": "One message goes through four machines. One of them drops the only word that matters, and the customer gets \"order not found\". Can you catch it before the rewind?\n\nWhich machine did you suspect? Tell us in the comments.\n\nEpisode 14 of the series Contact center of tomorrow. Simulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#Simulation #AmazonConnect #AIAgents #ContactCenter #Shorts",
+   "description": "One message goes through four machines. One of them drops the only word that matters, and the customer gets \"order not found\". Can you catch it before the rewind?\n\nWhich machine did you suspect? Tell us in the comments.\n\nEpisode 14 of the series Contact center of tomorrow. Simulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\nSubscribe: a new AI fail every day.\n\n#Simulation #AmazonConnect #AIAgents #ContactCenter #Shorts",
    "tags": [
     "spot the mistake",
     "watch carefully",
@@ -110,6 +114,7 @@
     "Call Path Notes"
    ]
   },
-  "tiktok": "One of these 4 machines loses the only word that matters. Can you catch it? 👀 Simulated example. Voice-over is AI-generated. #spotthemistake #ai #chatbot #fail #customerservice"
- }
+  "tiktok": "One of these 4 machines loses the only word that matters. Can you catch it? 👀 Simulated example. Voice-over is AI-generated. Follow: a new AI fail every day. #spotthemistake #ai #chatbot #fail #customerservice"
+ },
+ "follow": "A new AI fail|every day. Follow!"
 }

@@ -1,0 +1,126 @@
+{
+ "id": "201-pause-superpower",
+ "title": "Pause on 2027: What Is Your Superpower? ⚡",
+ "series": "Pause on 2027",
+ "episode": "",
+ "template": "pause.html",
+ "oneOff": true,
+ "fps": 60,
+ "seconds": 9,
+ "follow": "How rich will you get?|Tomorrow. Follow!",
+ "followAt": 0,
+ "data": {
+  "items": [
+   [
+    "⏰",
+    "Stop time"
+   ],
+   [
+    "🫥",
+    "Invisible"
+   ],
+   [
+    "🧠",
+    "Read minds"
+   ],
+   [
+    "🪽",
+    "Fly"
+   ],
+   [
+    "🌀",
+    "Teleport"
+   ],
+   [
+    "💤",
+    "Never tired"
+   ],
+   [
+    "🐶",
+    "Talk to dogs"
+   ],
+   [
+    "🍕",
+    "Eat, never gain"
+   ],
+   [
+    "🔮",
+    "See tomorrow"
+   ],
+   [
+    "⚡",
+    "Super speed"
+   ],
+   [
+    "💪",
+    "Super strength"
+   ],
+   [
+    "🍀",
+    "Always lucky"
+   ],
+   [
+    "🎤",
+    "Perfect voice"
+   ],
+   [
+    "🌧️",
+    "Control weather"
+   ],
+   [
+    "💸",
+    "Find money"
+   ],
+   [
+    "📱",
+    "100% battery"
+   ],
+   [
+    "🧊",
+    "Never stressed"
+   ],
+   [
+    "🗣️",
+    "Every language"
+   ]
+  ],
+  "seed": 3,
+  "card": "Your power",
+  "ask": "Comment what you got 👇"
+ },
+ "scenes": [
+  {
+   "at": 0.05,
+   "say": "Pause on twenty twenty-seven. What is your superpower?",
+   "caption": "Pause on *2027* 🎆|Your superpower?"
+  },
+  {
+   "at": 4.0,
+   "say": "Comment what you got."
+  },
+  {
+   "at": 5.7,
+   "say": "And follow: tomorrow, how rich you get."
+  }
+ ],
+ "post": {
+  "linkedin": "Pause on 2027. Which superpower did you get?\n\nJust for fun. Voice-over is AI-generated.\n\n#2027 #NewYear",
+  "youtube": {
+   "title": "Pause on 2027: What Is Your Superpower? ⚡ #shorts",
+   "description": "The years spin. Pause exactly on 2027 to reveal yours. Which superpower did you get? Write it in the comments.\n\nSubscribe: a new challenge every day until New Year, then a new simulation every day.\n\nJust for fun, results are random. AI-generated voice-over. Images and sounds by Call Path Notes.\n\n#2027 #NewYear #PauseChallenge #Shorts",
+   "tags": [
+    "pause challenge",
+    "pause on 2027",
+    "superpower",
+    "which superpower",
+    "new year 2027",
+    "happy new year",
+    "2027 challenge",
+    "screenshot challenge",
+    "fun challenge",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "Pause on 2027 🎆 Which superpower did you get? ⚡ Follow for tomorrow's challenge. Voice-over is AI-generated. #2027 #newyear #pausechallenge #superpower #fyp"
+ }
+}

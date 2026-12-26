@@ -5,7 +5,7 @@
  "episode": "Contact center of tomorrow · 22",
  "template": "relay.html",
  "fps": 60,
- "seconds": 21.5,
+ "seconds": 22.4,
  "data": {
   "who": "A customer calls the movers:",
   "start": "Piano: *SIDE DOOR*.|Stairs at the front!",
@@ -83,13 +83,17 @@
    "at": 19.2,
    "say": "Would you trust it?",
    "caption": "Would you|*trust it?*"
+  },
+  {
+   "at": 20.45,
+   "say": "Follow for the next one."
   }
  ],
  "post": {
   "linkedin": "\"Side door, please. There are stairs at the front.\"\n\nIn this simulation the agent hears it, the transcript keeps it, and the AI summary drops it. The movers only read the summary.\n\nBefore the next delivery handoff:\n\n1. Check the transcript for access notes.\n2. Confirm the entrance with the caller.\n3. Compare the summary with those notes.\n\nWhich detail would you confirm aloud?\n\nContact center of tomorrow · 22\n\nSimulated example. Voice-over is AI-generated.\n\n#Salesforce #AmazonConnect #ContactCenter",
   "youtube": {
    "title": "The AI Summary Forgot 2 Words. Goodbye, Piano 🎹 #shorts",
-   "description": "A customer asks for the side door because there are stairs at the front. The AI summary keeps the piano and drops the door. Guess what happens to the piano.\n\nWould you trust an AI summary with your piano? Tell us in the comments.\n\nEpisode 22 of the series Contact center of tomorrow. Simulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#Simulation #Salesforce #AmazonConnect #ContactCenter #Shorts",
+   "description": "A customer asks for the side door because there are stairs at the front. The AI summary keeps the piano and drops the door. Guess what happens to the piano.\n\nWould you trust an AI summary with your piano? Tell us in the comments.\n\nEpisode 22 of the series Contact center of tomorrow. Simulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\nSubscribe: a new AI fail every day.\n\n#Simulation #Salesforce #AmazonConnect #ContactCenter #Shorts",
    "tags": [
     "AI fail",
     "piano fail",
@@ -111,6 +115,7 @@
     "Call Path Notes"
    ]
   },
-  "tiktok": "The AI summary forgot 2 words. Goodbye, piano 🎹 Who do you blame? Simulated example. Voice-over is AI-generated. #ai #fail #piano #movingday #customerservice"
- }
+  "tiktok": "The AI summary forgot 2 words. Goodbye, piano 🎹 Who do you blame? Simulated example. Voice-over is AI-generated. Follow: a new AI fail every day. #ai #fail #piano #movingday #customerservice"
+ },
+ "follow": "A new AI fail|every day. Follow!"
 }

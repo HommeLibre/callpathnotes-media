@@ -5,7 +5,7 @@
  "episode": "Contact center of tomorrow · 13",
  "template": "roof.html",
  "fps": 60,
- "seconds": 20.5,
+ "seconds": 21.2,
  "data": {
   "max": 20,
   "collapse": 10.2,
@@ -48,13 +48,17 @@
    "at": 17.3,
    "say": "Would you let AI run your party?",
    "caption": "Would you let AI|*run your party?*"
+  },
+  {
+   "at": 19.25,
+   "say": "Follow for the next one."
   }
  ],
  "post": {
   "linkedin": "An AI host that says yes to everyone. A roof that holds 20 people.\n\nIn this simulation the assistant accepts every request, because each guest agrees. Nobody checks who is allowed to approve. One rule changes the ending: the manager approves first.\n\nBefore the next booking test:\n\n1. List decisions that must stay fixed.\n2. Name the required approver.\n3. Retry with different wording.\n\nWhich booking decision has to stay the same every time?\n\nContact center of tomorrow · 13\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #ConversationalAI #ContactCenter",
   "youtube": {
    "title": "AI Host Says YES to Everyone. The Roof Holds 20 😬 #shorts",
-   "description": "An AI booking assistant says yes to every guest. The roof terrace holds 20 people. Watch what happens, then what one simple rule changes: a manager approves first.\n\nWould you let AI run your party? Tell us in the comments.\n\nEpisode 13 of the series Contact center of tomorrow. Simulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#Simulation #AmazonConnect #ConversationalAI #ContactCenter #Shorts",
+   "description": "An AI booking assistant says yes to every guest. The roof terrace holds 20 people. Watch what happens, then what one simple rule changes: a manager approves first.\n\nWould you let AI run your party? Tell us in the comments.\n\nEpisode 13 of the series Contact center of tomorrow. Simulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\nSubscribe: a new AI fail every day.\n\n#Simulation #AmazonConnect #ConversationalAI #ContactCenter #Shorts",
    "tags": [
     "AI fail",
     "AI says yes",
@@ -76,6 +80,7 @@
     "Call Path Notes"
    ]
   },
-  "tiktok": "The AI host says yes to everyone. The roof holds 20 😬 Would you let AI run your party? Simulated example. Voice-over is AI-generated. #ai #simulation #satisfying #customerservice #callcenter"
- }
+  "tiktok": "The AI host says yes to everyone. The roof holds 20 😬 Would you let AI run your party? Simulated example. Voice-over is AI-generated. Follow: a new AI fail every day. #ai #simulation #satisfying #customerservice #callcenter"
+ },
+ "follow": "A new AI fail|every day. Follow!"
 }
