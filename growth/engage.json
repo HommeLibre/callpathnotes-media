@@ -1,70 +1,147 @@
 {
- "date": "2026-12-25",
+ "date": "2026-12-26",
  "topics": [
-  "\"agent assist\"",
-  "\"Five9\" OR \"NICE CXone\" OR \"Talkdesk\"",
-  "\"customer support\" \"AI\"",
-  "\"Salesforce\" \"contact center\"",
-  "\"contact center\"",
-  "\"call center\" AI",
-  "\"Amazon Connect\"",
-  "\"IVR\""
+  "\"customer service\" \"AI agent\"",
+  "\"Genesys Cloud\"",
+  "\"customer experience\" \"contact center\"",
+  "\"workforce management\" \"contact center\"",
+  "\"voice bot\" \"customer service\"",
+  "\"call center\" \"quality assurance\"",
+  "\"CCaaS\" \"contact center\"",
+  "\"call center\" \"customer experience\""
  ],
  "videos": [
   {
-   "video_id": "_pJ5ngcBTFs",
-   "url": "https://www.youtube.com/watch?v=_pJ5ngcBTFs",
-   "title": "2026 ZKast #208 - Beyond AI Bots: Automating the Entire Customer Journey with Talkdesk Voyager",
-   "channel": "Zeus Kerravala",
-   "topic": "\"Five9\" OR \"NICE CXone\" OR \"Talkdesk\"",
+   "video_id": "9wu24MhBBHw",
+   "url": "https://www.youtube.com/watch?v=9wu24MhBBHw",
+   "title": "Communication Skills in Customer Service | 7 Essential Skills for Contact Centre Agents",
+   "channel": "Bpo Search",
+   "topic": "\"customer experience\" \"contact center\"",
+   "published": "2026-12-03",
+   "views": 38992,
+   "comments": 1,
+   "description": "Good communication is about more than answering questions. It's about understanding customers, showing empathy and helping them find the right solution.\n\nIn this video, part of our Contact Centre Foundations learning series, we explore 7 essential communication skills that will help you deliver better customer service and build confidence when speaking with customers.\n\nYou'll learn how to:\n\n✅ Show empathy and understand how customers are feeling.\n✅ Adapt your communication to suit different customers.\n✅ Take ownership and help customers find solutions.\n✅ Handle difficult conversations calmly a"
+  },
+  {
+   "video_id": "YevuCzdS1R8",
+   "url": "https://www.youtube.com/watch?v=YevuCzdS1R8",
+   "title": "Workforce Management Analyst Interview Questions & Answers 2027 Guide to Pass Your WFM Job Interview",
+   "channel": "exam prep&quizzes",
+   "topic": "\"workforce management\" \"contact center\"",
+   "published": "2026-12-19",
+   "views": 312,
+   "comments": 0,
+   "description": "Workforce Management Analyst Interview Questions & Answers 2027 Guide to Pass Your WFM Job Interview\n\nPreparing for a Workforce Management Analyst interview in 2027? Whether you are aiming for your first WFM Analyst role or stepping up to a senior capacity planning position, hiring managers want to see more than just spreadsheet skills. They are testing how you balance service levels, shrinkage, schedule adherence, and agent well-being under real-time pressure.\n\nIn this video, we break down the exact Workforce Management Analyst interview questions you are most likely to face in 2027 along wit"
+  },
+  {
+   "video_id": "99olbBZkbiQ",
+   "url": "https://www.youtube.com/watch?v=99olbBZkbiQ",
+   "title": "Genesys Cloud Architecture Explained in Telugu | CCaaS, Microservices | Video 2",
+   "channel": "CyberXplain.official",
+   "topic": "\"Genesys Cloud\"",
+   "published": "2026-12-22",
+   "views": 68,
+   "comments": 0,
+   "description": "Genesys Cloud ante AWS laanti cloud platform aa? ❌ KAADU! Ee okka confusion valla interview lo chala mandi marks pogottukuntaru.\nGenesys Cloud Full Course in Telugu – Part 2 lo Genesys Cloud architecture ni restaurant 🍽️, fuse box 🔌, apartment 🏢 laanti simple examples tho clear ga nerchukundam!\n\n📌 Ee video lo meeru nerchukunedi:\n✅ Genesys Cloud ante enti? Application vs Cloud Platform\n✅ On-Premise vs Cloud (CCaaS)\n✅ AWS knowledge avasarama?\n✅ Genesys Cloud 3-layer architecture\n✅ Microservices architecture & advantages\n✅ Outage vasthe em cheyali?\n✅ Multi-tenant & Status page (status.mypurecloud"
+  },
+  {
+   "video_id": "_BHi5oMA8Oc",
+   "url": "https://www.youtube.com/watch?v=_BHi5oMA8Oc",
+   "title": "Klarna Said AI Could Replace 700 Agents. Then It Hired Humans",
+   "channel": "Net Effect",
+   "topic": "\"customer service\" \"AI agent\"",
+   "published": "2026-12-03",
+   "views": 412,
+   "comments": 2,
+   "description": "Klarna AI customer service: in 2024 Klarna claimed AI could do the work of 700 customer service agents. By May 2025 it was hiring human agents again, after its CEO said the AI chatbots had led to lower quality service.\n\nWatch the full documentary: https://www.youtube.com/watch?v=1RO97ng6rf4 (the Klarna reversal is covered in Part 4)\nSubscribe for AI news and documentaries, explained both ways: https://www.youtube.com/@NetEffectDocs?sub_confirmation=1\n\nSource: Entrepreneur, May 9, 2025. https://www.entrepreneur.com/business-news/klarna-ceo-reverses-course-by-hiring-more-humans-not-ai/491396\n\n#K"
+  },
+  {
+   "video_id": "T64FUSkARJo",
+   "url": "https://www.youtube.com/watch?v=T64FUSkARJo",
+   "title": "OPM retirement office launches AI agent to ease customer service challenges",
+   "channel": "Federal News Network",
+   "topic": "\"customer service\" \"AI agent\"",
+   "published": "2026-12-21",
+   "views": 170,
+   "comments": 0,
+   "description": "Federal retirees will hear a new voice when they call customer service at the Office of Personnel Management. OPM launched an AI agent this week to field phone calls placed to the agency's retirement services division. Within the first 24 hours of operation, the AI agent, named “Grant,” fielded 16-thousand phone calls and was able to fully resolve one-third of requests on its own. Federal News Network’s Drew Friedman gets the details from OPM associate director for retirement services, Jason Parman.\n\n\nSee Privacy Policy at https://art19.com/privacy and California Privacy Notice at https://art1"
+  },
+  {
+   "video_id": "RL9CdYB-D9Y",
+   "url": "https://www.youtube.com/watch?v=RL9CdYB-D9Y",
+   "title": "Personal AI Agents Are Here❗️",
+   "channel": "Parloa",
+   "topic": "\"customer service\" \"AI agent\"",
+   "published": "2026-12-14",
+   "views": 169,
+   "comments": 0,
+   "description": "For the customer, rebooking a missed delivery took 25 seconds: one voice message to a personal AI agent. The agent then went back and forth with the company eight times to arrange a new date.\n\nThis is an example from our CEO, Malte Kosub, he shared during the WAVE 2026 keynote. It points to a major shift in customer service. As getting help takes less effort, companies can expect more requests, with a growing share coming from AI agents acting on customers’ behalf.\n\nContact centers will need to prepare for both the higher volume and the changing nature of those conversations. Parloa is buildin"
+  },
+  {
+   "video_id": "nDq-b_ZR9Hw",
+   "url": "https://www.youtube.com/watch?v=nDq-b_ZR9Hw",
+   "title": "Genesys Cloud November 2026 Release Highlights | What's New in Genesys CX",
+   "channel": "VDS",
+   "topic": "\"Genesys Cloud\"",
+   "published": "2026-12-07",
+   "views": 107,
+   "comments": 0,
+   "description": "Genesys Cloud released 55 new features and updates in November 2026. But which ones will have the biggest impact on your contact center?\n\nHere, we share the latest Genesys Cloud releases, explain how they work, and provide practical examples of how your organization can benefit.\n\nIn this month's release highlights:\n\n• Outbound caller ID selection for direct agent calls  \n• AI Experience Tokens renamed to Genesys Cloud Experience Units  \n• Queue callback scheduling limits  \n• Bookmarks for faster platform navigation  \n• Native spell checking for email and messaging  \n• Outbound email flows for "
+  },
+  {
+   "video_id": "MKmgD9DXfjw",
+   "url": "https://www.youtube.com/watch?v=MKmgD9DXfjw",
+   "title": "Real-Time Analyst (RTA) Explained in Under 5 Minutes",
+   "channel": "Systems Made Clear with Michele",
+   "topic": "\"workforce management\" \"contact center\"",
+   "published": "2026-12-04",
+   "views": 53,
+   "comments": 0,
+   "description": "A contact center expects 100 calls in 30 minutes. It gets 150, and two fewer agents are available than planned. What does a real-time analyst (RTA) check first?\n\nIn this beginner-friendly lesson, we’ll use that fictional example to see how an RTA monitors queues and wait times, investigates what changed, and helps the team respond. You’ll learn where the role fits within contact center workforce management (WFM) and try a short practice scenario of your own.\n\nChapters  \n00:00 When the staffing plan meets reality  \n00:33 What a real-time analyst does  \n01:31 A 30-minute staffing example  \n02:06"
+  },
+  {
+   "video_id": "MMro9zcRrLU",
+   "url": "https://www.youtube.com/watch?v=MMro9zcRrLU",
+   "title": "AI Customer Service: Zendesk's December Simulator Tests Your AI Agent",
+   "channel": "Friday: Put Intelligence to Work",
+   "topic": "\"customer service\" \"AI agent\"",
+   "published": "2026-12-11",
+   "views": 111,
+   "comments": 1,
+   "description": "Zendesk's \"What's new in Zendesk: December 2026\" lists a conversation simulator for AI agents. Zendesk's help article says it lets you test your AI agents before you deploy them, with simulated conversations generated by AI from customer profiles and scenarios you configure. It works for email and messaging, on Suite Team through Enterprise Plus and Support Team, Professional and Enterprise. Our guide asks for the same check by hand: twenty test messages, ten the AI should answer and ten it should hand off. Friday has no relationship with Zendesk.\n\nSources:\n- Zendesk, What's new in Zendesk: De"
+  },
+  {
+   "video_id": "afa2gV6oho8",
+   "url": "https://www.youtube.com/watch?v=afa2gV6oho8",
+   "title": "How to build your first AI customer service agent (and improve it in minutes)",
+   "channel": "Delight AI",
+   "topic": "\"customer service\" \"AI agent\"",
    "published": "2026-12-01",
-   "views": 60078,
+   "views": 107,
    "comments": 0,
-   "description": "From the Talkdesk Analyst Summit in Austin, ZK Research principal analyst Zeus Kerravala sits down with Pedro Andrade, VP of AI at Talkdesk, to discuss the launch of Talkdesk Voyager and the evolution of CXA.   \n\nFor years, contact centers have used AI bots to automate single interactions—making it faster to log a claim or check a status—while leaving the broader business process fragmented and manually triggered. Pedro explains how Talkdesk Voyager moves beyond isolated conversations to orchestrate entire, multi-week or multi-month customer journeys autonomously using long-horizon AI agents. "
+   "description": "To build your first AI customer service agent, start with what your business already knows: your products, your policies and the tools you use. With Midas, the AI agent builder in Delight.ai, you describe what you want in plain words. Midas builds the agent, tests it on simulated customers, and sends it to your team to approve before any customer sees it.\n\nJohn Kim, CEO and co-founder of Delight.ai, explains why we built Midas. The people who work with customers every day see what their AI should do better. Finding the time and help to make changes is the hard part. Midas lets them do it in mi"
   },
   {
-   "video_id": "fojDrOe5vSo",
-   "url": "https://www.youtube.com/watch?v=fojDrOe5vSo",
-   "title": "How AI Changes Work and Customer Experience — With Tiago Paiva, Talkdesk CEO",
-   "channel": "Alex Kantrowitz",
-   "topic": "\"Five9\" OR \"NICE CXone\" OR \"Talkdesk\"",
-   "published": "2026-12-15",
-   "views": 8884,
-   "comments": 8,
-   "description": "Tiago Paiva is the CEO of Talkdesk. Paiva joins Big Technology to discuss whether AI will replace or augment human workers and how that dynamic is playing out in customer experience. Tune in to hear why Paiva has changed his mind about AI’s impact on employment, how companies are dividing work between humans and AI agents, and what’s driving Talkdesk’s rapidly growing AI business, which recently surpassed $100 million in AI ARR in Customer Experience Automation (CXA). We also cover the rise of AI voice, the advantages of fine-tuning open-weight models, and the AI innovation race. Hit play for "
-  },
-  {
-   "video_id": "bc41C2m8_GQ",
-   "url": "https://www.youtube.com/watch?v=bc41C2m8_GQ",
-   "title": "Contact Center Overview: Every Capability, One Platform | Acepeak",
-   "channel": "Acepeak ",
-   "topic": "\"agent assist\"",
-   "published": "2026-12-23",
-   "views": 676,
-   "comments": 9,
-   "description": "Two tools, one missed SLA.\n\nWith Acepeak Contact Center, your whole contact center runs live on one wall: calls live, average handle time and abandoned calls, from incoming to routed, AI assist and resolved. Every capability sits on one platform: omnichannel queues, power and predictive dialers, AI agent assist, sentiment-aware routing, virtual hold and callback, and real-time analytics. Out of 200 live calls, AI surfaces the 10 that matter, so supervisors can listen, whisper or barge in. There's a dialer for every campaign, with preview, progressive, predictive and agentless modes. And you ca"
-  },
-  {
-   "video_id": "2oW7hirkaFA",
-   "url": "https://www.youtube.com/watch?v=2oW7hirkaFA",
-   "title": "How Medtronic Moved Beyond Push-Button IVR",
-   "channel": "Five9",
-   "topic": "\"Five9\" OR \"NICE CXone\" OR \"Talkdesk\"",
-   "published": "2026-12-18",
-   "views": 55,
+   "video_id": "cLiS3-tRvy8",
+   "url": "https://www.youtube.com/watch?v=cLiS3-tRvy8",
+   "title": "Build an AI agent for customer service | SendSeven Academy",
+   "channel": "SendSeven",
+   "topic": "\"customer service\" \"AI agent\"",
+   "published": "2026-12-04",
+   "views": 73,
    "comments": 0,
-   "description": "Five years ago, Medtronic's phone system was \"press 1 through 9.\"\n\nToday, callers just say what they need.\n\nMedtronic supports patients, field representatives, and clinicians. Each group calls for different reasons and needs a different path to the right person. A push-button menu couldn't keep up.\n\n\"We've really been focused on creating an exceptional customer experience, having our phone system be more interactive. Tell us what you're calling about.\" — Libby Gunter, Director of Business Process Improvement, Medtronic\n\nFive years in, Medtronic is now looking ahead to more AI-infused tools wit"
+   "description": "To build an AI agent for customer service in SendSeven, take three steps: give it knowledge from files and your website, create the agent and its skills with AI, and choose its channels. In the example, a Spurwerk customer asks for a service appointment on Sunday evening; the agent sends her the booking link.\n\nIn this video from the SendSeven Academy, you fill the knowledge base (Upload file, Crawl website), create the agent under Agents and Bots with AI and switch it on under Channels and hours for WhatsApp, Instagram, Messenger, Telegram, SMS and the live chat on your website. Its skills are"
   },
   {
-   "video_id": "XJbStQ48OoA",
-   "url": "https://www.youtube.com/watch?v=XJbStQ48OoA",
-   "title": "CloudTalk vs Five9 — In Under 2 Minutes",
-   "channel": "CloudTalk",
-   "topic": "\"Five9\" OR \"NICE CXone\" OR \"Talkdesk\"",
-   "published": "2026-11-27",
-   "views": 93,
+   "video_id": "VNWMl9a0KFs",
+   "url": "https://www.youtube.com/watch?v=VNWMl9a0KFs",
+   "title": "Best AI Agent for Ecommerce Customer Service: 6 Options Compared",
+   "channel": "The Digital Merchant",
+   "topic": "\"customer service\" \"AI agent\"",
+   "published": "2026-12-08",
+   "views": 56,
    "comments": 0,
-   "description": "Looking for a Five9 alternative, or trying to decide between CloudTalk vs Five9 for your contact center? In this video, we compare both platforms head to head in under two minutes. Five rounds, one winner: price, time to go live, AI voice agents, AI receptionist, and global reach.\n\nIf you run a sales or support team, this breakdown shows what Five9's 50-seat minimum means for your monthly bill, how long G2 reviewers say Five9 setup takes, and where Five9's enterprise AI agents and high-volume inbound handling are genuinely stronger. We also compare AI receptionist pricing you can see before yo"
+   "description": "I'm Ali. In this video I break down the best AI agent for ecommerce customer service options: what each does well, how it charges and which store it suits.\n\nThe six AI agents I compare:\n* Seel Support Agent: post-purchase support like shipping, returns and order questions, billed per resolved ticket.\n* Gorgias AI Agent: a fit for Shopify merchants who want AI and humans in one help desk.\n* Intercom Fin: focused on autonomous resolution, works with compatible help desks.\n* Zendesk AI Agents: for enterprise retailers with complex support teams.\n* Netomi: AI support across email, messaging, live "
   }
  ]
 }
