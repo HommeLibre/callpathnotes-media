@@ -1,13 +1,25 @@
 {
- "collected_at": "2026-12-26T06:25:40+01:00",
+ "collected_at": "2026-12-26T12:48:03+01:00",
  "channel": {
   "id": "UC8ZPdptQ0vMn690rjvIcy9Q",
   "title": "Call Path Notes",
   "subscribers": 2,
   "views": 1655,
-  "videos": 46
+  "videos": 47
  },
  "videos": [
+  {
+   "id": "139-tomorrow-callback-fields",
+   "video_id": "CMFtezWB41I",
+   "url": "https://www.youtube.com/shorts/CMFtezWB41I",
+   "title": "How to Find Callback Promises With Missing Dates #shorts",
+   "published_at": "2026-12-26T11:15:28Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
   {
    "id": "138-tomorrow-summary-language",
    "video_id": "nsS_xz4WnUA",
@@ -40,18 +52,6 @@
    "published_at": "2026-12-26T05:24:06Z",
    "privacy": "private",
    "publish_at": "2026-12-26T17:15:00Z",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "139-tomorrow-callback-fields",
-   "video_id": "CMFtezWB41I",
-   "url": "https://www.youtube.com/shorts/CMFtezWB41I",
-   "title": "How to Find Callback Promises With Missing Dates #shorts",
-   "published_at": "2026-12-26T05:24:04Z",
-   "privacy": "private",
-   "publish_at": "2026-12-26T11:15:00Z",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -112,7 +112,7 @@
    "published_at": "2026-12-25T07:30:25Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 0,
+   "views": 2,
    "likes": 0,
    "comments": 0
   },
@@ -136,7 +136,7 @@
    "published_at": "2026-12-25T02:59:52Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 3,
+   "views": 4,
    "likes": 0,
    "comments": 0
   },
@@ -196,7 +196,7 @@
    "published_at": "2026-12-24T17:15:20Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -244,7 +244,7 @@
    "published_at": "2026-12-24T11:15:09Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 2,
+   "views": 3,
    "likes": 0,
    "comments": 0
   },
