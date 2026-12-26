@@ -1,11 +1,11 @@
 {
- "collected_at": "2026-12-26T06:23:15+01:00",
- "metrics_updated_at": "2026-12-25T07:39:32.854Z",
+ "collected_at": "2026-12-26T12:18:56+01:00",
+ "metrics_updated_at": "2026-12-26T06:40:25.683Z",
  "source": "Buffer (refreshed once a day)",
  "total": {
-  "posts": 46,
-  "views": 2484,
-  "likes": 21,
+  "posts": 47,
+  "views": 2541,
+  "likes": 26,
   "comments": 0,
   "shares": 0
  },
@@ -126,12 +126,12 @@
   },
   "032-same-queue-name": {
    "views": 2,
-   "likes": 0,
+   "likes": 1,
    "comments": 0,
    "shares": 0
   },
   "044-message-expiry": {
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0,
    "shares": 0
@@ -143,26 +143,26 @@
    "shares": 0
   },
   "057-oldest-wait": {
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0,
    "shares": 0
   },
   "068-reopened-case": {
    "views": 0,
-   "likes": 0,
+   "likes": 1,
    "comments": 0,
    "shares": 0
   },
   "069-thirty-seconds": {
-   "views": 0,
-   "likes": 0,
+   "views": 2,
+   "likes": 1,
    "comments": 0,
    "shares": 0
   },
   "079-transfer-context": {
    "views": 5,
-   "likes": 0,
+   "likes": 1,
    "comments": 0,
    "shares": 0
   },
@@ -191,7 +191,7 @@
    "shares": 0
   },
   "093-aws-last-agent": {
-   "views": 4,
+   "views": 19,
    "likes": 0,
    "comments": 0,
    "shares": 0
@@ -269,18 +269,24 @@
    "shares": 0
   },
   "136-tomorrow-wrong-tool": {
-   "views": 0,
-   "likes": 0,
+   "views": 27,
+   "likes": 1,
    "comments": 0,
    "shares": 0
   },
   "137-tomorrow-refund-clause": {
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0,
    "shares": 0
   },
   "138-tomorrow-summary-language": {
+   "views": 10,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0
+  },
+  "139-tomorrow-callback-fields": {
    "views": 0,
    "likes": 0,
    "comments": 0,

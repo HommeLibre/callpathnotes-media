@@ -1,14 +1,14 @@
 {
- "updatedAt": "2026-12-26T06:25:49+01:00",
+ "updatedAt": "2026-12-26T12:18:56+01:00",
  "youtube": {
   "subscribers": 2,
   "views": 1655,
   "videoViews": 1662
  },
  "tiktok": {
-  "views": 2484,
-  "likes": 21,
-  "posts": 46
+  "views": 2541,
+  "likes": 26,
+  "posts": 47
  },
  "linkedin": {
   "reactions": 0,
@@ -376,55 +376,56 @@
    "title": "Same agent as last time, until they're away",
    "date": "2026-12-24",
    "time": "21:30",
-   "tt": 4
+   "tt": 19
   },
   {
    "id": "044-message-expiry",
    "title": "Yesterday's warning is still playing",
    "date": "2026-12-25",
    "time": "08:30",
-   "tt": 0
+   "tt": 1
   },
   {
    "id": "057-oldest-wait",
    "title": "The average wait is hiding something",
    "date": "2026-12-25",
    "time": "11:00",
-   "tt": 0
+   "tt": 1
   },
   {
    "id": "136-tomorrow-wrong-tool",
    "title": "I only asked for status!",
    "date": "2026-12-25",
    "time": "12:15",
-   "tt": 0
+   "tt": 27
   },
   {
    "id": "069-thirty-seconds",
    "title": "Just thirty seconds?",
    "date": "2026-12-25",
    "time": "13:30",
-   "tt": 0
+   "tt": 2
   },
   {
    "id": "137-tomorrow-refund-clause",
    "title": "That refund deadline expired.",
    "date": "2026-12-25",
    "time": "18:15",
-   "tt": 0
+   "tt": 1
   },
   {
    "id": "138-tomorrow-summary-language",
    "title": "English call. Spanish summary?",
    "date": "2026-12-25",
    "time": "20:30",
-   "tt": 0
+   "tt": 10
   },
   {
    "id": "139-tomorrow-callback-fields",
    "title": "Callback promised. When?",
    "date": "2026-12-26",
-   "time": "12:15"
+   "time": "12:15",
+   "tt": 0
   },
   {
    "id": "140-tomorrow-specialist",
