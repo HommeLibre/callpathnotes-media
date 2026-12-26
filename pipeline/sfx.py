@@ -61,10 +61,93 @@ def tune(length, phone):
     return out * np.minimum(1, np.minimum(t, length - t) / 0.03)
 
 
+def noise_band(n, low, high):
+    """White noise kept between two frequencies, peak 1."""
+    spec, f = np.fft.rfft(rng.normal(size=n)), np.fft.rfftfreq(n, 1 / SR)
+    spec *= 1 / (1 + (low / np.maximum(f, 1)) ** 4) / (1 + (f / high) ** 4)
+    s = np.fft.irfft(spec, n)
+    return s / np.max(np.abs(s))
+
+
+def slam(e):
+    """Hydraulic press: a sub drop, a metal clang and a crunch. power 0..1 makes it heavier."""
+    p = e.get("power", 0.5)
+    t = np.arange(int(SR * 1.1)) / SR
+    sub = np.sin(2 * np.pi * (38 * t + 9 * (1 - np.exp(-t * 14)))) * np.exp(-t * (7 - 3 * p))
+    clang = sum(g * np.sin(2 * np.pi * f * t + f) * np.exp(-t * d) for f, g, d in
+                ((187, 0.5, 11), (311, 0.4, 14), (523, 0.3, 18), (847, 0.22, 24), (1370, 0.14, 32)))
+    crunch = noise_band(len(t), 700, 5200) * np.exp(-t * 26)
+    return (1.1 * sub + (0.35 + 0.3 * p) * clang + 0.7 * crunch) * np.minimum(1, t / 0.001)
+
+
+def boom(e):
+    t = np.arange(int(SR * 2.8)) / SR
+    sub = np.sin(2 * np.pi * (30 * t + 16 * (1 - np.exp(-t * 7)))) * np.exp(-t * 2.0)
+    return (1.3 * sub + 0.8 * noise_band(len(t), 60, 1500) * np.exp(-t * 4.5) + 0.4 * noise_band(len(t), 1500, 9000) * np.exp(-t * 9)) * np.minimum(1, t / 0.001)
+
+
+def shatter(e):
+    """Broken glass: one sharp burst, then many tiny bright pings."""
+    n = int(SR * 2.4)
+    t = np.arange(n) / SR
+    out = 0.8 * noise_band(n, 3500, 14000) * np.exp(-t * 11)
+    for _ in range(110):
+        at, f, d = rng.exponential(0.42), rng.uniform(2200, 9000), rng.uniform(18, 60)
+        i = int(at * SR)
+        if i < n:
+            u = t[: n - i]
+            out[i:] += rng.uniform(0.03, 0.16) * np.exp(-at) * np.sin(2 * np.pi * f * u) * np.exp(-u * d)
+    return out
+
+
+def crack(e):
+    t = np.arange(int(SR * 0.22)) / SR
+    return noise_band(len(t), 2200, 12000) * np.exp(-t * 48) + 0.5 * np.sin(2 * np.pi * rng.uniform(2500, 4200) * t) * np.exp(-t * 60)
+
+
+def riser(e):
+    """Tension: a rough tone and noise that climb for e["len"] seconds and stop dead."""
+    length = e["len"]
+    t = np.arange(int(SR * length)) / SR
+    u = t / length
+    ph = 2 * np.pi * np.cumsum(e.get("from", 55) * (e.get("to", 440) / e.get("from", 55)) ** u) / SR
+    tone = np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.35 * np.sin(3.01 * ph)
+    return (0.5 * tone * (1 - 0.35 * np.sin(2 * np.pi * (6 + 14 * u) * t) ** 2) + 0.5 * noise_band(len(t), 900, 7000)) * u ** 1.8 * np.minimum(1, (length - t) / 0.01)
+
+
+def drone(e):
+    length = e["len"]
+    t = np.arange(int(SR * length)) / SR
+    f = hz(e["midi"])
+    s = sum(g * np.sin(2 * np.pi * f * k * t + k) for k, g in ((1, 1), (1.004, 0.8), (2, 0.5), (3.003, 0.28), (4, 0.16)))
+    return s * np.minimum(1, np.minimum(t, length - t) / 0.25)
+
+
+def piano(e):
+    """Soft felt piano: slightly stretched partials, the high ones fade first."""
+    f, length = hz(e["midi"]), e.get("len", 4.0)
+    t = np.arange(int(SR * length)) / SR
+    s = sum(g * np.sin(2 * np.pi * f * k * np.sqrt(1 + 0.0004 * k * k) * t) * np.exp(-t * (0.9 + 0.55 * k) * (f / 262) ** 0.4)
+            for k, g in ((1, 1), (2, 0.42), (3, 0.2), (4, 0.1), (5, 0.05), (6, 0.025)))
+    hammer = noise_band(len(t), 150, 900) * np.exp(-t * 60) * 0.06
+    return (s + hammer) * np.minimum(1, t / 0.006) * np.minimum(1, (length - t) / 0.3)
+
+
+def pop(e):
+    t = np.arange(int(SR * 0.16)) / SR
+    f = hz(e.get("midi", 72))
+    return np.sin(2 * np.pi * (f * t + f * 0.9 * (1 - np.exp(-t * 60)) / 60)) * np.exp(-t * 34) * np.minimum(1, t / 0.001)
+
+
+RICH = {f.__name__: f for f in (slam, boom, shatter, crack, riser, drone, piano, pop)}
+
+
 def voice(event):
     kind = event["kind"]
     if kind == "tune":
         return tune(event["len"], event.get("phone")) * event.get("gain", 0.8)
+    if kind in RICH:
+        return RICH[kind](event) * event.get("gain", 0.3)
     length = {"note": 0.9, "bell": 2.2, "click": 0.05, "thud": 0.35, "whoosh": 1.3, "beep": 0.32}[kind]
     t = np.arange(int(SR * length)) / SR
     if kind in ("note", "bell"):
@@ -91,7 +174,10 @@ def main():
     events, seconds, out = json.load(open(sys.argv[1], encoding="utf-8")), float(sys.argv[2]), sys.argv[3]
     n = int(SR * seconds)
     mix = np.zeros((n, 2))
+    level_pad = next((e.get("gain", 0) for e in events if e["kind"] == "pad"), 0.012)
     for e in events:
+        if e["kind"] == "pad":
+            continue
         start = int(SR * e["t"])
         s = voice(e)[: max(0, n - start)]
         angle = (e.get("pan", 0) + 1) * np.pi / 4
@@ -101,10 +187,11 @@ def main():
         d = int(SR * gap)
         mix[d:] += level * mix[:-d, ::-1]
     t = np.arange(n) / SR
+    # An event {"kind": "pad", "gain": 0} silences the pad when a template brings its own music.
     # The pad fades at both ends so that the loop has no seam.
     pad = sum(np.sin(2 * np.pi * hz(m) * t + m) * (0.6 + 0.4 * np.sin(2 * np.pi * t / (5 + i))) for i, m in enumerate((48, 55, 60, 64)))
     fade = np.minimum(1, np.minimum(t, seconds - t) / 0.8)
-    mix += (0.012 * pad * fade)[:, None]
+    mix += (level_pad * pad * fade)[:, None]
     mix = np.tanh(mix * 0.9)
     with wave.open(out, "wb") as w:
         w.setnchannels(2)

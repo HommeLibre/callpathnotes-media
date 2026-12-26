@@ -1,0 +1,74 @@
+{
+ "id": "196-crush-seven",
+ "title": "1 ball. 7 crushes. How many balls?",
+ "series": "The machine",
+ "episode": "",
+ "template": "crush.html",
+ "oneOff": true,
+ "voice": false,
+ "fps": 60,
+ "seconds": 20.2,
+ "scenes": [
+  {
+   "at": 0,
+   "say": "Every crush splits it in three.",
+   "caption": "Every crush|*splits it in 3*"
+  },
+  {
+   "at": 3.3,
+   "say": "Guess the final number.",
+   "caption": "7 crushes.|*Guess the number*"
+  },
+  {
+   "at": 8.35,
+   "say": "It is filling up.",
+   "caption": "It's filling|*up fast*"
+  },
+  {
+   "at": 12.9,
+   "say": "The tube is full.",
+   "caption": "The tube|*is FULL*"
+  },
+  {
+   "at": 14.0,
+   "say": "The press does not stop.",
+   "caption": "The press|*won't stop*"
+  },
+  {
+   "at": 17.35,
+   "say": "Did you guess it?",
+   "caption": "Did you|*guess it?*"
+  },
+  {
+   "at": 19.65,
+   "say": "Every crush splits it in three.",
+   "caption": "Every crush|*splits it in 3*"
+  }
+ ],
+ "post": {
+  "linkedin": "1 ball. 7 crushes. Every crush splits every ball in three. How many at the end?\n\n2,187. Nobody guesses it, because the first five rounds look harmless: 1, 3, 9, 27, 81. Growth that multiplies always looks slow until it fills the room.\n\nComputer simulation.\n\n#Simulation #Physics #Math",
+  "youtube": {
+   "title": "1 Ball. 7 Crushes. Guess How Many Balls 🤯 #shorts",
+   "description": "Every crush splits every ball into 3. After 7 crushes, how many balls are in the tube? Write your guess before the end.\n\n1, 3, 9, 27, 81... it looks harmless, then the glass can't take it anymore.\n\nComputer simulation. Images and sounds are original, made by Call Path Notes.\n\n#satisfying #simulation #physics #hydraulicpress #Shorts",
+   "tags": [
+    "crushing tube",
+    "hydraulic press",
+    "ball simulation",
+    "satisfying simulation",
+    "crush balls",
+    "every crush multiplies",
+    "balls multiply",
+    "satisfying",
+    "oddly satisfying",
+    "physics simulation",
+    "asmr crushing",
+    "glass breaking",
+    "exponential growth",
+    "guess the number",
+    "marble simulation",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "1 ball. 7 crushes. Comment your guess before the glass breaks 👀 #satisfying #simulation #crushing #hydraulicpress #oddlysatisfying"
+ }
+}

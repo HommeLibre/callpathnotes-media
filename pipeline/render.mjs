@@ -10,33 +10,42 @@ const scriptPath = path.resolve(process.argv[2]); const script = JSON.parse(fs.r
 const FPS = script.fps || 30, GAP = 0.35, TAIL = 1.2;
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'cpn-')); const frames = path.join(work, 'f'); fs.mkdirSync(frames);
 const py = process.env.CPN_PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
-execFileSync(py, [path.join(here, 'tts.py'), scriptPath, work], { stdio: 'inherit' });
-const voice = JSON.parse(fs.readFileSync(path.join(work, 'voice.json'), 'utf8'));
+// "voice": false in the script: no narrator, the sound effects carry the video (`say` then only times and describes the scene).
+const spoken = script.voice !== false;
+if (spoken) execFileSync(py, [path.join(here, 'tts.py'), scriptPath, work], { stdio: 'inherit' });
+const voice = spoken ? JSON.parse(fs.readFileSync(path.join(work, 'voice.json'), 'utf8')) : { voice: 'none', durations: script.scenes.map(() => 1) };
 let t = 0.4; const scenes = script.scenes.map((s, i) => { const start = s.at ?? t; t = start + voice.durations[i] + GAP; return { ...s, start, end: t, audioAt: start }; });
 const duration = script.seconds || t + TAIL; scenes[scenes.length - 1].end = duration;
 let chromium, launch = {};
 try { ({ chromium } = require('playwright')); } catch { ({ chromium } = require('playwright-core')); launch = { channel: 'msedge' }; }
-const browser = await chromium.launch(launch);
-const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
 // A one-off video may bring its own animation page: pipeline/templates/<name>.html (same setup/setTime contract).
 const tpl = script.template ? path.join(here, 'templates', path.basename(String(script.template))) : path.join(here, 'template.html');
 if (!fs.existsSync(tpl)) throw new Error(`template not found: ${tpl}`);
-await page.goto(pathToFileURL(tpl).href);
-await page.evaluate(tl => window.setup(tl), { title: script.title, episode: script.episode || "", diagram: script.diagram || {}, links: script.links || [], data: script.data || {}, scenes, duration });
 const n = Math.ceil(duration * FPS);
-// A template that draws on a canvas exposes frame() (JPEG data URL), much faster than a screenshot; sounds() lists timed effects.
-const own = await page.evaluate(() => ({ frame: !!window.frame, sounds: window.sounds ? window.sounds() : null }));
-for (let i = 0; i < n; i++) { if (own.frame) { const url = await page.evaluate(x => { window.setTime(x); return window.frame(); }, i / FPS); fs.writeFileSync(path.join(frames, `${String(i).padStart(5, '0')}.jpg`), Buffer.from(url.slice(url.indexOf(',') + 1), 'base64')); continue; }
-  await page.evaluate(x => window.setTime(x), i / FPS); await page.screenshot({ path: path.join(frames, `${String(i).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 92 }); }
-await browser.close();
+// CPN_JOBS=4 films with several browsers at once, for templates whose setTime() can jump to any instant.
+const jobs = Math.max(1, Number(process.env.CPN_JOBS || 1)); let own;
+await Promise.all(Array.from({ length: jobs }, async (_, job) => {
+  const browser = await chromium.launch(launch);
+  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  await page.goto(pathToFileURL(tpl).href);
+  await page.evaluate(tl => window.setup(tl), { title: script.title, episode: script.episode || "", diagram: script.diagram || {}, links: script.links || [], data: script.data || {}, scenes, duration });
+  // A template that draws on a canvas exposes frame() (JPEG data URL), much faster than a screenshot; sounds() lists timed effects.
+  const mine = await page.evaluate(() => ({ frame: !!window.frame, sounds: window.sounds ? window.sounds() : null })); if (!job) own = mine;
+  for (let i = Math.floor(n * job / jobs); i < Math.floor(n * (job + 1) / jobs); i++) { const file = path.join(frames, `${String(i).padStart(5, '0')}.jpg`);
+    if (mine.frame) { const url = await page.evaluate(x => { window.setTime(x); return window.frame(); }, i / FPS); fs.writeFileSync(file, Buffer.from(url.slice(url.indexOf(',') + 1), 'base64')); continue; }
+    await page.evaluate(x => window.setTime(x), i / FPS); await page.screenshot({ path: file, type: 'jpeg', quality: 92 }); }
+  await browser.close();
+}));
 const ins = [], fl = [];
-scenes.forEach((s, i) => { ins.push('-i', path.join(work, `s${String(i).padStart(2, '0')}.wav`)); const ms = Math.round(s.audioAt * 1000); fl.push(`[${i + 1}]adelay=${ms}|${ms}[a${i}]`); });
-const labels = scenes.map((_, i) => `[a${i}]`);
+if (spoken) scenes.forEach((s, i) => { ins.push('-i', path.join(work, `s${String(i).padStart(2, '0')}.wav`)); const ms = Math.round(s.audioAt * 1000); fl.push(`[${i + 1}]adelay=${ms}|${ms}[a${i}]`); });
+const labels = spoken ? scenes.map((_, i) => `[a${i}]`) : [];
+if (!spoken && !own.sounds) throw new Error('a video without a voice needs a template with sounds()');
 if (own.sounds) { const list = path.join(work, 'sounds.json'), wav = path.join(work, 'sfx.wav'); fs.writeFileSync(list, JSON.stringify(own.sounds)); execFileSync(py, [path.join(here, 'sfx.py'), list, String(duration), wav], { stdio: 'inherit' });
-  scenes.forEach((_, i) => { fl[i] = fl[i].replace(/\[a\d+\]$/, `,aresample=48000,pan=stereo|c0=c0|c1=c0[a${i}]`); }); ins.push('-i', wav);
+  if (spoken) scenes.forEach((_, i) => { fl[i] = fl[i].replace(/\[a\d+\]$/, `,aresample=48000,pan=stereo|c0=c0|c1=c0[a${i}]`); }); ins.push('-i', wav);
+  if (!spoken) labels.push('[1]'); else {
   // The effects step back while someone speaks, so the voice is always understood.
-  fl.push(`${labels.join('')}amix=inputs=${labels.length}:normalize=0,apad=whole_dur=${duration.toFixed(3)},asplit=2[vo][key]`, `[${scenes.length + 1}][key]sidechaincompress=threshold=0.015:ratio=9:attack=15:release=280[fx]`); labels.splice(0, labels.length, '[vo]', '[fx]'); }
-const mix = fl.join(';') + ';' + labels.join('') + `amix=inputs=${labels.length}:normalize=0,${own.sounds ? 'alimiter=limit=0.9:level=0,' : ''}apad=whole_dur=${duration.toFixed(3)}[o]`;
+  fl.push(`${labels.join('')}amix=inputs=${labels.length}:normalize=0,apad=whole_dur=${duration.toFixed(3)},asplit=2[vo][key]`, `[${scenes.length + 1}][key]sidechaincompress=threshold=0.015:ratio=9:attack=15:release=280[fx]`); labels.splice(0, labels.length, '[vo]', '[fx]'); } }
+const mix = fl.map(f => f + ';').join('') + labels.join('') + `amix=inputs=${labels.length}:normalize=0,${own.sounds ? 'alimiter=limit=0.9:level=0,' : ''}apad=whole_dur=${duration.toFixed(3)}[o]`;
 const out = path.join(root, 'videos', `${script.id}.mp4`); fs.mkdirSync(path.dirname(out), { recursive: true });
 execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(FPS), '-i', path.join(frames, '%05d.jpg'), ...ins, '-filter_complex', mix, '-map', '0:v', '-map', '[o]',
   '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-preset', 'medium', '-c:a', 'aac', '-b:a', '128k', '-t', duration.toFixed(3), '-movflags', '+faststart', out], { stdio: 'inherit' });
