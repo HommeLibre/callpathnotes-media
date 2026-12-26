@@ -1,0 +1,85 @@
+{
+  "id": "197-battery-race",
+  "title": "1% Battery. 12 Callers Ahead. Would You Risk It?",
+  "series": "Hold / The Game",
+  "episode": "01",
+  "fps": 30,
+  "oneOff": true,
+  "seconds": 17.67,
+  "scenes": [
+    {
+      "at": 0.03,
+      "end": 2.605625,
+      "say": "One percent battery. Twelve callers ahead of you.",
+      "voice": "af_heart"
+    },
+    {
+      "at": 2.695625,
+      "end": 3.598291666666667,
+      "say": "Would you risk it?",
+      "voice": "af_heart"
+    },
+    {
+      "at": 3.7982916666666666,
+      "end": 4.951375,
+      "say": "You're next in line.",
+      "voice": "bf_emma"
+    },
+    {
+      "at": 5.171375,
+      "end": 6.492583333333333,
+      "say": "Hello? Can you hear me?",
+      "voice": "bf_emma"
+    },
+    {
+      "at": 6.9325833333333335,
+      "end": 8.608958333333334,
+      "say": "Forty minutes on hold. Gone.",
+      "voice": "af_heart"
+    },
+    {
+      "at": 8.728958333333333,
+      "end": 9.521166666666666,
+      "say": "Now rewind.",
+      "voice": "af_heart"
+    },
+    {
+      "at": 9.941166666666666,
+      "end": 11.369166666666667,
+      "say": "Press one for a callback.",
+      "voice": "bf_emma"
+    },
+    {
+      "at": 11.489166666666666,
+      "end": 13.9615,
+      "say": "Same spot in line. Time to find a charger.",
+      "voice": "af_heart"
+    },
+    {
+      "at": 14.1815,
+      "end": 15.340541666666667,
+      "say": "Would you trust that button?",
+      "voice": "af_heart"
+    },
+    {
+      "at": 15.460541666666666,
+      "end": 17.359416666666668,
+      "say": "Follow Call Path Notes for round two.",
+      "voice": "af_heart"
+    }
+  ],
+  "post": {
+    "youtube": {
+      "title": "1% Battery. 12 Callers Ahead. Would You Risk It? #shorts",
+      "description": "Your phone is at 1%. Stay on hold or press 1 for a callback? Tell us if they actually called you back.\n\nFollow Call Path Notes for the next shift.\nOriginal animated fiction with AI voices. No real calls or customer data.\n\n#OnHold #PhoneBattery #CallCenter #OddlySatisfying",
+      "tags": [
+        "OnHold",
+        "PhoneBattery",
+        "CallCenter",
+        "OddlySatisfying",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "Your phone is at 1%. Stay on hold or press 1 for a callback? Tell us if they actually called you back. #OnHold #PhoneBattery #CallCenter #OddlySatisfying #CallPathNotes"
+  }
+}

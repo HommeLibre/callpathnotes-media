@@ -1,0 +1,79 @@
+{
+  "id": "198-hot-mic-cat",
+  "title": "She Forgot to Mute. Her Cat Got Hired.",
+  "series": "Support / After Hours",
+  "episode": "01",
+  "fps": 30,
+  "oneOff": true,
+  "seconds": 16.57,
+  "scenes": [
+    {
+      "at": 0.03,
+      "end": 1.387875,
+      "say": "My cat could do this job.",
+      "voice": "af_heart"
+    },
+    {
+      "at": 1.557875,
+      "end": 2.874458333333333,
+      "say": "Wait. Did I hit mute?",
+      "voice": "af_heart"
+    },
+    {
+      "at": 3.434458333333333,
+      "end": 5.38325,
+      "say": "No. Is your cat free on Saturdays?",
+      "voice": "bf_emma"
+    },
+    {
+      "at": 6.03325,
+      "end": 6.998083333333334,
+      "say": "We hired him.",
+      "voice": "bf_emma"
+    },
+    {
+      "at": 7.118083333333334,
+      "end": 9.29925,
+      "say": "First call. A customer wants to cancel.",
+      "voice": "af_heart"
+    },
+    {
+      "at": 9.44925,
+      "end": 10.232833333333334,
+      "say": "He hangs up.",
+      "voice": "af_heart"
+    },
+    {
+      "at": 10.622833333333332,
+      "end": 12.888125,
+      "say": "First five-star review we've had all week.",
+      "voice": "bf_emma"
+    },
+    {
+      "at": 13.098125,
+      "end": 14.034541666666666,
+      "say": "What would you name him?",
+      "voice": "af_heart"
+    },
+    {
+      "at": 14.164541666666667,
+      "end": 16.305541666666667,
+      "say": "Follow Call Path Notes for his next shift.",
+      "voice": "af_heart"
+    }
+  ],
+  "post": {
+    "youtube": {
+      "title": "She Forgot to Mute. Her Cat Got Hired. #shorts",
+      "description": "The mic was on. Now the cat works Saturdays. What name goes on his headset?\n\nFollow Call Path Notes for the next shift.\nOriginal animated fiction with AI voices. No real calls or customer data.\n\n#CustomerService #CatComedy #CallCenterLife #HotMic",
+      "tags": [
+        "CustomerService",
+        "CatComedy",
+        "CallCenterLife",
+        "HotMic",
+        "Call Path Notes"
+      ]
+    },
+    "tiktok": "The mic was on. Now the cat works Saturdays. What name goes on his headset? #CustomerService #CatComedy #CallCenterLife #HotMic #CallPathNotes"
+  }
+}
