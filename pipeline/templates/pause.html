@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+body{margin:0}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script src="flags.js"></script>
+<script src="viral.js"></script>
+<script>
+// Pause game: the years spin, a gift shows only while the counter says 2027. Pause on it to get yours. Made to loop.
+// data: {items: "flags" | [[emoji, text], ...], seed, card: line above the gift, ask: line under it}
+const CYC=.5,HOLD=.2,YEARS=[2024,2025,2026];let END,SND=[],D,IT,FL=[];
+window.setup=async tl=>{TL=tl;END=tl.duration;D=tl.data;await fonts();reseed(D.seed||3);
+  IT=D.items==='flags'?FLAGS.map((f,i)=>[i,f[0]]):D.items.slice();for(let i=IT.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[IT[i],IT[j]]=[IT[j],IT[i]]}
+  if(D.items==='flags')await Promise.all(FLAGS.map(async([n,src],i)=>{const im=new Image();im.src=src;await im.decode();FL[i]=im}));
+  const s=(t,kind,o)=>{if(t>=0&&t<END-.03)SND.push({t,kind,...o})};s(0,'pad',{gain:.015});const n=Math.round(END/CYC),P=[60,64,67,72,76,72,67,64];
+  for(let k=0;k<n;k++){for(let j=0;j<3;j++)s(k*CYC+HOLD+j*.1,'click',{gain:.3,pan:(j-1)*.5});s(k*CYC,'bell',{midi:P[k%8]+12,gain:.2});s(k*CYC,'thud',{gain:.45})}
+  window.info={gifts:Math.min(n,IT.length),cycles:n};window.setTime(0)};
+window.sounds=()=>SND;
+let rays;function sun(t,a){x.save();x.translate(540,985);x.rotate(t*.25);for(let q=0;q<16;q++){x.rotate(TAU/16);x.beginPath();x.moveTo(0,0);x.lineTo(-120,-1300);x.lineTo(120,-1300);x.fillStyle=`rgba(255,215,94,${a})`;x.fill()}x.restore()}
+function spark(t){reseed(9);for(let i=0;i<46;i++){const X=rnd()*1080,sp=60+rnd()*190,Y=((rnd()*2000-t*sp)%2000+2000)%2000,r=2+rnd()*5;x.globalAlpha=.25+.5*Math.abs(Math.sin(t*3+i));dot(X,Y,r,i%3?YEL:SKY)}x.globalAlpha=1}
+window.setTime=t=>{night(960);const k=Math.floor(t/CYC+1e-6),u=t-k*CYC,hit=u<HOLD-1e-6,it=IT[k%IT.length],year=hit?2027:YEARS[Math.min(2,Math.floor((u-HOLD+1e-6)/.1))];
+  sun(t,.05);spark(t);
+  // Year counter
+  const z=hit?1+.06*Math.exp(-u*16):.92;at(540,560,z,()=>{x.save();x.shadowColor=hit?'rgba(255,215,94,.55)':'transparent';x.shadowBlur=60;x.font='600 330px Inter';x.textAlign='center';x.textBaseline='middle';x.fillStyle=hit?YEL:'#5D6C92';x.fillText(year,0,0);x.restore()});
+  // Card: the gift on 2027, a closed card on the other years
+  const Y=1000;box(150,Y-265,780,530,60,hit?'#FFFFFF':'#1B2747',hit?YEL:'#3A4A78',12);
+  if(hit){txt(D.card,540,Y-200,46,{color:'#5D6C92',W:700});
+    if(D.items==='flags'){x.save();x.beginPath();x.roundRect(370,Y-150,340,255,26);x.clip();x.drawImage(FL[it[0]],370,Y-192,340,340);x.restore();box(370,Y-150,340,255,26,null,'rgba(23,32,46,.25)',4)}else emoji(it[0],540,Y-28,240);
+    rich(it[1],540,Y+186,92,{color:INK,font:'Inter',W:700})}
+  else{txt('?',540,Y+10,300,{color:'#3A4A78'})}
+  txt(D.ask,540,1360,58,{color:WHITE});shout(t,232,92);signature('#FFFFFF','')};
+</script></html>

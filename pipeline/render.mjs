@@ -29,6 +29,8 @@ await Promise.all(Array.from({ length: jobs }, async (_, job) => {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   await page.goto(pathToFileURL(tpl).href);
   await page.evaluate(tl => window.setup(tl), { title: script.title, episode: script.episode || "", diagram: script.diagram || {}, links: script.links || [], data: script.data || {}, scenes, duration });
+  // "follow": "text" adds the subscribe badge of kit.js over the last seconds ("followAt": earlier start, "followY": other height).
+  if (script.follow) await page.evaluate(([text, end, from, y]) => { if (!window.follow) throw new Error('"follow" needs a page built on kit.js'); const draw = window.setTime; window.setTime = t => { draw(t); window.follow(t, text, end, from ?? undefined, y ?? undefined); }; }, [script.follow, duration, script.followAt ?? null, script.followY ?? null]);
   // A template that draws on a canvas exposes frame() (JPEG data URL), much faster than a screenshot; sounds() lists timed effects.
   const mine = await page.evaluate(() => ({ frame: !!window.frame, sounds: window.sounds ? window.sounds() : null })); if (!job) own = mine;
   for (let i = Math.floor(n * job / jobs); i < Math.floor(n * (job + 1) / jobs); i++) { const file = path.join(frames, `${String(i).padStart(5, '0')}.jpg`);

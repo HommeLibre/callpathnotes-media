@@ -1,0 +1,53 @@
+{
+ "id": "200-pause-country",
+ "title": "Pause on 2027: Which Country Will You Visit? 🌍",
+ "series": "Pause on 2027",
+ "episode": "",
+ "template": "pause.html",
+ "oneOff": true,
+ "fps": 60,
+ "seconds": 9,
+ "follow": "Your 2027 superpower|is tomorrow. Follow!",
+ "followAt": 0,
+ "data": {
+  "items": "flags",
+  "seed": 3,
+  "card": "You are going to",
+  "ask": "Comment what you got 👇"
+ },
+ "scenes": [
+  {
+   "at": 0.05,
+   "say": "Pause on twenty twenty-seven. Where are you going?",
+   "caption": "Pause on *2027* 🎆|Where are you going?"
+  },
+  {
+   "at": 4.0,
+   "say": "Comment what you got."
+  },
+  {
+   "at": 5.7,
+   "say": "And follow: tomorrow, your superpower."
+  }
+ ],
+ "post": {
+  "linkedin": "Pause on 2027. Which country did you get?\n\nJust for fun. Voice-over is AI-generated.\n\n#2027 #NewYear",
+  "youtube": {
+   "title": "Pause on 2027: Which Country Will You Visit? 🌍 #shorts",
+   "description": "The years spin. Pause exactly on 2027 to reveal yours. Which country did you get? Write it in the comments.\n\nSubscribe: a new challenge every day until New Year, then a new simulation every day.\n\nJust for fun, results are random. AI-generated voice-over. Images and sounds by Call Path Notes. Flags: flag-icons (MIT).\n\n#2027 #NewYear #PauseChallenge #Shorts",
+   "tags": [
+    "pause challenge",
+    "pause on 2027",
+    "which country",
+    "travel 2027",
+    "new year 2027",
+    "happy new year",
+    "2027 challenge",
+    "screenshot challenge",
+    "fun challenge",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "Pause on 2027 🎆 Which country did you get? 🌍 Follow for tomorrow's challenge. Voice-over is AI-generated. #2027 #newyear #pausechallenge #travel #fyp"
+ }
+}

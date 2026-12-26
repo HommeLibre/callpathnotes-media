@@ -127,8 +127,10 @@ def check(path):
         errors.append(f"file name must be {s['id']}.json")
     if not str(s.get("title", "")).strip():
         errors.append("title is missing")
+    if len(str(s.get("follow", ""))) > 64:
+        errors.append("follow is longer than 64 characters")
     scenes = s.get("scenes")
-    if not isinstance(scenes, list) or not MIN_SCENES <= len(scenes) <= MAX_SCENES:
+    if not isinstance(scenes, list) or not (1 if s.get("oneOff") else MIN_SCENES) <= len(scenes) <= MAX_SCENES:
         errors.append(f"scenes: {MIN_SCENES} to {MAX_SCENES} expected")
         scenes = []
     words = 0

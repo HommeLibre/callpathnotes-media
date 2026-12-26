@@ -52,3 +52,9 @@ function signature(color=INK,note='Simulated example'){
   x.fillText('Call Path Notes',540,120);x.font='600 26px Inter';if(note)x.fillText(note,540,1780);x.restore()}
 
 window.frame=()=>cv.toDataURL('image/jpeg',.93);
+
+// Reason to subscribe, drawn by render.mjs over the last seconds of every video whose script has "follow": "text".
+window.follow=(t,text,end,from,Y=1545)=>{const a=from??end-3.2,p=spring(t,a,.45);if(p<=0)return;const pulse=1+.03*Math.sin((t-a)*9);x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;
+  at(540,Y,p*pulse,()=>{x.font='600 46px Inter';const L=text.split('|'),w=Math.min(960,Math.max(330,...L.map(l=>x.measureText(l).width+150))),h=L.length>1?176:112;x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=26;box(-w/2,-h/2,w,h,h>120?50:56,'#FF3B4E');x.shadowBlur=0;
+    dot(-w/2+58,0,32,'#FFFFFF');line([[-w/2+43,0],[-w/2+73,0]],'#FF3B4E',9);line([[-w/2+58,-15],[-w/2+58,15]],'#FF3B4E',9);
+    L.forEach((l,i)=>rich(l,42,(i-(L.length-1)/2)*58,46,{color:'#FFFFFF',font:'Inter',W:w-140}))});x.restore()};
