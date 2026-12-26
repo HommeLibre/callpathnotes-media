@@ -1,92 +1,99 @@
 {
- "updatedAt": "2026-12-25T12:19:22+01:00",
+ "updatedAt": "2026-12-26T06:25:49+01:00",
  "youtube": {
   "subscribers": 2,
-  "views": 1645,
-  "videoViews": 1650
+  "views": 1655,
+  "videoViews": 1662
  },
  "tiktok": {
   "views": 2484,
   "likes": 21,
-  "posts": 43
+  "posts": 46
  },
  "linkedin": {
   "reactions": 0,
-  "impressions": 91
+  "impressions": 111
  },
  "ideasPending": 0,
  "upcoming": [
   {
-   "id": "044-message-expiry",
-   "title": "Yesterday's warning is still playing",
-   "date": "2026-12-25",
-   "time": "08:30",
+   "id": "139-tomorrow-callback-fields",
+   "title": "Callback promised. When?",
+   "date": "2026-12-26",
+   "time": "12:15",
    "networks": [
     "linkedin",
     "tiktok"
    ]
   },
   {
-   "id": "057-oldest-wait",
-   "title": "The average wait is hiding something",
-   "date": "2026-12-25",
-   "time": "11:00",
-   "networks": [
-    "tiktok"
-   ]
-  },
-  {
-   "id": "136-tomorrow-wrong-tool",
-   "title": "I only asked for status!",
-   "date": "2026-12-25",
-   "time": "12:15",
-   "networks": [
-    "tiktok"
-   ]
-  },
-  {
-   "id": "069-thirty-seconds",
-   "title": "Just thirty seconds?",
-   "date": "2026-12-25",
-   "time": "13:30",
-   "networks": [
-    "tiktok"
-   ]
-  },
-  {
-   "id": "094-aws-queue-transfer",
-   "title": "Please call the other number",
-   "date": "2026-12-25",
-   "time": "15:30",
-   "networks": [
-    "tiktok"
-   ]
-  },
-  {
-   "id": "081-transcript-word",
-   "title": "It missed one word",
-   "date": "2026-12-25",
-   "time": "17:00",
-   "networks": [
-    "tiktok"
-   ]
-  },
-  {
-   "id": "137-tomorrow-refund-clause",
-   "title": "That refund deadline expired.",
-   "date": "2026-12-25",
+   "id": "140-tomorrow-specialist",
+   "title": "A second AI just took over.",
+   "date": "2026-12-26",
    "time": "18:15",
    "networks": [
     "tiktok"
    ]
   },
   {
-   "id": "020-diff-review",
-   "title": "Review the change, not the whole flow",
-   "date": "2026-12-25",
-   "time": "19:30",
+   "id": "141-tomorrow-forecast",
+   "title": "Fewer calls. Longer conversations.",
+   "date": "2026-12-26",
+   "time": "20:30",
    "networks": [
     "tiktok"
+   ]
+  },
+  {
+   "id": "142-tomorrow-booking-approval",
+   "title": "The guest said yes. Booking blocked.",
+   "date": "2026-12-27",
+   "time": "12:15",
+   "networks": [
+    "linkedin",
+    "tiktok",
+    "youtube"
+   ]
+  },
+  {
+   "id": "143-tomorrow-chat-trace",
+   "title": "The chat lost my order.",
+   "date": "2026-12-27",
+   "time": "18:15",
+   "networks": [
+    "tiktok",
+    "youtube"
+   ]
+  },
+  {
+   "id": "191-machine-thousand-callers",
+   "title": "1,000 callers. 3 agents.",
+   "date": "2026-12-27",
+   "time": "20:30",
+   "networks": [
+    "tiktok",
+    "youtube"
+   ]
+  },
+  {
+   "id": "145-tomorrow-greeting-test",
+   "title": "Hello passed. Which department?",
+   "date": "2026-12-28",
+   "time": "12:15",
+   "networks": [
+    "linkedin",
+    "tiktok",
+    "youtube"
+   ]
+  },
+  {
+   "id": "146-tomorrow-workload",
+   "title": "Same calls. Double the work.",
+   "date": "2026-12-28",
+   "time": "18:15",
+   "networks": [
+    "tiktok",
+    "youtube"
    ]
   }
  ],
@@ -396,55 +403,22 @@
    "id": "069-thirty-seconds",
    "title": "Just thirty seconds?",
    "date": "2026-12-25",
-   "time": "13:30"
-  },
-  {
-   "id": "094-aws-queue-transfer",
-   "title": "Please call the other number",
-   "date": "2026-12-25",
-   "time": "15:30"
-  },
-  {
-   "id": "081-transcript-word",
-   "title": "It missed one word",
-   "date": "2026-12-25",
-   "time": "17:00"
+   "time": "13:30",
+   "tt": 0
   },
   {
    "id": "137-tomorrow-refund-clause",
    "title": "That refund deadline expired.",
    "date": "2026-12-25",
-   "time": "18:15"
-  },
-  {
-   "id": "020-diff-review",
-   "title": "Review the change, not the whole flow",
-   "date": "2026-12-25",
-   "time": "19:30"
+   "time": "18:15",
+   "tt": 0
   },
   {
    "id": "138-tomorrow-summary-language",
    "title": "English call. Spanish summary?",
    "date": "2026-12-25",
-   "time": "20:30"
-  },
-  {
-   "id": "095-aws-callback-loop",
-   "title": "The callback that keeps calling back",
-   "date": "2026-12-25",
-   "time": "21:30"
-  },
-  {
-   "id": "033-missing-prompt",
-   "title": "The greeting is silent",
-   "date": "2026-12-26",
-   "time": "08:30"
-  },
-  {
-   "id": "045-prompt-preview",
-   "title": "Our hours are nine minus five",
-   "date": "2026-12-26",
-   "time": "11:00"
+   "time": "20:30",
+   "tt": 0
   },
   {
    "id": "139-tomorrow-callback-fields",
@@ -453,46 +427,16 @@
    "time": "12:15"
   },
   {
-   "id": "058-zero-calls",
-   "title": "Zero calls can be an incident",
-   "date": "2026-12-26",
-   "time": "13:30"
-  },
-  {
-   "id": "096-aws-bedrock-lambda",
-   "title": "Smart answer, eight seconds of silence",
-   "date": "2026-12-26",
-   "time": "15:30"
-  },
-  {
-   "id": "070-extra-transfer",
-   "title": "Another transfer, another wait",
-   "date": "2026-12-26",
-   "time": "17:00"
-  },
-  {
    "id": "140-tomorrow-specialist",
    "title": "A second AI just took over.",
    "date": "2026-12-26",
    "time": "18:15"
   },
   {
-   "id": "082-summary-promise",
-   "title": "The summary forgot the promise",
+   "id": "141-tomorrow-forecast",
+   "title": "Fewer calls. Longer conversations.",
    "date": "2026-12-26",
-   "time": "19:30"
-  },
-  {
-   "id": "021-queue-dependencies",
-   "title": "One queue, five dependencies",
-   "date": "2026-12-27",
-   "time": "08:30"
-  },
-  {
-   "id": "034-test-real-number",
-   "title": "Your test called a real customer",
-   "date": "2026-12-27",
-   "time": "11:00"
+   "time": "20:30"
   },
   {
    "id": "142-tomorrow-booking-approval",
@@ -501,58 +445,16 @@
    "time": "12:15"
   },
   {
-   "id": "046-edit-rights",
-   "title": "Everyone has admin access",
-   "date": "2026-12-27",
-   "time": "13:30"
-  },
-  {
-   "id": "098-aws-step-by-step-guides",
-   "title": "The agent guide that never opened",
-   "date": "2026-12-27",
-   "time": "15:30"
-  },
-  {
-   "id": "059-online-unreachable",
-   "title": "Your agents are online but unreachable",
-   "date": "2026-12-27",
-   "time": "17:00"
-  },
-  {
    "id": "143-tomorrow-chat-trace",
    "title": "The chat lost my order.",
    "date": "2026-12-27",
    "time": "18:15"
   },
   {
-   "id": "071-calling-twice",
-   "title": "Same issue. Two calls.",
-   "date": "2026-12-27",
-   "time": "19:30"
-  },
-  {
-   "id": "144-tomorrow-model-test",
-   "title": "Both models said yes. Oops.",
+   "id": "191-machine-thousand-callers",
+   "title": "1,000 callers. 3 agents.",
    "date": "2026-12-27",
    "time": "20:30"
-  },
-  {
-   "id": "099-aws-customer-profiles",
-   "title": "Loyal customer, unknown caller",
-   "date": "2026-12-27",
-   "time": "21:30"
-  },
-  {
-   "id": "083-quality-score",
-   "title": "Perfect score, unhappy callers",
-   "date": "2026-12-28",
-   "time": "08:30"
-  },
-  {
-   "id": "022-rollback-test",
-   "title": "Could you roll back this change?",
-   "date": "2026-12-28",
-   "time": "11:00"
   },
   {
    "id": "145-tomorrow-greeting-test",
@@ -561,58 +463,16 @@
    "time": "12:15"
   },
   {
-   "id": "035-smoke-test",
-   "title": "Five calls before every release",
-   "date": "2026-12-28",
-   "time": "13:30"
-  },
-  {
-   "id": "100-aws-cases",
-   "title": "One problem, three new cases",
-   "date": "2026-12-28",
-   "time": "15:30"
-  },
-  {
-   "id": "047-empty-cell",
-   "title": "One empty cell, the wrong team",
-   "date": "2026-12-28",
-   "time": "17:00"
-  },
-  {
    "id": "146-tomorrow-workload",
    "title": "Same calls. Double the work.",
    "date": "2026-12-28",
    "time": "18:15"
   },
   {
-   "id": "060-test-call",
-   "title": "Can customers actually reach you?",
-   "date": "2026-12-28",
-   "time": "19:30"
-  },
-  {
-   "id": "147-tomorrow-lex-slots",
-   "title": "I already gave you Friday!",
+   "id": "192-call-sorry-bot",
+   "title": "The bot that says sorry",
    "date": "2026-12-28",
    "time": "20:30"
-  },
-  {
-   "id": "101-aws-tasks",
-   "title": "The task nobody ever saw",
-   "date": "2026-12-28",
-   "time": "21:30"
-  },
-  {
-   "id": "072-failed-callback",
-   "title": "Nobody picked up",
-   "date": "2026-12-29",
-   "time": "08:30"
-  },
-  {
-   "id": "084-double-verification",
-   "title": "I already did that",
-   "date": "2026-12-29",
-   "time": "11:00"
   },
   {
    "id": "148-tomorrow-wrong-manual",
@@ -621,58 +481,16 @@
    "time": "12:15"
   },
   {
-   "id": "023-backup-restore",
-   "title": "Is your contact center backup usable?",
-   "date": "2026-12-29",
-   "time": "13:30"
-  },
-  {
-   "id": "102-aws-chat-widget",
-   "title": "The chat bubble that shows an error",
-   "date": "2026-12-29",
-   "time": "15:30"
-  },
-  {
-   "id": "036-config-drift",
-   "title": "Approved, then outdated",
-   "date": "2026-12-29",
-   "time": "17:00"
-  },
-  {
    "id": "149-tomorrow-receipt-pdf",
    "title": "One letter. Wrong order.",
    "date": "2026-12-29",
    "time": "18:15"
   },
   {
-   "id": "048-bulk-import",
-   "title": "You fixed one row. The import changed more.",
-   "date": "2026-12-29",
-   "time": "19:30"
-  },
-  {
-   "id": "150-tomorrow-awkward-pause",
-   "title": "The bot stole my turn!",
+   "id": "193-call-endless-menu",
+   "title": "The menu that never ends",
    "date": "2026-12-29",
    "time": "20:30"
-  },
-  {
-   "id": "103-aws-sms",
-   "title": "Agents reply, customers get nothing",
-   "date": "2026-12-29",
-   "time": "21:30"
-  },
-  {
-   "id": "061-menu-loop",
-   "title": "Detect a menu loop before complaints",
-   "date": "2026-12-30",
-   "time": "08:30"
-  },
-  {
-   "id": "073-transcription-volume",
-   "title": "Every minute gets transcribed",
-   "date": "2026-12-30",
-   "time": "11:00"
   },
   {
    "id": "151-tomorrow-side-door",
@@ -681,58 +499,16 @@
    "time": "12:15"
   },
   {
-   "id": "085-reason-code",
-   "title": "That's not why I called",
-   "date": "2026-12-30",
-   "time": "13:30"
-  },
-  {
-   "id": "104-aws-outbound-campaigns",
-   "title": "Agents talking to voicemail all day",
-   "date": "2026-12-30",
-   "time": "15:30"
-  },
-  {
-   "id": "024-concurrent-edit",
-   "title": "When two admins edit the same flow",
-   "date": "2026-12-30",
-   "time": "17:00"
-  },
-  {
    "id": "152-tomorrow-goodbye",
    "title": "Disconnected. Failed for no goodbye?",
    "date": "2026-12-30",
    "time": "18:15"
   },
   {
-   "id": "037-missing-integration",
-   "title": "The menu works. Then silence.",
-   "date": "2026-12-30",
-   "time": "19:30"
-  },
-  {
-   "id": "153-tomorrow-shrinkage",
-   "title": "Fully staffed. Still short.",
+   "id": "195-machine-lost-call",
+   "title": "Watch one call get lost",
    "date": "2026-12-30",
    "time": "20:30"
-  },
-  {
-   "id": "105-aws-contact-records",
-   "title": "Where every call leaves a record",
-   "date": "2026-12-30",
-   "time": "21:30"
-  },
-  {
-   "id": "049-approval-levels",
-   "title": "A typo waits. A routing change skips.",
-   "date": "2026-12-31",
-   "time": "08:30"
-  },
-  {
-   "id": "062-wrong-language",
-   "title": "The right queue, the wrong language",
-   "date": "2026-12-31",
-   "time": "11:00"
   },
   {
    "id": "154-tomorrow-refund-denied",
@@ -741,58 +517,16 @@
    "time": "12:15"
   },
   {
-   "id": "074-old-recordings",
-   "title": "Still storing last year?",
-   "date": "2026-12-31",
-   "time": "13:30"
-  },
-  {
-   "id": "106-aws-agent-events",
-   "title": "The wallboard that froze",
-   "date": "2026-12-31",
-   "time": "15:30"
-  },
-  {
-   "id": "086-ticket-closed",
-   "title": "Closed without a fix",
-   "date": "2026-12-31",
-   "time": "17:00"
-  },
-  {
    "id": "155-tomorrow-case-fields",
    "title": "Why show billing to dispatch?",
    "date": "2026-12-31",
    "time": "18:15"
   },
   {
-   "id": "025-emergency-change",
-   "title": "The emergency change nobody documented",
-   "date": "2026-12-31",
-   "time": "19:30"
-  },
-  {
-   "id": "156-tomorrow-two-issues",
-   "title": "Parcel found. Address still wrong.",
+   "id": "194-secret-hold-music",
+   "title": "Why hold music sounds awful",
    "date": "2026-12-31",
    "time": "20:30"
-  },
-  {
-   "id": "107-aws-transfer-records",
-   "title": "One caller, two contact records",
-   "date": "2026-12-31",
-   "time": "21:30"
-  },
-  {
-   "id": "038-half-release",
-   "title": "Only half went live",
-   "date": "2027-01-01",
-   "time": "08:30"
-  },
-  {
-   "id": "050-undo-update",
-   "title": "Bring yesterday back",
-   "date": "2027-01-01",
-   "time": "11:00"
   },
   {
    "id": "157-tomorrow-outage",
@@ -801,47 +535,23 @@
    "time": "12:15"
   },
   {
-   "id": "063-alert-fatigue",
-   "title": "Why nobody responds to alerts",
-   "date": "2027-01-01",
-   "time": "13:30"
-  },
-  {
-   "id": "108-aws-athena-partitions",
-   "title": "The query that read a whole year",
-   "date": "2027-01-01",
-   "time": "15:30"
-  },
-  {
-   "id": "075-shared-costs",
-   "title": "Whose bill is this?",
-   "date": "2027-01-01",
-   "time": "17:00"
-  },
-  {
    "id": "158-tomorrow-upsell",
    "title": "Penalized for skipping the upsell?",
    "date": "2027-01-01",
    "time": "18:15"
   },
   {
-   "id": "087-real-resolution",
-   "title": "Was it really solved?",
-   "date": "2027-01-01",
-   "time": "19:30"
+   "id": "160-tomorrow-case-handoff",
+   "title": "Transferred. Wrong ticket.",
+   "date": "2027-01-02",
+   "time": "12:15"
   },
   {
-   "id": "159-tomorrow-order-gateway",
-   "title": "My order took a detour.",
-   "date": "2027-01-01",
-   "time": "20:30"
-  },
-  {
-   "id": "109-aws-cloudwatch-alarms",
-   "title": "Every dashboard green, callers stuck",
-   "date": "2027-01-01",
-   "time": "21:30"
+   "id": "161-tomorrow-low-ratings",
+   "title": "Satisfaction fell. Blame the agent?",
+   "date": "2027-01-02",
+   "time": "18:15"
   }
  ],
- "alert": "Limite YouTube : les vidéos de 20 h 30 et 21 h 30 sortiront dans la nuit (nouvel essai automatique)."
+ "alert": null
 }
