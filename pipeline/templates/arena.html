@@ -37,7 +37,8 @@ function run(seed,maxT){
   const w=B.findIndex(b=>b.out<0);return{B,T,hits,outs,near,win,winner:w<0?-1:B[w].c,wi:w}}
 window.trial=seed=>{const r=run(seed,40);return{seed,win:r.win,winner:r.winner<0?'':FLAGS[r.winner][0],outs:r.outs.map(o=>[+o[0].toFixed(2),FLAGS[o[1]][0]])}};
 
-window.setup=async tl=>{TL=tl;END=tl.duration;await fonts();
+window.setup=async tl=>{TL=tl;END=tl.duration;await fonts();for(const [i,n,src] of tl.data.swap||[])FLAGS[i]=[n,src];   // another country for this video
+
   await Promise.all(FLAGS.map(async([n,src],i)=>{const im=new Image();im.src=src;await im.decode();const s=document.createElement('canvas');s.width=s.height=208;const g=s.getContext('2d');
     g.save();g.beginPath();g.arc(104,104,98,0,7);g.clip();g.drawImage(im,4,4,200,200);const l=g.createRadialGradient(72,62,6,104,104,104);l.addColorStop(0,'rgba(255,255,255,.42)');l.addColorStop(.4,'rgba(255,255,255,.05)');l.addColorStop(.75,'rgba(0,0,0,0)');l.addColorStop(1,'rgba(0,0,0,.42)');g.fillStyle=l;g.fillRect(0,0,208,208);g.restore();g.beginPath();g.arc(104,104,98,0,7);g.strokeStyle='#fff';g.lineWidth=7;g.stroke();
     const d=document.createElement('canvas');d.width=d.height=208;const h=d.getContext('2d');h.filter='grayscale(1) brightness(.5)';h.drawImage(s,0,0);FL[i]=[s,d]}));
@@ -77,8 +78,10 @@ window.setTime=t=>{const f=t*FPS,T=SIM.T,i=Math.min(T.length-1,Math.floor(f)),j=
   // Headline
   const H=[[0,'32 countries.|*1 survives.*']];const tn=m=>SIM.outs[NC-m-1][0];H.push([tn(24)+.05,'Is yours|*still in?*']);H.push([tn(10)+.05,'Only 10|*still alive*']);H.push([tn(5)+.05,'*Final 5*']);H.push([tn(3)+.05,'*Final 3*']);H.push([tn(2)+.05,`${FLAGS[SIM.B.find(b=>b.out>SIM.win-.001&&b.c!==SIM.winner).c][0]}|*vs ${FLAGS[SIM.winner][0]}*`]);H.push([SIM.win+.05,`*${FLAGS[SIM.winner][0]}*|wins!`]);H.push([SIM.win+1.9,'Your country lost?|*Ask for a rematch*']);
   if(tn(2)>0){const flip=SIM.winner%2;if(flip)H[5][1]=`${FLAGS[SIM.winner][0]}|*vs ${H[5][1].split('|')[0]}*`}
+  // data.heads: other headlines, same moments (start, 24, 10, 5, 3, 2 left, winner, end).
+  (TL.data.heads||[]).forEach((h,i)=>{if(h)H[i][1]=h});
   const hd=H.filter(q=>q[0]<=t).pop(),p=hd[0]===0?1:spring(t,hd[0],.4),two=hd[1].includes('|');
   x.save();x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=20;at(540,two?262:310,.8+.2*p,()=>rich(hd[1],0,-(two?50:0),92,{color:'#fff',hot:'#FFD75E',font:'Inter'}));
   if(!won){const d=lastOut?t-lastOut[0]:9;at(540,450,1+.25*Math.exp(-d*8),()=>rich(`${n} left`,0,0,74,{color:'#fff',font:'Inter'}))}x.restore();
-  signature('#FFFFFF','')};
+  signature('#FFFFFF',TL.data.heads?'Simulated example':'')};
 </script></html>

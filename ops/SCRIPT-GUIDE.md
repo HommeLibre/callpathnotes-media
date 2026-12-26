@@ -78,6 +78,31 @@ Checklist, all of it before the push:
 
 If no idea passes the checklist that day, publish nothing at 20:30. An empty slot costs less than a weak video.
 
+## Viral contact center videos
+
+Owner's decision, 26/12/2026. It replaces the length, structure and visuals of "Contact center of tomorrow" (the facts rules of that section stay). Reason: the explained episodes made 0 to 5 views on YouTube, one reached 164; the two simulations of 26/12 passed 690 and 780 in a few hours.
+
+**Recipe.** One contact center idea, told as something that happens to objects, that anyone understands with the sound off.
+1. 18 to 24 seconds, 25 to 45 spoken words, first line at `"at": 0.05`, nobody explains anything.
+2. Frame 0 is complete and already moving: a headline of at most 7 words with a number, a danger or a challenge ("The AI host says YES to everyone", "4 machines. Watch PINE").
+3. One thing to follow with the eyes (a crowd, a word, a flag, a counter) and tension that grows: more balls, faster beat, cracks, fewer survivors.
+4. A crash, a spill, a loss or a reveal between 55 and 75 % of the length.
+5. Then the lesson in one short line, seen and not explained: one rule, one number, one guilty machine.
+6. The last line is a question people want to answer in the comments ("Which side is your Monday?"). No "follow", no "save this", no logo at the end.
+7. No product name in the picture or the voice. Product names, the practice and the checklist go into the description, the tags and the LinkedIn text.
+8. Title: the hook, then one emoji, then ` #shorts`. Description: what happens, the question, the series line, the disclaimer. TikTok: hook, question, disclaimer, 5 hashtags, with broad ones first (#simulation, #satisfying, #ai, #fail) and one or two of the trade.
+9. Never the same page two slots in a row. Three uses of a page a week at most; otherwise draw a new one from `kit.js` and `viral.js` (night stage, headline, emoji, agent face, marble physics).
+
+| Page | What happens | Data | Model |
+|---|---|---|---|
+| `relay.html` | A message crosses four machines; one loses or changes a word. The camera falls with it, then rewinds to the guilty one | `start`, `steps` (`name`, `emoji`, `text`, `at`, `lost`), `result`, `rewind`, `culprit`, `verdict` | 143, 149, 151 |
+| `split.html` | Two agents, the same calls at the same moments, one difference; one side overflows | `calls`, `over`, `left`/`right` (`label`, `each`), `reveal` | 146 |
+| `roof.html` | An AI host lets everybody in until the roof falls; then a human limit | `max`, `asks`, `collapse`, `rebuild` | 142 |
+| `arena.html` | 32 flags, one gap, one survivor | `seed`, `swap`, `heads` | 148 (`window.trial(seed)` to choose a run) |
+| `crush.html`, `tower.html`, `lights.html` | Multiplying balls, a growing tower, lights that go out | see 196, 197, 198 | |
+
+Checks before the push: the voice lines do not overlap (`pipeline/tts.py` gives their lengths), nothing passes over the headline, the numbers shown are true in the simulation, "Simulated example" is on the picture.
+
 ## Contact center of tomorrow
 
 This series replaces the rules above on length, structure and visuals. Model to copy: `scripts/130-tomorrow-press-one.json`.

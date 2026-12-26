@@ -1,157 +1,85 @@
 {
-  "id": "148-tomorrow-wrong-manual",
-  "title": "Right quote. Wrong country.",
-  "series": "Contact center of tomorrow",
-  "episode": "Contact center of tomorrow · 19",
-  "template": "tomorrow.html",
-  "scenes": [
-    {
-      "say": "Right quote. Wrong country.",
-      "show": {
-        "hook": "Right quote. Wrong country.",
-        "icon": "search",
-        "bg": "coral"
-      }
-    },
-    {
-      "say": "Maeve asks about returning sale boots in Dublin. Watch the AI open the UK manual.",
-      "show": {
-        "rag": {
-          "question": "Can I return sale boots in Dublin?",
-          "docs": [
-            "UK retail",
-            "Ireland retail"
-          ],
-          "pick": 0,
-          "snippet": "Sale boots are final sale.",
-          "answer": "No returns on sale boots.",
-          "step": 1
-        }
-      }
-    },
-    {
-      "say": "It finds a perfect sentence. Sale boots are final sale.",
-      "show": {
-        "rag": {
-          "question": "Can I return sale boots in Dublin?",
-          "docs": [
-            "UK retail",
-            "Ireland retail"
-          ],
-          "pick": 0,
-          "snippet": "Sale boots are final sale.",
-          "answer": "No returns on sale boots.",
-          "step": 2
-        }
-      }
-    },
-    {
-      "say": "So the answer comes back no. Check the cover.",
-      "show": {
-        "rag": {
-          "question": "Can I return sale boots in Dublin?",
-          "docs": [
-            "UK retail",
-            "Ireland retail"
-          ],
-          "pick": 0,
-          "snippet": "Sale boots are final sale.",
-          "answer": "No returns on sale boots.",
-          "step": 3
-        }
-      }
-    },
-    {
-      "say": "Our fictional Irish shop actually accepts those returns.",
-      "show": {
-        "versus": {
-          "left": {
-            "head": "UK retail",
-            "lines": [
-              "Sale boots excluded"
-            ],
-            "mark": "bad"
-          },
-          "right": {
-            "head": "Ireland retail",
-            "lines": [
-              "Sale boots accepted"
-            ],
-            "mark": "good"
-          }
-        }
-      }
-    },
-    {
-      "say": "Amazon Connect can choose among retrieval tools, one per knowledge base. The AI can pick the wrong one.",
-      "show": {
-        "tools": {
-          "head": "Which knowledge base?",
-          "center": "Dublin",
-          "items": [
-            [
-              "UK retail",
-              "doc"
-            ],
-            [
-              "Ireland retail",
-              "doc"
-            ],
-            [
-              "Wholesale",
-              "db"
-            ]
-          ],
-          "active": [
-            1
-          ],
-          "result": "Ireland retail"
-        }
-      }
-    },
-    {
-      "say": "Save this knowledge base check. Name the country, say who the manual covers, and spell out what it excludes.",
-      "show": {
-        "list": [
-          "Name the jurisdiction",
-          "Specify the audience",
-          "List what the source excludes"
-        ],
-        "head": "Knowledge base review",
-        "upto": 3
-      }
-    },
-    {
-      "say": "Follow Call Path Notes for the contact center of tomorrow.",
-      "show": {
-        "big": "Call Path Notes",
-        "sub": "Check the cover before the quote"
-      }
-    }
+ "id": "148-tomorrow-wrong-manual",
+ "title": "32 rulebooks, one answer",
+ "series": "Contact center of tomorrow",
+ "episode": "Contact center of tomorrow · 19",
+ "template": "arena.html",
+ "fps": 60,
+ "seconds": 23,
+ "voice": false,
+ "data": {
+  "seed": 204,
+  "swap": [
+   [
+    30,
+    "Ireland",
+    "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMCAwaDUxMnY1MTJIMHoiLz48cGF0aCBmaWxsPSIjMDA5QTQ5IiBkPSJNMCAwaDE3MC43djUxMkgweiIvPjxwYXRoIGZpbGw9IiNGRjc5MDAiIGQ9Ik0zNDEuMyAwSDUxMnY1MTJIMzQxLjN6Ii8+PC9zdmc+"
+   ]
   ],
-  "post": {
-    "linkedin": "What good is an exact quote from the wrong country’s manual?\n\nAmazon Connect can select among retrieval tools, one per knowledge base. In this simulation the AI picks the UK retail manual for Dublin. Only the fictional Irish shop accepts the sale boots.\n\nBefore the next knowledge base review:\n\n1. Name the jurisdiction.\n2. Specify the audience.\n3. List what the source excludes.\n\nWhich manuals could your AI mix up?\n\nContact center of tomorrow · 19\n\nSimulated example. Voice-over is AI-generated.\n\n#RAG #AmazonConnect #ContactCenter",
-    "youtube": {
-      "title": "Why RAG Quotes the Wrong Policy in Amazon Connect #shorts",
-      "description": "What good is an exact quote from the wrong country’s manual? Amazon Connect can select among retrieval tools, one per knowledge base. In this simulation the AI picks the UK retail manual for Dublin. Only the fictional Irish shop accepts the sale boots.\n\nThe practice: Name the jurisdiction. Specify the audience. List what the source excludes.\n\nEpisode 19 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#RAG #AmazonConnect #ContactCenter #Shorts",
-      "tags": [
-        "RAG wrong knowledge base",
-        "Amazon Connect multiple knowledge bases",
-        "retrieval tool selection",
-        "wrong country policy",
-        "RAG source selection",
-        "knowledge base segmentation",
-        "retrieval augmented generation",
-        "AI knowledge retrieval",
-        "Amazon Connect",
-        "RAG",
-        "contact center AI",
-        "contact center",
-        "call center",
-        "customer service",
-        "Call Path Notes"
-      ]
-    },
-    "tiktok": "Save this source checklist when a convincing quote comes from the wrong manual. #rag #amazonconnect #contactcenter #callcenter #customerservice"
+  "heads": [
+   "Caller in *Ireland*.|Which rules win?",
+   "32 rulebooks.|*AI keeps one*",
+   "Is *Ireland*|still in?",
+   "*Final 5*",
+   "*Final 3*",
+   null,
+   "AI picked|*UK rules*",
+   "The caller was|*in Ireland* 😬"
+  ]
+ },
+ "scenes": [
+  {
+   "at": 0,
+   "say": "A caller in Ireland. Which country's rules will the AI use?",
+   "caption": "Which rules win?"
+  },
+  {
+   "at": 5,
+   "say": "Thirty-two rulebooks, the AI keeps one.",
+   "caption": "AI keeps one"
+  },
+  {
+   "at": 12,
+   "say": "Is Ireland still in?",
+   "caption": "Is Ireland still in?"
+  },
+  {
+   "at": 18,
+   "say": "The final.",
+   "caption": "The final"
+  },
+  {
+   "at": 26,
+   "say": "The AI picked the UK rules.",
+   "caption": "UK rules"
   }
+ ],
+ "post": {
+  "linkedin": "A caller in Ireland. 32 country manuals. The AI keeps one.\n\nIn this simulation the last flag standing is the wrong one: a perfect quote, from the UK manual. That is how an assistant can be precise and wrong at the same time.\n\nBefore the next knowledge base review:\n\n1. Name the jurisdiction.\n2. Specify the audience.\n3. List what the source excludes.\n\nWhich manuals could your AI mix up?\n\nContact center of tomorrow · 19\n\nSimulated example.\n\n#RAG #AmazonConnect #ContactCenter",
+  "youtube": {
+   "title": "Caller in Ireland. 32 Rulebooks. Which One Does AI Pick? 🌍 #shorts",
+   "description": "A customer in Ireland asks one question. The AI has 32 country rulebooks and keeps only one. Watch the flags drop, and see whether the right one survives.\n\nDid your country survive? Write it in the comments for the rematch.\n\nEpisode 19 of the series Contact center of tomorrow. Simulated example. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#Simulation #RAG #AmazonConnect #ContactCenter #Shorts",
+   "tags": [
+    "country elimination",
+    "countries simulation",
+    "flag battle",
+    "last country standing",
+    "ireland",
+    "uk",
+    "AI fail",
+    "ball simulation",
+    "marble race countries",
+    "RAG wrong knowledge base",
+    "Amazon Connect multiple knowledge bases",
+    "retrieval tool selection",
+    "wrong country policy",
+    "RAG source selection",
+    "knowledge base segmentation",
+    "retrieval augmented generation",
+    "AI knowledge retrieval",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "Caller in Ireland. 32 rulebooks. AI keeps only one 😬 Did your country survive? Simulated example. #countries #flags #ireland #ai #simulation"
+ }
 }

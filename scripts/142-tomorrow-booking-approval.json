@@ -1,138 +1,81 @@
 {
-  "id": "142-tomorrow-booking-approval",
-  "title": "The guest said yes. Booking blocked.",
-  "series": "Contact center of tomorrow",
-  "episode": "Contact center of tomorrow · 13",
-  "template": "tomorrow.html",
-  "scenes": [
-    {
-      "say": "The guest said yes. Booking blocked.",
-      "show": {
-        "hook": "The guest said yes. Booking blocked.",
-        "icon": "key",
-        "bg": "cream"
-      }
-    },
-    {
-      "say": "Watch the booking assistant take a request for the roof terrace.",
-      "show": {
-        "big": "Roof terrace",
-        "sub": "“Book the roof terrace”",
-        "bg": "ink"
-      }
-    },
-    {
-      "say": "Now try, can we have drinks upstairs under the stars? Same terrace.",
-      "show": {
-        "big": "Roof terrace",
-        "sub": "“Drinks upstairs under the stars?”"
-      }
-    },
-    {
-      "say": "Amazon Connect's agentic CX designer combines conversational AI with explicit workflow rules.",
-      "show": {
-        "flow": {
-          "head": "Terrace booking",
-          "nodes": [
-            [
-              "Request",
-              "chat"
-            ],
-            [
-              "Guest agrees",
-              "person"
-            ],
-            [
-              "Manager approval",
-              "key"
-            ],
-            [
-              "Book",
-              "calendar"
-            ]
-          ],
-          "active": 0
-        }
-      }
-    },
-    {
-      "say": "Here the guest said yes. So why did the booking stop?",
-      "show": {
-        "flow": {
-          "head": "Terrace booking",
-          "nodes": [
-            [
-              "Request",
-              "chat"
-            ],
-            [
-              "Guest agrees",
-              "person"
-            ],
-            [
-              "Manager approval",
-              "key"
-            ],
-            [
-              "Book",
-              "calendar"
-            ]
-          ],
-          "active": 2,
-          "fail": 2
-        }
-      }
-    },
-    {
-      "say": "Our rule requires the manager's approval. AI can misread a yes. Check who gave it.",
-      "show": {
-        "big": "Manager only",
-        "sub": "Guest consent is a different step"
-      }
-    },
-    {
-      "say": "Save this booking test. List the fixed decisions, name the approver, then change the wording and try again.",
-      "show": {
-        "list": [
-          "List decisions that must stay fixed",
-          "Name the required approver",
-          "Retry with different wording"
-        ],
-        "head": "Booking test",
-        "upto": 3
-      }
-    },
-    {
-      "say": "Follow Call Path Notes for the contact center of tomorrow.",
-      "show": {
-        "big": "Call Path Notes",
-        "sub": "Who gets to say yes?"
-      }
-    }
-  ],
-  "post": {
-    "linkedin": "Can a guest approve their own terrace booking?\n\nAmazon Connect’s agentic CX designer combines conversational AI with explicit workflow logic. In this simulation two requests mean the same thing. Both need a manager’s approval, even if the AI mistakes guest consent for permission.\n\nBefore the next booking test:\n\n1. List decisions that must stay fixed.\n2. Name the required approver.\n3. Retry with different wording.\n\nWhich booking decision has to stay the same every time?\n\nContact center of tomorrow · 13\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #ConversationalAI #ContactCenter",
-    "youtube": {
-      "title": "How to Test Booking Approval in Agentic CX Designer #shorts",
-      "description": "Can a guest approve their own terrace booking? Amazon Connect’s agentic CX designer combines conversational AI with explicit workflow logic. In this simulation two requests mean the same thing. Both need a manager’s approval, even if the AI mistakes guest consent for permission.\n\nThe practice: List decisions that must stay fixed. Name the required approver. Retry with different wording.\n\nEpisode 13 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #ConversationalAI #ContactCenter #Shorts",
-      "tags": [
-        "agentic CX designer approval",
-        "Amazon Connect booking flow",
-        "test approval rules",
-        "booking intent",
-        "AI workflow logic",
-        "conversation design",
-        "AI booking assistant",
-        "approval workflow",
-        "Amazon Connect",
-        "conversational AI",
-        "contact center automation",
-        "contact center",
-        "call center",
-        "customer service",
-        "Call Path Notes"
-      ]
-    },
-    "tiktok": "Save this approval test before a guest’s yes books the terrace. #amazonconnect #conversationalai #contactcenter #callcenter #customerservice"
+ "id": "142-tomorrow-booking-approval",
+ "title": "The AI host says yes to everyone",
+ "series": "Contact center of tomorrow",
+ "episode": "Contact center of tomorrow · 13",
+ "template": "roof.html",
+ "fps": 60,
+ "seconds": 20.5,
+ "data": {
+  "max": 20,
+  "collapse": 10.2,
+  "rebuild": 12.6,
+  "asks": [
+   "Rooftop party?",
+   "Can I bring my cousins?",
+   "And the whole gym?",
+   "Two football teams?",
+   "My entire street?"
+  ]
+ },
+ "scenes": [
+  {
+   "at": 0.05,
+   "say": "This AI host says yes to everyone.",
+   "caption": "The AI host says|*YES to everyone*"
+  },
+  {
+   "at": 3.4,
+   "say": "The roof holds twenty people.",
+   "caption": "The roof holds|*20 people*"
+  },
+  {
+   "at": 6.6,
+   "say": "And it never asks a human.",
+   "caption": "It never asks|*a human*"
+  },
+  {
+   "at": 10.7,
+   "say": "Nobody stopped it.",
+   "caption": "Nobody|*stopped it*"
+  },
+  {
+   "at": 13.1,
+   "say": "One rule. A manager says yes first.",
+   "caption": "One rule:|*a manager decides*"
+  },
+  {
+   "at": 17.3,
+   "say": "Would you let AI run your party?",
+   "caption": "Would you let AI|*run your party?*"
   }
+ ],
+ "post": {
+  "linkedin": "An AI host that says yes to everyone. A roof that holds 20 people.\n\nIn this simulation the assistant accepts every request, because each guest agrees. Nobody checks who is allowed to approve. One rule changes the ending: the manager approves first.\n\nBefore the next booking test:\n\n1. List decisions that must stay fixed.\n2. Name the required approver.\n3. Retry with different wording.\n\nWhich booking decision has to stay the same every time?\n\nContact center of tomorrow · 13\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #ConversationalAI #ContactCenter",
+  "youtube": {
+   "title": "AI Host Says YES to Everyone. The Roof Holds 20 😬 #shorts",
+   "description": "An AI booking assistant says yes to every guest. The roof terrace holds 20 people. Watch what happens, then what one simple rule changes: a manager approves first.\n\nWould you let AI run your party? Tell us in the comments.\n\nEpisode 13 of the series Contact center of tomorrow. Simulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#Simulation #AmazonConnect #ConversationalAI #ContactCenter #Shorts",
+   "tags": [
+    "AI fail",
+    "AI says yes",
+    "roof collapse simulation",
+    "satisfying simulation",
+    "physics simulation",
+    "AI booking assistant",
+    "party fail",
+    "agentic CX designer approval",
+    "Amazon Connect booking flow",
+    "test approval rules",
+    "booking intent",
+    "AI workflow logic",
+    "conversation design",
+    "approval workflow",
+    "Amazon Connect",
+    "conversational AI",
+    "contact center automation",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "The AI host says yes to everyone. The roof holds 20 😬 Would you let AI run your party? Simulated example. Voice-over is AI-generated. #ai #simulation #satisfying #customerservice #callcenter"
+ }
 }

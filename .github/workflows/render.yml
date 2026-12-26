@@ -70,7 +70,7 @@ jobs:
         run: |
           # A package mirror sometimes hangs (22/12/2026: 20 minutes lost): cut and try again.
           for i in 1 2 3; do
-            sudo timeout -k 10 180 apt-get update -qq && sudo timeout -k 10 240 apt-get install -y -qq ffmpeg fonts-open-sans && break
+            sudo timeout -k 10 180 apt-get update -qq && sudo timeout -k 10 240 apt-get install -y -qq ffmpeg fonts-open-sans fonts-noto-color-emoji && break
             [ "$i" = 3 ] && exit 1
             sleep 10
           done

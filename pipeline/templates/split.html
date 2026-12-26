@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+body{margin:0}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script src="viral.js"></script>
+<script>
+// Two agents get exactly the same calls at the same moments. Only the time per call differs.
+// data: {calls, over (seconds of arrivals), left:{label,each}, right:{label,each}, reveal (scene index)}. each = work per call, 1 = keeps up exactly.
+const R=31,W=336,TOP=790,BOT=1120,CX=[285,795],AY=1335;let END,SIM,SND=[],D,REV,OUT=[[],[]];
+window.setup=async tl=>{TL=tl;END=tl.duration;D=tl.data;await fonts();reseed(4);REV=tl.scenes[D.reveal].start;
+  const gap=D.over/D.calls,start=-.7,next=[0,0];let k=0;const sides=[D.left,D.right];
+  SIM=marbles(END+.2,{R,spawn:t=>{const o=[];while(k<D.calls&&start+k*gap<=t){const late=Math.min(.5,t-(start+k*gap)),j=(rnd()-.5)*150;for(const s of [0,1])o.push({s,x:CX[s]+j,y:430+1200*late*late+R*(s?0:0),vx:j*-.6,vy:500+2000*late,c:['#5CC8FF','#EDAE3D','#7C8FE8','#6CD3C7'][k%4]});k++}return o},
+    segs:()=>CX.flatMap(c=>[[c-W/2,TOP,c-W/2,BOT],[c+W/2,TOP,c+W/2,BOT],[c-W/2,BOT,c-22,BOT+70],[c+W/2,BOT,c+22,BOT+70]]),
+    take:(b,t)=>{if(b.lost)return false;if(b.y>TOP+60&&Math.abs(b.x-CX[b.s])>W/2+8){b.lost=t;return false}if(b.y>BOT+4&&Math.abs(b.x-CX[b.s])<46&&t>=next[b.s]){next[b.s]=Math.max(t,next[b.s]+0)+gap*sides[b.s].each*.985;b.done=t;b.ox=b.x;b.oy=b.y;OUT[b.s].push(t);return true}return false}});
+  const s=(t,kind,o)=>{if(t>=0&&t<END)SND.push({t,kind,...o})};s(0,'pad',{gain:.014});
+  OUT[0].forEach((t,i)=>s(t,'note',{midi:[60,64,67,72][i%4],gain:.13,pan:-.6}));OUT[1].forEach((t,i)=>s(t,'note',{midi:[48,51,55,60][i%4],gain:.13,pan:.6}));
+  let l=-1;for(const b of SIM.all)if(b.lost&&b.lost-l>.07){l=b.lost;s(b.lost,'thud',{gain:.45,pan:.7})}
+  SIM.hits.forEach(h=>{if(h[1].s)s(h[0],'click',{gain:.12,pan:.4})});
+  s(REV-.8,'riser',{len:.8,from:60,to:260,gain:.16});s(REV,'slam',{gain:.5,power:.5});
+  window.info={first:SIM.all.find(b=>b.lost)?.lost,lost:SIM.all.filter(b=>b.lost).length,done:OUT.map(o=>o.length)};window.setTime(0)};
+window.sounds=()=>SND;
+window.setTime=t=>{night(1000);const wait=[0,0],lost=[0,0];for(const b of SIM.all){if(b.lost&&b.lost<=t)lost[b.s]++}
+  SIM.each(t,(b,p)=>{if(p[1]>TOP-20&&!(b.lost<=t))wait[b.s]++});const busy=clamp((wait[1]-10)/22),kick=SIM.all.reduce((m,b)=>b.lost&&t>=b.lost?m+6*Math.exp(-(t-b.lost)*9):m,0);
+  x.save();x.translate(Math.min(14,kick)*Math.sin(t*113),Math.min(14,kick)*Math.cos(t*131));
+  line([[540,560],[540,1700]],'rgba(255,255,255,.12)',4);
+  for(const s of [0,1]){const c=CX[s],col=s?blend('#5CC8FF','#FF5548',busy):GRN;
+    x.fillStyle=s?`rgba(255,85,72,${.05+.13*busy})`:'rgba(88,224,160,.07)';x.fillRect(c-W/2,TOP,W,BOT-TOP);
+    SIM.each(t,(b,p)=>{if(b.s===s&&p)marble(p[0],p[1],R,b.lost<=t?'#FF5548':b.c)});
+    glow([[c-W/2,TOP],[c-W/2,BOT],[c-24,BOT+72]],col,10);glow([[c+W/2,TOP],[c+W/2,BOT],[c+24,BOT+72]],col,10);
+    const last=OUT[s].filter(q=>q<=t).pop();for(const b of SIM.all)if(b.s===s&&b.done<=t&&t-b.done<.2){const p=(t-b.done)/.2;x.save();x.globalAlpha=1-p*.6;marble(mix(b.ox,c,p),mix(b.oy,AY-60,p),R*(1-.5*p),b.c);x.restore()}
+    agentFace(c,AY,1.22,s?busy:0,s?'#8A4B9B':TEAL,last===undefined?0:Math.exp(-(t-last)*14),t);
+    const q=spring(t,REV,.5);at(c,1505,1+.1*(1-clamp(q))*(t>REV),()=>{if(t<REV)txt('? min a call',0,0,54,{color:'#9FB0D0'});else txt((s?D.right:D.left).label,0,0,64,{color:s?RED:GRN})});
+    at(c,1628,1+.05*Math.sin(t*13)*(s?busy:0),()=>txt(String(wait[s]),0,0,128,{color:s&&wait[1]>9?RED:WHITE}));txt('waiting',c,1712,40,{color:'#9FB0D0'})}
+  x.restore();shout(t);signature('#FFFFFF')};
+</script></html>
