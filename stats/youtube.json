@@ -1,13 +1,109 @@
 {
- "collected_at": "2026-12-26T12:48:03+01:00",
+ "collected_at": "2026-12-26T21:56:07+01:00",
  "channel": {
   "id": "UC8ZPdptQ0vMn690rjvIcy9Q",
   "title": "Call Path Notes",
   "subscribers": 2,
-  "views": 1655,
-  "videos": 47
+  "views": 1664,
+  "videos": 52
  },
  "videos": [
+  {
+   "id": "197-trillion-tower",
+   "video_id": "7VqlA37GcDU",
+   "url": "https://www.youtube.com/shorts/7VqlA37GcDU",
+   "title": "How Tall Is $1 Trillion in $100 Bills? 😳 #shorts",
+   "published_at": "2026-12-26T20:35:21Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 104,
+   "likes": 2,
+   "comments": 0
+  },
+  {
+   "id": "142-tomorrow-booking-approval",
+   "video_id": "TUnhtpS1xCI",
+   "url": "https://www.youtube.com/shorts/TUnhtpS1xCI",
+   "title": "How to Test Booking Approval in Agentic CX Designer #shorts",
+   "published_at": "2026-12-26T20:03:48Z",
+   "privacy": "private",
+   "publish_at": "2026-12-27T11:15:00Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "141-tomorrow-forecast",
+   "video_id": "PZG0AuW_v9c",
+   "url": "https://www.youtube.com/shorts/PZG0AuW_v9c",
+   "title": "How to Read a Call Center Forecast Before the Rush #shorts",
+   "published_at": "2026-12-26T19:30:34Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 5,
+   "likes": 1,
+   "comments": 0
+  },
+  {
+   "id": "199-last-country",
+   "video_id": "F0T6PU5_JPY",
+   "url": "https://www.youtube.com/shorts/F0T6PU5_JPY",
+   "title": "32 Countries, 1 Survivor: Is Yours Still In? 🌍 #shorts",
+   "published_at": "2026-12-26T19:00:47Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 700,
+   "likes": 5,
+   "comments": 0
+  },
+  {
+   "id": "198-hot-mic-cat",
+   "video_id": "jr3QCJhkF2M",
+   "url": "https://www.youtube.com/shorts/jr3QCJhkF2M",
+   "title": "She Forgot to Mute. Her Cat Got Hired. #shorts",
+   "published_at": "2026-12-26T18:32:21Z",
+   "privacy": "private",
+   "publish_at": "2026-12-26T22:50:00Z",
+   "views": 2,
+   "likes": 1,
+   "comments": 0
+  },
+  {
+   "id": "197-battery-race",
+   "video_id": "WGcA3fb329M",
+   "url": "https://www.youtube.com/shorts/WGcA3fb329M",
+   "title": "1% Battery. 12 Callers Ahead. Would You Risk It? #shorts",
+   "published_at": "2026-12-26T18:32:18Z",
+   "privacy": "private",
+   "publish_at": "2026-12-26T21:40:00Z",
+   "views": 3,
+   "likes": 1,
+   "comments": 0
+  },
+  {
+   "id": "196-crush-seven",
+   "video_id": "C5fd0sfZk34",
+   "url": "https://www.youtube.com/shorts/C5fd0sfZk34",
+   "title": "1 Ball. 7 Crushes. Guess How Many Balls 🤯 #shorts",
+   "published_at": "2026-12-26T18:24:52Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 781,
+   "likes": 6,
+   "comments": 2
+  },
+  {
+   "id": "140-tomorrow-specialist",
+   "video_id": "V3Owye6rQfE",
+   "url": "https://www.youtube.com/shorts/V3Owye6rQfE",
+   "title": "Amazon Connect AI Agent Handoff vs Delegation #shorts",
+   "published_at": "2026-12-26T17:15:25Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 3,
+   "likes": 1,
+   "comments": 0
+  },
   {
    "id": "139-tomorrow-callback-fields",
    "video_id": "CMFtezWB41I",
@@ -16,8 +112,8 @@
    "published_at": "2026-12-26T11:15:28Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 0,
-   "likes": 0,
+   "views": 2,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -28,32 +124,8 @@
    "published_at": "2026-12-26T05:24:31Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "141-tomorrow-forecast",
-   "video_id": "PZG0AuW_v9c",
-   "url": "https://www.youtube.com/shorts/PZG0AuW_v9c",
-   "title": "How to Read a Call Center Forecast Before the Rush #shorts",
-   "published_at": "2026-12-26T05:24:09Z",
-   "privacy": "private",
-   "publish_at": "2026-12-26T19:30:00Z",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "140-tomorrow-specialist",
-   "video_id": "V3Owye6rQfE",
-   "url": "https://www.youtube.com/shorts/V3Owye6rQfE",
-   "title": "Amazon Connect AI Agent Handoff vs Delegation #shorts",
-   "published_at": "2026-12-26T05:24:06Z",
-   "privacy": "private",
-   "publish_at": "2026-12-26T17:15:00Z",
-   "views": 0,
-   "likes": 0,
+   "views": 2,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -64,8 +136,8 @@
    "published_at": "2026-12-25T17:15:25Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1,
-   "likes": 0,
+   "views": 3,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -76,8 +148,8 @@
    "published_at": "2026-12-25T12:30:32Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 2,
-   "likes": 0,
+   "views": 3,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -88,8 +160,8 @@
    "published_at": "2026-12-25T11:15:05Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1,
-   "likes": 0,
+   "views": 3,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -100,8 +172,8 @@
    "published_at": "2026-12-25T10:00:12Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 0,
-   "likes": 0,
+   "views": 2,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -112,8 +184,8 @@
    "published_at": "2026-12-25T07:30:25Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 2,
-   "likes": 0,
+   "views": 3,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -124,8 +196,8 @@
    "published_at": "2026-12-25T02:59:56Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 0,
-   "likes": 0,
+   "views": 3,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -137,7 +209,7 @@
    "privacy": "public",
    "publish_at": "",
    "views": 4,
-   "likes": 0,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -149,7 +221,7 @@
    "privacy": "private",
    "publish_at": "",
    "views": 1,
-   "likes": 0,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -160,8 +232,8 @@
    "published_at": "2026-12-25T02:59:36Z",
    "privacy": "private",
    "publish_at": "",
-   "views": 1,
-   "likes": 0,
+   "views": 2,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -172,8 +244,8 @@
    "published_at": "2026-12-25T02:59:35Z",
    "privacy": "private",
    "publish_at": "",
-   "views": 1,
-   "likes": 0,
+   "views": 2,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -184,8 +256,8 @@
    "published_at": "2026-12-24T18:30:30Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1,
-   "likes": 0,
+   "views": 2,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -196,8 +268,8 @@
    "published_at": "2026-12-24T17:15:20Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1,
-   "likes": 0,
+   "views": 2,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -208,8 +280,8 @@
    "published_at": "2026-12-24T16:00:18Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1,
-   "likes": 0,
+   "views": 2,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -220,8 +292,8 @@
    "published_at": "2026-12-24T14:30:09Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 0,
-   "likes": 0,
+   "views": 1,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -232,8 +304,8 @@
    "published_at": "2026-12-24T12:30:03Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 0,
-   "likes": 0,
+   "views": 1,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -244,8 +316,8 @@
    "published_at": "2026-12-24T11:15:09Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 3,
-   "likes": 0,
+   "views": 4,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -256,8 +328,8 @@
    "published_at": "2026-12-24T10:00:16Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 2,
-   "likes": 0,
+   "views": 3,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -268,8 +340,8 @@
    "published_at": "2026-12-24T07:30:06Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 0,
-   "likes": 0,
+   "views": 1,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -281,7 +353,7 @@
    "privacy": "public",
    "publish_at": "",
    "views": 164,
-   "likes": 0,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -292,8 +364,8 @@
    "published_at": "2026-12-23T22:49:51Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1,
-   "likes": 0,
+   "views": 2,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -304,8 +376,8 @@
    "published_at": "2026-12-23T18:30:04Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 3,
-   "likes": 1,
+   "views": 4,
+   "likes": 0,
    "comments": 0
   },
   {
@@ -317,7 +389,7 @@
    "privacy": "public",
    "publish_at": "",
    "views": 5,
-   "likes": 0,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -329,7 +401,7 @@
    "privacy": "public",
    "publish_at": "",
    "views": 2,
-   "likes": 0,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -340,8 +412,8 @@
    "published_at": "2026-12-23T14:30:12Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 0,
-   "likes": 0,
+   "views": 1,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -352,8 +424,8 @@
    "published_at": "2026-12-23T12:30:25Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1,
-   "likes": 0,
+   "views": 2,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -364,8 +436,8 @@
    "published_at": "2026-12-23T11:15:11Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 0,
-   "likes": 0,
+   "views": 1,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -377,7 +449,7 @@
    "privacy": "public",
    "publish_at": "",
    "views": 5,
-   "likes": 0,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -389,7 +461,7 @@
    "privacy": "public",
    "publish_at": "",
    "views": 4,
-   "likes": 0,
+   "likes": 1,
    "comments": 0
   },
   {
