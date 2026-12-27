@@ -1,10 +1,10 @@
 {
- "collected_at": "2026-12-27T01:57:39+01:00",
+ "collected_at": "2026-12-27T06:24:02+01:00",
  "channel": {
   "id": "UC8ZPdptQ0vMn690rjvIcy9Q",
   "title": "Call Path Notes",
   "subscribers": 3,
-  "views": 1664,
+  "views": 3641,
   "videos": 55
  },
  "videos": [
@@ -16,7 +16,7 @@
    "published_at": "2026-12-26T22:50:08Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 8,
+   "views": 40,
    "likes": 1,
    "comments": 0
   },
@@ -28,7 +28,7 @@
    "published_at": "2026-12-26T21:40:33Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 5,
+   "views": 8,
    "likes": 1,
    "comments": 0
   },
@@ -52,7 +52,7 @@
    "published_at": "2026-12-26T20:35:21Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 978,
+   "views": 1034,
    "likes": 10,
    "comments": 0
   },
@@ -76,7 +76,7 @@
    "published_at": "2026-12-26T19:00:47Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 920,
+   "views": 953,
    "likes": 2,
    "comments": 0
   },
@@ -88,7 +88,7 @@
    "published_at": "2026-12-26T18:24:52Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1018,
+   "views": 1033,
    "likes": 8,
    "comments": 2
   },
@@ -580,7 +580,7 @@
    "published_at": "2026-12-22T05:28:20Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 8,
+   "views": 9,
    "likes": 0,
    "comments": 0
   },
@@ -616,7 +616,7 @@
    "published_at": "2026-12-21T18:30:31Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 42,
+   "views": 43,
    "likes": 2,
    "comments": 0
   },
@@ -700,7 +700,7 @@
    "published_at": "2026-12-20T11:52:48Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 160,
+   "views": 161,
    "likes": 1,
    "comments": 0
   }
