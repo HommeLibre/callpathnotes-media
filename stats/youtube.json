@@ -1,13 +1,49 @@
 {
- "collected_at": "2026-12-26T22:06:29+01:00",
+ "collected_at": "2026-12-27T01:57:39+01:00",
  "channel": {
   "id": "UC8ZPdptQ0vMn690rjvIcy9Q",
   "title": "Call Path Notes",
-  "subscribers": 2,
+  "subscribers": 3,
   "views": 1664,
-  "videos": 52
+  "videos": 55
  },
  "videos": [
+  {
+   "id": "198-hot-mic-cat",
+   "video_id": "jr3QCJhkF2M",
+   "url": "https://www.youtube.com/shorts/jr3QCJhkF2M",
+   "title": "She Forgot to Mute. Her Cat Got Hired. #shorts",
+   "published_at": "2026-12-26T22:50:08Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 8,
+   "likes": 1,
+   "comments": 0
+  },
+  {
+   "id": "197-battery-race",
+   "video_id": "WGcA3fb329M",
+   "url": "https://www.youtube.com/shorts/WGcA3fb329M",
+   "title": "1% Battery. 12 Callers Ahead. Would You Risk It? #shorts",
+   "published_at": "2026-12-26T21:40:33Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 5,
+   "likes": 1,
+   "comments": 0
+  },
+  {
+   "id": "",
+   "video_id": "TUnhtpS1xCI",
+   "url": "https://www.youtube.com/shorts/TUnhtpS1xCI",
+   "title": "How to Test Booking Approval in Agentic CX Designer #shorts",
+   "published_at": "2026-12-26T21:15:30Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 1,
+   "likes": 0,
+   "comments": 0
+  },
   {
    "id": "197-trillion-tower",
    "video_id": "7VqlA37GcDU",
@@ -16,20 +52,8 @@
    "published_at": "2026-12-26T20:35:21Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 179,
-   "likes": 3,
-   "comments": 0
-  },
-  {
-   "id": "142-tomorrow-booking-approval",
-   "video_id": "TUnhtpS1xCI",
-   "url": "https://www.youtube.com/shorts/TUnhtpS1xCI",
-   "title": "How to Test Booking Approval in Agentic CX Designer #shorts",
-   "published_at": "2026-12-26T20:03:48Z",
-   "privacy": "private",
-   "publish_at": "2026-12-27T11:15:00Z",
-   "views": 0,
-   "likes": 0,
+   "views": 978,
+   "likes": 10,
    "comments": 0
   },
   {
@@ -52,32 +76,8 @@
    "published_at": "2026-12-26T19:00:47Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 700,
-   "likes": 5,
-   "comments": 0
-  },
-  {
-   "id": "198-hot-mic-cat",
-   "video_id": "jr3QCJhkF2M",
-   "url": "https://www.youtube.com/shorts/jr3QCJhkF2M",
-   "title": "She Forgot to Mute. Her Cat Got Hired. #shorts",
-   "published_at": "2026-12-26T18:32:21Z",
-   "privacy": "private",
-   "publish_at": "2026-12-26T22:50:00Z",
-   "views": 2,
-   "likes": 1,
-   "comments": 0
-  },
-  {
-   "id": "197-battery-race",
-   "video_id": "WGcA3fb329M",
-   "url": "https://www.youtube.com/shorts/WGcA3fb329M",
-   "title": "1% Battery. 12 Callers Ahead. Would You Risk It? #shorts",
-   "published_at": "2026-12-26T18:32:18Z",
-   "privacy": "private",
-   "publish_at": "2026-12-26T21:40:00Z",
-   "views": 3,
-   "likes": 1,
+   "views": 920,
+   "likes": 2,
    "comments": 0
   },
   {
@@ -88,8 +88,8 @@
    "published_at": "2026-12-26T18:24:52Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 789,
-   "likes": 7,
+   "views": 1018,
+   "likes": 8,
    "comments": 2
   },
   {
@@ -100,7 +100,7 @@
    "published_at": "2026-12-26T17:15:25Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 3,
+   "views": 4,
    "likes": 1,
    "comments": 0
   },
@@ -112,7 +112,7 @@
    "published_at": "2026-12-26T11:15:28Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 2,
+   "views": 3,
    "likes": 1,
    "comments": 0
   },
@@ -124,7 +124,7 @@
    "published_at": "2026-12-26T05:24:31Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1,
+   "views": 2,
    "likes": 1,
    "comments": 0
   },
@@ -136,8 +136,8 @@
    "published_at": "2026-12-25T17:15:25Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1,
-   "likes": 0,
+   "views": 3,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -148,7 +148,7 @@
    "published_at": "2026-12-25T12:30:32Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 2,
+   "views": 3,
    "likes": 1,
    "comments": 0
   },
@@ -184,7 +184,7 @@
    "published_at": "2026-12-25T07:30:25Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 3,
+   "views": 4,
    "likes": 1,
    "comments": 0
   },
@@ -196,8 +196,8 @@
    "published_at": "2026-12-25T02:59:56Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 0,
-   "likes": 0,
+   "views": 3,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -364,7 +364,7 @@
    "published_at": "2026-12-23T22:49:51Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 2,
+   "views": 1,
    "likes": 1,
    "comments": 0
   },
@@ -376,7 +376,7 @@
    "published_at": "2026-12-23T18:30:04Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 4,
+   "views": 3,
    "likes": 0,
    "comments": 0
   },
