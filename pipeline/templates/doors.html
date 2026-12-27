@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+body{margin:0}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script src="viral.js"></script>
+<script>
+// A caller with a burning toaster falls from door to door: each AI says hello, none says which department it is.
+// data: {floors:[{sign, emoji, land, hello, reveal, drop}], boom, again (seconds)}. The last floor is the right one.
+const FH=1010,FY=1400,CX=300;let END,D,SND=[];
+function bot(X,Y,s,t,c,mood=0){at(X,Y,s,()=>{line([[0,-92],[0,-125]],'#8FA3C8',9);dot(0,-132,13,c);box(-150,-92,300,176,48,'#DCE6F7');box(-122,-66,244,96,34,'#10182B');for(const q of [-52,52]){x.beginPath();x.ellipse(q,-18,17,20*(Math.sin(t*2.1)>.985?.1:1),0,0,TAU);x.fillStyle=c;x.fill()}
+  x.beginPath();if(mood<0)x.arc(0,72,26,Math.PI+.4,-.4);else x.arc(0,42,26,.3,Math.PI-.3);x.strokeStyle='#10182B';x.lineWidth=9;x.stroke()})}
+function bubble(X,Y,s,text,fill,color,size){x.font=`600 ${size}px Inter`;const w=x.measureText(text).width+60;at(X,Y,s,()=>{box(-w/2,-size*.85,w,size*1.7,size*.6,fill);rich(text,0,2,size,{color,hot:'#D8342A',font:'Inter',W:1000})})}
+window.setup=async tl=>{TL=tl;END=tl.duration;D=tl.data;await fonts();const s=(t,kind,o)=>{if(t>=0&&t<END)SND.push({t,kind,...o})};s(0,'pad',{gain:.015});
+  D.floors.forEach((f,i)=>{if(i)s(f.land,'slam',{gain:.55,power:.6});s(f.hello,'bell',{midi:76,gain:.28});s(f.hello+.12,'bell',{midi:83,gain:.24});const last=i===D.floors.length-1;s(f.reveal,'click',{gain:.5});s(f.reveal+.12,last?'thud':'crack',{gain:.55});if(!last){s(f.drop,'slam',{gain:.4,power:.3});s(f.drop+.05,'whoosh',{gain:.5})}});
+  for(let t=.4;t<D.boom;t+=mix(.7,.22,clamp(t/D.boom)))s(t,'thud',{gain:.25});s(D.boom-1.6,'riser',{len:1.55,from:70,to:520,gain:.24});s(D.boom,'boom',{gain:.95});s(D.boom,'shatter',{gain:.5});
+  s(D.again-.3,'riser',{len:.3,from:500,to:120,gain:.2});s(D.again,'whoosh',{gain:.45});s(D.again+.5,'bell',{midi:76,gain:.3});s(D.again+.62,'bell',{midi:83,gain:.28});s(D.again+1.3,'whoosh',{gain:.5});[60,64,67,72,76].forEach((n,j)=>s(D.again+2.1+.07*j,'bell',{midi:n+12,gain:.26}));window.setTime(0)};
+window.sounds=()=>SND;
+function flame(X,Y,s,t){if(s<=0)return;for(let k=0;k<5;k++){const o=(k-2)*34*s,h=(120+36*Math.sin(t*13+k*2.1)+24*Math.sin(t*23+k))*s*(1-.17*Math.abs(k-2));for(const [m,c] of [[1,'#FF5B2E'],[.66,'#FFA62E'],[.36,'#FFE98A']]){const w=40*s*m,H=h*m;x.beginPath();x.moveTo(X+o-w,Y);x.quadraticCurveTo(X+o-w*1.1,Y-H*.5,X+o+8*Math.sin(t*17+k),Y-H);x.quadraticCurveTo(X+o+w*1.1,Y-H*.5,X+o+w,Y);x.fillStyle=c;x.fill()}}}
+function toaster(t,fire,pop=0){for(const q of [-30,30]){box(q-24,-104-pop,48,70,14,fire>1.4?'#3A2A20':'#D9984A','#8A5522',5)}box(-88,-70,176,112,30,'#C9D3E6','#8593B4',6);box(-62,-58,124,14,7,'#3A4668');dot(58,6,11,'#E4613F');box(-70,40,34,12,5,INK);box(36,40,34,12,5,INK);flame(0,-74,fire,t)}
+// Caller: mood 0 calm, 1 panic, 2 burnt, 3 happy
+function caller(X,Y,rot,mood,t,fire,pop){at(X,Y,1,()=>{const skin=mood===2?'#3B3533':'#F6D9BE';line([[-26,-60],[-30,-4]],'#26345A',26);line([[26,-60],[30,-4]],'#26345A',26);box(-66,-226,132,176,46,mood===2?'#2C2F3A':'#5CC8FF');
+  dot(0,-292,74,skin);x.fillStyle=mood===2?'#1B1918':'#6B3F22';x.beginPath();x.arc(0,-300,76,Math.PI*1.02,-Math.PI*.02);x.quadraticCurveTo(10,-326,-76,-304);x.fill();if(mood===2)for(let k=-2;k<3;k++)line([[k*26,-362],[k*36,-404-6*Math.sin(k*5)]],'#1B1918',11);
+  const e=mood===1?14:mood===2?15:10;for(const q of [-26,26]){dot(q,-286,e+(mood===1||mood===2?6:0),mood===1||mood===2?WHITE:skin);dot(q+(mood===1?5:0),-286,e*.7,INK)}
+  x.beginPath();if(mood===1)x.ellipse(0,-246,15,12+7*Math.abs(Math.sin(t*9)),0,0,TAU);else if(mood===2)x.ellipse(0,-246,9,9,0,0,TAU);else x.arc(0,-262,24,.2,Math.PI-.2);if(mood===1||mood===2){x.fillStyle=mood===2?'#C9B8AE':INK;x.fill()}else{x.strokeStyle=INK;x.lineWidth=8;x.stroke()}
+  if(mood!==2){at(96,-150,1,()=>toaster(t,fire,pop));line([[-60,-190],[10,-120],[40,-118]],skin,28)}else{line([[-62,-190],[-96,-110]],skin,26);line([[62,-190],[96,-110]],skin,26)}},rot)}
+function room(i,t,ok){const f=D.floors[i],Y=i*FH+FY,open=ok?1:ramp(t,f.hello-.35,.3),rev=ok?1:clamp((t-f.reveal)/.3),drop=ok?0:ramp(t,f.drop,.16),last=i===D.floors.length-1,good=last;
+  box(50,Y-FH+90,980,FH-90,0,['#22305A','#2B2A58','#1F3B55','#23405A'][i%4]);for(let k=0;k<6;k++)box(80+k*165,Y-FH+120,120,18,9,'rgba(255,255,255,.07)');
+  // slab with its trapdoor
+  box(20,Y,CX-170,90,0,'#4A5D8E');box(CX+150,Y,1040-CX-130,90,0,'#4A5D8E');for(const q of [-1,1])at(CX+q*150,Y+14,1,()=>box(q<0?0:-150,-14,150,30,6,drop>0?RED:'#6E82B5'),q*-1*-1.45*drop);
+  // door
+  box(610,Y-560,360,560,20,'#0E1526','#8FA3C8',12);const g=x.createLinearGradient(0,Y-560,0,Y);g.addColorStop(0,'#33508A');g.addColorStop(1,'#182440');box(622,Y-548,336,548,12,g);
+  if(open>0){at(790,Y-250,.95*open,()=>{bot(0,0,1,t,ok?GRN:last&&t>D.boom?YEL:SKY);box(-60,84,120,170,30,'#B9C6E2')})}
+  x.save();x.beginPath();x.rect(616,Y-554,348,554);x.clip();box(616-340*open,Y-554,348,554,8,'#8A5A3C','#5F3B25',10);dot(616-340*open+310,Y-270,16,YEL);x.restore();
+  // sign
+  const flip=Math.abs(Math.cos(Math.PI*rev)),front=rev<.5;x.save();x.translate(790,Y-652);x.scale(1,Math.max(.03,flip));if(front){box(-190,-66,380,132,28,'#3A4668','#8FA3C8',7);txt('?',0,4,110,{color:YEL})}else{box(-200,-66,400,132,28,good?GRN:RED);txt(f.sign,0,4,78,{color:good?'#0B1220':WHITE,W:360})}x.restore();
+  if(!ok){box(90,Y-FH+170,250,84,42,'rgba(8,12,22,.7)');txt(`Door ${i+1}/${D.floors.length}`,215,Y-FH+214,44)}
+  if(open>.6){const s=ok?spring(t,D.again+.5,.45):spring(t,f.hello,.4),hide=!ok&&last&&t>D.boom?0:1;if(ok)bubble(326,Y-600,s,'Hello, *REPAIRS!*',WHITE,INK,49);else bubble(400,Y-585,s*hide,'Hello!',WHITE,INK,76)}}
+window.setTime=t=>{night(960);const F=D.floors,ok=t>=D.again,n=F.length;let i=F.filter(f=>t>=f.land).length-1,f=F[i],y=i*FH,rot=0,cam=i*FH;
+  if(t>f.drop&&F[i+1]){const u=clamp((t-f.drop)/(F[i+1].land-f.drop));y+=FH*u*u;rot=.5*Math.sin(u*3.14)*(i%2?1:-1);cam+=FH*smooth(u)}
+  const fire=ok?1.5*(1-ramp(t,D.again+1.35,.6)):.75+1.15*clamp(t/D.boom)+(t>D.boom-1?.5*ramp(t,D.boom-1,1):0),since=t-(i&&!ok?f.land:-9),bm=t-D.boom,burnt=bm>=0&&!ok;
+  const k=20*Math.exp(-since*9)+(burnt?60*Math.exp(-bm*3.2):0);x.save();x.translate(k*Math.sin(t*121),k*Math.cos(t*139)-cam);
+  if(ok)room(n-1,t,true);else for(let j=Math.max(0,i-1);j<Math.min(n,i+2);j++)room(j,t,false);
+  const hop=ok?14*Math.abs(Math.sin((t-D.again)*7))*(t>D.again+2.1?1:0):burnt?0:8*Math.abs(Math.sin(t*11));const sq=since<.25&&i?1-.16*(1-since/.25):1;
+  x.save();x.translate(CX,FY+y-hop);x.scale(2-sq,sq);caller(0,0,rot,ok?(t>D.again+1.9?3:1):burnt?2:1,t,fire,ok?60*Math.sin(clamp((t-D.again-2)/.5)*3.14):0);x.restore();
+  if(ok){const e=t-D.again-1.3;if(e>0){reseed(9);const a=1-ramp(e,1.1,.7);for(let q=0;q<60;q++){const st=rnd()*.7,u=clamp((e-st)/.45),yy=rnd(),r=20+rnd()*34;if(u>0&&e<1.9)dot(mix(640,CX+70+yy*110,u),FY+y-210+(yy-.5)*150*u-40*Math.sin(u*3.1),r*u*a,`rgba(240,248,255,${.85*a})`)}}}
+  if(burnt){reseed(31);for(let q=0;q<44;q++){const vx=(rnd()-.35)*1500,vy=-300-rnd()*1300,z=10+rnd()*24,r=rnd()*8;at(CX+90+vx*bm,FY+y-190+vy*bm+1500*bm*bm,1,()=>box(-z,-z*.6,2*z,1.2*z,6,q%3?'#C9D3E6':q%2?'#D9984A':'#FF8A3C'),r+r*bm)}
+    for(let q=0;q<22;q++){const vx=(rnd()-.5)*420,g=60+rnd()*110,u=clamp(bm/2.2);if(u<1)dot(CX+90+vx*Math.sqrt(u),FY+y-240-330*u-rnd()*160*u,g*(.5+u),`rgba(70,78,98,${.75*(1-u)})`)}}
+  x.restore();if(burnt&&bm<.18){x.fillStyle=`rgba(255,240,200,${1-bm/.18})`;x.fillRect(0,0,1080,1920)}if(ok&&t-D.again<.2){x.fillStyle=`rgba(255,255,255,${.9*(1-(t-D.again)/.2)})`;x.fillRect(0,0,1080,1920)}
+  const g=x.createLinearGradient(0,0,0,480);g.addColorStop(0,'rgba(11,15,24,1)');g.addColorStop(.82,'rgba(11,15,24,.95)');g.addColorStop(1,'rgba(11,15,24,0)');x.fillStyle=g;x.fillRect(0,0,1080,480);const h=x.createLinearGradient(0,1480,0,1700);h.addColorStop(0,'rgba(11,15,24,0)');h.addColorStop(1,'rgba(11,15,24,1)');x.fillStyle=h;x.fillRect(0,1480,1080,440);shout(t,250,90);signature('#FFFFFF')};
+</script></html>

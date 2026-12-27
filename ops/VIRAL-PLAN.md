@@ -10,8 +10,8 @@ One line per episode still in the old format, in the order of the calendar. The 
 | 148-tomorrow-wrong-manual | done (relay, split, roof or arena) | done 2026-12-26 |
 | 149-tomorrow-receipt-pdf | done (relay, split, roof or arena) | done 2026-12-26 |
 | 151-tomorrow-side-door | done (relay, split, roof or arena) | done 2026-12-26 |
-| 145-tomorrow-greeting-test | New page: four doors, one caller falls through the wrong ones because the hello never names the department. "Hello! ...which department?" Question: worst hello you ever got? | |
-| 152-tomorrow-goodbye | New page: the line is a rope over a gap; it snaps in the middle of "We're open until..." and the AI still stamps FAIL: no goodbye. Question: fair or not? | |
+| 145-tomorrow-greeting-test | New page: four doors, one caller falls through the wrong ones because the hello never names the department. "Hello! ...which department?" Question: worst hello you ever got? | done 2026-12-27 |
+| 152-tomorrow-goodbye | New page: the line is a rope over a gap; it snaps in the middle of "We're open until..." and the AI still stamps FAIL: no goodbye. Question: fair or not? | done 2026-12-27 |
 | 154-tomorrow-refund-denied | New page: a robot at a vault, the refund button pressed faster and faster, the money rains; then one lock: look yes, pay no. Question: would you give AI your wallet? | |
 | 155-tomorrow-case-fields | relay: the driver asked for one gate code; each machine adds more private lines to the card until it explodes. Question: what does the driver need? | |
 | 157-tomorrow-outage | New page: a call curve as a roller coaster; the cart falls in the hole of the outage; the forecast copies the hole. Question: spot the fake Monday | |

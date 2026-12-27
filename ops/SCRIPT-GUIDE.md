@@ -110,6 +110,8 @@ Owner's decision, 26/12/2026. It replaces the length, structure and visuals of "
 | `split.html` | Two agents, the same calls at the same moments, one difference; one side overflows | `calls`, `over`, `left`/`right` (`label`, `each`), `reveal` | 146 |
 | `roof.html` | An AI host lets everybody in until the roof falls; then a human limit | `max`, `asks`, `collapse`, `rebuild` | 142 |
 | `arena.html` | 32 flags, one gap, one survivor | `seed`, `swap`, `heads` | 148 (`window.trial(seed)` to choose a run) |
+| `doors.html` | A caller with a burning toaster falls from door to door, blows up at the right one, then one word saves it | `floors` (`sign`, `land`, `hello`, `reveal`, `drop`), `boom`, `again` | 145 |
+| `rope.html` | The line is a rope; words cross it until it snaps, then an AI judge stamps FAIL, corrected at the end | `words`, `talk`, `snap`, `grade`, `stamp`, `fix` | 152 |
 | `crush.html`, `tower.html`, `lights.html` | Multiplying balls, a growing tower, lights that go out | see 196, 197, 198 | |
 
 Checks before the push: the voice lines do not overlap (`pipeline/tts.py` gives their lengths), nothing passes over the headline, the numbers shown are true in the simulation, "Simulated example" is on the picture.

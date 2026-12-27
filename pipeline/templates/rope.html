@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+body{margin:0}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script src="viral.js"></script>
+<script>
+// The phone line is a rope: the agent's words cross it until it snaps, then an AI grades the call and fails the agent.
+// data: {words:[...], talk, snap, grade, stamp, fix (seconds)}
+const AX=236,BX=844,RY=800,CLIFF=940;let END,D,SND=[];
+function bot(X,Y,s,t,c,mood=0){at(X,Y,s,()=>{line([[0,-92],[0,-125]],'#8FA3C8',9);dot(0,-132,13,c);box(-150,-92,300,176,48,'#DCE6F7');box(-122,-66,244,96,34,'#10182B');for(const q of [-52,52]){x.beginPath();x.ellipse(q,-18,17,20*(Math.sin(t*2.1)>.985?.1:1),0,0,TAU);x.fillStyle=c;x.fill()}
+  x.beginPath();if(mood<0)x.arc(0,72,26,Math.PI+.4,-.4);else x.arc(0,42,26,.3,Math.PI-.3);x.strokeStyle='#10182B';x.lineWidth=9;x.stroke()})}
+function bubble(X,Y,s,text,fill,color,size){x.font=`600 ${size}px Inter`;const w=x.measureText(text).width+60;at(X,Y,s,()=>{box(-w/2,-size*.85,w,size*1.7,size*.6,fill);rich(text,0,2,size,{color,hot:'#D8342A',font:'Inter',W:1000})})}
+const launch=k=>D.talk+k*.39,HI=-.7;
+window.setup=async tl=>{TL=tl;END=tl.duration;D=tl.data;await fonts();const s=(t,kind,o)=>{if(t>=0&&t<END)SND.push({t,kind,...o})};s(0,'pad',{gain:.015});
+  for(let t=.35;t<D.snap;t+=mix(.6,.2,t/D.snap))s(t,'thud',{gain:.28});[.9,1.9,2.9,3.7,4.3,4.8].forEach((t,i)=>s(t,'crack',{gain:.3+.07*i}));D.words.forEach((w,k)=>s(launch(k),'pop',{midi:64+k*2,gain:.2}));
+  s(D.snap-1.5,'riser',{len:1.48,from:60,to:480,gain:.24});s(D.snap,'slam',{gain:.9,power:1});s(D.snap,'crack',{gain:1});s(D.snap+.1,'whoosh',{gain:.5});s(D.snap+.9,'boom',{gain:.45});
+  s(D.grade,'whoosh',{gain:.45});for(const k of [0,1])s(D.grade+1.1+k*.7,'bell',{midi:76+4*k,gain:.3});s(D.grade+2.5,'crack',{gain:.5});s(D.stamp-.5,'riser',{len:.48,from:90,to:360,gain:.2});s(D.stamp,'slam',{gain:.95,power:1});s(D.stamp,'boom',{gain:.55});
+  s(D.fix,'whoosh',{gain:.35});s(D.fix+.25,'slam',{gain:.5,power:.4});[60,64,67,72].forEach((n,j)=>s(D.fix+.4+.07*j,'bell',{midi:n+12,gain:.26}));window.setTime(0)};
+window.sounds=()=>SND;
+const wear=t=>clamp(t/D.snap);
+function P(u,t){const w=wear(t);return[mix(AX,BX,u),RY+(56+70*w)*Math.sin(Math.PI*u)+(5+9*w)*Math.sin(t*(7+6*w)+u*9)*Math.sin(Math.PI*u)]}
+function word(w,X,Y,rot,s,c=WHITE){x.font='600 56px Inter';const W=x.measureText(w).width+44;at(X,Y,s,()=>{box(-W/2,-46,W,92,24,c);rich(w,0,2,56,{color:INK,font:'Inter'})},rot)}
+function ropeLine(pts){line(pts,'#7A4F22',25);line(pts,'#E0A657',17);for(let i=1;i<pts.length;i++){const[a,b]=[pts[i-1],pts[i]];line([[a[0],a[1]-6],[b[0],b[1]+6]],'#A8712F',5)}}
+function scene(t){const C=t-D.snap,cut=C>=0;
+  reseed(4);for(let k=0;k<50;k++)dot(rnd()*1080,rnd()*1500,1.5+rnd()*2.5,'rgba(255,255,255,.35)');
+  for(const[q,X] of [[0,0],[1,790]]){const g=x.createLinearGradient(0,CLIFF,0,1920);g.addColorStop(0,'#4A5D8E');g.addColorStop(1,'#141C30');x.fillStyle=g;x.beginPath();if(!q){x.moveTo(-60,CLIFF);x.lineTo(290,CLIFF);x.lineTo(250,1150);x.lineTo(280,1400);x.lineTo(200,1980);x.lineTo(-60,1980)}else{x.moveTo(1140,CLIFF);x.lineTo(790,CLIFF);x.lineTo(835,1180);x.lineTo(800,1420);x.lineTo(885,1980);x.lineTo(1140,1980)}x.fill();line(q?[[1140,CLIFF],[790,CLIFF]]:[[-60,CLIFF],[290,CLIFF]],GRN,14)}
+  for(const X of [AX,BX]){line([[X,CLIFF],[X,RY-20]],'#8FA3C8',24);dot(X,RY,24,'#DCE6F7')}
+  const sad=cut?1:0;agentFace(116,CLIFF-92,1.25,sad,YEL,cut?0:t>D.talk?Math.abs(Math.sin(t*12)):0,t);agentFace(966,CLIFF-92,1.25,sad,SKY,0,t);txt('Agent',116,CLIFF+70,44);txt('Caller',966,CLIFF+70,44);
+  const W=[['Hello!',HI,GRN],...D.words.map((w,k)=>[w,launch(k),WHITE])],spd=1.45;
+  if(!cut){const pts=Array.from({length:41},(_,i)=>P(i/40,t));ropeLine(pts);
+    // Strands give way in the middle.
+    const w=wear(t),m=P(.5,t),n=Math.floor(1+w*9);reseed(8);for(let k=0;k<n;k++){const o=(rnd()-.5)*90,l=26+rnd()*50,sd=k%2?1:-1;line([[m[0]+o,m[1]],[m[0]+o+sd*l*.6,m[1]-l*.5],[m[0]+o+sd*l,m[1]-l*(.1+.5*Math.sin(t*9+k))]],'#F3C983',6)}if(w>.45)dot(m[0],m[1],16+34*w+7*Math.sin(t*26),`rgba(255,85,72,${.45*w})`);
+    for(const[s,a,c]of W){const u=(t-a)/spd;if(u>0&&u<1){const p=P(u,t);line([p,[p[0],p[1]-40]],'#8FA3C8',7);word(s,p[0],p[1]-74,.09*Math.sin(t*9+a*4),Math.min(1,u*7,(1-u)*7),c)}}}
+  else{for(const sd of [-1,1]){const X=sd<0?AX:BX,L=340,th=1.571*(1-Math.exp(-C*3.2)*Math.cos(C*6));const pts=Array.from({length:15},(_,i)=>{const q=i/14,a=th*(.55+.45*(1-q))+.25*Math.exp(-C*2)*Math.sin(C*11-q*4);return[X-sd*L*q*Math.cos(a),RY+L*q*Math.sin(a)]});ropeLine(pts)}
+    for(const[s,a,c]of W){const u=(D.snap-a)/spd;if(u>0&&u<1){const p=P(u,D.snap),r=(u-.5);word(s,p[0]+r*420*C,p[1]-74-420*C+1500*C*C,r*5*C,1,c)}}
+    if(C<.5){reseed(6);for(let k=0;k<40;k++){const a=rnd()*TAU,v=300+rnd()*1100,z=1-C/.5;line([[540+Math.cos(a)*v*C,RY+110+Math.sin(a)*v*C],[540+Math.cos(a)*(v*C+26),RY+110+Math.sin(a)*(v*C+26)]],k%2?'#F3C983':YEL,7*z)}}}}
+window.setTime=t=>{night(900);const C=t-D.snap,S=t-D.stamp,G=ramp(t,D.grade,.45),fixed=t>=D.fix+.25;
+  const k=(C>0?50*Math.exp(-C*4):8*Math.pow(wear(t),3))+(S>0?46*Math.exp(-S*6):0),z=1+.06*Math.pow(wear(t),2)*(C>0?Math.exp(-C*3):1);
+  x.save();x.translate(540+k*Math.sin(t*121),RY+k*Math.cos(t*137));x.scale(z,z);x.translate(-540,-RY);scene(t);x.restore();
+  if(C>0&&C<.12){x.fillStyle=`rgba(255,255,255,${.8*(1-C/.12)})`;x.fillRect(0,0,1080,1920)}
+  if(G>0){x.fillStyle=`rgba(9,13,22,${.95*G})`;x.fillRect(0,0,1080,1920);x.save();x.translate(k*Math.sin(t*121),k*Math.cos(t*137)+(1-spring(t,D.grade,.6))*1500);
+    bot(690,600,1.25,t,fixed?GRN:S>-.4?RED:SKY,fixed?0:S>-.4?-1:0);txt('AI judge',690,755,42,{color:'#C4D0E8'});agentFace(290,590,1.45,fixed?0:S>0?1:.4,YEL,fixed?Math.abs(Math.sin(t*8)):0,t);txt('Agent',290,755,42,{color:'#C4D0E8'});
+    box(110,810,860,580,48,WHITE);[['Hello','✓'],['Answer','✓'],['Goodbye','✗']].forEach(([n,m],i)=>{const Y=905+i*122,p=spring(t,D.grade+1.1+i*.7,.35),bad=i===2;rich(n,180,Y,68,{color:INK,font:'Inter',align:'left'});if(i<2)line([[170,Y+62],[910,Y+62]],'#DCE3F0',5);
+      if(bad&&fixed){const q=spring(t,D.fix+.25,.4);at(760,Y,q,()=>{box(-165,-50,330,100,30,'#FFE9AE');rich('LINE BROKE',0,2,46,{color:'#8A5A00',font:'Inter'})})}else at(850,Y,p,()=>{dot(0,0,46,bad?RED:'#22B573');if(bad){line([[-17,-17],[17,17]],WHITE,12);line([[17,-17],[-17,17]],WHITE,12)}else line([[-20,2],[-5,17],[21,-14]],WHITE,12)})});
+    if(S>0){const p=S<.13?mix(3,1,S/.13):1,a=clamp(S/.08),q=fixed?spring(t,D.fix+.25,.4):1,c=fixed?'#16A765':'#E8281B';at(540,1312,p*q,()=>{box(-300,-72,600,144,26,'#FFFFFF',c,14);rich(fixed?'NOT A FAIL':'FAIL',0,6,fixed?84:112,{color:c,font:'Inter'})},fixed?0:-.09,a)}
+    x.restore()}
+  const g=x.createLinearGradient(0,0,0,420);g.addColorStop(0,'rgba(11,15,24,1)');g.addColorStop(.75,'rgba(11,15,24,.9)');g.addColorStop(1,'rgba(11,15,24,0)');x.fillStyle=g;x.fillRect(0,0,1080,420);shout(t,250,90);signature('#FFFFFF')};
+</script></html>

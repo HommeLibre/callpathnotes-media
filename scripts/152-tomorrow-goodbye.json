@@ -1,176 +1,96 @@
 {
-  "id": "152-tomorrow-goodbye",
-  "title": "Disconnected. Failed for no goodbye?",
-  "series": "Contact center of tomorrow",
-  "episode": "Contact center of tomorrow · 23",
-  "template": "tomorrow.html",
-  "scenes": [
-    {
-      "say": "Disconnected. Failed for no goodbye?",
-      "show": {
-        "hook": "Disconnected. Failed for no goodbye?",
-        "icon": "phone",
-        "bg": "coral"
-      }
-    },
-    {
-      "say": "Could you check if my watch is ready?",
-      "show": {
-        "voice": {
-          "badge": "Call recording",
-          "turns": [
-            [
-              "caller",
-              "Could you check if my watch is ready?"
-            ],
-            [
-              "ai",
-              "Hi! It's ready for pickup. We're open until…"
-            ]
-          ],
-          "upto": 1
-        }
-      },
-      "speaker": "caller"
-    },
-    {
-      "say": "Hi! It's ready for pickup. We're open until…",
-      "show": {
-        "voice": {
-          "badge": "Call recording",
-          "turns": [
-            [
-              "caller",
-              "Could you check if my watch is ready?"
-            ],
-            [
-              "ai",
-              "Hi! It's ready for pickup. We're open until…"
-            ]
-          ],
-          "upto": 2
-        }
-      },
-      "speaker": "ai"
-    },
-    {
-      "say": "Click. In this simulated example, the connection dropped mid-sentence.",
-      "show": {
-        "big": "Caller disconnected",
-        "sub": "Playback ends mid-sentence",
-        "bg": "ink"
-      }
-    },
-    {
-      "say": "Watch the automated review. Greeting, pickup status, goodbye. That last cross stings.",
-      "show": {
-        "score": {
-          "head": "First review",
-          "items": [
-            [
-              "Greeting",
-              true
-            ],
-            [
-              "Pickup status",
-              true
-            ],
-            [
-              "Goodbye",
-              false
-            ]
-          ],
-          "upto": 3
-        }
-      }
-    },
-    {
-      "say": "The AI can get this wrong. Did the agent even get a chance to finish?",
-      "show": {
-        "versus": {
-          "left": {
-            "head": "First review",
-            "lines": [
-              "Goodbye missing",
-              "Fail"
-            ]
-          },
-          "right": {
-            "head": "Revised review",
-            "lines": [
-              "Call dropped",
-              "N/A"
-            ]
-          },
-          "show": "left"
-        }
-      }
-    },
-    {
-      "say": "Evaluation instructions can define when a question doesn't apply. Exclude dropped calls and internal transfers here.",
-      "show": {
-        "versus": {
-          "left": {
-            "head": "First review",
-            "lines": [
-              "Goodbye missing",
-              "Fail"
-            ]
-          },
-          "right": {
-            "head": "Revised review",
-            "lines": [
-              "Call dropped",
-              "N/A"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "say": "Save this closing check. Look at how the call ended, apply the exclusions, then grade the goodbye.",
-      "show": {
-        "list": [
-          "Check how the call ended",
-          "Exclude drops and internal transfers",
-          "Grade eligible goodbyes only"
-        ],
-        "head": "Closing review",
-        "upto": 3
-      }
-    },
-    {
-      "say": "Follow Call Path Notes for the contact center of tomorrow.",
-      "show": {
-        "big": "Call Path Notes",
-        "sub": "Check who ended the call",
-        "bg": "ink"
-      }
-    }
+ "id": "152-tomorrow-goodbye",
+ "title": "The line snaps, the AI says fail",
+ "series": "Contact center of tomorrow",
+ "episode": "Contact center of tomorrow · 23",
+ "template": "rope.html",
+ "fps": 60,
+ "seconds": 18.2,
+ "data": {
+  "words": [
+   "Your",
+   "watch",
+   "is",
+   "ready!",
+   "We're",
+   "open",
+   "until"
   ],
-  "post": {
-    "linkedin": "Should an agent lose credit for a goodbye after the caller disconnected?\n\nAn automated review can flag the missing goodbye even when the recording cuts off mid-sentence. Evaluation instructions can define when the closing question is inapplicable, so spell out the exclusions.\n\nBefore the next call review:\n\n1. Check how the call ended.\n2. Exclude drops and internal transfers.\n3. Grade eligible goodbyes only.\n\nWhich endings would you mark N/A?\n\nContact center of tomorrow · 23\n\nSimulated example. Voice-over is AI-generated.\n\n#QualityAssurance #CallAnalytics #ContactCenter",
-    "youtube": {
-      "title": "Why a Dropped Call Can Fail a Goodbye Check #shorts",
-      "description": "Should an agent lose credit for a goodbye after the caller disconnected? An automated review can flag the missing goodbye even when the recording cuts off mid-sentence. Evaluation instructions can define when the closing question is inapplicable, so spell out the exclusions.\n\nThe practice: Check how the call ended. Exclude drops and internal transfers. Grade eligible goodbyes only.\n\nEpisode 23 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#QualityAssurance #CallAnalytics #ContactCenter #Shorts",
-      "tags": [
-        "dropped call goodbye score",
-        "call closing evaluation",
-        "caller disconnected",
-        "call quality N/A",
-        "internal transfer",
-        "agent scorecard",
-        "automated call review",
-        "AI grading errors",
-        "quality monitoring",
-        "call center QA",
-        "contact center analytics",
-        "contact center",
-        "call center",
-        "customer service",
-        "Call Path Notes"
-      ]
-    },
-    "tiktok": "Save this closing check before grading a dropped call. #qualityassurance #callanalytics #contactcenter #callcenter #customerservice"
+  "talk": 2.5,
+  "snap": 5.3,
+  "grade": 6.9,
+  "stamp": 10.3,
+  "fix": 13.6
+ },
+ "scenes": [
+  {
+   "at": 0.05,
+   "say": "This line is about to snap.",
+   "caption": "This line|*is about to SNAP*"
+  },
+  {
+   "at": 2.5,
+   "say": "Your watch is ready! We're open until",
+   "caption": "The agent|*keeps talking*",
+   "speaker": "caller"
+  },
+  {
+   "at": 5.5,
+   "say": "Gone.",
+   "caption": "Gone.|*Mid-sentence*"
+  },
+  {
+   "at": 6.9,
+   "say": "Now the AI grades the call.",
+   "caption": "Now the AI|*grades the call*"
+  },
+  {
+   "at": 10.4,
+   "say": "No goodbye. Fail.",
+   "caption": "No goodbye?|*FAIL*"
+  },
+  {
+   "at": 12.7,
+   "say": "But the line broke first.",
+   "caption": "But the line|*broke FIRST*"
+  },
+  {
+   "at": 15.0,
+   "say": "Would you fail them?",
+   "caption": "Would you|*fail them?*"
+  },
+  {
+   "at": 16.6,
+   "say": "Follow for the next one."
   }
+ ],
+ "post": {
+  "linkedin": "The line snapped in the middle of a sentence. The AI still wrote: no goodbye, fail.\n\nIn this simulation the agent did everything right until the call dropped. The automated review sees a missing goodbye and nothing else. The right answer was \"not applicable\".\n\nBefore the next call review:\n\n1. Check how the call ended.\n2. Exclude drops and internal transfers.\n3. Grade eligible goodbyes only.\n\nWhich endings would you mark N/A?\n\nContact center of tomorrow · 23\n\nSimulated example. Voice-over is AI-generated.\n\n#QualityAssurance #CallAnalytics #ContactCenter",
+  "youtube": {
+   "title": "The Line Snaps. The AI Still Says FAIL 😳 #shorts",
+   "description": "The phone line is a rope, and it snaps in the middle of a sentence. Then an AI grades the call: hello, answer, goodbye. Watch what it stamps on the agent.\n\nWould you fail them? Tell us in the comments.\n\nEpisode 23 of the series Contact center of tomorrow: when a call drops, the goodbye question should be marked not applicable. Simulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\nSubscribe: a new AI fail every day.\n\n#Simulation #QualityAssurance #CallAnalytics #ContactCenter #Shorts",
+   "tags": [
+    "AI fail",
+    "rope snap",
+    "unfair",
+    "AI judge",
+    "simulation",
+    "fair or not",
+    "AI fail",
+    "rope snap",
+    "unfair",
+    "AI judge",
+    "simulation",
+    "fair or not",
+    "AI fail",
+    "rope snap",
+    "unfair",
+    "AI judge",
+    "simulation",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "The line snaps mid-sentence and the AI still says FAIL 😳 Would you fail them? Simulated example. Voice-over is AI-generated. Follow: a new AI fail every day. #ai #fail #simulation #customerservice #callcenter"
+ },
+ "follow": "A new AI fail|every day. Follow!"
 }
