@@ -1,14 +1,14 @@
 {
- "updatedAt": "2026-12-27T06:28:23+01:00",
+ "updatedAt": "2026-12-27T12:20:04+01:00",
  "youtube": {
   "subscribers": 3,
   "views": 3641,
   "videoViews": 4778
  },
  "tiktok": {
-  "views": 2541,
-  "likes": 26,
-  "posts": 53
+  "views": 3054,
+  "likes": 46,
+  "posts": 55
  },
  "linkedin": {
   "reactions": 0,
@@ -46,7 +46,7 @@
   },
   {
    "id": "145-tomorrow-greeting-test",
-   "title": "Hello passed. Which department?",
+   "title": "Toaster on fire, four doors",
    "date": "2026-12-28",
    "time": "12:15",
    "networks": [
@@ -130,7 +130,7 @@
    "title": "Why your call suddenly disconnects",
    "date": "2026-12-21",
    "time": "13:30",
-   "tt": 612
+   "tt": 613
   },
   {
    "id": "006-journey",
@@ -305,7 +305,7 @@
    "title": "Agents free, calls still waiting",
    "date": "2026-12-23",
    "time": "21:30",
-   "tt": 53
+   "tt": 54
   },
   {
    "id": "079-transfer-context",
@@ -417,49 +417,49 @@
    "title": "English call. Spanish summary?",
    "date": "2026-12-25",
    "time": "20:30",
-   "tt": 10
+   "tt": 52
   },
   {
    "id": "139-tomorrow-callback-fields",
    "title": "Callback promised. When?",
    "date": "2026-12-26",
    "time": "12:15",
-   "tt": 0
+   "tt": 85
   },
   {
    "id": "140-tomorrow-specialist",
    "title": "A second AI just took over.",
    "date": "2026-12-26",
    "time": "18:15",
-   "tt": 0
+   "tt": 67
   },
   {
    "id": "196-crush-seven",
    "title": "1 ball. 7 crushes. How many balls?",
    "date": "2026-12-26",
    "time": "19:24",
-   "tt": 0
+   "tt": 71
   },
   {
    "id": "199-last-country",
    "title": "32 countries. 1 survives.",
    "date": "2026-12-26",
    "time": "20:00",
-   "tt": 0
+   "tt": 101
   },
   {
    "id": "141-tomorrow-forecast",
    "title": "Fewer calls. Longer conversations.",
    "date": "2026-12-26",
    "time": "20:30",
-   "tt": 0
+   "tt": 67
   },
   {
    "id": "197-trillion-tower",
    "title": "What $1 trillion really looks like",
    "date": "2026-12-26",
    "time": "21:35",
-   "tt": 0
+   "tt": 77
   },
   {
    "id": "197-battery-race",
@@ -478,13 +478,14 @@
    "title": "Pause on 2027: Which Country Will You Visit? 🌍",
    "date": "2026-12-27",
    "time": "10:00",
-   "tt": 0
+   "tt": 1
   },
   {
    "id": "142-tomorrow-booking-approval",
    "title": "The AI host says yes to everyone",
    "date": "2026-12-27",
-   "time": "12:15"
+   "time": "12:15",
+   "tt": 0
   },
   {
    "id": "143-tomorrow-chat-trace",
@@ -506,7 +507,7 @@
   },
   {
    "id": "145-tomorrow-greeting-test",
-   "title": "Hello passed. Which department?",
+   "title": "Toaster on fire, four doors",
    "date": "2026-12-28",
    "time": "12:15"
   },
@@ -560,7 +561,7 @@
   },
   {
    "id": "152-tomorrow-goodbye",
-   "title": "Disconnected. Failed for no goodbye?",
+   "title": "The line snaps, the AI says fail",
    "date": "2026-12-30",
    "time": "18:15"
   },
