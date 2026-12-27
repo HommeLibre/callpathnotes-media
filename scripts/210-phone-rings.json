@@ -1,0 +1,146 @@
+{
+ "id": "210-phone-rings",
+ "title": "24 phone rings that all land on one beat",
+ "series": "The machine",
+ "episode": "",
+ "template": "rings.html",
+ "webgl": true,
+ "oneOff": true,
+ "voice": false,
+ "fps": 60,
+ "seconds": 61.25,
+ "data": {
+  "beat": 1.25,
+  "beats": 12,
+  "start": 0.5,
+  "own": 32,
+  "count": true,
+  "rounds": [
+   {
+    "shape": "circle",
+    "colors": [
+     "#FFFFFF",
+     "#7CF5E0",
+     "#22B8F0",
+     "#3B5BFF",
+     "#8A3CFF"
+    ],
+    "speeds": [
+     12
+    ],
+    "wave": 2.1,
+    "key": 0
+   },
+   {
+    "shape": "heart",
+    "colors": [
+     "#FFF0E0",
+     "#FF9DB8",
+     "#FF3D77",
+     "#E0123F",
+     "#8E0F5A"
+    ],
+    "speeds": [
+     12,
+     15,
+     18
+    ],
+    "wave": 1.1,
+    "key": -4
+   },
+   {
+    "shape": "star",
+    "colors": [
+     "#FFFFFF",
+     "#FFE98A",
+     "#FFB51F",
+     "#FF6A1F",
+     "#E0263C"
+    ],
+    "speeds": "own",
+    "wave": 0,
+    "key": -2
+   },
+   {
+    "shape": "flower",
+    "colors": [
+     "#FFE14D",
+     "#FF7A3C",
+     "#FF3D9A",
+     "#8A4DFF",
+     "#22C8F0",
+     "#3CF0A0"
+    ],
+    "speeds": [
+     12,
+     18
+    ],
+    "wave": 1.7,
+    "key": 0
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "at": 0,
+   "say": "24 phone rings. 1 beat at 0:15",
+   "caption": "24 phone rings.|*1 beat at 0:15*",
+   "hold": 4.2
+  },
+  {
+   "at": 16.6,
+   "say": "Same beat again at 0:30",
+   "caption": "Same beat again|*at 0:30*",
+   "hold": 3
+  },
+  {
+   "at": 31.6,
+   "say": "Now 24 different speeds",
+   "caption": "Now 24|*different speeds*",
+   "hold": 3.2
+  },
+  {
+   "at": 40.2,
+   "say": "Will they ever land together?",
+   "caption": "Will they ever|*land together?*",
+   "hold": 2.4
+  },
+  {
+   "at": 46.7,
+   "say": "Last one. Sound on",
+   "caption": "Last one.|*Sound on*",
+   "hold": 2.8
+  },
+  {
+   "at": 55.8,
+   "say": "Which shape is next?",
+   "caption": "Which shape|*is next?*",
+   "hold": 3.6
+  }
+ ],
+ "post": {
+  "linkedin": "24 rings, 24 notes, one beat every 15 seconds.\n\n#Satisfying #Animation",
+  "youtube": {
+   "title": "24 Phone Rings, 1 Beat: Wait for 0:15 📞 #shorts",
+   "description": "24 rings of beads bounce around a phone. They drift apart, then all land on the same beat every 15 seconds. In the third round every ring has its own speed.\n\nWhich shape should we do next? Comment it.\n\nSubscribe: you pick the next shape.\n\nComputer animation. Images and sounds are original, made by Call Path Notes.\n\n#oddlysatisfying #satisfying #asmr #3danimation #Shorts",
+   "tags": [
+    "oddly satisfying",
+    "satisfying",
+    "asmr",
+    "3d animation",
+    "geometry",
+    "pendulum wave",
+    "polyrhythm",
+    "bouncing rings",
+    "satisfying sound",
+    "loop",
+    "phone",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "24 phone rings, 1 beat 📞 Wait for 0:15, then watch the star at 0:45 🎧 Which shape next? Comment it and follow 👇 #OddlySatisfying #ASMR #3DAnimation #Geometry #satisfying"
+ },
+ "follow": "You pick the next shape.|Follow!",
+ "followAt": 56.2,
+ "followY": 1500
+}

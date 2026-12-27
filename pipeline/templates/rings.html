@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+body{margin:0}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script src="viral.js"></script>
+<script src="three.js"></script>
+<script>
+// Concentric rings of beads bounce on a dark plate around a phone handset. Each landing plays the note of its ring; the
+// rings drift apart in waves, then all land on the same beat every `round` seconds. The last frame joins the first one.
+// data: {beat (s), beats (per round), start (s, first common landing), rounds:[{shape, colors:[inner..outer], speeds:[bounces per round, repeated over the rings] | "own", wave, key}]}
+const N=24,RMAX=5.1,BEAD=.105,HMAX=6.0;let END,D,LEN,SND=[],BEADS=[],R3,S3,CAM,mTop,mLow,glows=[],phone,phone2,glw,bloom,O,LANDS=[];
+const SHAPES={circle:a=>[Math.cos(a),Math.sin(a)],
+  heart:a=>{const s=Math.sin(a),c=Math.cos(a);return[1.0*s*s*s*1.02,-(13*c-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/16.2-.08]},
+  star:a=>{const k=a/TAU*10,i=Math.floor(k),f=k-i,q=j=>{const r=j%2?.5:1.08,b=j*TAU/10-Math.PI/2;return[r*Math.cos(b),r*Math.sin(b)]},u=q(i),v=q(i+1);return[mix(u[0],v[0],f),mix(u[1],v[1],f)]},
+  flower:a=>{const r=.6+.46*Math.abs(Math.cos(2.5*a));return[r*Math.cos(a),r*Math.sin(a)]}};
+// Same spacing between the beads all along a shape.
+function table(f){const M=1440,p=[],L=[0];for(let i=0;i<=M;i++){p.push(f(i/M*TAU));if(i)L.push(L[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]))}return u=>{const g=u*L[M];let a=0,b=M;while(b-a>1){const m=(a+b)>>1;L[m]<=g?a=m:b=m}const k=(g-L[a])/(L[b]-L[a]||1);return[mix(p[a][0],p[b][0],k),mix(p[a][1],p[b][1],k)]}}
+const rad=i=>.95+(RMAX-.95)*i/(N-1);
+// Bounces made by ring i since the first common landing: whole numbers mean "on the plate".
+function phase(i,t){const s=t-D.start;if(s<0)return s/D.beat;const k=Math.floor(s/LEN+1e-9),r=D.rounds[k];if(!r)return 1e3+(s-k*LEN)/D.beat;const u=(s-k*LEN)/LEN,x=i/(N-1);
+  const n=r.speeds==='own'?D.own-i:r.speeds[i%r.speeds.length];return k*100+n*u+(r.wave||0)*x*Math.pow(Math.sin(Math.PI*u),2)}
+const speed=(i,t)=>{const h=.02;return Math.max(.3,(phase(i,t+h)-phase(i,t))/h)};
+const roundAt=t=>Math.max(0,Math.min(D.rounds.length-1,Math.floor((t-D.start)/LEN+1e-9)));
+// Height of a jump: a fast ring jumps lower. Softened so that the pictures stay full.
+function height(i,t){const s=t-D.start,k=roundAt(t),r=D.rounds[k],x=i/(N-1),dome=HMAX*(1-.42*x*x);if(s<0||s>=LEN*D.rounds.length)return dome;const n=r.speeds==='own'?D.own-i:r.speeds[i%r.speeds.length];return dome*Math.pow(Math.min(1,D.beats/n),.75)}
+const yOf=(i,t)=>{const p=phase(i,t),f=p-Math.floor(p);return height(i,t)*4*f*(1-f)};
+window.setup=async tl=>{TL=tl;END=tl.duration;D=tl.data;LEN=D.beat*D.beats;await fonts();const tb=Object.fromEntries(D.rounds.map(r=>[r.shape,table(SHAPES[r.shape])]));
+  for(let i=0;i<N;i++){const n=Math.round(TAU*rad(i)/(BEAD*2.02));for(let j=0;j<n;j++)BEADS.push({i,p:D.rounds.map(r=>{const q=tb[r.shape](j/n);return[q[0]*rad(i),q[1]*rad(i)]})})}
+  D.rounds.forEach(r=>{const C=r.colors.map(c=>new T.Color(c));r.col=[...Array(N)].map((_,i)=>{const u=i/(N-1)*(C.length-1),k=Math.min(C.length-2,Math.floor(u));return C[k].clone().lerp(C[k+1],u-k)})});
+  glw=document.createElement('canvas');glw.width=1080;glw.height=1920;bloom=document.createElement('canvas');bloom.width=270;bloom.height=480;
+  R3=new T.WebGLRenderer({canvas:glw,antialias:true,preserveDrawingBuffer:true});R3.setSize(1080,1920,false);S3=new T.Scene();S3.background=new T.Color('#020308');CAM=new T.PerspectiveCamera(33,1080/1920,1,120);
+  const key=new T.DirectionalLight('#FFFFFF',2.6);key.position.set(4,12,8);const rim=new T.DirectionalLight('#9FC4FF',1.6);rim.position.set(-6,5,-9);S3.add(key,rim,new T.HemisphereLight('#FFFFFF','#30406A',1.5));
+  const n=BEADS.length,mat=new T.MeshStandardMaterial({roughness:.28,metalness:.05}),low=new T.MeshBasicMaterial();mTop=new T.InstancedMesh(new T.IcosahedronGeometry(BEAD,2),mat,n);mLow=new T.InstancedMesh(new T.IcosahedronGeometry(BEAD,1),low,n);for(const m of [mTop,mLow]){m.frustumCulled=false;m.setColorAt(0,new T.Color());S3.add(m)}
+  // the plate: brushed metal, see-through enough to show the mirrored beads below
+  const pc=document.createElement('canvas');pc.width=pc.height=1024;const g=pc.getContext('2d'),cg=g.createConicGradient(0,512,512);for(let k=0;k<=24;k++)cg.addColorStop(k/24,['#0A0E18','#1A2334','#0C111D','#27324A'][k%4]);g.fillStyle=cg;g.fillRect(0,0,1024,1024);reseed(8);for(let r=6;r<512;r+=2.5){g.beginPath();g.arc(512,512,r,0,TAU);g.strokeStyle=`rgba(${rnd()<.5?'255,255,255':'0,0,0'},${.05*rnd()})`;g.lineWidth=1.5;g.stroke()}
+  const tx=new T.CanvasTexture(pc);tx.colorSpace=T.SRGBColorSpace;const plate=new T.Mesh(new T.CircleGeometry(6.0,96),new T.MeshBasicMaterial({map:tx,transparent:true,opacity:.8}));plate.rotation.x=-Math.PI/2;plate.position.y=-.02;plate.renderOrder=1;S3.add(plate);
+  const hide=new T.Mesh(new T.RingGeometry(6.0,70,96),new T.MeshBasicMaterial({color:'#020308'}));hide.rotation.x=-Math.PI/2;hide.position.y=-.03;S3.add(hide);
+  const edge=new T.Mesh(new T.TorusGeometry(6.0,.035,8,160),new T.MeshBasicMaterial({color:'#5F7196'}));edge.rotation.x=Math.PI/2;S3.add(edge);
+  // light left on the plate by a landing: one soft band per ring, in the shape of the moment
+  for(let i=0;i<N;i++){const m=new T.Mesh(new T.BufferGeometry(),new T.MeshBasicMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,vertexColors:true}));m.renderOrder=2;m.frustumCulled=false;const K=180,pos=new Float32Array((K+1)*9),col=new Float32Array((K+1)*9),ix=[];for(let k=0;k<K;k++)for(const o of [0,1]){const a=k*3+o;ix.push(a,a+1,a+3,a+1,a+4,a+3)}m.geometry.setAttribute('position',new T.BufferAttribute(pos,3));m.geometry.setAttribute('color',new T.BufferAttribute(col,3));m.geometry.setIndex(ix);
+    for(let k=0;k<=K;k++){col.fill(1,k*9+3,k*9+6)}m.userData.pts=D.rounds.map(r=>[...Array(K+1)].map((_,k)=>tb[r.shape](k/K)));S3.add(m);glows.push(m)}
+  const hs=mm=>{const G=new T.Group(),arc=new T.Mesh(new T.TorusGeometry(.4,.1,12,28,Math.PI*.9),mm);arc.rotation.z=Math.PI*.05;arc.position.y=.22;G.add(arc);for(const s of [-1,1]){const b=new T.Mesh(new T.CapsuleGeometry(.17,.16,6,14),mm);b.position.set(s*.42,.2,0);b.rotation.z=Math.PI/2+s*.35;G.add(b)}return G};
+  phone=hs(new T.MeshStandardMaterial({color:'#FF4B4B',roughness:.3}));phone2=hs(new T.MeshBasicMaterial({color:'#7A2230'}));S3.add(phone,phone2);
+  // landings of every ring, found by stepping through time
+  for(let i=0;i<N;i++){let a=Math.floor(phase(i,0)+1e-6);for(let t=0;t<END;t+=1/960){const b=Math.floor(phase(i,t)+1e-6);if(b!==a){LANDS.push({i,t});a=b}}}LANDS.sort((a,b)=>a.t-b.t);
+  sound();const w=[];for(let t=0;t<END-1;t+=3)w.push(LANDS.filter(l=>l.t>=t&&l.t<t+3).length/3|0);window.info={beads:n,lands:LANDS.length,perSec:w};window.setTime(0)};
+const last0=(t,h)=>syncs().some(y=>Math.abs(t-h-y)<.03);
+const syncs=()=>[...Array(D.rounds.length+1)].map((_,k)=>D.start+k*LEN);
+function sound(){const s=(t,kind,o)=>{if(t>=0&&t<END)SND.push({t,kind,...o})};s(0,'pad',{gain:0});const PEN=[0,3,5,7,10],Y=syncs();
+  for(const l of LANDS){const near=Y.some(y=>Math.abs(y-l.t)<.03);if(near)continue;const r=D.rounds[roundAt(l.t)],j=N-1-l.i,m=36+(r.key||0)+12*Math.floor((j+2)/5)+PEN[(j+2)%5],own=r.speeds==='own';s(l.t,'note',{midi:Math.min(m,96),gain:own?.12:.19,len:own?.5:.9,pan:.55*Math.sin(l.i*2.4)});s(l.t,'click',{gain:.05})}
+  Y.forEach((y,k)=>{const key=D.rounds[Math.min(k,D.rounds.length-1)].key||0,last=k===D.rounds.length;s(y,'boom',{gain:k?.75:.4});s(y,'slam',{gain:k?.4:.25,power:.4});[36,48,55,60,63,67,72,79,84].forEach((m,j)=>{s(y+.004*j,'piano',{midi:m+(last?0:key),gain:.2,len:last?1.4:2.6});s(y+.004*j,'bell',{midi:m+12+(last?0:key),gain:j>4?.1:.04})});if(k)s(y-2.2,'riser',{len:2.15,from:70,to:420,gain:.16})})}
+window.sounds=()=>SND;
+const cc=()=>new T.Color();let c1,c2;
+window.setTime=t=>{O=O||new T.Object3D();c1=c1||cc();const Y=syncs(),k=roundAt(t),e=t-(D.start+k*LEN),loop=t>Y.at(-1),A=loop?D.rounds.length-1:Math.max(0,k-1),B=loop?0:k,m=loop?smooth((t-Y.at(-1))/.62):k?smooth(e/.7):1;
+  const ys=[],hit=[];for(let i=0;i<N;i++){ys.push(yOf(i,t));let h=9;for(let q=LANDS.length-1;q>=0;q--){const l=LANDS[q];if(l.t<=t&&l.i===i){h=t-l.t;break}if(l.t<t-1.5)break}hit.push(h)}
+  const cols=[];for(let i=0;i<N;i++){c1.copy(D.rounds[A].col[i]).lerp(D.rounds[B].col[i],m);const f=(last0(t,hit[i])?.2:.55)*Math.exp(-hit[i]*7);cols.push([c1.r+f,c1.g+f,c1.b+f])}
+  const col=new T.Color();BEADS.forEach((b,j)=>{const p=b.p[A],q=b.p[B],X=mix(p[0],q[0],m),Z=mix(p[1],q[1],m),y=ys[b.i];O.position.set(X,y+BEAD,Z);O.updateMatrix();mTop.setMatrixAt(j,O.matrix);O.position.y=-y-BEAD;O.updateMatrix();mLow.setMatrixAt(j,O.matrix);const c=cols[b.i];mTop.setColorAt(j,col.setRGB(c[0],c[1],c[2]));const d=.55*Math.exp(-y*.28);mLow.setColorAt(j,col.setRGB(c[0]*d,c[1]*d,c[2]*d))});for(const q of [mTop,mLow])q.instanceMatrix.needsUpdate=q.instanceColor.needsUpdate=true;
+  glows.forEach((g,i)=>{const h=hit[i],a=(Y.some(y=>Math.abs(t-h-y)<.03)?.2:.75)*Math.exp(-h*5.5);g.visible=a>.02;if(!g.visible)return;g.material.opacity=a;g.material.color.setRGB(...cols[i]);const P=g.geometry.attributes.position,U=g.userData.pts[A],V=g.userData.pts[B],r=rad(i),w=.16+.5*h;for(let q=0;q<U.length;q++){const X=mix(U[q][0],V[q][0],m),Z=mix(U[q][1],V[q][1],m);[-1,0,1].forEach((s,j)=>{const z=(r+s*w)/r;P.setXYZ(q*3+j,X*r*z,.005,Z*r*z)})}
+    P.needsUpdate=true;const C=g.geometry.attributes.color;for(let q=0;q<U.length;q++){C.setXYZ(q*3,0,0,0);C.setXYZ(q*3+2,0,0,0)}C.needsUpdate=true});
+  const last=Y.filter(y=>y<=t).at(-1)??-9,d=t-last,ring=Math.exp(-d*2.2),py=HMAX*1.02*4*(q=>q*(1-q))((()=>{const p=(t-D.start)/D.beat;return p-Math.floor(p)})());phone.position.set(0,py+.02,0);phone.rotation.set(-.25,.5*Math.sin(t*TAU/END),.28*ring*Math.sin(d*52));phone.scale.setScalar(1.5);phone2.position.set(0,-py-.02,0);phone2.rotation.copy(phone.rotation);phone2.rotation.z+=Math.PI;phone2.scale.copy(phone.scale);
+  const yaw=.32*Math.sin(t/END*TAU*2),el=.60+.13*Math.sin(t/END*TAU*2-1.2),dist=34.5-.9*Math.exp(-d*5)*(last>1?1:0);CAM.position.set(Math.sin(yaw)*Math.cos(el)*dist,1.9+Math.sin(el)*dist,Math.cos(yaw)*Math.cos(el)*dist);CAM.lookAt(0,1.9,0);
+  R3.render(S3,CAM);x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.drawImage(glw,0,0);
+  const g=bloom.getContext('2d');g.globalCompositeOperation='copy';g.filter='blur(7px)';g.drawImage(glw,0,0,270,480);g.filter='none';x.save();x.globalCompositeOperation='lighter';x.globalAlpha=.4+.12*Math.exp(-d*4)*(last>1?1:0);x.imageSmoothingEnabled=true;x.drawImage(bloom,0,0,1080,1920);x.restore();
+  if(last>1&&d<.16){x.fillStyle=`rgba(255,255,255,${.14*(1-d/.16)})`;x.fillRect(0,0,1080,1920)}
+  // Words come and go, so that most of the video is only the picture.
+  let sc=TL.scenes[0];for(const s of TL.scenes)if(t>=s.start)sc=s;const show=sc.hold??3.4,a=(sc===TL.scenes[0]?1:clamp((t-sc.start)/.18))*(1-clamp((t-sc.start-show)/.3));if(a>0&&sc.caption){x.save();x.globalAlpha=a;x.shadowColor='rgba(0,0,0,.8)';x.shadowBlur=22;const p=sc===TL.scenes[0]?1:spring(t,sc.start,.4),n=sc.caption.split('|').length;at(540,330,.84+.16*p,()=>rich(sc.caption,0,-(n-1)*53,96,{color:'#FFFFFF',hot:YEL,font:'Inter',W:960}));x.restore()}
+  if(D.count){const y=Y.find(q=>q>t);if(y&&y>1){const r=y-t;if(r<3){const q=Math.ceil(r),f=q-r;at(540,500,1.25-.25*Math.min(1,f*4),()=>rich(String(q),0,0,150,{color:YEL,font:'Inter'}),0,1-f*.7)}}}
+  signature('#FFFFFF','')};
+</script></html>
