@@ -1,13 +1,85 @@
 {
- "collected_at": "2026-12-27T06:24:02+01:00",
+ "collected_at": "2026-12-27T12:55:49+01:00",
  "channel": {
   "id": "UC8ZPdptQ0vMn690rjvIcy9Q",
   "title": "Call Path Notes",
-  "subscribers": 3,
+  "subscribers": 5,
   "views": 3641,
-  "videos": 55
+  "videos": 58
  },
  "videos": [
+  {
+   "id": "142-tomorrow-booking-approval",
+   "video_id": "PeP_AqF6VyU",
+   "url": "https://www.youtube.com/shorts/PeP_AqF6VyU",
+   "title": "AI Host Says YES to Everyone. The Roof Holds 20 😬 #shorts",
+   "published_at": "2026-12-27T11:15:28Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 3,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "206-press-vs-duck",
+   "video_id": "l2F8YX1Ol6I",
+   "url": "https://www.youtube.com/shorts/l2F8YX1Ol6I",
+   "title": "10 Objects vs Hydraulic Press: #1 Breaks It 🤯 #shorts",
+   "published_at": "2026-12-27T10:10:51Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 5,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "200-pause-country",
+   "video_id": "mdnQ_UWh6Mc",
+   "url": "https://www.youtube.com/shorts/mdnQ_UWh6Mc",
+   "title": "Pause on 2027: Which Country Will You Visit? 🌍 #shorts",
+   "published_at": "2026-12-27T09:00:18Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 762,
+   "likes": 16,
+   "comments": 12
+  },
+  {
+   "id": "198-days-left",
+   "video_id": "RqujegsRqoE",
+   "url": "https://www.youtube.com/shorts/RqujegsRqoE",
+   "title": "94% of Your Time With Your Parents Is Already Gone 💔 #shorts",
+   "published_at": "2026-12-27T05:24:17Z",
+   "privacy": "private",
+   "publish_at": "2026-12-27T21:15:00Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "191-machine-thousand-callers",
+   "video_id": "MUBnXQUa7lQ",
+   "url": "https://www.youtube.com/shorts/MUBnXQUa7lQ",
+   "title": "1,000 Callers vs 3 Agents: Watch the Line #shorts",
+   "published_at": "2026-12-27T05:24:15Z",
+   "privacy": "private",
+   "publish_at": "2026-12-27T19:30:00Z",
+   "views": 1,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "143-tomorrow-chat-trace",
+   "video_id": "Ww1As3Bgm4Q",
+   "url": "https://www.youtube.com/shorts/Ww1As3Bgm4Q",
+   "title": "4 Machines, 1 Message: Which One Loses It? 👀 #shorts",
+   "published_at": "2026-12-27T05:24:13Z",
+   "privacy": "private",
+   "publish_at": "2026-12-27T17:15:00Z",
+   "views": 1,
+   "likes": 0,
+   "comments": 0
+  },
   {
    "id": "198-hot-mic-cat",
    "video_id": "jr3QCJhkF2M",
@@ -28,7 +100,7 @@
    "published_at": "2026-12-26T21:40:33Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 8,
+   "views": 9,
    "likes": 1,
    "comments": 0
   },
@@ -52,7 +124,7 @@
    "published_at": "2026-12-26T20:35:21Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1034,
+   "views": 1082,
    "likes": 10,
    "comments": 0
   },
@@ -76,8 +148,8 @@
    "published_at": "2026-12-26T19:00:47Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 953,
-   "likes": 2,
+   "views": 1064,
+   "likes": 3,
    "comments": 0
   },
   {
@@ -88,7 +160,7 @@
    "published_at": "2026-12-26T18:24:52Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1033,
+   "views": 1050,
    "likes": 8,
    "comments": 2
   },
@@ -525,6 +597,30 @@
    "comments": 0
   },
   {
+   "id": "011-holiday-hours",
+   "video_id": "sAPNwZNH1xE",
+   "url": "https://www.youtube.com/shorts/sAPNwZNH1xE",
+   "title": "Why Friday Holiday Hours Closed the Line on Monday #shorts",
+   "published_at": "2026-12-22T16:00:23Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "018-aws-call-path",
+   "video_id": "SbsLrpJfreM",
+   "url": "https://www.youtube.com/shorts/SbsLrpJfreM",
+   "title": "What Happens Inside AWS When You Call a Contact Center #shorts",
+   "published_at": "2026-12-22T14:30:38Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 13,
+   "likes": 0,
+   "comments": 0
+  },
+  {
    "id": "018-aws-call-path",
    "video_id": "SbsLrpJfreM",
    "url": "https://www.youtube.com/shorts/SbsLrpJfreM",
@@ -557,30 +653,6 @@
    "privacy": "public",
    "publish_at": "",
    "views": 5,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "126-satisfying-fold",
-   "video_id": "Mofp45_TMdg",
-   "url": "https://www.youtube.com/shorts/Mofp45_TMdg",
-   "title": "Why Callers Repeat Themselves After a Transfer #shorts",
-   "published_at": "2026-12-22T06:33:12Z",
-   "privacy": "public",
-   "publish_at": "",
-   "views": 9,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "127-satisfying-rhythm",
-   "video_id": "OGTzqIjLoSM",
-   "url": "https://www.youtube.com/shorts/OGTzqIjLoSM",
-   "title": "12 Callers Redial at Once: Watch the Line #shorts",
-   "published_at": "2026-12-22T05:28:20Z",
-   "privacy": "public",
-   "publish_at": "",
-   "views": 9,
    "likes": 0,
    "comments": 0
   },
