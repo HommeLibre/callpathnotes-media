@@ -25,7 +25,8 @@ const n = Math.ceil(duration * FPS);
 // CPN_JOBS=4 films with several browsers at once, for templates whose setTime() can jump to any instant.
 const jobs = Math.max(1, Number(process.env.CPN_JOBS || 1)); let own;
 await Promise.all(Array.from({ length: jobs }, async (_, job) => {
-  const browser = await chromium.launch(launch);
+  // "webgl": true turns on the software 3D renderer, for templates built on three.js.
+  const browser = await chromium.launch(script.webgl ? { ...launch, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] } : launch);
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   await page.goto(pathToFileURL(tpl).href);
   await page.evaluate(tl => window.setup(tl), { title: script.title, episode: script.episode || "", diagram: script.diagram || {}, links: script.links || [], data: script.data || {}, scenes, duration });

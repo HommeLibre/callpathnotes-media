@@ -113,6 +113,8 @@ Owner's decision, 26/12/2026. It replaces the length, structure and visuals of "
 | `doors.html` | A caller with a burning toaster falls from door to door, blows up at the right one, then one word saves it | `floors` (`sign`, `land`, `hello`, `reveal`, `drop`), `boom`, `again` | 145 |
 | `rope.html` | The line is a rope; words cross it until it snaps, then an AI judge stamps FAIL, corrected at the end | `words`, `talk`, `snap`, `grade`, `stamp`, `fix` | 152 |
 | `press.html` | Countdown of things under the press; each bursts into balls of its own colours, the floor opens once, the last one breaks the press (67 s, no voice) | `rounds` (`thing` from `things.js`, `no`, `in`, `hits`, `keep`, `grind`), `drain`, `last` | 206. Round 2 is promised to viewers: read the comments of 206 first |
+| `dominoes.html` (208, three.js, needs `"webgl": true`) | 3D domino chain that plays a tune while it falls, then uncovers a picture. Data: `song` as [beats, midi] (traditional tunes only), `chords`, `wall`, `picture` (rows of characters), `phone`. A new song or a new picture is a new script, no code. About 5 min to render |  |  |
+| `gear.html` (209) | A bot gear in a glass ring that grows with every call it eats, until one call breaks it. One level = one script: `waves`, `grow` (calls to fill the ring), `crack`, `gold`, `burst`. Watch `left` and the `g` table in the page's `info` when tuning |  |  |
 | `crush.html`, `tower.html`, `lights.html` | Multiplying balls, a growing tower, lights that go out | see 196, 197, 198 | |
 
 Checks before the push: the voice lines do not overlap (`pipeline/tts.py` gives their lengths), nothing passes over the headline, the numbers shown are true in the simulation, "Simulated example" is on the picture.

@@ -1,0 +1,164 @@
+{
+ "id": "209-bot-gear",
+ "title": "This bot grows with every call it eats, until one call breaks it",
+ "series": "The machine",
+ "episode": "",
+ "template": "gear.html",
+ "oneOff": true,
+ "voice": false,
+ "fps": 60,
+ "seconds": 64,
+ "data": {
+  "level": 1,
+  "start": 115,
+  "grow": 340,
+  "crack": 41,
+  "gold": 48.4,
+  "burst": 55,
+  "waves": [
+   {
+    "from": -0.9,
+    "to": 10,
+    "n": 48,
+    "type": "call"
+   },
+   {
+    "from": 10,
+    "to": 20,
+    "n": 40,
+    "type": "call"
+   },
+   {
+    "from": 11.6,
+    "to": 18,
+    "n": 5,
+    "type": "angry"
+   },
+   {
+    "from": 20,
+    "to": 27,
+    "n": 24,
+    "type": "call"
+   },
+   {
+    "from": 19.2,
+    "to": 26,
+    "n": 4,
+    "type": "group"
+   },
+   {
+    "from": 27,
+    "to": 36,
+    "n": 75,
+    "type": "call"
+   },
+   {
+    "from": 29,
+    "to": 35,
+    "n": 4,
+    "type": "angry"
+   },
+   {
+    "from": 36,
+    "to": 47,
+    "n": 70,
+    "type": "call"
+   },
+   {
+    "from": 37,
+    "to": 44,
+    "n": 3,
+    "type": "group"
+   },
+   {
+    "from": 38,
+    "to": 45,
+    "n": 5,
+    "type": "angry"
+   }
+  ],
+  "pre": 1.0
+ },
+ "scenes": [
+  {
+   "at": 0,
+   "say": "This bot eats every call",
+   "caption": "This bot eats|*every call*"
+  },
+  {
+   "at": 5,
+   "say": "Each call makes it BIGGER",
+   "caption": "Each call makes it|*BIGGER*"
+  },
+  {
+   "at": 12,
+   "say": "Angry calls bite back",
+   "caption": "Angry calls|*bite back*"
+  },
+  {
+   "at": 19.5,
+   "say": "Group call... Watch it split",
+   "caption": "Group call...|*Watch it split*"
+  },
+  {
+   "at": 27,
+   "say": "Monday, 9:00. Here they come",
+   "caption": "Monday, 9:00.|*Here they come*"
+  },
+  {
+   "at": 35,
+   "say": "It can't stop growing",
+   "caption": "It can't stop|*growing*"
+  },
+  {
+   "at": 42,
+   "say": "The glass is cracking",
+   "caption": "The glass is|*cracking*"
+  },
+  {
+   "at": 48.2,
+   "say": "Last call: \"A human, please\"",
+   "caption": "Last call: *\"A human,*|*please\"*"
+  },
+  {
+   "at": 55,
+   "say": "1 call broke the bot",
+   "caption": "*1 call*|broke the bot"
+  },
+  {
+   "at": 59.3,
+   "say": "Level 2: 1,000 calls",
+   "caption": "Level 2:|*1,000 calls*"
+  }
+ ],
+ "post": {
+  "linkedin": "A bot eats every call and grows. One call breaks it: \"A human, please.\"\n\nComputer animation.\n\n#Satisfying #Animation #CustomerService",
+  "youtube": {
+   "title": "This Bot Grows With Every Call It Eats 😳 Level 1 #shorts",
+   "description": "A bot in a glass ring eats every call. Each call makes it bigger. Angry calls bite back, group calls split into 16 more, and then comes the one call it cannot eat.\n\nHow big did you think it would get? Comment what it should eat in the next levels.\n\nSubscribe for Level 2: 1,000 calls in one ring.\n\nComputer animation. Images and sounds are original, made by Call Path Notes.\n\n#satisfying #simulation #oddlysatisfying #ai #Shorts",
+   "tags": [
+    "satisfying",
+    "oddly satisfying",
+    "gear grows",
+    "ball simulation",
+    "bouncing balls",
+    "satisfying simulation",
+    "ai bot",
+    "chatbot",
+    "gear crushes balls",
+    "ring simulation",
+    "marble simulation",
+    "physics simulation",
+    "level 1",
+    "asmr",
+    "customer service",
+    "talk to a human",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "It grows with every call it eats 😳 Wait for the last one. Level 2 = 1,000 calls, follow for it 👇 Computer animation. #satisfying #simulation #oddlysatisfying #ai #customerservice"
+ },
+ "follow": "Level 2: 1,000 calls.|Follow!",
+ "followAt": 59.6,
+ "followY": 1690
+}

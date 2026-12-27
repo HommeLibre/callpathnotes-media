@@ -1,0 +1,504 @@
+{
+ "id": "208-domino-song",
+ "title": "One missed call starts 2,000 dominoes that play a song",
+ "series": "The machine",
+ "episode": "",
+ "template": "dominoes.html",
+ "webgl": true,
+ "oneOff": true,
+ "voice": false,
+ "fps": 60,
+ "seconds": 64,
+ "data": {
+  "song": [
+   [
+    1,
+    60
+   ],
+   [
+    1.5,
+    65
+   ],
+   [
+    0.5,
+    65
+   ],
+   [
+    1,
+    65
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1.5,
+    67
+   ],
+   [
+    0.5,
+    65
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1.5,
+    65
+   ],
+   [
+    0.5,
+    65
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    72
+   ],
+   [
+    3,
+    74
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1.5,
+    72
+   ],
+   [
+    0.5,
+    69
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    65
+   ],
+   [
+    1.5,
+    67
+   ],
+   [
+    0.5,
+    65
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1.5,
+    65
+   ],
+   [
+    0.5,
+    62
+   ],
+   [
+    1,
+    62
+   ],
+   [
+    1,
+    60
+   ],
+   [
+    3,
+    65
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1.5,
+    72
+   ],
+   [
+    0.5,
+    69
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    65
+   ],
+   [
+    1.5,
+    67
+   ],
+   [
+    0.5,
+    65
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1.5,
+    72
+   ],
+   [
+    0.5,
+    69
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    72
+   ],
+   [
+    3,
+    74
+   ],
+   [
+    1,
+    77
+   ],
+   [
+    1.5,
+    72
+   ],
+   [
+    0.5,
+    69
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    65
+   ],
+   [
+    1.5,
+    67
+   ],
+   [
+    0.5,
+    65
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1.5,
+    65
+   ],
+   [
+    0.5,
+    62
+   ],
+   [
+    1,
+    62
+   ],
+   [
+    1,
+    60
+   ],
+   [
+    3,
+    65
+   ]
+  ],
+  "chords": [
+   [
+    1,
+    [
+     36
+    ]
+   ],
+   [
+    4,
+    [
+     41,
+     57,
+     60
+    ]
+   ],
+   [
+    4,
+    [
+     36,
+     55,
+     58
+    ]
+   ],
+   [
+    4,
+    [
+     41,
+     57,
+     60
+    ]
+   ],
+   [
+    4,
+    [
+     46,
+     58,
+     62
+    ]
+   ],
+   [
+    4,
+    [
+     41,
+     57,
+     60
+    ]
+   ],
+   [
+    4,
+    [
+     36,
+     55,
+     58
+    ]
+   ],
+   [
+    2,
+    [
+     46,
+     58,
+     62
+    ]
+   ],
+   [
+    2,
+    [
+     36,
+     55,
+     58
+    ]
+   ],
+   [
+    4,
+    [
+     41,
+     57,
+     60
+    ]
+   ],
+   [
+    4,
+    [
+     41,
+     57,
+     60
+    ]
+   ],
+   [
+    4,
+    [
+     36,
+     55,
+     58
+    ]
+   ],
+   [
+    4,
+    [
+     41,
+     57,
+     60
+    ]
+   ],
+   [
+    4,
+    [
+     46,
+     58,
+     62
+    ]
+   ],
+   [
+    4,
+    [
+     41,
+     57,
+     60
+    ]
+   ],
+   [
+    4,
+    [
+     36,
+     55,
+     58
+    ]
+   ],
+   [
+    2,
+    [
+     46,
+     58,
+     62
+    ]
+   ],
+   [
+    2,
+    [
+     36,
+     55,
+     58
+    ]
+   ],
+   [
+    3,
+    [
+     41,
+     57,
+     60
+    ]
+   ]
+  ],
+  "wall": "YOUR CALL IS|IMPORTANT TO US",
+  "phone": [
+   "Missed call",
+   "just now"
+  ],
+  "picture": [
+   "...............",
+   ".r...b...g...o.",
+   "..#####.#####..",
+   "......#.#...#..",
+   "......#.#...#..",
+   "..#####.#...#..",
+   "..#.....#...#..",
+   "..#.....#...#..",
+   "..#####.#####..",
+   "...............",
+   "..#####.#####..",
+   "......#.....#..",
+   "......#....##..",
+   "..#####....#...",
+   "..#.......##...",
+   "..#.......#....",
+   "..#####...#....",
+   ".o...g...b...r.",
+   "..............."
+  ]
+ },
+ "scenes": [
+  {
+   "at": 0,
+   "say": "1 missed call. 2,000+ dominoes",
+   "caption": "1 missed call.|*2,000+ dominoes*"
+  },
+  {
+   "at": 4.2,
+   "say": "They play a song. Listen",
+   "caption": "They play|*a song. Listen*"
+  },
+  {
+   "at": 10.5,
+   "say": "Name it before the end",
+   "caption": "Name it|*before the end*"
+  },
+  {
+   "at": 17.5,
+   "say": "Don't look away from the spiral",
+   "caption": "Don't look away|*from the spiral*"
+  },
+  {
+   "at": 25,
+   "say": "Everyone sings it once a year",
+   "caption": "Everyone sings it|*once a year*"
+  },
+  {
+   "at": 32,
+   "say": "Nobody knows the words",
+   "caption": "Nobody knows|*the words*"
+  },
+  {
+   "at": 38.5,
+   "say": "They're getting BIGGER",
+   "caption": "They're|*getting BIGGER*"
+  },
+  {
+   "at": 45.6,
+   "say": "Now watch the floor",
+   "caption": "Now watch|*the floor*"
+  },
+  {
+   "at": 50.5,
+   "say": "Wait for it...",
+   "caption": "Wait|*for it...*"
+  },
+  {
+   "at": 55.5,
+   "say": "See you in 2027",
+   "caption": "See you in|*2027*"
+  },
+  {
+   "at": 59,
+   "say": "Which song should fall next?",
+   "caption": "Which song|*should fall next?*"
+  }
+ ],
+ "post": {
+  "linkedin": "One missed call starts 2,245 dominoes, and they play a song.\n\nComputer animation.\n\n#Dominoes #Satisfying #Animation",
+  "youtube": {
+   "title": "2,245 Dominoes Play a Song 🎵 Can You Name It? #shorts",
+   "description": "One missed call. 2,245 dominoes. Every white domino plays a note when it falls, and together they play a song you know. Name it before the end, then watch the floor.\n\nWhich song should fall next? Comment it: the next chain plays a song from your ideas (free, traditional tunes).\n\nSubscribe: you pick the next song.\n\nComputer animation. Images, sounds and arrangement are original, made by Call Path Notes. The melody is traditional.\n\n#dominoes #satisfying #chainreaction #oddlysatisfying #Shorts",
+   "tags": [
+    "dominoes",
+    "domino chain reaction",
+    "domino effect",
+    "dominoes falling",
+    "domino song",
+    "dominoes play music",
+    "chain reaction",
+    "satisfying",
+    "oddly satisfying",
+    "satisfying video",
+    "3d animation",
+    "simulation",
+    "new year 2027",
+    "guess the song",
+    "domino spiral",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "1 missed call, 2,245 dominoes, 1 song 🎵 Name it before the end 👇 You pick the next song: comment it and follow. Computer animation. #dominoes #satisfying #oddlysatisfying #chainreaction #guessthesong"
+ },
+ "follow": "You pick the next song.|Follow!",
+ "followAt": 59.6,
+ "followY": 1690
+}
