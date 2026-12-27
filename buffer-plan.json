@@ -56,6 +56,7 @@
   {"date": "2026-12-31", "time": "20:30", "id": "194-secret-hold-music", "mode": "publish", "networks": ["tiktok"]},
   {"date": "2027-01-01", "time": "12:15", "id": "157-tomorrow-outage", "mode": "publish", "networks": ["linkedin", "tiktok"]},
   {"date": "2027-01-01", "time": "18:15", "id": "158-tomorrow-upsell", "mode": "publish", "networks": ["tiktok"]},
+  {"date": "2027-01-01", "time": "20:30", "id": "205-call-prove-human", "mode": "publish", "networks": ["tiktok"]},
   {"date": "2027-01-02", "time": "12:15", "id": "160-tomorrow-case-handoff", "mode": "publish", "networks": ["linkedin", "tiktok"]},
   {"date": "2027-01-02", "time": "18:15", "id": "161-tomorrow-low-ratings", "mode": "publish", "networks": ["tiktok"]},
   {"date": "2027-01-03", "time": "12:15", "id": "163-tomorrow-free-ride", "mode": "publish", "networks": ["linkedin", "tiktok"]},
