@@ -1,68 +1,38 @@
 {
- "updatedAt": "2026-12-26T12:18:56+01:00",
+ "updatedAt": "2026-12-27T06:28:23+01:00",
  "youtube": {
-  "subscribers": 2,
-  "views": 1655,
-  "videoViews": 1662
+  "subscribers": 3,
+  "views": 3641,
+  "videoViews": 4778
  },
  "tiktok": {
   "views": 2541,
   "likes": 26,
-  "posts": 47
+  "posts": 53
  },
  "linkedin": {
   "reactions": 0,
-  "impressions": 111
+  "impressions": 129
  },
- "ideasPending": 0,
+ "ideasPending": 3,
  "upcoming": [
   {
-   "id": "139-tomorrow-callback-fields",
-   "title": "Callback promised. When?",
-   "date": "2026-12-26",
-   "time": "12:15",
-   "networks": [
-    "linkedin",
-    "tiktok"
-   ]
-  },
-  {
-   "id": "140-tomorrow-specialist",
-   "title": "A second AI just took over.",
-   "date": "2026-12-26",
-   "time": "18:15",
-   "networks": [
-    "tiktok"
-   ]
-  },
-  {
-   "id": "141-tomorrow-forecast",
-   "title": "Fewer calls. Longer conversations.",
-   "date": "2026-12-26",
-   "time": "20:30",
-   "networks": [
-    "tiktok"
-   ]
-  },
-  {
    "id": "142-tomorrow-booking-approval",
-   "title": "The guest said yes. Booking blocked.",
+   "title": "The AI host says yes to everyone",
    "date": "2026-12-27",
    "time": "12:15",
    "networks": [
     "linkedin",
-    "tiktok",
-    "youtube"
+    "tiktok"
    ]
   },
   {
    "id": "143-tomorrow-chat-trace",
-   "title": "The chat lost my order.",
+   "title": "Four machines, one missing word",
    "date": "2026-12-27",
    "time": "18:15",
    "networks": [
-    "tiktok",
-    "youtube"
+    "tiktok"
    ]
   },
   {
@@ -71,8 +41,7 @@
    "date": "2026-12-27",
    "time": "20:30",
    "networks": [
-    "tiktok",
-    "youtube"
+    "tiktok"
    ]
   },
   {
@@ -88,10 +57,40 @@
   },
   {
    "id": "146-tomorrow-workload",
-   "title": "Same calls. Double the work.",
+   "title": "Same calls. One side drowns.",
    "date": "2026-12-28",
    "time": "18:15",
    "networks": [
+    "tiktok",
+    "youtube"
+   ]
+  },
+  {
+   "id": "192-call-sorry-bot",
+   "title": "The bot that says sorry",
+   "date": "2026-12-28",
+   "time": "20:30",
+   "networks": [
+    "tiktok",
+    "youtube"
+   ]
+  },
+  {
+   "id": "201-pause-superpower",
+   "title": "Pause on 2027: What Is Your Superpower? ⚡",
+   "date": "2026-12-28",
+   "time": "21:45",
+   "networks": [
+    "youtube"
+   ]
+  },
+  {
+   "id": "148-tomorrow-wrong-manual",
+   "title": "32 rulebooks, one answer",
+   "date": "2026-12-29",
+   "time": "12:15",
+   "networks": [
+    "linkedin",
     "tiktok",
     "youtube"
    ]
@@ -431,23 +430,65 @@
    "id": "140-tomorrow-specialist",
    "title": "A second AI just took over.",
    "date": "2026-12-26",
-   "time": "18:15"
+   "time": "18:15",
+   "tt": 0
+  },
+  {
+   "id": "196-crush-seven",
+   "title": "1 ball. 7 crushes. How many balls?",
+   "date": "2026-12-26",
+   "time": "19:24",
+   "tt": 0
+  },
+  {
+   "id": "199-last-country",
+   "title": "32 countries. 1 survives.",
+   "date": "2026-12-26",
+   "time": "20:00",
+   "tt": 0
   },
   {
    "id": "141-tomorrow-forecast",
    "title": "Fewer calls. Longer conversations.",
    "date": "2026-12-26",
-   "time": "20:30"
+   "time": "20:30",
+   "tt": 0
+  },
+  {
+   "id": "197-trillion-tower",
+   "title": "What $1 trillion really looks like",
+   "date": "2026-12-26",
+   "time": "21:35",
+   "tt": 0
+  },
+  {
+   "id": "197-battery-race",
+   "title": "1% Battery. 12 Callers Ahead. Would You Risk It?",
+   "date": "2026-12-26",
+   "time": "22:40"
+  },
+  {
+   "id": "198-hot-mic-cat",
+   "title": "She Forgot to Mute. Her Cat Got Hired.",
+   "date": "2026-12-26",
+   "time": "23:50"
+  },
+  {
+   "id": "200-pause-country",
+   "title": "Pause on 2027: Which Country Will You Visit? 🌍",
+   "date": "2026-12-27",
+   "time": "10:00",
+   "tt": 0
   },
   {
    "id": "142-tomorrow-booking-approval",
-   "title": "The guest said yes. Booking blocked.",
+   "title": "The AI host says yes to everyone",
    "date": "2026-12-27",
    "time": "12:15"
   },
   {
    "id": "143-tomorrow-chat-trace",
-   "title": "The chat lost my order.",
+   "title": "Four machines, one missing word",
    "date": "2026-12-27",
    "time": "18:15"
   },
@@ -458,6 +499,12 @@
    "time": "20:30"
   },
   {
+   "id": "198-days-left",
+   "title": "94% of your time with your parents",
+   "date": "2026-12-27",
+   "time": "22:15"
+  },
+  {
    "id": "145-tomorrow-greeting-test",
    "title": "Hello passed. Which department?",
    "date": "2026-12-28",
@@ -465,7 +512,7 @@
   },
   {
    "id": "146-tomorrow-workload",
-   "title": "Same calls. Double the work.",
+   "title": "Same calls. One side drowns.",
    "date": "2026-12-28",
    "time": "18:15"
   },
@@ -476,14 +523,20 @@
    "time": "20:30"
   },
   {
+   "id": "201-pause-superpower",
+   "title": "Pause on 2027: What Is Your Superpower? ⚡",
+   "date": "2026-12-28",
+   "time": "21:45"
+  },
+  {
    "id": "148-tomorrow-wrong-manual",
-   "title": "Right quote. Wrong country.",
+   "title": "32 rulebooks, one answer",
    "date": "2026-12-29",
    "time": "12:15"
   },
   {
    "id": "149-tomorrow-receipt-pdf",
-   "title": "One letter. Wrong order.",
+   "title": "One letter broke this order",
    "date": "2026-12-29",
    "time": "18:15"
   },
@@ -494,8 +547,14 @@
    "time": "20:30"
   },
   {
+   "id": "202-pause-money",
+   "title": "Pause on 2027: How Rich Will You Be? 💰",
+   "date": "2026-12-29",
+   "time": "21:45"
+  },
+  {
    "id": "151-tomorrow-side-door",
-   "title": "The summary lost a door.",
+   "title": "The AI summary lost one door",
    "date": "2026-12-30",
    "time": "12:15"
   },
@@ -510,6 +569,12 @@
    "title": "Watch one call get lost",
    "date": "2026-12-30",
    "time": "20:30"
+  },
+  {
+   "id": "203-pause-misses",
+   "title": "Pause on 2027: Who Secretly Misses You? 💔",
+   "date": "2026-12-30",
+   "time": "21:45"
   },
   {
    "id": "154-tomorrow-refund-denied",
@@ -530,6 +595,12 @@
    "time": "20:30"
   },
   {
+   "id": "204-pause-first-call",
+   "title": "Pause on 2027: Who Calls You First? 📞",
+   "date": "2026-12-31",
+   "time": "21:45"
+  },
+  {
    "id": "157-tomorrow-outage",
    "title": "That quiet Monday was an outage.",
    "date": "2027-01-01",
@@ -542,6 +613,12 @@
    "time": "18:15"
   },
   {
+   "id": "205-call-prove-human",
+   "title": "Prove you are human",
+   "date": "2027-01-01",
+   "time": "20:30"
+  },
+  {
    "id": "160-tomorrow-case-handoff",
    "title": "Transferred. Wrong ticket.",
    "date": "2027-01-02",
@@ -551,6 +628,18 @@
    "id": "161-tomorrow-low-ratings",
    "title": "Satisfaction fell. Blame the agent?",
    "date": "2027-01-02",
+   "time": "18:15"
+  },
+  {
+   "id": "163-tomorrow-free-ride",
+   "title": "Who said bikes ride free?",
+   "date": "2027-01-03",
+   "time": "12:15"
+  },
+  {
+   "id": "164-tomorrow-voice-pair",
+   "title": "English alone won’t pick the voice.",
+   "date": "2027-01-03",
    "time": "18:15"
   }
  ],
