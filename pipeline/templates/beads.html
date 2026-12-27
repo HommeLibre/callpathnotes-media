@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+body{margin:0}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script src="viral.js"></script>
+<script src="three.js"></script>
+<script>
+// Two thousand beads bounce on a dark plate in moving waves, then all land together and draw a picture with their colours.
+// The last frame joins the first one, and the first landing shows the last picture.
+// data: {beads, start (s, first landing), round (s), rest (s on the plate), bounces (per round), rounds:[{wave, amount, colors:[...], picture, key}]}
+const RMAX=5.35,BEAD=.106,HMAX=5.6;let END,D,T0,SND=[],B=[],R3,S3,CAM,mTop,mLow,halo,glw,bloom,O,VOICES=[],LANDS=[];
+// Lead or delay of a bead, in bounces, from its place on the plate (r 0..1, a angle).
+const WAVES={ripple:(r,a)=>1.15*r,saddle:(r,a)=>.62*r*Math.cos(a)+.5*r*r*Math.cos(2*a+.6),spiral:(r,a)=>.34*Math.min(1,r*2.2)*Math.sin(3*a+5.5*r)+.35*r,petals:(r,a)=>.42*Math.min(1,r*1.8)*Math.cos(5*a)+.55*(1-r)};
+const PICTURES={
+  pause:g=>{g.fillStyle='#FF9F1C';g.fillRect(0,0,400,400);g.fillStyle='#FFFFFF';for(const q of [-1,1]){g.beginPath();g.roundRect(200+q*62-34,90,68,220,16);g.fill()}},
+  one:g=>{g.fillStyle='#2D6BFF';g.fillRect(0,0,400,400);g.fillStyle='#FFFFFF';g.beginPath();g.moveTo(178,72);g.lineTo(236,72);g.lineTo(236,278);g.lineTo(280,278);g.lineTo(280,326);g.lineTo(134,326);g.lineTo(134,278);g.lineTo(178,278);g.lineTo(178,142);g.lineTo(132,160);g.lineTo(132,110);g.closePath();g.fill()},
+  phone:g=>{g.fillStyle='#12C24A';g.fillRect(0,0,400,400);g.save();g.translate(200,200);g.rotate(-Math.PI*.75);g.strokeStyle=g.fillStyle='#FFFFFF';g.lineWidth=54;g.beginPath();g.arc(0,92,142,Math.PI*1.21,Math.PI*1.79);g.stroke();for(const q of [-1,1]){g.save();g.translate(q*112,8);g.rotate(q*.5);g.beginPath();g.roundRect(-40,-34,80,92,18);g.fill();g.restore()}g.restore()},
+  smile:g=>{g.fillStyle='#FFD21F';g.fillRect(0,0,400,400);g.fillStyle=g.strokeStyle='#33200A';for(const q of [-1,1]){g.beginPath();g.ellipse(200+q*62,148,25,38,0,0,TAU);g.fill()}g.lineWidth=30;g.lineCap='round';g.beginPath();g.arc(200,196,104,.3,Math.PI-.3);g.stroke()}};
+const nR=()=>D.rounds.length,at0=k=>D.start+k*D.round;
+// Bounces of a bead since the last common landing. Whole number: on the plate.
+function phase(b,t){let s=t-D.start;if(s<0)return s/T0;const k=Math.floor(s/D.round+1e-9);s-=k*D.round;if(s<=D.rest)return 0;if(k>=nR())return(s-D.rest)/T0;const u=(s-D.rest)/(D.round-D.rest),w=Math.pow(Math.sin(Math.PI*u),2);return D.bounces*u+D.rounds[k].amount*b.f[k]*w}
+const yOf=(b,t)=>{const p=phase(b,t),f=p-Math.floor(p);return b.h*4*f*(1-f)};
+window.setup=async tl=>{TL=tl;END=tl.duration;D=tl.data;await fonts();T0=(D.round-D.rest)/D.bounces;
+  const samp=D.rounds.map(r=>{const c=document.createElement('canvas');c.width=c.height=400;const g=c.getContext('2d',{willReadFrequently:true});PICTURES[r.picture](g);return g.getImageData(0,0,400,400).data}),L=D.rounds.map(r=>r.colors.map(c=>new T.Color(c)));
+  for(let j=0;j<D.beads;j++){const r=Math.sqrt((j+.5)/D.beads),a=(j*2.399963)%TAU,X=r*Math.cos(a),Z=r*Math.sin(a);B.push({X:X*RMAX,Z:Z*RMAX,r,h:HMAX*(1-.36*r*r),f:D.rounds.map(q=>WAVES[q.wave](r,a)),c:L.map(C=>{const u=r*(C.length-1),k=Math.min(C.length-2,Math.floor(u));return C[k].clone().lerp(C[k+1],u-k)}),
+    p:samp.map(d=>{const o=4*(Math.min(399,Math.max(0,Math.round(200+Z*196)))*400+Math.min(399,Math.max(0,Math.round(200+X*196))));return new T.Color().setRGB(d[o]/255,d[o+1]/255,d[o+2]/255,T.SRGBColorSpace)})})}
+  glw=document.createElement('canvas');glw.width=1080;glw.height=1920;bloom=document.createElement('canvas');bloom.width=270;bloom.height=480;
+  R3=new T.WebGLRenderer({canvas:glw,antialias:true,preserveDrawingBuffer:true});R3.setSize(1080,1920,false);S3=new T.Scene();S3.background=new T.Color('#020308');CAM=new T.PerspectiveCamera(33,1080/1920,1,120);
+  const key=new T.DirectionalLight('#FFFFFF',2.5);key.position.set(4,12,8);const rim=new T.DirectionalLight('#9FC4FF',1.4);rim.position.set(-6,5,-9);S3.add(key,rim,new T.HemisphereLight('#FFFFFF','#30406A',1.4));
+  mTop=new T.InstancedMesh(new T.IcosahedronGeometry(BEAD,2),new T.MeshStandardMaterial({roughness:.28,metalness:.05}),D.beads);mLow=new T.InstancedMesh(new T.IcosahedronGeometry(BEAD,1),new T.MeshBasicMaterial(),D.beads);for(const m of [mTop,mLow]){m.frustumCulled=false;m.setColorAt(0,new T.Color());S3.add(m)}
+  const pc=document.createElement('canvas');pc.width=pc.height=1024;const g=pc.getContext('2d'),cg=g.createConicGradient(0,512,512);for(let k=0;k<=24;k++)cg.addColorStop(k/24,['#0A0E18','#1A2334','#0C111D','#27324A'][k%4]);g.fillStyle=cg;g.fillRect(0,0,1024,1024);reseed(8);for(let r=6;r<512;r+=2.5){g.beginPath();g.arc(512,512,r,0,TAU);g.strokeStyle=`rgba(${rnd()<.5?'255,255,255':'0,0,0'},${.05*rnd()})`;g.lineWidth=1.5;g.stroke()}
+  const tx=new T.CanvasTexture(pc);tx.colorSpace=T.SRGBColorSpace;const flat=(geo,m,y)=>{const q=new T.Mesh(geo,m);q.rotation.x=-Math.PI/2;q.position.y=y;S3.add(q);return q};flat(new T.CircleGeometry(6,96),new T.MeshBasicMaterial({map:tx,transparent:true,opacity:.78}),-.02).renderOrder=1;flat(new T.RingGeometry(6,70,96),new T.MeshBasicMaterial({color:'#020308'}),-.03);const edge=new T.Mesh(new T.TorusGeometry(6,.035,8,160),new T.MeshBasicMaterial({color:'#5F7196'}));edge.rotation.x=Math.PI/2;S3.add(edge);
+  halo=flat(new T.RingGeometry(.96,1,120),new T.MeshBasicMaterial({color:'#FFFFFF',transparent:true,depthWrite:false,blending:T.AdditiveBlending}),.02);halo.renderOrder=2;
+  // The sound follows 30 beads spread over the plate, the picture all of them.
+  for(let q=0;q<30;q++)VOICES.push(B[Math.floor((q+.5)/30*D.beads*.999)]);
+  VOICES.forEach((b,i)=>{let a=Math.floor(phase(b,0)+1e-6),k0=-1;for(let t=0;t<END;t+=1/960){const k=Math.floor((t-D.start)/D.round+1e-9),n=Math.floor(phase(b,t)+1e-6);if(k===k0&&n!==a)LANDS.push({i,t});a=n;k0=k}});LANDS.sort((a,b)=>a.t-b.t);sound();window.info={lands:LANDS.length,T0,end:at0(nR())+D.rest+T0-D.start};window.setTime(0)};
+function sound(){const s=(t,kind,o)=>{if(t>=0&&t<END)SND.push({t,kind,...o})};s(0,'pad',{gain:0});const PEN=[0,2,4,7,9];
+  for(const l of LANDS){const r=D.rounds[Math.max(0,Math.min(nR()-1,Math.floor((l.t-D.start)/D.round)))],j=29-l.i,m=41+(r.key||0)+12*Math.floor(j/6)+PEN[Math.floor(j%6*5/6)];s(l.t,'note',{midi:Math.min(m,96),gain:.17,pan:.6*Math.sin(l.i*2.4)});s(l.t,'click',{gain:.05,pan:.6*Math.sin(l.i*2.4)})}
+  for(let k=0;k<=nR();k++){const y=at0(k),r=D.rounds[(k+nR()-1)%nR()],key=r.key||0;s(y,'boom',{gain:k?.7:.4});s(y,'slam',{gain:k?.35:.22,power:.4});[29,41,48,53,57,60,65,69,72,77].forEach((m,j)=>{s(y+.004*j,'piano',{midi:m+key,gain:.19,len:k===nR()?1.3:2.8});s(y+.004*j,'bell',{midi:m+12+key,gain:j>5?.1:.03})});if(k)s(y-2,'riser',{len:1.95,from:70,to:440,gain:.15});
+    if(k&&r.picture==='phone')for(const q of [.12,.42])s(y+q,'beep',{f:[440,480],len:.2,gain:.12});if(r.picture==='smile')[77,81,84,89].forEach((m,j)=>s(y+.12+.09*j,'bell',{midi:m,gain:.16}))}}
+window.sounds=()=>SND;
+let c1,c2;
+window.setTime=t=>{O=O||new T.Object3D();c1=c1||new T.Color();const n=nR(),kr=Math.floor((t-D.start)/D.round+1e-9),k=Math.max(0,Math.min(n-1,kr)),e=t-at0(Math.max(0,kr)),done=kr>=n,A=kr<=0?(kr<0?0:n-1):Math.min(n-1,k-1),C=done?0:k,A2=done?n-1:kr===0?0:A,m=done?smooth((e-D.rest)/.6):kr<0?1:smooth((e-D.rest)/.9);
+  // the nearest landing and how clearly its picture shows
+  let P=0,pk=0,near=99;for(let q=0;q<=n;q++){const d=t-at0(q),v=d<0?ramp(d,-.42,.36):1-ramp(d,D.rest+.12,.65);if(v>P){P=v;pk=(q+n-1)%n}if(Math.abs(d)<Math.abs(near))near=d}
+  B.forEach((b,j)=>{const y=yOf(b,t);O.position.set(b.X,y+BEAD,b.Z);O.updateMatrix();mTop.setMatrixAt(j,O.matrix);O.position.y=-y-BEAD;O.updateMatrix();mLow.setMatrixAt(j,O.matrix);c1.copy(b.c[A2]).lerp(b.c[C],m);const f=.5*Math.exp(-y*2.6)*(1-P);c1.r+=f;c1.g+=f;c1.b+=f;if(P>0)c1.lerp(b.p[pk],P);mTop.setColorAt(j,c1);c1.multiplyScalar(.6*Math.exp(-y*.26));mLow.setColorAt(j,c1)});for(const q of [mTop,mLow])q.instanceMatrix.needsUpdate=q.instanceColor.needsUpdate=true;
+  const d=near>=0?near:9;halo.visible=d<.7;halo.scale.setScalar(5.3+1.2*Math.min(1,d*2));halo.material.opacity=.8*(1-d/.7);
+  // The camera climbs before each landing so that the picture is seen from above.
+  const up=Math.exp(-Math.pow((near-.35)/1.15,4)),yaw=.42*Math.sin(t/END*TAU*2)*(1-up),el=mix(.56+.12*Math.sin(t/END*TAU*3),1.12,up),dist=35+2.2*up-.8*Math.exp(-d*5);CAM.position.set(Math.sin(yaw)*Math.cos(el)*dist,1.8+Math.sin(el)*dist,Math.cos(yaw)*Math.cos(el)*dist);CAM.lookAt(0,mix(1.8,.9,up),0);
+  R3.render(S3,CAM);x.setTransform(1,0,0,1,0,0);x.drawImage(glw,0,0);const g=bloom.getContext('2d');g.globalCompositeOperation='copy';g.filter='blur(7px)';g.drawImage(glw,0,0,270,480);g.filter='none';x.save();x.globalCompositeOperation='lighter';x.globalAlpha=.36-.14*P;x.drawImage(bloom,0,0,1080,1920);x.restore();
+  let sc=TL.scenes[0];for(const s of TL.scenes)if(t>=s.start)sc=s;const first=sc===TL.scenes[0],a=(first?1:clamp((t-sc.start)/.12))*(1-clamp((t-sc.start-(sc.hold??3.4))/.3));if(a>0&&sc.caption){x.save();x.globalAlpha=a;x.shadowColor='rgba(0,0,0,.8)';x.shadowBlur=22;const p=first?1:spring(t,sc.start,.4),l=sc.caption.split('|').length;at(540,330,.84+.16*p,()=>rich(sc.caption,0,-(l-1)*53,96,{color:'#FFFFFF',hot:YEL,font:'Inter',W:960}));x.restore()}
+  signature('#FFFFFF','')};
+</script></html>

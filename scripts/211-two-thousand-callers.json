@@ -1,0 +1,148 @@
+{
+ "id": "211-two-thousand-callers",
+ "title": "2,000 bouncing callers draw four pictures",
+ "series": "The machine",
+ "episode": "",
+ "template": "beads.html",
+ "webgl": true,
+ "oneOff": true,
+ "voice": false,
+ "fps": 60,
+ "seconds": 61.93333333333333,
+ "data": {
+  "beads": 2000,
+  "start": 0.5,
+  "round": 15,
+  "rest": 0.75,
+  "bounces": 12,
+  "rounds": [
+   {
+    "wave": "ripple",
+    "amount": 2,
+    "colors": [
+     "#FFE14D",
+     "#FF7A3C",
+     "#FF3D9A",
+     "#8A4DFF",
+     "#22A8F0"
+    ],
+    "picture": "pause",
+    "key": 0
+   },
+   {
+    "wave": "saddle",
+    "amount": 2,
+    "colors": [
+     "#7CF5E0",
+     "#22B8F0",
+     "#3B5BFF",
+     "#9A3CFF",
+     "#FF3DB0"
+    ],
+    "picture": "one",
+    "key": 2
+   },
+   {
+    "wave": "spiral",
+    "amount": 1.6,
+    "colors": [
+     "#FF3D77",
+     "#FF8A3C",
+     "#FFE14D",
+     "#3CF0A0",
+     "#22B8F0"
+    ],
+    "picture": "phone",
+    "key": -3
+   },
+   {
+    "wave": "petals",
+    "amount": 1.4,
+    "colors": [
+     "#FFFFFF",
+     "#FF9DE0",
+     "#B06BFF",
+     "#4D7BFF",
+     "#3CF0D0"
+    ],
+    "picture": "smile",
+    "key": 0
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "at": 0,
+   "say": "2,000 callers. What do they draw?",
+   "caption": "2,000 callers.|*What do they draw?*",
+   "hold": 3.6
+  },
+  {
+   "at": 11.6,
+   "say": "Watch 0:15",
+   "caption": "Watch|*0:15*",
+   "hold": 2.8
+  },
+  {
+   "at": 15.4,
+   "say": "On hold",
+   "caption": "*On hold*",
+   "hold": 1.7
+  },
+  {
+   "at": 26.6,
+   "say": "And at 0:30?",
+   "caption": "And at|*0:30?*",
+   "hold": 2.8
+  },
+  {
+   "at": 30.4,
+   "say": "You're number 1",
+   "caption": "*You're number 1*",
+   "hold": 1.7
+  },
+  {
+   "at": 41.6,
+   "say": "Almost there...",
+   "caption": "Almost|*there...*",
+   "hold": 2.8
+  },
+  {
+   "at": 45.4,
+   "say": "Answered!",
+   "caption": "*Answered!*",
+   "hold": 1.7
+  },
+  {
+   "at": 55.6,
+   "say": "What should they draw next?",
+   "caption": "What should they|*draw next?*",
+   "hold": 4
+  }
+ ],
+ "post": {
+  "linkedin": "2,000 callers bounce, land together and draw what they feel: on hold, number 1, answered.\n\n#Satisfying #Animation #CustomerService",
+  "youtube": {
+   "title": "2,000 Beads Land Together and Draw This 🤯 Wait for 0:45 #shorts",
+   "description": "2,000 beads, one for each caller on hold. They bounce in waves, land together every 15 seconds and draw a new picture each time.\n\nWhat should they draw next? Comment it.\n\nSubscribe: you pick the next picture.\n\nComputer animation. Images and sounds are original, made by Call Path Notes.\n\n#oddlysatisfying #satisfying #bouncingballs #asmr #Shorts",
+   "tags": [
+    "oddly satisfying",
+    "satisfying",
+    "bouncing balls",
+    "bouncing beads",
+    "asmr",
+    "3d animation",
+    "physics",
+    "simulation",
+    "pixel art",
+    "loop",
+    "customer service",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "2,000 beads, one per caller on hold 📞 Wait until they all land together at 0:45 🤯🎧 What should they draw next? Comment it and follow 👇 Computer animation. #oddlysatisfying #satisfying #asmr #bouncingballs #3danimation"
+ },
+ "follow": "You pick the next picture.|Follow!",
+ "followAt": 56.2,
+ "followY": 1590
+}
