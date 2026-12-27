@@ -1,13 +1,61 @@
 {
- "collected_at": "2026-12-27T20:12:54+01:00",
+ "collected_at": "2026-12-27T20:36:56+01:00",
  "channel": {
   "id": "UC8ZPdptQ0vMn690rjvIcy9Q",
   "title": "Call Path Notes",
   "subscribers": 6,
   "views": 3861,
-  "videos": 60
+  "videos": 63
  },
  "videos": [
+  {
+   "id": "209-bot-gear",
+   "video_id": "RyJl-pHC8T8",
+   "url": "https://www.youtube.com/shorts/RyJl-pHC8T8",
+   "title": "This Bot Grows With Every Call It Eats 😳 Level 1 #shorts",
+   "published_at": "2026-12-27T19:36:49Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "",
+   "video_id": "kro82QLy9Ac",
+   "url": "https://www.youtube.com/shorts/kro82QLy9Ac",
+   "title": "27 décembre 2026",
+   "published_at": "2026-12-27T19:35:08Z",
+   "privacy": "private",
+   "publish_at": "",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "208-domino-song",
+   "video_id": "vxYSR6OJRYw",
+   "url": "https://www.youtube.com/shorts/vxYSR6OJRYw",
+   "title": "2,245 Dominoes Play a Song 🎵 Can You Name It? #shorts",
+   "published_at": "2026-12-27T19:34:56Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "191-machine-thousand-callers",
+   "video_id": "MUBnXQUa7lQ",
+   "url": "https://www.youtube.com/shorts/MUBnXQUa7lQ",
+   "title": "1,000 Callers vs 3 Agents: Watch the Line #shorts",
+   "published_at": "2026-12-27T19:30:03Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 1,
+   "likes": 0,
+   "comments": 0
+  },
   {
    "id": "143-tomorrow-chat-trace",
    "video_id": "Ww1As3Bgm4Q",
@@ -28,8 +76,8 @@
    "published_at": "2026-12-27T13:30:52Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 141,
-   "likes": 0,
+   "views": 112,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -52,7 +100,7 @@
    "published_at": "2026-12-27T10:10:51Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 156,
+   "views": 157,
    "likes": 1,
    "comments": 0
   },
@@ -64,8 +112,8 @@
    "published_at": "2026-12-27T09:00:18Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1176,
-   "likes": 21,
+   "views": 1177,
+   "likes": 22,
    "comments": 13
   },
   {
@@ -77,18 +125,6 @@
    "privacy": "private",
    "publish_at": "2026-12-27T21:15:00Z",
    "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "191-machine-thousand-callers",
-   "video_id": "MUBnXQUa7lQ",
-   "url": "https://www.youtube.com/shorts/MUBnXQUa7lQ",
-   "title": "1,000 Callers vs 3 Agents: Watch the Line #shorts",
-   "published_at": "2026-12-27T05:24:15Z",
-   "privacy": "private",
-   "publish_at": "2026-12-27T19:30:00Z",
-   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -112,7 +148,7 @@
    "published_at": "2026-12-26T21:40:33Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 10,
+   "views": 9,
    "likes": 1,
    "comments": 0
   },
@@ -136,7 +172,7 @@
    "published_at": "2026-12-26T20:35:21Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1114,
+   "views": 1111,
    "likes": 10,
    "comments": 0
   },
@@ -160,7 +196,7 @@
    "published_at": "2026-12-26T19:00:47Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1259,
+   "views": 1243,
    "likes": 4,
    "comments": 0
   },
@@ -573,26 +609,14 @@
    "comments": 0
   },
   {
-   "id": "128-satisfying-domino",
-   "video_id": "bc50eFYQLxw",
-   "url": "https://www.youtube.com/shorts/bc50eFYQLxw",
-   "title": "One Domino Falls: Can One Block Stop It? #shorts",
-   "published_at": "2026-12-22T20:14:54Z",
+   "id": "019-aws-audio-path",
+   "video_id": "w1NJO-P0Jr8",
+   "url": "https://www.youtube.com/shorts/w1NJO-P0Jr8",
+   "title": "Where the Audio of an Amazon Connect Call Goes #shorts",
+   "published_at": "2026-12-22T20:30:30Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1012,
-   "likes": 6,
-   "comments": 0
-  },
-  {
-   "id": "012-callback-window",
-   "video_id": "IWR_hClhUbk",
-   "url": "https://www.youtube.com/shorts/IWR_hClhUbk",
-   "title": "Which Callback Is Due First? Check the Window #shorts",
-   "published_at": "2026-12-22T18:30:00Z",
-   "privacy": "public",
-   "publish_at": "",
-   "views": 6,
+   "views": 12,
    "likes": 0,
    "comments": 0
   },
@@ -605,18 +629,6 @@
    "privacy": "public",
    "publish_at": "",
    "views": 6,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "011-holiday-hours",
-   "video_id": "sAPNwZNH1xE",
-   "url": "https://www.youtube.com/shorts/sAPNwZNH1xE",
-   "title": "Why Friday Holiday Hours Closed the Line on Monday #shorts",
-   "published_at": "2026-12-22T16:00:23Z",
-   "privacy": "public",
-   "publish_at": "",
-   "views": 0,
    "likes": 0,
    "comments": 0
   },
@@ -665,6 +677,30 @@
    "privacy": "public",
    "publish_at": "",
    "views": 5,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "126-satisfying-fold",
+   "video_id": "Mofp45_TMdg",
+   "url": "https://www.youtube.com/shorts/Mofp45_TMdg",
+   "title": "Why Callers Repeat Themselves After a Transfer #shorts",
+   "published_at": "2026-12-22T06:33:12Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 9,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "127-satisfying-rhythm",
+   "video_id": "OGTzqIjLoSM",
+   "url": "https://www.youtube.com/shorts/OGTzqIjLoSM",
+   "title": "12 Callers Redial at Once: Watch the Line #shorts",
+   "published_at": "2026-12-22T05:28:20Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 9,
    "likes": 0,
    "comments": 0
   },
