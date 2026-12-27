@@ -1,0 +1,50 @@
+{
+ "id": "205-call-prove-human",
+ "title": "Prove you are human",
+ "series": "The call",
+ "episode": "The call · 3",
+ "template": "prove.html",
+ "data": {
+  "grids": [
+   {"ask": "Tap every bus", "tiles": ["🚌", "🌳", "🚲", "🐈", "🚌", "🍕", "🛵", "🚦", "🚌"]},
+   {"ask": "Tap every bus that is late", "tiles": ["🚌", "🚌", "🚌", "🚌", "🚌", "🚌", "🚌", "🚌", "🚌"], "badge": "⏰"},
+   {"ask": "Tap the bus that misses you", "tiles": ["🚌", "🚌", "🚌", "🚌", "🚌", "🚌", "🚌", "🚌", "🚌"], "badge": "🥺"}
+  ]
+ },
+ "scenes": [
+  {"at": 0.05, "speaker": "ai", "say": "Prove you are human. Tap every bus.", "caption": "Prove you are|*human.*", "act": {"grid": 0, "anger": 0, "tap": [0, 4, 8], "tapAt": 1.5}},
+  {"speaker": "ai", "say": "Now, every bus that is late.", "caption": "Now, every bus|that is *late.*", "act": {"grid": 1, "anger": 0.15, "wander": true}},
+  {"speaker": "caller", "say": "How would I know?", "caption": "How would|I *know?*", "act": {"grid": 1, "anger": 0.45, "wander": true}},
+  {"speaker": "ai", "say": "Now, the bus that misses you.", "caption": "Now, the bus|that *misses you.*", "act": {"grid": 2, "anger": 0.55, "wander": true}},
+  {"speaker": "caller", "say": "This is ridiculous! I just want help!", "caption": "This is|*RIDICULOUS!*", "act": {"grid": 2, "anger": 1, "wander": true}},
+  {"speaker": "ai", "say": "Anger detected. You are human.", "caption": "Anger detected.|You are *human.*", "act": {"grid": 2, "anger": 0.1, "pass": true}},
+  {"speaker": "caller", "say": "Finally! So, my question is...", "caption": "*Finally!*|So, my question...", "act": {"grid": 2, "anger": 0, "pass": true}},
+  {"speaker": "ai", "say": "Sorry. Your session expired.", "caption": "Sorry. Session|*expired.*", "act": {"grid": 0, "anger": 0.3, "expire": true}}
+ ],
+ "post": {
+  "linkedin": "\"Prove you are human.\"\n\nThe caller passes the test. Then the session expires, and the test starts again.\n\nIt is a joke, but many callers know the feeling: they identify themselves in the menu, then again after the transfer. One possible reason is that the result of the first check never travels with the call.\n\nBefore you add a verification step, call your own line and count how many times you must identify yourself.\n\nHow many times is it today?\n\nSimulated call. Voices are AI-generated.\n\n#CustomerExperience #ConversationalAI #ContactCenter",
+  "youtube": {
+   "title": "Prove You Are Human (Impossible Level) 🚌 #shorts",
+   "description": "Tap every bus. Now every bus that is late. Now the bus that misses you.\n\nA robot asks a caller to prove they are human, and the test gets a little personal. Which bus would you tap?\n\nSimulated call. Voices are AI-generated. Call Path Notes is an independent publication.\n\nSubscribe: a new video every day.\n\n#Captcha #Robot #Funny #Shorts",
+   "tags": [
+    "captcha",
+    "funny captcha",
+    "impossible captcha",
+    "prove you are human",
+    "are you a robot",
+    "i am not a robot",
+    "robot comedy",
+    "ai fail",
+    "animated comedy",
+    "funny animation",
+    "funny customer service",
+    "contact center",
+    "call center",
+    "customer service",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "Which bus misses you? Wait for the end. Simulated call. Voices are AI-generated. Follow: a new video every day. #captcha #robot #funny #ai #customerservice"
+ },
+ "follow": "A new video|every day. Follow!"
+}

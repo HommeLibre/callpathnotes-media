@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+body{margin:0}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script src="viral.js"></script>
+<script>
+// A robot asks a caller to prove they are human, with a picture test that gets absurd.
+// Each scene: "speaker" and "act": {"grid": index in data.grids, "anger": 0..1, "tap": [cells], "wander": true, "pass": true, "expire": true}.
+// data.grids: [{"ask": "Tap every bus", "tiles": [9 emoji], "badge": "small emoji on every tile"}]
+const CARD={x:150,y:760,w:780,h:800},CELL=208,GAPC=14;let S,G,END,SND=[];
+const cellAt=k=>[CARD.x+CARD.w/2+(k%3-1)*(CELL+GAPC),CARD.y+232+Math.floor(k/3)*(CELL+GAPC)-22];
+window.setup=async tl=>{TL=tl;S=tl.scenes;G=tl.data.grids;END=tl.duration;await fonts();await document.fonts.load('240px "Noto Color Emoji"');
+  S.forEach((s,i)=>{const a=s.act,q=i?S[i-1].act:a;
+    if(i&&a.grid!==q.grid)for(let k=0;k<9;k++)SND.push({t:s.start-.1+k*.045,kind:'click',gain:.3,pan:(k%3-1)*.4});
+    s.taps=(a.tap||[]).map((k,j)=>({k,t:s.start+(a.tapAt||.35)+j*.42}));
+    s.taps.forEach((p,j)=>SND.push({t:p.t,kind:'click',gain:.6},{t:p.t+.02,kind:'note',midi:72+j*4,gain:.25}));
+    if(a.anger>.6&&s.speaker==='caller')SND.push({t:s.start-.05,kind:'thud',gain:1});
+    if(a.pass)[72,76,79,84].forEach((m,j)=>SND.push({t:s.start+.1*j,kind:'bell',midi:m,gain:.22}));
+    if(a.expire)SND.push({t:s.start-.1,kind:'thud',gain:.8},...[67,63,58].map((m,j)=>({t:s.start+.13*j,kind:'note',midi:m,gain:.28})))});
+  window.setTime(0)};
+window.sounds=()=>SND.filter(s=>s.t>=0&&s.t<END);
+const talk=(s,t)=>t>s.start&&t<speechEnd(s)?.35+.65*Math.abs(Math.sin(t*17)*Math.sin(t*7.3+1)):0;
+function robot(X,Y,t,mood,speak){at(X,Y+6*Math.sin(t*2.2),1+.03*speak,()=>{
+  const c=mood==='pass'?'#6CE3A0':mood==='expire'?'#FFB199':MINT;line([[0,-120],[0,-160]],'#B9C6D6',11);dot(0,-170,18,c);
+  shadow(true,34,14,.3);const g=x.createLinearGradient(0,-120,0,120);g.addColorStop(0,'#FFFFFF');g.addColorStop(1,'#C6D2E1');box(-155,-120,310,240,84,g);shadow(false);box(-178,-38,34,84,16,TEAL);box(144,-38,34,84,16,TEAL);
+  box(-124,-86,248,170,56,'#101824');const blink=((t+.7)%2.7)<.1?.12:1;x.fillStyle=x.strokeStyle=c;x.lineCap='round';
+  for(const e of [-1,1]){x.beginPath();if(mood==='pass'){x.lineWidth=12;x.arc(e*56,-14,23,Math.PI*1.1,-Math.PI*.1);x.stroke()}else{x.ellipse(e*56,-22,20,24*blink,0,0,TAU);x.fill()}}
+  x.beginPath();if(speak){x.ellipse(0,44,30+12*speak,5+18*speak,0,0,TAU);x.fill()}else{x.lineWidth=9;x.arc(0,28,26,.25,Math.PI-.25);x.stroke()}},.03*Math.sin(t*1.7))}
+function human(X,Y,t,anger,speak,glad){const sh=anger>.5?(anger-.4)*11*Math.sin(t*55):0,skin=blend('#F1CDA8','#E5583C',anger*.85);at(X+sh,Y+4*Math.sin(t*2+1),1+.04*speak,()=>{
+  dot(0,-24,134,'#3A2A24');x.fillStyle=skin;x.beginPath();x.ellipse(0,6,106,116,0,0,TAU);x.fill();x.fillStyle='#3A2A24';x.beginPath();x.moveTo(-112,-22);x.quadraticCurveTo(-50,-126,42,-108);x.quadraticCurveTo(106,-90,112,-18);x.quadraticCurveTo(50,-72,-10,-64);x.quadraticCurveTo(-70,-58,-112,-22);x.fill();
+  const blink=((t+1)%3.3)<.1?.1:1;for(const e of [-1,1]){x.fillStyle='#fff';x.beginPath();x.ellipse(e*40,2,20,(23-8*anger)*blink,0,0,TAU);x.fill();dot(e*40,4,9*blink,INK);line([[e*66,-36-10*anger],[e*20,-36+20*anger]],'#3A2A24',11)}
+  x.beginPath();if(speak){x.fillStyle=INK;x.ellipse(0,66,20+16*anger,6+(17+17*anger)*speak,0,0,TAU);x.fill()}else{x.strokeStyle=INK;x.lineWidth=8;x.lineCap='round';glad?x.arc(0,54,26,.2,Math.PI-.2):anger>.3?x.arc(0,84,22,Math.PI*1.2,-Math.PI*.2):(x.moveTo(-18,66),x.lineTo(18,66));x.stroke()}
+  box(98,-44,40,130,15,INK);
+  if(anger>.6)for(const e of [-1,1])for(let k=0;k<3;k++){const u=(t*1.5+k/3)%1;x.globalAlpha=(1-u)*(anger-.5)*1.8;dot(e*(135+70*u),-90-60*u,12+22*u,'#FFFFFF');x.globalAlpha=1}})}
+function finger(X,Y,z){at(X,Y,z,()=>{shadow(true,36,18,.35);x.fillStyle='#EDBE95';x.beginPath();x.moveTo(-50,1500);x.lineTo(-50,40);x.bezierCurveTo(-52,-28,-28,-50,0,-50);x.bezierCurveTo(28,-50,52,-28,50,40);x.lineTo(150,1500);x.closePath();x.fill();shadow(false);box(-30,-40,60,66,28,'#FBE3CF')},-.16)}
+window.setTime=t=>{
+  let i=0;S.forEach((s,k)=>{if(t>=s.start-.12)i=k});const s=S[i],q=i?S[i-1]:s,p=i?ramp(t,s.start-.12,.3):1,a=s.act,bot=s.speaker==='ai';
+  const anger=mix(q.act.anger||0,a.anger||0,p),mood=a.pass?'pass':a.expire?'expire':'';
+  x.fillStyle=blend(CREAM,'#F0A088',anger);x.fillRect(0,0,1080,1920);
+  robot(330,606,t,mood,bot?talk(s,t):0);human(752,612,t,anger,bot?0:talk(s,t),a.pass);
+  const quake=anger>.6?(anger-.5)*22:0;x.save();x.translate(quake*Math.sin(t*61),quake*.6*Math.cos(t*53));
+  shadow(true,50,22,.28);box(CARD.x,CARD.y,CARD.w,CARD.h,44,'#FFFFFF');shadow(false);
+  // The strip that carries the question, readable with the sound off.
+  const g=G[a.grid],isNew=i&&a.grid!==q.act.grid;x.save();x.beginPath();x.roundRect(CARD.x,CARD.y,CARD.w,CARD.h,44);x.clip();x.fillStyle=a.pass?'#2FA46A':a.expire?INK:NAVY;x.fillRect(CARD.x,CARD.y,CARD.w,96);x.restore();
+  rich(a.pass?'Human: confirmed':a.expire?'Session expired':g.ask,540,CARD.y+51,50,{color:'#FFFFFF',font:'Inter',W:720});
+  for(let k=0;k<9;k++){const [X,Y]=cellAt(k),born=isNew?spring(t,s.start-.12+k*.045,.4):1;let picked=0;
+    for(let j=0;j<=i;j++)if(S[j].act.grid===a.grid)for(const h of S[j].taps)if(h.k===k&&t>=h.t)picked=Math.max(picked,spring(t,h.t,.3));
+    const wob=.03*Math.sin(t*3+k*2);
+    at(X,Y,born,()=>{box(-CELL/2,-CELL/2,CELL,CELL,22,['#CFE3EA','#DCE8D2','#F2E2C4'][(k*2+Math.floor(k/3))%3]);emoji(g.tiles[k],0,4,CELL*(.72-.1*picked),wob);
+      if(g.badge){const b=spring(t,s.start+.25+k*.06,.4);emoji(g.badge,62,-60,86*(a.grid===q.act.grid?1:b),.1*Math.sin(t*4+k))}
+      if(picked){box(-CELL/2,-CELL/2,CELL,CELL,22,null,TEAL,10*Math.min(1,picked));at(-66,-66,picked,()=>{dot(0,0,34,TEAL);line([[-14,1],[-4,12],[16,-11]],'#fff',9)})}})}
+  if(a.pass||a.expire){const held=a.pass&&q.act.pass&&i,v=held?1:ramp(t,s.start-.1,.25);x.globalAlpha=.86*v;box(CARD.x+20,CARD.y+112,CARD.w-40,CARD.h-132,30,a.pass?'#E6F7EC':'#2B3547');x.globalAlpha=1;
+    at(540,CARD.y+400,held?1:spring(t,s.start,.5),()=>{if(a.pass){dot(0,0,190,'#2FA46A');line([[-84,8],[-24,70],[94,-62]],'#fff',44)}else emoji('⌛',0,0,330,.12*Math.sin(t*5))},a.pass?-.06:0)}
+  x.restore();
+  // The finger: taps what it can, then hovers and doubts.
+  if(!a.pass&&!a.expire){let X=560+40*Math.sin(t*1.6),Y=1500,z=1;const H=s.taps;
+    if(H.length){let c=[560,1500];for(let j=0;j<H.length;j++){const u=ramp(t,H[j].t-.32,.3),e=cellAt(H[j].k);c=[mix(c[0],e[0]+20,u),mix(c[1],e[1]+50,u)];z-=.12*Math.max(0,1-Math.abs(t-H[j].t)/.1)}X=c[0];Y=c[1]}
+    else if(a.wander){const u=(t-s.start)*1.5;X=540+230*Math.sin(u*2.1);Y=1130+190*Math.sin(u*3.1+1);const w=ramp(t,s.start,.4);X=mix(560,X,w);Y=mix(1500,Y,w)}
+    finger(X,Y,z)}
+  headlines(t,262,112,{hot:bot?TEAL:CORAL,W:960});signature(INK,'Simulated call · AI-generated voices')};
+</script></html>
