@@ -112,6 +112,7 @@ Owner's decision, 26/12/2026. It replaces the length, structure and visuals of "
 | `arena.html` | 32 flags, one gap, one survivor | `seed`, `swap`, `heads` | 148 (`window.trial(seed)` to choose a run) |
 | `doors.html` | A caller with a burning toaster falls from door to door, blows up at the right one, then one word saves it | `floors` (`sign`, `land`, `hello`, `reveal`, `drop`), `boom`, `again` | 145 |
 | `rope.html` | The line is a rope; words cross it until it snaps, then an AI judge stamps FAIL, corrected at the end | `words`, `talk`, `snap`, `grade`, `stamp`, `fix` | 152 |
+| `press.html` | Countdown of things under the press; each bursts into balls of its own colours, the floor opens once, the last one breaks the press (67 s, no voice) | `rounds` (`thing` from `things.js`, `no`, `in`, `hits`, `keep`, `grind`), `drain`, `last` | 206. Round 2 is promised to viewers: read the comments of 206 first |
 | `crush.html`, `tower.html`, `lights.html` | Multiplying balls, a growing tower, lights that go out | see 196, 197, 198 | |
 
 Checks before the push: the voice lines do not overlap (`pipeline/tts.py` gives their lengths), nothing passes over the headline, the numbers shown are true in the simulation, "Simulated example" is on the picture.

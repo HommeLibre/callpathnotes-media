@@ -1,0 +1,276 @@
+{
+ "id": "206-press-vs-duck",
+ "title": "10 objects. #1 breaks the press",
+ "series": "The machine",
+ "episode": "",
+ "template": "press.html",
+ "oneOff": true,
+ "voice": false,
+ "fps": 60,
+ "seconds": 67,
+ "data": {
+  "rounds": [
+   {
+    "no": 10,
+    "thing": "jack-o-lantern",
+    "in": -1,
+    "hits": [
+     1.5
+    ]
+   },
+   {
+    "no": 9,
+    "thing": "hamburger",
+    "in": 3.2,
+    "hits": [
+     4.9
+    ]
+   },
+   {
+    "no": 8,
+    "thing": "alarm-clock",
+    "in": 6.6,
+    "hits": [
+     8.3
+    ],
+    "glass": true
+   },
+   {
+    "no": 7,
+    "thing": "video-game",
+    "in": 10,
+    "hits": [
+     11.7
+    ]
+   },
+   {
+    "no": 6,
+    "thing": "mirror-ball",
+    "in": 13.4,
+    "hits": [
+     15.1
+    ],
+    "glass": true
+   },
+   {
+    "no": 5,
+    "thing": "television",
+    "in": 19.2,
+    "hits": [
+     20.9,
+     22.1
+    ],
+    "keep": [
+     0.74
+    ],
+    "glass": true
+   },
+   {
+    "no": 4,
+    "thing": "trophy",
+    "in": 24,
+    "hits": [
+     25.5,
+     26.6
+    ],
+    "keep": [
+     0.7
+    ]
+   },
+   {
+    "no": 3,
+    "thing": "moai",
+    "in": 28.6,
+    "hits": [
+     30.2,
+     31.1,
+     31.9
+    ],
+    "keep": [
+     1,
+     0.93
+    ],
+    "dip": 0.02
+   },
+   {
+    "no": 2,
+    "thing": "gem-stone",
+    "in": 34,
+    "hits": [
+     35.8,
+     37,
+     38
+    ],
+    "keep": [
+     1,
+     1,
+     1
+    ],
+    "dip": 0,
+    "low0": 1,
+    "low1": 0.9,
+    "grind": [
+     39.2,
+     42.2
+    ]
+   }
+  ],
+  "drain": [
+   17.1,
+   18.7
+  ],
+  "last": {
+   "no": 1,
+   "thing": "rubber-duck",
+   "in": 46,
+   "hits": [
+    48.6,
+    50.4,
+    51.6,
+    52.4,
+    53,
+    53.5
+   ],
+   "low0": 0.5,
+   "low1": 0.2,
+   "grind": [
+    54.3,
+    59.0
+   ],
+   "burst": 59.0,
+   "land": 60.9
+  }
+ },
+ "scenes": [
+  {
+   "at": 0,
+   "say": "10 objects. #1 breaks the press",
+   "caption": "10 objects.|*#1 breaks the press*"
+  },
+  {
+   "at": 3.1,
+   "say": "Lunch is over",
+   "caption": "Lunch|*is over*"
+  },
+  {
+   "at": 6.5,
+   "say": "Every Monday deserves this",
+   "caption": "Every Monday|*deserves this*"
+  },
+  {
+   "at": 9.9,
+   "say": "Game over",
+   "caption": "Game|*over*"
+  },
+  {
+   "at": 13.3,
+   "say": "Party's over",
+   "caption": "Party's|*over*"
+  },
+  {
+   "at": 17.0,
+   "say": "Open the floor",
+   "caption": "Open|*the floor*"
+  },
+  {
+   "at": 19.1,
+   "say": "Now the tough ones",
+   "caption": "Now the|*tough ones*"
+  },
+  {
+   "at": 23.9,
+   "say": "First place? Not today",
+   "caption": "First place?|*Not today*"
+  },
+  {
+   "at": 28.5,
+   "say": "He didn't even blink",
+   "caption": "He didn't|*even blink*"
+  },
+  {
+   "at": 33.9,
+   "say": "Can it crush a DIAMOND?",
+   "caption": "Can it crush|*a DIAMOND?*"
+  },
+  {
+   "at": 39.1,
+   "say": "Come on... COME ON",
+   "caption": "Come on...|*COME ON*"
+  },
+  {
+   "at": 42.3,
+   "say": "Diamond down",
+   "caption": "Diamond|*down*"
+  },
+  {
+   "at": 44.6,
+   "say": "Only #1 is left",
+   "caption": "Only #1|*is left*"
+  },
+  {
+   "at": 46.2,
+   "say": "#1 is... a rubber duck?",
+   "caption": "#1 is...|*a rubber duck?*"
+  },
+  {
+   "at": 48.7,
+   "say": "Wait. WHAT?",
+   "caption": "Wait.|*WHAT?*"
+  },
+  {
+   "at": 50.7,
+   "say": "Hit it harder",
+   "caption": "Hit it|*harder*"
+  },
+  {
+   "at": 54.1,
+   "say": "FULL POWER",
+   "caption": "FULL|*POWER*"
+  },
+  {
+   "at": 59.2,
+   "say": "The press is DEAD",
+   "caption": "The press|*is DEAD*"
+  },
+  {
+   "at": 61.0,
+   "say": "Duck 1. Press 0",
+   "caption": "Duck 1.|*Press 0*"
+  },
+  {
+   "at": 62.8,
+   "say": "What do we crush next?",
+   "caption": "What do we|*crush next?*"
+  }
+ ],
+ "post": {
+  "linkedin": "Ten objects go under a hydraulic press. Number one breaks it.\n\nComputer simulation.\n\n#Simulation #Physics #Satisfying",
+  "youtube": {
+   "title": "10 Objects vs Hydraulic Press: #1 Breaks It 🤯 #shorts",
+   "description": "10 objects under a hydraulic press. Every one bursts into balls of its own colors. Number 2 is a diamond. Number 1 breaks the press, and nobody sees it coming.\n\nWhat should we crush next? Comment it: we pick round 2 from your ideas.\n\nSubscribe: round 2 is made from your comments.\n\nComputer simulation. Animation and sounds are original, made by Call Path Notes. Object drawings: Noto Emoji by Google, Apache License 2.0.\n\n#hydraulicpress #satisfying #oddlysatisfying #simulation #Shorts",
+   "tags": [
+    "hydraulic press",
+    "hydraulic press vs",
+    "crushing things",
+    "crush",
+    "satisfying",
+    "oddly satisfying",
+    "satisfying simulation",
+    "press vs diamond",
+    "rubber duck",
+    "press vs duck",
+    "top 10",
+    "ball simulation",
+    "physics simulation",
+    "asmr crushing",
+    "unbreakable",
+    "what is unbreakable",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "10 objects vs the press. Wait for #1 😱 What do we crush next? Comment it and follow for round 2 👇 Computer simulation. #hydraulicpress #satisfying #oddlysatisfying #asmr #simulation"
+ },
+ "follow": "You pick what we crush|in round 2. Follow!",
+ "followAt": 62.9,
+ "followY": 1650
+}

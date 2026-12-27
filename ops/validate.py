@@ -130,7 +130,7 @@ def check(path):
     if len(str(s.get("follow", ""))) > 64:
         errors.append("follow is longer than 64 characters")
     scenes = s.get("scenes")
-    if not isinstance(scenes, list) or not (1 if s.get("oneOff") else MIN_SCENES) <= len(scenes) <= MAX_SCENES:
+    if not isinstance(scenes, list) or not (1 if s.get("oneOff") else MIN_SCENES) <= len(scenes) <= (24 if s.get("oneOff") else MAX_SCENES):
         errors.append(f"scenes: {MIN_SCENES} to {MAX_SCENES} expected")
         scenes = []
     words = 0

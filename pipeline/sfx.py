@@ -139,7 +139,18 @@ def pop(e):
     return np.sin(2 * np.pi * (f * t + f * 0.9 * (1 - np.exp(-t * 60)) / 60)) * np.exp(-t * 34) * np.minimum(1, t / 0.001)
 
 
-RICH = {f.__name__: f for f in (slam, boom, shatter, crack, riser, drone, piano, pop)}
+def squeak(e):
+    """Rubber toy: a nasal whistle that jumps up and falls back. up=True for the air going back in."""
+    length = e.get("len", 0.34)
+    t = np.arange(int(SR * length)) / SR
+    u = t / length
+    f = 1150 + 900 * (u if e.get("up") else np.sin(np.pi * np.minimum(1, u * 1.25)) - 0.35 * u) + 28 * np.sin(2 * np.pi * 31 * t)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    s = np.sin(ph) + 0.55 * np.sin(2 * ph) + 0.4 * np.sin(3 * ph) + 0.12 * noise_band(len(t), 1500, 6000)
+    return 0.6 * s * np.minimum(1, t / 0.012) * np.minimum(1, (length - t) / 0.05)
+
+
+RICH = {f.__name__: f for f in (slam, boom, shatter, crack, riser, drone, piano, pop, squeak)}
 
 
 def voice(event):
