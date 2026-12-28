@@ -58,7 +58,7 @@ Since 25/12/2026 the 20:30 slot belongs to these three series (MMO's choice afte
 |---|---|---|
 | `The machine` | A physical machine that shows one idea: marbles, a track, a door. Satisfying first, lesson second. | `191-machine-thousand-callers` (crowd.html), `195-machine-lost-call` (loop.html) |
 | `The call` | A tiny comedy between a caller and an absurd system. The last line leads back into the first. | `192-call-sorry-bot` (bot.html), `193-call-endless-menu` (keypad.html) |
-| `The secret` | One everyday thing people noticed and never understood, shown and heard. Check the fact in two sources and say "often" when it is not always true. | `194-secret-hold-music` (hold.html) |
+| `The secret` | One everyday thing people noticed and never understood, shown and heard. Check the fact in two sources and say "often" when it is not always true. | `194-secret-hold-music` (hold.html), `212-secret-upside-down-keypad` (layouts.html) |
 
 One script a day, the series in turn. No `oneOff`, so the plan gives it the next free 20:30. A new idea deserves a new page: start from `pipeline/templates/kit.js` (colours, marbles, headlines, easing) and never publish the same picture twice with other words. `bot.html` and `keypad.html` can be reused with new dialogue, one time in three at most.
 
@@ -112,6 +112,8 @@ Owner's decision, 26/12/2026. It replaces the length, structure and visuals of "
 | `arena.html` | 32 flags, one gap, one survivor | `seed`, `swap`, `heads` | 148 (`window.trial(seed)` to choose a run) |
 | `doors.html` | A caller with a burning toaster falls from door to door, blows up at the right one, then one word saves it | `floors` (`sign`, `land`, `hello`, `reveal`, `drop`), `boom`, `again` | 145 |
 | `rope.html` | The line is a rope; words cross it until it snaps, then an AI judge stamps FAIL, corrected at the end | `words`, `talk`, `snap`, `grade`, `stamp`, `fix` | 152 |
+| `vault.html` | An AI presses REFUND and real coins pour out of a glass vault until it is empty; then one lock | `coins`, `value`, `presses` ([time, seconds open]), `lock`, `tries` | 154 (`window.info()` gives the time of the last coin) |
+| `papers.html` | One field is asked, the whole file falls card by card on the van; then one card and the gate opens | `need`, `labels`, `count`, `from`, `to`, `again`, `card`, `leave`, `back` | 155 |
 | `press.html` | Countdown of things under the press; each bursts into balls of its own colours, the floor opens once, the last one breaks the press (67 s, no voice) | `rounds` (`thing` from `things.js`, `no`, `in`, `hits`, `keep`, `grind`), `drain`, `last` | 206. Round 2 is promised to viewers: read the comments of 206 first |
 | `dominoes.html` (208, three.js, needs `"webgl": true`) | 3D domino chain that plays a tune while it falls, then uncovers a picture. Data: `song` as [beats, midi] (traditional tunes only), `chords`, `wall`, `picture` (rows of characters), `phone`. A new song or a new picture is a new script, no code. About 5 min to render |  |  |
 | `gear.html` (209) | A bot gear in a glass ring that grows with every call it eats, until one call breaks it. One level = one script: `waves`, `grow` (calls to fill the ring), `crack`, `gold`, `burst`. Watch `left` and the `g` table in the page's `info` when tuning |  |  |

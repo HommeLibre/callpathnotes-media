@@ -1,178 +1,143 @@
 {
-  "id": "155-tomorrow-case-fields",
-  "title": "Why show billing to dispatch?",
-  "series": "Contact center of tomorrow",
-  "episode": "Contact center of tomorrow · 26",
-  "template": "tomorrow.html",
-  "scenes": [
-    {
-      "say": "Why show billing to dispatch?",
-      "show": {
-        "hook": "Why show billing to dispatch?",
-        "icon": "ticket",
-        "bg": "ink"
-      }
-    },
-    {
-      "say": "Dispatch types PINE. Our old screen looks up the case ID, then fetches the case.",
-      "show": {
-        "versus": {
-          "left": {
-            "head": "Old lookup",
-            "lines": [
-              "Reference PINE",
-              "Find case ID",
-              "Fetch case"
-            ]
-          },
-          "right": {
-            "head": "By reference",
-            "lines": [
-              "PINE → GetCase",
-              "Case returned"
-            ]
-          },
-          "show": "left"
-        }
-      }
-    },
-    {
-      "say": "Watch that extra lookup disappear. Here we request the case directly by reference.",
-      "show": {
-        "versus": {
-          "left": {
-            "head": "Old lookup",
-            "lines": [
-              "Reference PINE",
-              "Find case ID",
-              "Fetch case"
-            ]
-          },
-          "right": {
-            "head": "By reference",
-            "lines": [
-              "PINE → GetCase",
-              "Case returned"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "say": "On December twenty first, Amazon Connect simplified its Cases APIs.",
-      "show": {
-        "big": "Dec 21",
-        "sub": "Amazon Connect Cases",
-        "bg": "cream"
-      },
-      "caption": "On December 21, Amazon Connect simplified its Cases APIs."
-    },
-    {
-      "say": "Here's the surprise. GetCase now returns all fields by default.",
-      "show": {
-        "flow": {
-          "head": "GetCase defaults",
-          "nodes": [
-            [
-              "PINE",
-              "key"
-            ],
-            [
-              "GetCase",
-              "gear"
-            ],
-            [
-              "All fields",
-              "doc"
-            ],
-            [
-              "Dispatch",
-              "truck"
-            ]
-          ],
-          "active": 2
-        }
-      }
-    },
-    {
-      "say": "In this simulated example, dispatch gets the billing notes along with the gate code.",
-      "show": {
-        "flow": {
-          "head": "GetCase defaults",
-          "nodes": [
-            [
-              "PINE",
-              "key"
-            ],
-            [
-              "GetCase",
-              "gear"
-            ],
-            [
-              "All fields",
-              "doc"
-            ],
-            [
-              "Dispatch",
-              "truck"
-            ]
-          ],
-          "active": 3
-        }
-      }
-    },
-    {
-      "say": "What does the driver actually need?",
-      "show": {
-        "big": "Gate code",
-        "sub": "Leave billing notes out",
-        "bg": "ink"
-      }
-    },
-    {
-      "say": "Save this screen review. Use the reference, request only the fields you need, then inspect the response.",
-      "show": {
-        "list": [
-          "Request the case by reference",
-          "Select only the fields dispatch needs",
-          "Inspect the response for extra data"
-        ],
-        "head": "Case screen review",
-        "upto": 3
-      }
-    },
-    {
-      "say": "Follow Call Path Notes for the contact center of tomorrow.",
-      "show": {
-        "big": "Call Path Notes",
-        "sub": "Check what comes back",
-        "bg": "ink"
-      }
-    }
+ "id": "155-tomorrow-case-fields",
+ "title": "The driver needed four digits",
+ "series": "Contact center of tomorrow",
+ "episode": "Contact center of tomorrow · 26",
+ "template": "papers.html",
+ "fps": 60,
+ "seconds": 22.4,
+ "data": {
+  "need": [
+   "🔑",
+   "Code 4729"
   ],
-  "post": {
-    "linkedin": "Why did a dispatch screen receive billing notes with the gate code?\n\nOn December 21 Amazon Connect simplified its Cases APIs and made GetCase return all fields by default. In this example dispatch can request the case by reference and limit the response to the fields it needs.\n\nBefore the next case screen change:\n\n1. Request the case by reference.\n2. Select only the fields dispatch needs.\n3. Inspect the response for extra data.\n\nWhich field would surprise your dispatch team?\n\nContact center of tomorrow · 26\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #CaseManagement #ContactCenter",
-    "youtube": {
-      "title": "Why Amazon Connect GetCase Returns Extra Fields #shorts",
-      "description": "Why did a dispatch screen receive billing notes with the gate code? On December 21 Amazon Connect simplified its Cases APIs and made GetCase return all fields by default. In this example dispatch can request the case by reference and limit the response to the fields it needs.\n\nThe practice: Request the case by reference. Select only the fields dispatch needs. Inspect the response for extra data.\n\nEpisode 26 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #CaseManagement #ContactCenter #Shorts",
-      "tags": [
-        "Amazon Connect GetCase all fields",
-        "case reference lookup",
-        "Amazon Connect Cases API",
-        "GetCase response fields",
-        "case ID lookup",
-        "case field selection",
-        "dispatch screen",
-        "case data review",
-        "agent desktop",
-        "case management",
-        "customer support tools",
-        "contact center",
-        "call center",
-        "customer service",
-        "Call Path Notes"
-      ]
-    },
-    "tiktok": "Save this GetCase check for unexpected billing fields. #amazonconnect #casemanagement #contactcenter #callcenter #customerservice"
+  "labels": [
+   [
+    "🔑",
+    "Code 4729"
+   ],
+   [
+    "💳",
+    "Late bill"
+   ],
+   [
+    "🎂",
+    "Birthday"
+   ],
+   [
+    "😡",
+    "Complaint"
+   ],
+   [
+    "📱",
+    "Home phone"
+   ],
+   [
+    "🏠",
+    "Old address"
+   ],
+   [
+    "✉️",
+    "Email"
+   ],
+   [
+    "🧾",
+    "All orders"
+   ],
+   [
+    "💸",
+    "Refunds"
+   ],
+   [
+    "📝",
+    "Agent notes"
+   ],
+   [
+    "🎧",
+    "Past calls"
+   ],
+   [
+    "💍",
+    "Family"
+   ]
+  ],
+  "count": 36,
+  "from": 3.1,
+  "to": 10.6,
+  "again": 13.4,
+  "card": 14.7,
+  "leave": 16.7,
+  "back": 19.6
+ },
+ "scenes": [
+  {
+   "at": 0.05,
+   "say": "The driver needs one gate code.",
+   "caption": "The driver needs|*4 digits*"
+  },
+  {
+   "at": 2.9,
+   "say": "Here is the code.",
+   "caption": "Here is|*the code...*"
+  },
+  {
+   "at": 5.0,
+   "say": "And your bills. Your birthday. Everything.",
+   "caption": "...and your|*WHOLE LIFE*"
+  },
+  {
+   "at": 10.95,
+   "say": "All that, for four digits.",
+   "caption": "All that for|*4 digits*"
+  },
+  {
+   "at": 13.5,
+   "say": "Now ask for one thing.",
+   "caption": "Now ask for|*ONE thing*"
+  },
+  {
+   "at": 16.2,
+   "say": "Gate open. Secrets safe.",
+   "caption": "Gate open.|*Secrets safe*"
+  },
+  {
+   "at": 18.3,
+   "say": "Who has seen your file?",
+   "caption": "Who has seen|*YOUR file?*"
+  },
+  {
+   "at": 20.4,
+   "say": "Follow for the next one."
   }
+ ],
+ "post": {
+  "linkedin": "The driver needed a gate code. The screen sent the whole customer file.\n\nIn this simulation nobody attacked anything: the request simply never said which fields it wanted. On December 21 Amazon Connect simplified its Cases APIs, and GetCase now returns all fields by default, so it is a good week to check your own screens.\n\nBefore the next case screen change:\n\n1. Request the case by reference.\n2. Select only the fields dispatch needs.\n3. Inspect the response for extra data.\n\nWhich field would surprise your dispatch team?\n\nContact center of tomorrow · 26\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #CaseManagement #ContactCenter",
+  "youtube": {
+   "title": "The Driver Needed 4 Digits. Got Your Whole Life 😳 #shorts",
+   "description": "A delivery driver asks for one gate code. The system sends the code, then the bills, the birthday, the complaints and everything else, until the van disappears. Then the same request, asked properly.\n\nWho has seen your file? Tell us in the comments.\n\nEpisode 26 of the series Contact center of tomorrow: Amazon Connect GetCase now returns all fields by default, so select only the fields a screen needs. Simulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\nSubscribe: a new AI fail every day.\n\n#Simulation #Privacy #AmazonConnect #ContactCenter #Shorts",
+   "tags": [
+    "privacy fail",
+    "delivery driver",
+    "gate code",
+    "too much information",
+    "personal data",
+    "simulation",
+    "buried alive van",
+    "oddly satisfying",
+    "who has my data",
+    "data privacy",
+    "Amazon Connect GetCase all fields",
+    "Amazon Connect Cases API",
+    "case field selection",
+    "dispatch screen",
+    "contact center",
+    "call center",
+    "customer service",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "The driver needed 4 digits and got your whole life 😳 Who has seen your file? Simulated example. Voice-over is AI-generated. Follow: a new fail every day. #simulation #fail #privacy #delivery #customerservice"
+ },
+ "follow": "A new fail|every day. Follow!",
+ "followY": 985
 }

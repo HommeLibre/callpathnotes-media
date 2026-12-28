@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+body{margin:0}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script>
+// Ten keys leave the phone, try the odd layouts engineers really tested, then race the calculator.
+// Scene fields: "act" = duel | tour | race | win | shrug; "tour" = layouts to visit, spread over the scene.
+const COL=['#3D4F73','#E4613F','#E98A45','#EDAE3D','#7FA653','#1F8F85','#3A8FB7','#5B6FB5','#9A5FA8','#C9547A'];let S,END,SND=[],T=[];
+const DT=n=>n?[[697,770,852][Math.floor((n-1)/3)],[1209,1336,1477][(n-1)%3]]:[941,1336];
+const order=[1,2,3,4,5,6,7,8,9,0],ring=(k,r,a0,span)=>[r*Math.cos(a0+span*k/9),r*Math.sin(a0+span*k/9)];
+const LAY={                                                     // place of key n around (0,0)
+  phone:n=>n?[((n-1)%3-1)*190,(Math.floor((n-1)/3)-1.5)*190]:[0,285],
+  calc:n=>n?[((n-1)%3-1)*190,(2-Math.floor((n-1)/3)-1.5)*190]:[0,285],
+  rainbow:n=>{const k=order.indexOf(n);return ring(k,k%2?300:430,Math.PI,Math.PI).map((v,i)=>i?v+190:v)},
+  pins:n=>{const k=order.indexOf(n),r=k<4?0:k<7?1:k<9?2:3,i=k-[0,4,7,9][r];return[(i-(3-r)/2)*205,(r-1.5)*180]},
+  stairs:n=>{const k=order.indexOf(n);return[(k%5-2)*165+(k<5?-70:70),(k%5-2)*98+(k<5?100:-100)]},
+  ring:n=>{const k=order.indexOf(n);return ring(k,350,-Math.PI/2,TAU*.9)},
+  rows:n=>{const k=order.indexOf(n);return[(k%5-2)*180,k<5?-100:100]}};
+const NAME={rainbow:'Rainbow',pins:'Bowling pins',stairs:'Stairs',ring:'Ring',rows:'Two rows'};
+const DUEL=[290,790],DS=.66,DY=960;
+window.setup=async tl=>{TL=tl;S=tl.scenes;END=tl.duration;await fonts();const s=(t,kind,o)=>{if(t>=0&&t<END)SND.push({t,kind,...o})};
+  S.forEach((q,i)=>{const e=i+1<S.length?S[i+1].start:END;q.to=e;if(q.act==='tour')q.tour.forEach((l,k)=>{const a=q.start+(k?(e-q.start)*k/q.tour.length:-.1);T.push({a,l});s(a,'whoosh',{gain:.22});order.forEach((n,j)=>s(a+.18+j*.035,'note',{midi:60+[0,2,4,7,9][j%5]+12*Math.floor(j/5)+k%2*5,gain:.17,pan:(j-4.5)/8}))});
+    if(q.act==='race'){q.len=e-q.start-.25;q.seq.forEach((n,k)=>{s(tap(q,k,0),'beep',{f:DT(n),gain:.2,pan:-.5});s(tap(q,k,1),'click',{gain:.5,pan:.5})})}
+    if(q.act==='win'){s(q.start,'slam',{gain:.6,power:.4});[60,64,67,72,76].forEach((n,j)=>s(q.start+.05+j*.07,'bell',{midi:n+12,gain:.24}))}});
+  for(const[i,n]of [1,2,3].entries())s(.5+i*.32,'beep',{f:DT(n),gain:.16});s(END-.5,'whoosh',{gain:.3});window.setTime(0)};
+window.sounds=()=>SND;
+const tap=(q,k,c)=>q.start+.25+(q.len-.55)*(k+1)/q.seq.length*(c?1.09:1)-(c?0:.03);
+function key(X,Y,s,n,o={}){const{down=0,hot=0}=o;at(X,Y,s*(1-.12*down+.07*hot),()=>{box(-78,-66,156,146,40,'rgba(23,32,46,.28)');box(-78,-78+10*down,156,146,40,down>.2?INK:COL[n]);rich(String(n),0,-3+10*down,92,{color:'#FFFFFF'})})}
+function body(c,X,Y,s,a,mood,t){at(X,Y,s,()=>{shadow(true,40,20,.3);box(-325,-560,650,1010,c?46:92,c?'#D8CDB8':'#25324A');shadow(false);box(-265,-505,530,130,c?18:36,c?'#A9BC9A':'#101827');
+  for(const q of [-1,1]){if(mood<0)line([[q*75-22,-458],[q*75+22,-458]],c?INK:MINT,11);else dot(q*75,-452,17,c?INK:MINT)}x.beginPath();if(mood<0)x.arc(0,-392,26,Math.PI+.5,-.5);else x.arc(0,-446,mood>0?42:28,.35,Math.PI-.35);x.strokeStyle=c?INK:MINT;x.lineWidth=10;x.stroke();
+  rich(c?'CALCULATOR':'PHONE',0,506,72,{color:INK,font:'Inter',W:640})},0,a)}
+function keys(t){                                                // free keys: from the phone to each layout and back
+  let i=-1;T.forEach((q,k)=>{if(t>=q.a)i=k});return n=>{const at0=k=>{if(k<0){const p=LAY.phone(n);return[DUEL[0]+p[0]*DS,DY+30+p[1]*DS,DS]}const p=LAY[T[k].l](n);return[540+p[0],960+p[1],1]};const j=order.indexOf(n)*.028,u=i<0?1:spring(t,T[i].a+j,.62),a=at0(i-1),b=at0(i);return[mix(a[0],b[0],u),mix(a[1],b[1],u),mix(a[2],b[2],clamp(u))]}}
+window.setTime=t=>{let i=0;S.forEach((s,k)=>{if(t>=s.start-.05)i=k});const s=S[i],act=s.act,race=S.find(q=>q.act==='race');
+  x.fillStyle=CREAM;x.fillRect(0,0,1080,1920);const g=x.createRadialGradient(540,960,80,540,960,850);g.addColorStop(0,'rgba(255,221,150,.6)');g.addColorStop(1,'rgba(255,221,150,0)');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+  const t0=T[0].a,out=ramp(t,t0,.35),back=ramp(t,race.start-.25,.4),duel=t<t0+.4?1-out:back;
+  const wt=t-S.find(q=>q.act==='win').start,win=wt>0?1:0,sh=S.find(q=>q.act==='shrug').start,over=ramp(t,sh+.1,.5),reset=ramp(t,END-.45,.45);
+  if(duel>0){for(const c of [0,1]){const mood=(wt>0&&t<END-.4)?(c?-1:1):0,X=DUEL[c]+(1-duel)*(c?700:-700),hop=wt>0&&!c?-60*Math.abs(Math.sin(wt*7))*Math.exp(-wt*1.1):0,s1=DS*(1+(win?(c?-.06:.06)*spring(wt,0,.4)*(1-reset):0));
+      body(c,X,DY+hop,s1,1,mood,t);
+      for(const n of order){const p=LAY[c?'calc':'phone'](n);let down=0,hot=0;if(act==='duel'||act==='shrug'){if(n>0&&n<4)hot=.5+.5*Math.sin(t*6-n*.9);if(act==='duel'&&n&&n<4){const z=t-(.5+(n-1)*.32);if(z>0&&z<.18)down=1}}
+        if(act==='race')s.seq.forEach((m,k)=>{const z=t-tap(s,k,c);if(m===n&&z>-.02&&z<.13)down=1});
+        key(X+p[0]*s1,DY+hop+(30+p[1])*s1,s1,n,{down,hot})}
+      if((act==='duel'||act==='shrug')){const y=DY+hop+(30+LAY[c?'calc':'phone'](1)[1])*s1;x.save();x.globalAlpha=duel;box(X-190*s1-86*s1,y-88*s1,(380+172)*s1,182*s1,50*s1,null,CORAL,9);x.restore()}
+      if(act==='race'||(act==='win'&&t<END)){const f=race.seq.filter((_,k)=>t>=tap(race,k,c)).length;for(let k=0;k<race.seq.length;k++)box(X-205+k*(410/race.seq.length)+3,1400,410/race.seq.length-6,46,12,k<f?(c?AMBER:TEAL):'#D9CDB8')}}
+    if(act==='race'||act==='win')rich('same number, two layouts',540,1500,44,{font:'Inter',color:'#6B6455'});
+    if(wt>0&&act==='win'){reseed(5);for(let k=0;k<60;k++){const a=rnd()*TAU,v=250+rnd()*750,X=DUEL[0]+Math.cos(a)*v*wt*.8,Y=760+Math.sin(a)*v*wt-250*wt+900*wt*wt;x.save();x.translate(X,Y);x.rotate(wt*9+k);x.fillStyle=COL[1+k%9];x.fillRect(-11,-7,22,14);x.restore()}}}
+  if(t>=t0&&t<race.start-.05){const f=keys(t),o=1-ramp(t,race.start-.3,.25);for(const n of order){const p=f(n);key(p[0],p[1],p[2]*Math.max(0,o),n)}const c=T.filter(q=>t>=q.a).pop(),z=T.indexOf(c);at(540,1500,spring(t,c.a+.1,.35)*o,()=>{box(-300,-62,600,124,62,INK);rich(NAME[c.l],0,4,70,{color:'#fff',font:'Inter',W:540})})}
+  headlines(t,300,108,{W:980});signature(INK,'Simulated race · AI-generated voice')};
+</script></html>
