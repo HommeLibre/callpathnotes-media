@@ -1,0 +1,194 @@
+{
+ "id": "215-bot-gear-level-2",
+ "title": "Level 2: the bot eats 1,000 calls until mom calls",
+ "series": "The machine",
+ "episode": "",
+ "template": "gear.html",
+ "oneOff": true,
+ "voice": false,
+ "fps": 60,
+ "seconds": 64,
+ "data": {
+  "level": 2,
+  "start": 100,
+  "grow": 1005,
+  "crack": 41,
+  "gold": 48.4,
+  "burst": 55,
+  "waves": [
+   {
+    "from": -0.9,
+    "to": 9,
+    "n": 150,
+    "type": "call"
+   },
+   {
+    "from": 9,
+    "to": 18,
+    "n": 170,
+    "type": "call"
+   },
+   {
+    "from": 10,
+    "to": 17,
+    "n": 9,
+    "type": "angry"
+   },
+   {
+    "from": 18,
+    "to": 27,
+    "n": 90,
+    "type": "call"
+   },
+   {
+    "from": 17.6,
+    "to": 25.5,
+    "n": 5,
+    "type": "group"
+   },
+   {
+    "from": 27,
+    "to": 36,
+    "n": 170,
+    "type": "call"
+   },
+   {
+    "from": 27.2,
+    "to": 35,
+    "n": 3,
+    "type": "boss"
+   },
+   {
+    "from": 29,
+    "to": 35,
+    "n": 6,
+    "type": "angry"
+   },
+   {
+    "from": 36,
+    "to": 47.4,
+    "n": 188,
+    "type": "call"
+   },
+   {
+    "from": 37,
+    "to": 45,
+    "n": 3,
+    "type": "group"
+   },
+   {
+    "from": 38,
+    "to": 46,
+    "n": 8,
+    "type": "angry"
+   }
+  ],
+  "pre": 1.0,
+  "hello": "Hi mom!",
+  "types": {
+   "call": {
+    "r": 16,
+    "hp": 1
+   },
+   "angry": {
+    "r": 28,
+    "hp": 3
+   },
+   "group": {
+    "r": 48,
+    "hp": 1
+   },
+   "small": {
+    "r": 11,
+    "hp": 1
+   },
+   "boss": {
+    "r": 80,
+    "hp": 2
+   }
+  },
+  "hole": 0.33,
+  "goldSize": 58,
+  "cap": 999
+ },
+ "scenes": [
+  {
+   "at": 0,
+   "say": "Level 2: 1,000 calls",
+   "caption": "Level 2:|*1,000 calls*"
+  },
+  {
+   "at": 4.6,
+   "say": "Every bite makes it BIGGER",
+   "caption": "Every bite makes it|*BIGGER*"
+  },
+  {
+   "at": 10,
+   "say": "Angry calls bite back",
+   "caption": "Angry calls|*bite back*"
+  },
+  {
+   "at": 17.4,
+   "say": "Group calls split",
+   "caption": "Group calls|*split*"
+  },
+  {
+   "at": 26.8,
+   "say": "The boss is calling...",
+   "caption": "The boss is|*calling...*"
+  },
+  {
+   "at": 35,
+   "say": "It can't stop eating",
+   "caption": "It can't stop|*eating*"
+  },
+  {
+   "at": 42,
+   "say": "The glass is cracking",
+   "caption": "The glass is|*cracking*"
+  },
+  {
+   "at": 48.2,
+   "say": "Call 1,000: It's mom",
+   "caption": "Call 1,000:|*\"It's mom\"*"
+  },
+  {
+   "at": 55,
+   "say": "Never ignore mom",
+   "caption": "Never ignore|*mom*"
+  },
+  {
+   "at": 59.3,
+   "say": "Who should call in level 3?",
+   "caption": "Who should call|*in level 3?*"
+  }
+ ],
+ "post": {
+  "linkedin": "Level 2: the bot eats 1,000 calls. Then mom calls.\n\nComputer animation.\n\n#Satisfying #Animation",
+  "youtube": {
+   "title": "Level 2: This Bot Eats 1,000 Calls... Then Mom Calls 😳 #shorts",
+   "description": "Level 2. A bot in a glass ring eats 1,000 calls and grows with every bite. Angry calls bite back, group calls split, the boss calls... and then comes the one call nobody should ignore.\n\nWho should call in level 3? Comment it.\n\nSubscribe: you pick level 3.\n\nLevel 1: https://www.youtube.com/shorts/RyJl-pHC8T8\n\nComputer animation. Images and sounds are original, made by Call Path Notes.\n\n#satisfying #simulation #oddlysatisfying #ai #Shorts",
+   "tags": [
+    "satisfying",
+    "oddly satisfying",
+    "gear grows",
+    "ball simulation",
+    "bouncing balls",
+    "satisfying simulation",
+    "ai bot",
+    "chatbot",
+    "gear crushes balls",
+    "ring simulation",
+    "marble simulation",
+    "physics simulation",
+    "level 2",
+    "mom calling",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "Level 2: it eats 1,000 calls... then mom calls 😳 Who should call in level 3? Comment it and follow 👇 Computer animation. #satisfying #simulation #oddlysatisfying #ai #mom"
+ },
+ "follow": "You pick level 3.|Follow!",
+ "followAt": 59.6,
+ "followY": 1690
+}
