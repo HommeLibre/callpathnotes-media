@@ -1,13 +1,61 @@
 {
- "collected_at": "2026-12-28T12:36:00+01:00",
+ "collected_at": "2026-12-28T15:34:51+01:00",
  "channel": {
   "id": "UC8ZPdptQ0vMn690rjvIcy9Q",
   "title": "Call Path Notes",
-  "subscribers": 12,
+  "subscribers": 13,
   "views": 8644,
-  "videos": 66
+  "videos": 70
  },
  "videos": [
+  {
+   "id": "215-bot-gear-level-2",
+   "video_id": "Y0vJaYn1F2A",
+   "url": "https://www.youtube.com/shorts/Y0vJaYn1F2A",
+   "title": "Level 2: This Bot Eats 1,000 Calls... Then Mom Calls 😳 #shorts",
+   "published_at": "2026-12-28T13:46:35Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 9,
+   "likes": 1,
+   "comments": 0
+  },
+  {
+   "id": "216-rice-doubles",
+   "video_id": "myvAU9quVOE",
+   "url": "https://www.youtube.com/shorts/myvAU9quVOE",
+   "title": "1 Grain of Rice Doubles 64 Times: Guess the End 🍚🤯 #shorts",
+   "published_at": "2026-12-28T13:35:09Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 8,
+   "likes": 1,
+   "comments": 0
+  },
+  {
+   "id": "201-pause-superpower",
+   "video_id": "k7X2iBYhZsI",
+   "url": "https://www.youtube.com/shorts/k7X2iBYhZsI",
+   "title": "Pause on 2027: What Is Your Superpower? ⚡ #shorts",
+   "published_at": "2026-12-28T13:11:31Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 245,
+   "likes": 16,
+   "comments": 1
+  },
+  {
+   "id": "",
+   "video_id": "jX_gzO2ztxQ",
+   "url": "https://www.youtube.com/shorts/jX_gzO2ztxQ",
+   "title": "28 décembre 2026",
+   "published_at": "2026-12-28T13:10:12Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 444,
+   "likes": 5,
+   "comments": 0
+  },
   {
    "id": "145-tomorrow-greeting-test",
    "video_id": "w1m0KOMTdn4",
@@ -21,18 +69,6 @@
    "comments": 0
   },
   {
-   "id": "",
-   "video_id": "jX_gzO2ztxQ",
-   "url": "https://www.youtube.com/shorts/jX_gzO2ztxQ",
-   "title": "28 décembre 2026",
-   "published_at": "2026-12-28T10:44:37Z",
-   "privacy": "private",
-   "publish_at": "2026-12-28T23:00:00Z",
-   "views": 1,
-   "likes": 1,
-   "comments": 0
-  },
-  {
    "id": "214-domino-wrong-note",
    "video_id": "0ixxobh5ySo",
    "url": "https://www.youtube.com/shorts/0ixxobh5ySo",
@@ -40,8 +76,8 @@
    "published_at": "2026-12-28T10:15:10Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 180,
-   "likes": 1,
+   "views": 614,
+   "likes": 6,
    "comments": 0
   },
   {
@@ -52,33 +88,9 @@
    "published_at": "2026-12-28T08:01:07Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 16,
+   "views": 158,
    "likes": 0,
    "comments": 1
-  },
-  {
-   "id": "201-pause-superpower",
-   "video_id": "k7X2iBYhZsI",
-   "url": "https://www.youtube.com/shorts/k7X2iBYhZsI",
-   "title": "Pause on 2027: What Is Your Superpower? ⚡ #shorts",
-   "published_at": "2026-12-28T05:24:44Z",
-   "privacy": "private",
-   "publish_at": "2026-12-28T20:45:00Z",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "192-call-sorry-bot",
-   "video_id": "vjneFiAPrzM",
-   "url": "https://www.youtube.com/shorts/vjneFiAPrzM",
-   "title": "The Bot That Won't Stop Apologizing #shorts",
-   "published_at": "2026-12-28T05:24:42Z",
-   "privacy": "private",
-   "publish_at": "2026-12-28T19:30:00Z",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
   },
   {
    "id": "146-tomorrow-workload",
@@ -88,8 +100,8 @@
    "published_at": "2026-12-28T05:24:40Z",
    "privacy": "private",
    "publish_at": "2026-12-28T17:15:00Z",
-   "views": 0,
-   "likes": 0,
+   "views": 2,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -100,7 +112,7 @@
    "published_at": "2026-12-27T19:36:49Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 535,
+   "views": 542,
    "likes": 10,
    "comments": 0
   },
@@ -113,7 +125,7 @@
    "privacy": "private",
    "publish_at": "2026-12-29T23:00:00Z",
    "views": 3,
-   "likes": 0,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -124,7 +136,7 @@
    "published_at": "2026-12-27T19:34:56Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1388,
+   "views": 1456,
    "likes": 7,
    "comments": 0
   },
@@ -136,7 +148,7 @@
    "published_at": "2026-12-27T19:30:03Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 53,
+   "views": 55,
    "likes": 2,
    "comments": 0
   },
@@ -160,7 +172,7 @@
    "published_at": "2026-12-27T13:30:52Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 219,
+   "views": 233,
    "likes": 1,
    "comments": 0
   },
@@ -184,7 +196,7 @@
    "published_at": "2026-12-27T10:10:51Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 167,
+   "views": 168,
    "likes": 2,
    "comments": 0
   },
@@ -196,21 +208,9 @@
    "published_at": "2026-12-27T09:00:18Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1544,
-   "likes": 30,
+   "views": 1639,
+   "likes": 29,
    "comments": 16
-  },
-  {
-   "id": "198-days-left",
-   "video_id": "RqujegsRqoE",
-   "url": "https://www.youtube.com/shorts/RqujegsRqoE",
-   "title": "94% of Your Time With Your Parents Is Already Gone 💔 #shorts",
-   "published_at": "2026-12-27T05:24:17Z",
-   "privacy": "private",
-   "publish_at": "2026-12-29T05:15:00Z",
-   "views": 1,
-   "likes": 0,
-   "comments": 0
   },
   {
    "id": "198-hot-mic-cat",
@@ -256,7 +256,7 @@
    "published_at": "2026-12-26T20:35:21Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1150,
+   "views": 1151,
    "likes": 10,
    "comments": 0
   },
@@ -280,8 +280,8 @@
    "published_at": "2026-12-26T19:00:47Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1405,
-   "likes": 5,
+   "views": 1416,
+   "likes": 4,
    "comments": 0
   },
   {
@@ -413,42 +413,6 @@
    "privacy": "public",
    "publish_at": "",
    "views": 5,
-   "likes": 1,
-   "comments": 0
-  },
-  {
-   "id": "020-diff-review",
-   "video_id": "gcL9_uadtpk",
-   "url": "https://www.youtube.com/shorts/gcL9_uadtpk",
-   "title": "Review the Change, Not the Whole IVR Flow #shorts",
-   "published_at": "2026-12-25T02:59:40Z",
-   "privacy": "private",
-   "publish_at": "2026-12-29T07:30:00Z",
-   "views": 1,
-   "likes": 1,
-   "comments": 0
-  },
-  {
-   "id": "081-transcript-word",
-   "video_id": "YWlJEYYKW1c",
-   "url": "https://www.youtube.com/shorts/YWlJEYYKW1c",
-   "title": "Why One Missing Word Breaks a Call Transcript #shorts",
-   "published_at": "2026-12-25T02:59:36Z",
-   "privacy": "private",
-   "publish_at": "2026-12-28T23:00:00Z",
-   "views": 3,
-   "likes": 1,
-   "comments": 0
-  },
-  {
-   "id": "094-aws-queue-transfer",
-   "video_id": "AjhnilNXv_c",
-   "url": "https://www.youtube.com/shorts/AjhnilNXv_c",
-   "title": "Why Agents Can't Transfer a Call to Another Queue #shorts",
-   "published_at": "2026-12-25T02:59:35Z",
-   "privacy": "private",
-   "publish_at": "2026-12-28T23:00:00Z",
-   "views": 1,
    "likes": 1,
    "comments": 0
   },
