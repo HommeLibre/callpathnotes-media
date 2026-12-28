@@ -10,6 +10,7 @@ body{margin:0}canvas{display:block}
 <script src="viral.js"></script>
 <script>
 // One ball plays a tune: every note is a bounce on a wall placed exactly where the ball is at that moment, and the tempo keeps rising.
+// Optional root (first low note), endKey (semitones from B for the last chord), end3 (1 = major chord), hues: colours from the slow start to the fast end.
 // data: {song:[[eighths, midi]...], bass:[[eighths, midi]...], start, slow, fast (eighths per second), seed, down (chance to turn downwards), wide (half width of the path), reveal (seconds after the last note)}.
 const V=78,R=17,WL=62,WT=13;let END,D,SND=[],N=[],TE=0,A,K,P=[],W=[],LAST,BOX;
 // eighths played at time t, the tempo grows exponentially from slow to fast
@@ -37,16 +38,16 @@ function sound(){const s=(t,kind,o)=>{if(t>=0&&t<END)SND.push({t,kind,...o})};s(
   N.forEach((n,i)=>{const e=i/N.length,X=clamp((P[i+1].x+(D.wide||330))/(2*(D.wide||330)))*1.1-.55,len=Math.max(.35,1.1-e*.8);s(n.t,'note',{midi:n.m+12,gain:.36,pan:X});s(n.t,'piano',{midi:n.m,gain:.26,len});if(e>.35)s(n.t,'note',{midi:n.m+24,gain:.1*e,pan:-X});if(e>.6)s(n.t,'piano',{midi:n.m-12,gain:.16,len});s(n.t,'click',{gain:.1})});
   let b=D.lead;for(const [n,m] of D.bass){const t=timeOf(b),e=b/TE;if(m&&b<=TE-1){s(t,'piano',{midi:m,gain:.26+.12*e,len:Math.max(.4,1.2-e)});s(t,'thud',{gain:.16+.42*e});if(e>.5)s(t+(timeOf(b+1)-t),'click',{gain:.16*e})}b+=n}
   for(let q=1;q<4;q++)s(D.start+(LAST-D.start)*q/4,'crack',{gain:.12});
-  s(LAST-4,'riser',{len:3.97,from:60,to:520,gain:.16});s(LAST,'boom',{gain:.85});s(LAST,'slam',{gain:.6,power:1});[35,47,54,59,62,66,71].forEach(m=>s(LAST,'piano',{midi:m,gain:.24,len:4.5}));
+  const tone=m=>m+(D.end3?(m%12===2?1:0):0)+(D.endKey||0);s(LAST-4,'riser',{len:3.97,from:60,to:520,gain:.16});s(LAST,'boom',{gain:.85});s(LAST,'slam',{gain:.6,power:1});[35,47,54,59,62,66,71].forEach(m=>s(LAST,'piano',{midi:tone(m),gain:.24,len:4.5}));
   // The whole track lights up again, top to bottom, as a harp.
-  const a=LAST+D.reveal;[59,62,66,71,74,78,83,86,90,95].forEach((m,i)=>{s(a+i*.12,'bell',{midi:m,gain:.18});s(a+i*.12,'note',{midi:m,gain:.22})});s(a+1.5,'pop',{midi:71,gain:.3});[59,66,71,75,78].forEach((m,j)=>s(a+1.6+.06*j,'piano',{midi:m,gain:.24,len:4}));[83,87,90].forEach((m,j)=>s(a+2.6+.14*j,'bell',{midi:m,gain:.14}))
+  const a=LAST+D.reveal;[59,62,66,71,74,78,83,86,90,95].forEach((m,i)=>{s(a+i*.12,'bell',{midi:tone(m),gain:.18});s(a+i*.12,'note',{midi:tone(m),gain:.22})});s(a+1.5,'pop',{midi:71,gain:.3});[59,66,71,75,78].forEach((m,j)=>s(a+1.6+.06*j,'piano',{midi:tone(m),gain:.24,len:4}));[83,87,90].forEach((m,j)=>s(a+2.6+.14*j,'bell',{midi:tone(m),gain:.14}))
   // Soft replay of the first bars, up to the last frame, so that the loop starts again on the tune; and a first sound on the first frame.
   let o=0;const O=a+2.9;for(const [n,m] of D.song){const t=O+o*.27;if(t>END-.12)break;s(t,'note',{midi:m+24,gain:.3});s(t,'piano',{midi:m+12,gain:.3,len:.8});o+=n}
-  s(.02,'piano',{midi:35,gain:.4,len:1.2});s(.02,'thud',{gain:.3})}
+  s(.02,'piano',{midi:D.root||35,gain:.4,len:1.2});s(.02,'thud',{gain:.3})}
 window.sounds=()=>SND;
 const pos=t=>{const b=beatAt(t);let i=0,lo=0,hi=N.length;while(lo<hi){const m=(lo+hi)>>1;N[m].b<=b?lo=m+1:hi=m}i=lo;if(i>=N.length)return{x:P.at(-1).x,y:P.at(-1).y,i};const a=i?N[i-1].b:0,u=clamp((b-a)/(N[i].b-a));return{x:mix(P[i].x,P[i+1].x,u),y:mix(P[i].y,P[i+1].y,u),i}};
 const cam=t=>{let X=0,Y=0,w=0;for(let q=-6;q<=6;q++){const p=pos(Math.max(0,t+q*.13+.1)),g=1-Math.abs(q)/8;X+=p.x*g;Y+=p.y*g;w+=g}return[X/w,Y/w]};
-const hue=i=>{const S=['#5CC8FF','#6CF0C8','#C9F56A','#FFD75E','#FF9A4B','#FF5E6E','#FF6BD0'],f=clamp(i/N.length)*(S.length-1),k=Math.min(S.length-2,Math.floor(f));return blend(S[k],S[k+1],f-k)};
+const hue=i=>{const S=D.hues||['#5CC8FF','#6CF0C8','#C9F56A','#FFD75E','#FF9A4B','#FF5E6E','#FF6BD0'],f=clamp(i/N.length)*(S.length-1),k=Math.min(S.length-2,Math.floor(f));return blend(S[k],S[k+1],f-k)};
 window.setTime=t=>{const p=pos(t),done=t>=LAST,e=clamp((t-D.start)/(LAST-D.start)),spd=rate(Math.min(t,LAST))/D.slow,rv=ramp(t,LAST+.55,D.reveal+.6),c=cam(Math.min(t,LAST)),hit=p.i?N[p.i-1]:null,since=hit?t-hit.t:9,col=hue(p.i);
   night(1000);x.save();x.globalAlpha=.05+.09*e;x.fillStyle=col;x.fillRect(0,0,1080,1920);x.restore();
   const Z0=1.5-.18*e,bw=BOX[2]-BOX[0],bh=BOX[3]-BOX[1],Z1=Math.min(1020/bw,1130/bh),Z=Math.exp(mix(Math.log(Z0),Math.log(Z1),rv)),cx=mix(c[0],(BOX[0]+BOX[2])/2,rv),cy=mix(c[1],(BOX[1]+BOX[3])/2,rv),k=(3+13*e)*Math.exp(-since*16)*(done?0:1)+(done?46*Math.exp(-(t-LAST)*5):0),w0=hit?W[p.i-1]:null;

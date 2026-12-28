@@ -103,6 +103,8 @@
   "187-aws-microphone",
   "188-aws-recording-event",
   "189-aws-refund-retry",
-  "190-aws-expired-cache"
+  "190-aws-expired-cache",
+  "218-ball-cancan",
+  "219-paint-battle-2"
  ]
 }

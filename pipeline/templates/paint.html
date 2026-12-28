@@ -12,7 +12,7 @@ body{margin:0}canvas{display:block}
 <script>
 // Paint battle: 12 countries share a board. A ball that hits a foreign tile paints it and bounces back.
 // At every bell the smallest country is out, its tiles turn grey and the others gain balls. The winner's flag fills the board.
-// data: {seed, teams:[[flag name, colour] x12], bells:[11 times]}. window.trial(seed) sums up a run, to choose one with suspense.
+// data: {seed, teams:[[flag name, colour] x12], bells:[11 times], hook (optional first headline)}. window.trial(seed) sums up a run, to choose one with suspense.
 const N=24,S=40,BX=60,BY=560,FPS=60,SUB=3;let END,D,SIM,SND=[],FL=[],BIG=[],NT,BELL;
 const teamName=i=>D.teams[i][0],col=i=>i<0?'#171E2C':D.teams[i][1];
 const rad=n=>mix(23,15,clamp((n-2)/10)),share=n=>Math.max(2,Math.min(8,Math.round(26/n)));
@@ -51,7 +51,9 @@ function sound(){const s=(t,kind,o)=>{if(t>=0&&t<END)SND.push({t,kind,...o})};s(
     if(k%16===0||k%16===10)s(t,'piano',{midi:bass[bar]+12,gain:.3,len:1.6})}
   BELL.forEach((b,i)=>{for(const q of [3,2,1])s(b-q*.5,'beep',{f:[660+i*30,880+i*30],len:.12,gain:.1+.04*(3-q)});s(b,'slam',{gain:.4+.035*i,power:.25+.06*i});s(b,'bell',{midi:81-i%3,gain:.12})});
   s(BELL.at(-2),'riser',{len:FIN()-BELL.at(-2)-.02,from:55,to:330,gain:.17});s(FIN(),'boom',{gain:.7});[60,64,67,72,76,79,84].forEach((m,j)=>s(FIN()+.12+.09*j,'bell',{midi:m,gain:.24}));
-  for(let i=0;i<24;i++)s(FIN()+.5+i*.055,'note',{midi:[60,64,67,72,76,79][i%6]+(i>11?12:0),gain:.12});[72,76,79,84,88].forEach((m,j)=>s(FIN()+2+.06*j,'bell',{midi:m,gain:.17}))}
+  for(let i=0;i<24;i++)s(FIN()+.5+i*.055,'note',{midi:[60,64,67,72,76,79][i%6]+(i>11?12:0),gain:.12});[72,76,79,84,88].forEach((m,j)=>s(FIN()+2+.06*j,'bell',{midi:m,gain:.17}))
+  // The tune goes on softly up to the last frame, on the chords of the opening, so that the loop is not heard.
+  for(let k=0,t;(t=FIN()+3+k*.25)<END-.1;k++){const bar=Math.floor(k/4)%4;s(t,'note',{midi:ch[bar][[0,2,4,3][k%4]]+12,gain:.2,pan:k%2?.3:-.3});if(k%4===0)s(t,'piano',{midi:bass[bar]+12,gain:.3,len:1.6})}}
 window.sounds=()=>SND;
 const last=(h,t)=>{let k=h.length-1;while(k>0&&h[k][0]>t)k--;return h[k]};
 window.setTime=t=>{const f=t*FPS,i=Math.min(SIM.T.length-1,Math.floor(f)),j=Math.min(SIM.T.length-1,i+1),u=clamp(f-i),A=SIM.T[i],Z=SIM.T[j],C=SIM.C[i];
@@ -79,7 +81,7 @@ window.setTime=t=>{const f=t*FPS,i=Math.min(SIM.T.length-1,Math.floor(f)),j=Math
   // Headlines
   let H;const c3=Math.ceil(left/.5);
   if(won)H=since<3.1?`*${teamName(W)}*|takes the board!`:'Your country lost?|*Comment it*';
-  else if(t<3)H='12 countries. 1 board.|*Smallest one is OUT*';
+  else if(t<3)H=D.hook||'12 countries. 1 board.|*Smallest one is OUT*';
   else if(left<1.55)H=`${teamName(lo)}|*out in ${c3}...*`;
   else if(n===2){const [a,b]=[...C.keys()].filter(q=>C[q]>0);H=`FINAL: ${teamName(a)}|*vs ${teamName(b)}*`}
   else H={12:'Pick your country|*before the bell*',11:'11 left.|*Who is next?*',10:'Hit a tile,|*it is yours*',9:'9 left.|*Is yours still in?*',8:'Fewer countries,|*more balls*',7:'7 left.|*It gets faster*',6:'Half of them|*are gone*',5:'*Top 5*|Who wins this?',4:'*Final 4*|Last chance to pick',3:'*Final 3*|One mistake = out'}[n];

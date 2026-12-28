@@ -16,6 +16,7 @@ You are the unattended daily production run of the short-video channel "Call Pat
 - The dark-blue format (`pipeline/template.html`: the six editorial series and "Inside the AWS contact center") is ON HOLD. In steps 3, 4 and 4a write no such script and start no Astra run for them (A = 0, no idea scripted): leave approved ideas as they are.
 - The videos of `ops/paused.json` are kept but never planned. Never take one out of that list, never report them as late or unplanned.
 - **TikTok test, 28/12/2026 to 03/01/2027: at most 3 posts a day on TikTok, one-offs included.** An extra video takes the place of a planned one, which moves to a later day at 16:00, never deleted. Moved by hand: 145, 146 and 192 (already waiting in Buffer for 05, 06 and 07/01, so not to be planned again), 149 and 152 (08 and 09/01 in `buffer-plan.json`). YouTube and LinkedIn do not change. To undo: put the old dates back (29/12 18:15 for 149, 30/12 18:15 for 152). Remove this line after the review of 04/01.
+- **By hand only: `218-ball-cancan` and `219-paint-battle-2`.** The owner posts them himself in the TikTok app (28/12/2026), to compare with the same formats sent by Buffer (217 and 213). Never send, queue or plan them on any network.
 - Do not raise the rhythm, and leave `perDay` at 1 (it counts only the 20:30 slot).
 
 Fixed facts
