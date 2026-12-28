@@ -50,7 +50,8 @@ if (own.sounds) { const list = path.join(work, 'sounds.json'), wav = path.join(w
   fl.push(`${labels.join('')}amix=inputs=${labels.length}:normalize=0,apad=whole_dur=${duration.toFixed(3)},asplit=2[vo][key]`, `[${scenes.length + 1}][key]sidechaincompress=threshold=0.015:ratio=9:attack=15:release=280[fx]`); labels.splice(0, labels.length, '[vo]', '[fx]'); } }
 const mix = fl.map(f => f + ';').join('') + labels.join('') + `amix=inputs=${labels.length}:normalize=0,${own.sounds ? 'alimiter=limit=0.9:level=0,' : ''}apad=whole_dur=${duration.toFixed(3)}[o]`;
 const out = path.join(root, 'videos', `${script.id}.mp4`); fs.mkdirSync(path.dirname(out), { recursive: true });
+// Peak rate capped at 6 Mbit/s with a key frame every 2 seconds: scenes full of small moving parts went over 10 Mbit/s.
 execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(FPS), '-i', path.join(frames, '%05d.jpg'), ...ins, '-filter_complex', mix, '-map', '0:v', '-map', '[o]',
-  '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-preset', 'medium', '-c:a', 'aac', '-b:a', '128k', '-t', duration.toFixed(3), '-movflags', '+faststart', out], { stdio: 'inherit' });
+  '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-preset', 'medium', '-maxrate', '6M', '-bufsize', '6M', '-g', String(FPS * 2), '-c:a', 'aac', '-b:a', '128k', '-t', duration.toFixed(3), '-movflags', '+faststart', out], { stdio: 'inherit' });
 fs.rmSync(work, { recursive: true, force: true });
 console.log(JSON.stringify({ out, seconds: +duration.toFixed(1), frames: n, voice: voice.voice }));

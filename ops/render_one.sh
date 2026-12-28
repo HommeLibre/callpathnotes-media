@@ -22,3 +22,5 @@ print(f"ok {dur:.1f} s")
 vol="$(ffmpeg -v info -i "videos/$id.mp4" -af volumedetect -vn -f null - 2>&1 | sed -n 's/.*mean_volume: \(-\?[0-9.]*\) dB.*/\1/p')"
 echo "mean volume: $vol dB"
 python3 -c "import sys; sys.exit(0 if float('$vol') > -45 else 'the voice-over is silent')"
+# Information only, never blocks a video.
+bash ops/served_weight.sh "videos/$id.mp4" || true

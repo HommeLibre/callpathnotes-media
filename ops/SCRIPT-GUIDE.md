@@ -74,7 +74,8 @@ Checklist, all of it before the push:
 6. Text stays between y = 120 and y = 1500 when it matters, and nothing passes over the headline.
 7. The words "simulated" and "AI-generated voice" are on the picture or in the post text.
 8. Look at a contact sheet of about 18 frames before the full render, then run `ops/render_one.sh <id>`: it checks the file and brings the sound to -14 LUFS.
-9. Push the script and its page. The `Render` job builds the video and gives it the next free 20:30.
+9. Read the `estimated TikTok stream` line printed by `ops/render_one.sh`. Under 1,300 kbit/s is normal; over 2,000 (210 and 211 were near 2,900) a slow phone network can stall: fewer moving parts or a plainer background. The size of our own file says little, TikTok re-encodes everything.
+10. Push the script and its page. The `Render` job builds the video and gives it the next free 20:30.
 
 If no idea passes the checklist that day, publish nothing at 20:30. An empty slot costs less than a weak video.
 
