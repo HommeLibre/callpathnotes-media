@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+body{margin:0}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script src="viral.js"></script>
+<script>
+// One ball plays a tune: every note is a bounce on a wall placed exactly where the ball is at that moment, and the tempo keeps rising.
+// data: {song:[[eighths, midi]...], bass:[[eighths, midi]...], start, slow, fast (eighths per second), seed, down (chance to turn downwards), wide (half width of the path), reveal (seconds after the last note)}.
+const V=78,R=17,WL=62,WT=13;let END,D,SND=[],N=[],TE=0,A,K,P=[],W=[],LAST,BOX;
+// eighths played at time t, the tempo grows exponentially from slow to fast
+const beatAt=t=>t<=D.start?0:Math.min(TE,D.slow/K*(Math.exp(K*(t-D.start))-1)),timeOf=b=>D.start+Math.log(1+b*K/D.slow)/K,rate=t=>D.slow*Math.exp(K*(clamp((t-D.start)/(LAST-D.start))*(LAST-D.start)));
+// Path: depth-first search. At each note the ball flips one axis; a wall may never cut the way already travelled, nor the way a wall.
+function build(seed){reseed(seed);const n=N.length,pts=[{x:0,y:0}],dirs=[[1,1]],walls=[],segs=[],tries=[];let steps=0;
+  const near=(a,b,m)=>a.x0-m<b.x1&&a.x1+m>b.x0&&a.y0-m<b.y1&&a.y1+m>b.y0;
+  const cross=(s,w,m)=>{// the ball's centre line against a wall grown by the radius
+    const x0=w.x0-m,x1=w.x1+m,y0=w.y0-m,y1=w.y1+m;let a=0,b=1;const dx=s.bx-s.ax,dy=s.by-s.ay;for(const [p,d,l,h] of [[s.ax,dx,x0,x1],[s.ay,dy,y0,y1]]){if(Math.abs(d)<1e-9){if(p<l||p>h)return false;continue}let u=(l-p)/d,v=(h-p)/d;if(u>v)[u,v]=[v,u];a=Math.max(a,u);b=Math.min(b,v);if(a>=b)return false}return b-a>1e-6};
+  const wallAt=(p,d,ax)=>ax?{x0:p.x-WL/2,x1:p.x+WL/2,y0:d[1]>0?p.y+R:p.y-R-WT,y1:d[1]>0?p.y+R+WT:p.y-R,ax}:{x0:d[0]>0?p.x+R:p.x-R-WT,x1:d[0]>0?p.x+R+WT:p.x-R,y0:p.y-WL/2,y1:p.y+WL/2,ax};
+  let i=0;tries[0]=null;while(i<n){if(++steps>400000)return null;
+    if(!tries[i]){const p=pts[i],d=dirs[i],L=V*N[i].gap/Math.SQRT2,q={x:p.x+d[0]*L,y:p.y+d[1]*L},s={ax:p.x,ay:p.y,bx:q.x,by:q.y,x0:Math.min(p.x,q.x),x1:Math.max(p.x,q.x),y0:Math.min(p.y,q.y),y1:Math.max(p.y,q.y)};let ok=true;for(let k=0;k<walls.length-1&&ok;k++)if(near(s,walls[k],R)&&cross(s,walls[k],R-1.5))ok=false;
+      // Prefer to go down, and to stay in a corridor about as wide as the screen.
+      const wide=Math.abs(q.x)>(D.wide||330),side=q.x*d[0]>0;let first=wide&&side?0:d[1]<0?1:rnd()<(D.down??.78)?0:1;tries[i]={q,s,o:ok?[first,1-first]:[]}}
+    const T=tries[i];if(!T.o.length){tries[i]=null;i--;if(i<0)return null;walls.pop();segs.pop();pts.pop();dirs.pop();continue}
+    const ax=T.o.shift(),d=dirs[i],w=wallAt(T.q,d,ax);let ok=true;for(let k=0;k<segs.length&&ok;k++)if(near(segs[k],w,R)&&cross(segs[k],w,R-1.5))ok=false;for(let k=0;k<walls.length&&ok;k++)if(near(walls[k],w,3))ok=false;if(!ok)continue;
+    walls.push(w);segs.push(T.s);pts.push(T.q);dirs.push(ax?[d[0],-d[1]]:[-d[0],d[1]]);i++;tries[i]=null}
+  return{pts,dirs,walls}}
+window.trial=seed=>{const r=build(seed);if(!r)return{seed,ok:false};const X=r.pts.map(p=>p.x),Y=r.pts.map(p=>p.y);return{seed,ok:true,w:Math.round(Math.max(...X)-Math.min(...X)),h:Math.round(Math.max(...Y)-Math.min(...Y))}};
+window.setup=async tl=>{TL=tl;END=tl.duration;D=tl.data;await fonts();let b=0,prev=0;for(const [n,m] of D.song){if(m){N.push({b:b+D.lead,m,n,gap:b+D.lead-prev});prev=b+D.lead}b+=n}TE=N.at(-1).b;
+  LAST=D.end;let lo=.0001,hi=.4;for(let i=0;i<60;i++){K=(lo+hi)/2;D.slow/K*(Math.exp(K*(LAST-D.start))-1)<TE?lo=K:hi=K}      // the last note falls on D.end
+  N.forEach(n=>n.t=timeOf(n.b));for(let s=D.seed;s<D.seed+40&&!P.length;s++){const r=build(s);if(r){P=r.pts;W=r.walls;window.info={seed:s}}}
+  const xs=P.map(p=>p.x),ys=P.map(p=>p.y);BOX=[Math.min(...xs)-80,Math.min(...ys)-80,Math.max(...xs)+80,Math.max(...ys)+80];window.info={...window.info,notes:N.length,eighths:TE,speed:+(rate(LAST)/D.slow).toFixed(2),K,box:BOX.map(Math.round),t:N.filter((_,i)=>i%26===0).map(n=>+n.t.toFixed(1))};sound();window.setTime(0)};
+function sound(){const s=(t,kind,o)=>{if(t>=0&&t<END)SND.push({t,kind,...o})};s(0,'pad',{gain:0});
+  N.forEach((n,i)=>{const e=i/N.length,X=clamp((P[i+1].x+(D.wide||330))/(2*(D.wide||330)))*1.1-.55,len=Math.max(.35,1.1-e*.8);s(n.t,'note',{midi:n.m+12,gain:.36,pan:X});s(n.t,'piano',{midi:n.m,gain:.26,len});if(e>.35)s(n.t,'note',{midi:n.m+24,gain:.1*e,pan:-X});if(e>.6)s(n.t,'piano',{midi:n.m-12,gain:.16,len});s(n.t,'click',{gain:.1})});
+  let b=D.lead;for(const [n,m] of D.bass){const t=timeOf(b),e=b/TE;if(m&&b<=TE-1){s(t,'piano',{midi:m,gain:.26+.12*e,len:Math.max(.4,1.2-e)});s(t,'thud',{gain:.16+.42*e});if(e>.5)s(t+(timeOf(b+1)-t),'click',{gain:.16*e})}b+=n}
+  for(let q=1;q<4;q++)s(D.start+(LAST-D.start)*q/4,'crack',{gain:.12});
+  s(LAST-4,'riser',{len:3.97,from:60,to:520,gain:.16});s(LAST,'boom',{gain:.85});s(LAST,'slam',{gain:.6,power:1});[35,47,54,59,62,66,71].forEach(m=>s(LAST,'piano',{midi:m,gain:.24,len:4.5}));
+  // The whole track lights up again, top to bottom, as a harp.
+  const a=LAST+D.reveal;[59,62,66,71,74,78,83,86,90,95].forEach((m,i)=>{s(a+i*.12,'bell',{midi:m,gain:.18});s(a+i*.12,'note',{midi:m,gain:.22})});s(a+1.5,'pop',{midi:71,gain:.3});[59,66,71,75,78].forEach((m,j)=>s(a+1.6+.06*j,'piano',{midi:m,gain:.24,len:4}));[83,87,90].forEach((m,j)=>s(a+2.6+.14*j,'bell',{midi:m,gain:.14}))
+  // Soft replay of the first bars, up to the last frame, so that the loop starts again on the tune; and a first sound on the first frame.
+  let o=0;const O=a+2.9;for(const [n,m] of D.song){const t=O+o*.27;if(t>END-.12)break;s(t,'note',{midi:m+24,gain:.3});s(t,'piano',{midi:m+12,gain:.3,len:.8});o+=n}
+  s(.02,'piano',{midi:35,gain:.4,len:1.2});s(.02,'thud',{gain:.3})}
+window.sounds=()=>SND;
+const pos=t=>{const b=beatAt(t);let i=0,lo=0,hi=N.length;while(lo<hi){const m=(lo+hi)>>1;N[m].b<=b?lo=m+1:hi=m}i=lo;if(i>=N.length)return{x:P.at(-1).x,y:P.at(-1).y,i};const a=i?N[i-1].b:0,u=clamp((b-a)/(N[i].b-a));return{x:mix(P[i].x,P[i+1].x,u),y:mix(P[i].y,P[i+1].y,u),i}};
+const cam=t=>{let X=0,Y=0,w=0;for(let q=-6;q<=6;q++){const p=pos(Math.max(0,t+q*.13+.1)),g=1-Math.abs(q)/8;X+=p.x*g;Y+=p.y*g;w+=g}return[X/w,Y/w]};
+const hue=i=>{const S=['#5CC8FF','#6CF0C8','#C9F56A','#FFD75E','#FF9A4B','#FF5E6E','#FF6BD0'],f=clamp(i/N.length)*(S.length-1),k=Math.min(S.length-2,Math.floor(f));return blend(S[k],S[k+1],f-k)};
+window.setTime=t=>{const p=pos(t),done=t>=LAST,e=clamp((t-D.start)/(LAST-D.start)),spd=rate(Math.min(t,LAST))/D.slow,rv=ramp(t,LAST+.55,D.reveal+.6),c=cam(Math.min(t,LAST)),hit=p.i?N[p.i-1]:null,since=hit?t-hit.t:9,col=hue(p.i);
+  night(1000);x.save();x.globalAlpha=.05+.09*e;x.fillStyle=col;x.fillRect(0,0,1080,1920);x.restore();
+  const Z0=1.5-.18*e,bw=BOX[2]-BOX[0],bh=BOX[3]-BOX[1],Z1=Math.min(1020/bw,1130/bh),Z=Math.exp(mix(Math.log(Z0),Math.log(Z1),rv)),cx=mix(c[0],(BOX[0]+BOX[2])/2,rv),cy=mix(c[1],(BOX[1]+BOX[3])/2,rv),k=(3+13*e)*Math.exp(-since*16)*(done?0:1)+(done?46*Math.exp(-(t-LAST)*5):0),w0=hit?W[p.i-1]:null;
+  x.save();x.translate(540+k*Math.sin(t*131),mix(1010,1000,rv)+k*Math.cos(t*117));x.scale(Z,Z);x.translate(-cx,-cy);
+  const vw=620/Z+60,vh=1000/Z+60,see=(X,Y)=>Math.abs(X-cx)<vw&&Math.abs(Y-cy)<vh;
+  // Way already travelled: a soft ribbon, brighter near the ball.
+  x.lineCap=x.lineJoin='round';const from=rv>0?0:Math.max(0,p.i-46);for(let i=from;i<p.i;i++){const a=P[i],b=P[i+1];if(!see(a.x,a.y)&&!see(b.x,b.y))continue;const f=clamp(1-(p.i-i)/46);x.strokeStyle=hue(i);x.globalAlpha=Math.max(.05+.5*f*f,.34*rv);x.lineWidth=Math.max(mix(5,24,f*f),rv*4.5/Z);x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}
+  if(p.i<N.length){const a=P[p.i];x.strokeStyle=col;x.globalAlpha=.6;x.lineWidth=26;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(p.x,p.y);x.stroke()}x.globalAlpha=1;
+  // Walls: grey before the hit, lit after
+  const sweep=t-(LAST+D.reveal);for(let i=0;i<W.length;i++){const w=W[i],mx=(w.x0+w.x1)/2,my=(w.y0+w.y1)/2;if(!see(mx,my))continue;const on=i<p.i,d=on?t-N[i].t:9;if(!on&&i>p.i+22)continue;const show=on?1:clamp((p.i+22-i)/8),g=on?Math.exp(-d*5):0,sw=sweep>0?Math.exp(-Math.pow((my-BOX[1])/bh*1.5-sweep,2)*60):0,q=1+.35*g+1.2*sw,dx=on?(w.ax?0:Math.sign(P[i+1].x-P[i].x)*9*g*Math.cos(d*30)):0,dy=on?(w.ax?Math.sign(P[i+1].y-P[i].y)*9*g*Math.cos(d*30):0):0;
+    x.save();x.globalAlpha=show*(on?1:.75);x.translate(mx+dx,my+dy);x.scale(q,q);const ww=w.x1-w.x0,hh=w.y1-w.y0;if(g>.05||sw>.1){x.fillStyle=hue(i);x.globalAlpha=.35*Math.max(g,sw);x.beginPath();x.roundRect(-ww/2-12,-hh/2-12,ww+24,hh+24,16);x.fill();x.globalAlpha=1}
+    x.fillStyle=on?blend(hue(i),'#FFFFFF',.85*Math.max(g,sw)):'#56627F';x.beginPath();x.roundRect(-ww/2,-hh/2,ww,hh,6);x.fill();x.restore()}
+  // Rings and sparks of the last hits
+  for(let i=Math.max(0,p.i-9);i<p.i;i++){const d=t-N[i].t;if(d>.5)continue;const q=P[i+1];x.globalAlpha=.8*(1-d/.5);x.strokeStyle=hue(i);x.lineWidth=6*(1-d/.5)+1;x.beginPath();x.arc(q.x,q.y,R+150*Math.sqrt(d),0,TAU);x.stroke();for(let j=0;j<7;j++){const a=j*2.4+i,r=R+210*d;dot(q.x+Math.cos(a)*r,q.y+Math.sin(a)*r,5*(1-d/.5),'#FFFFFF')}}x.globalAlpha=1;
+  // Ball, squashed by the hit
+  if(!done){const q=.3*Math.exp(-since*20),ax=w0?w0.ax:0;x.save();x.translate(p.x,p.y);x.shadowColor=col;x.shadowBlur=36;x.scale(ax?1+q:1-q,ax?1-q:1+q);dot(0,0,R,'#FFFFFF');x.shadowBlur=0;dot(-5,-6,5,'rgba(255,255,255,.9)');x.beginPath();x.arc(0,0,R-1.5,0,TAU);x.strokeStyle=col;x.lineWidth=3;x.stroke();x.restore()}
+  else{const d=t-LAST;if(d<1.6)for(let j=0;j<60;j++){const a=j*2.399,v=260+(j*97%520);dot(p.x+Math.cos(a)*v*d,p.y+Math.sin(a)*v*d+420*d*d,(j%5+4)*(1-d/1.6),j%3?hue(j*4):'#FFFFFF')}}
+  x.restore();if(done){const f=Math.exp(-(t-LAST)*7);if(f>.02){x.fillStyle=`rgba(255,255,255,${.85*f})`;x.fillRect(0,0,1080,1920)}}
+  const f=x.createLinearGradient(0,0,0,450);f.addColorStop(0,'rgba(11,15,24,.95)');f.addColorStop(.65,'rgba(11,15,24,.75)');f.addColorStop(1,'rgba(11,15,24,0)');x.fillStyle=f;x.fillRect(0,0,1080,450);
+  shout(t,252,92);
+  // Speed meter and number of bounces
+  if(rv<1){x.save();x.globalAlpha=1-rv;const s=done?rate(LAST)/D.slow:spd;box(90,1572,900,94,40,'rgba(8,10,20,.93)');box(112,1640,856,12,6,'rgba(255,255,255,.15)');box(112,1640,Math.max(12,856*e),12,6,col);txt(`Speed *x${s.toFixed(1)}*`,124,1606,44,{align:'left',W:400,hot:col});x.textAlign='right';x.font='600 44px Inter';x.fillStyle='#fff';x.textBaseline='middle';x.fillText(`${p.i} bounces`,956,1606);x.restore()}
+  signature('#FFFFFF','')};
+</script></html>
