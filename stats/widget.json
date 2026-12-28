@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-28T06:34:22+01:00",
+ "updatedAt": "2026-12-28T12:20:15+01:00",
  "youtube": {
   "subscribers": 12,
   "views": 5310,
@@ -8,7 +8,7 @@
  "tiktok": {
   "views": 3157,
   "likes": 60,
-  "posts": 64
+  "posts": 66
  },
  "linkedin": {
   "reactions": 0,
@@ -61,7 +61,6 @@
    "date": "2026-12-29",
    "time": "18:15",
    "networks": [
-    "tiktok",
     "youtube"
    ]
   },
