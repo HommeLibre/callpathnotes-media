@@ -1,103 +1,48 @@
 {
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "topics": [
-  "\"contact center\" shorts",
-  "\"call center\" tips",
-  "\"agent assist\"",
-  "\"Five9\" OR \"NICE CXone\" OR \"Talkdesk\"",
-  "\"customer support\" \"AI\"",
-  "\"Salesforce\" \"contact center\"",
-  "\"contact center\"",
-  "\"call center\" AI"
+  "\"Amazon Connect\"",
+  "\"IVR\"",
+  "\"customer service\" \"AI agent\"",
+  "\"Genesys Cloud\"",
+  "\"customer experience\" \"contact center\"",
+  "\"workforce management\" \"contact center\"",
+  "\"voice bot\" \"customer service\"",
+  "\"call center\" \"quality assurance\""
  ],
  "videos": [
   {
-   "video_id": "qQ723zsyeq4",
-   "url": "https://www.youtube.com/watch?v=qQ723zsyeq4",
-   "title": "Why I Left My Call Center Job | The Truth Nobody Tells You 😳 ",
-   "channel": "Hadia Bukhari ",
-   "topic": "\"call center\" tips",
-   "published": "2026-12-17",
-   "views": 11044,
-   "comments": 22,
-   "description": "Why I Left My Call Center Job | Honest Experience & Career Advice\nIs video mein main apna real experience share kar rahi hun ke maine call center job kyun chhori. Hum salary, stress, night shifts, career growth, work-life balance aur Medical Billing vs Call Center comparison bhi discuss karenge.\nAgar aap IBEX, Mindbridge, Motive, PTCL, TRG ya kisi bhi call center ko join karne ka plan kar rahe hain, to ye video zaroor dekhein.\nSubscribe for:\nMedical Billing\nRemote Jobs\nCall Center Reviews\nCareer Tips\nWork From Home Jobs\nPakistan Jobs\n\nwhy i left call center job\ncall center reality Pakistan\nibe"
-  },
-  {
-   "video_id": "Q6bFF5qnZck",
-   "url": "https://www.youtube.com/watch?v=Q6bFF5qnZck",
-   "title": "Every Capability, One Platform | Acepeak #Shorts",
-   "channel": "Acepeak ",
-   "topic": "\"contact center\" shorts",
-   "published": "2026-12-23",
-   "views": 273,
-   "comments": 8,
-   "description": "Two tools, one missed SLA.\n\nWith Acepeak Contact Center, your whole contact center runs live on one wall: calls live, average handle time and abandoned calls, from incoming to routed, AI assist and resolved. Every capability sits on one platform: omnichannel queues, power and predictive dialers, AI agent assist, sentiment-aware routing, virtual hold and callback, and real-time analytics. Out of 200 live calls, AI surfaces the 10 that matter, so supervisors can listen, whisper or barge in. There's a dialer for every campaign, with preview, progressive, predictive and agentless modes. And you ca"
-  },
-  {
-   "video_id": "jQip5R1b8Ok",
-   "url": "https://www.youtube.com/watch?v=jQip5R1b8Ok",
-   "title": "A bot called a contact center and filed 30 claims in one session.",
-   "channel": "Voxdonna AI",
-   "topic": "\"contact center\" shorts",
-   "published": "2026-12-07",
-   "views": 360,
-   "comments": 0,
-   "description": "A bot called a contact center and filed 30 claims in one session.\nForrester describes the case in its 2027 customer service predictions (30 October 2026), and predicts more bot-to-human encounters like it.\nBefore the first bot calls your AI employee, decide three things: who the caller acts for, how many requests one session may make, and where a person takes over.\nSave this before a bot calls your line.\n\n#AIEmployee #CustomerService #ContactCenter #AIAgents #OperationsLeaders\n\nOriginally on Instagram: https://www.instagram.com/reel/DgpK6qchodo/ #short"
-  },
-  {
-   "video_id": "Ewfaa9ZvxNw",
-   "url": "https://www.youtube.com/watch?v=Ewfaa9ZvxNw",
-   "title": "Replying to @P•C tips to finding an actual GOOD call centre job 😬 #ca...",
-   "channel": "Jane 🦧 Money, Career, Life",
-   "topic": "\"call center\" tips",
-   "published": "2026-12-20",
-   "views": 142,
-   "comments": 0,
-   "description": "Replying to @P•C tips to finding an actual GOOD call centre job 😬 #callcenter #callcenterlife #jobsearch #jobsearchtips"
-  },
-  {
-   "video_id": "hASMPVvFl-Y",
-   "url": "https://www.youtube.com/watch?v=hASMPVvFl-Y",
-   "title": "50 Call Center English Sentences | Part 3: Thank You for Calling",
-   "channel": "Call Center English",
-   "topic": "\"call center\" tips",
-   "published": "2026-12-19",
-   "views": 134,
-   "comments": 0,
-   "description": ""
-  },
-  {
-   "video_id": "l5BTZI5m-tw",
-   "url": "https://www.youtube.com/watch?v=l5BTZI5m-tw",
-   "title": "Call Center Job Interview Questions and Answers 2027: How to Pass Every Round and Get Hired Fast!!",
-   "channel": "Marathon Learner",
-   "topic": "\"call center\" tips",
-   "published": "2026-12-18",
-   "views": 70,
-   "comments": 0,
-   "description": "Call Center Job Interview Questions and Answers 2027: How to Pass Every Round and Get Hired Fast!!\n\nGetting ready for a call center job interview in 2027 and want to walk in feeling calm, prepared, and unstoppable? 🚀📞 You are in the right place! Whether you are applying for a customer service representative role, technical support agent, inbound or outbound sales, or a remote work from home call center job, hiring managers are looking for the exact same core qualities: clear communication, patience under pressure, empathy, and real problem solving skills. 💡🎧\n\nIn this complete 2027 call center "
-  },
-  {
-   "video_id": "-aA7S2-KZ5A",
-   "url": "https://www.youtube.com/watch?v=-aA7S2-KZ5A",
-   "title": "Stop Making Contact Center Agents Hunt For Answers #Shorts",
-   "channel": "TELUS Digital",
-   "topic": "\"contact center\" shorts",
-   "published": "2026-12-09",
-   "views": 70,
-   "comments": 1,
-   "description": "Jamie Timm, senior vice president of global delivery and operations at TELUS Digital, explains how to remove manual search from live customer calls. Instead of making a team member pick the right system and search the knowledge base by hand during a live call, Agent Assist listens to the call, presents the content, suggests the next action or next best offer, and prompts an empathy statement when the sentiment of the call changes.\n\n• 0:00 – The high-pressure moment: a customer asks and the team member has to look it up\n• 0:09 – Knowing which system to open and how to search it\n• 0:18 – What Ag"
-  },
-  {
-   "video_id": "Ey4JA3dBjzc",
-   "url": "https://www.youtube.com/watch?v=Ey4JA3dBjzc",
-   "title": "Aplica estos Tips en tu primera llamada en un Call Center #learnenglish #callcenters #MentorKenny",
-   "channel": "Mentor Kenny",
-   "topic": "\"call center\" tips",
-   "published": "2026-12-12",
+   "video_id": "_HhCcB2JYhc",
+   "url": "https://www.youtube.com/watch?v=_HhCcB2JYhc",
+   "title": "IVR Voice Over Demo | Professional Voice Artist Showcase 🎙️ | #shorts #voice",
+   "channel": "Saksham On Mic - The Voice Artist ",
+   "topic": "\"IVR\"",
+   "published": "2026-12-27",
    "views": 91,
+   "comments": 2,
+   "description": "A showcase of IVR (Interactive Voice Response) voice-over, featuring different voice styles and telephone interaction prompts.\nLooking for a voice for your business, brand or telephone system? Let's collaborate.\n\n#IVR #VoiceOver #VoiceArtist #Shorts"
+  },
+  {
+   "video_id": "tyCyWHMyChU",
+   "url": "https://www.youtube.com/watch?v=tyCyWHMyChU",
+   "title": "Amazon Connect Customer Updates: Agentic CX Designer and Live Sync | Ep21",
+   "channel": "Serve7 Technology",
+   "topic": "\"Amazon Connect\"",
+   "published": "2026-12-19",
+   "views": 56,
    "comments": 0,
-   "description": ""
+   "description": "Agentic CX designer is generally available, and Live Sync lets an AI agent work the screen with your customer. What changed in Amazon Connect Customer.\n\nFrank Mirecki and Vanja Andrin break down this month's Amazon Connect Customer releases: what changed, why it matters and how we'd use it. Then, in Solution Square, Dan Perlman runs a Live Sync demo built in agentic CX designer.\n\nThree things to watch for:\n• Running the floor gets easier: live scheduling metrics, routing step data and active-active resiliency.\n• Your AI is only as good as its knowledge: new connectors for ServiceNow, SharePoin"
+  },
+  {
+   "video_id": "wwSnGtX7IQo",
+   "url": "https://www.youtube.com/watch?v=wwSnGtX7IQo",
+   "title": "This is How Your Votes Are Removed Through IVR Calls! @NaraChandrababuNaiduofficial",
+   "channel": "Jaganaithene Chesthadu",
+   "topic": "\"IVR\"",
+   "published": "2026-12-11",
+   "views": 460,
+   "comments": 1,
+   "description": "Jaganaithene Chesthadu"
   }
  ]
 }
