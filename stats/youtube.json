@@ -1,13 +1,49 @@
 {
- "collected_at": "2026-12-27T22:30:10+01:00",
+ "collected_at": "2026-12-28T06:24:55+01:00",
  "channel": {
   "id": "UC8ZPdptQ0vMn690rjvIcy9Q",
   "title": "Call Path Notes",
-  "subscribers": 9,
-  "views": 3861,
+  "subscribers": 12,
+  "views": 5310,
   "videos": 63
  },
  "videos": [
+  {
+   "id": "192-call-sorry-bot",
+   "video_id": "vjneFiAPrzM",
+   "url": "https://www.youtube.com/shorts/vjneFiAPrzM",
+   "title": "The Bot That Won't Stop Apologizing #shorts",
+   "published_at": "2026-12-28T05:24:42Z",
+   "privacy": "private",
+   "publish_at": "2026-12-28T19:30:00Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "146-tomorrow-workload",
+   "video_id": "mvL6OJTCXq4",
+   "url": "https://www.youtube.com/shorts/mvL6OJTCXq4",
+   "title": "Same Calls. Why Is One Side Drowning? 😰 #shorts",
+   "published_at": "2026-12-28T05:24:40Z",
+   "privacy": "private",
+   "publish_at": "2026-12-28T17:15:00Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "145-tomorrow-greeting-test",
+   "video_id": "w1m0KOMTdn4",
+   "url": "https://www.youtube.com/shorts/w1m0KOMTdn4",
+   "title": "Toaster on Fire, 4 Doors, 1 Useless Hello 🔥 #shorts",
+   "published_at": "2026-12-28T05:24:38Z",
+   "privacy": "private",
+   "publish_at": "2026-12-28T11:15:00Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
   {
    "id": "209-bot-gear",
    "video_id": "RyJl-pHC8T8",
@@ -16,8 +52,8 @@
    "published_at": "2026-12-27T19:36:49Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 67,
-   "likes": 1,
+   "views": 474,
+   "likes": 10,
    "comments": 0
   },
   {
@@ -40,7 +76,7 @@
    "published_at": "2026-12-27T19:34:56Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 668,
+   "views": 1239,
    "likes": 7,
    "comments": 0
   },
@@ -52,8 +88,8 @@
    "published_at": "2026-12-27T19:30:03Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1,
-   "likes": 0,
+   "views": 43,
+   "likes": 2,
    "comments": 0
   },
   {
@@ -64,8 +100,8 @@
    "published_at": "2026-12-27T17:15:19Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 2,
-   "likes": 0,
+   "views": 4,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -76,8 +112,8 @@
    "published_at": "2026-12-27T13:30:52Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 144,
-   "likes": 0,
+   "views": 206,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -88,8 +124,8 @@
    "published_at": "2026-12-27T11:15:28Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 10,
-   "likes": 0,
+   "views": 16,
+   "likes": 2,
    "comments": 0
   },
   {
@@ -100,8 +136,8 @@
    "published_at": "2026-12-27T10:10:51Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 159,
-   "likes": 1,
+   "views": 166,
+   "likes": 2,
    "comments": 0
   },
   {
@@ -112,9 +148,9 @@
    "published_at": "2026-12-27T09:00:18Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1229,
-   "likes": 21,
-   "comments": 13
+   "views": 1374,
+   "likes": 26,
+   "comments": 14
   },
   {
    "id": "198-days-left",
@@ -136,8 +172,8 @@
    "published_at": "2026-12-26T22:50:08Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 40,
-   "likes": 1,
+   "views": 42,
+   "likes": 0,
    "comments": 0
   },
   {
@@ -148,8 +184,8 @@
    "published_at": "2026-12-26T21:40:33Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 10,
-   "likes": 1,
+   "views": 14,
+   "likes": 2,
    "comments": 0
   },
   {
@@ -160,7 +196,7 @@
    "published_at": "2026-12-26T21:15:30Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 0,
+   "views": 2,
    "likes": 0,
    "comments": 0
   },
@@ -172,7 +208,7 @@
    "published_at": "2026-12-26T20:35:21Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1118,
+   "views": 1146,
    "likes": 10,
    "comments": 0
   },
@@ -196,7 +232,7 @@
    "published_at": "2026-12-26T19:00:47Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1324,
+   "views": 1375,
    "likes": 4,
    "comments": 0
   },
@@ -208,7 +244,7 @@
    "published_at": "2026-12-26T18:24:52Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1056,
+   "views": 1061,
    "likes": 8,
    "comments": 2
   },
@@ -244,7 +280,7 @@
    "published_at": "2026-12-26T05:24:31Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 2,
+   "views": 3,
    "likes": 1,
    "comments": 0
   },
@@ -256,8 +292,8 @@
    "published_at": "2026-12-25T17:15:25Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 2,
-   "likes": 1,
+   "views": 3,
+   "likes": 2,
    "comments": 0
   },
   {
@@ -328,7 +364,7 @@
    "published_at": "2026-12-25T02:59:52Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 4,
+   "views": 5,
    "likes": 1,
    "comments": 0
   },
@@ -472,7 +508,7 @@
    "published_at": "2026-12-23T22:49:55Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 164,
+   "views": 165,
    "likes": 1,
    "comments": 0
   },
@@ -609,15 +645,15 @@
    "comments": 0
   },
   {
-   "id": "019-aws-audio-path",
-   "video_id": "w1NJO-P0Jr8",
-   "url": "https://www.youtube.com/shorts/w1NJO-P0Jr8",
-   "title": "Where the Audio of an Amazon Connect Call Goes #shorts",
-   "published_at": "2026-12-22T20:30:30Z",
+   "id": "128-satisfying-domino",
+   "video_id": "bc50eFYQLxw",
+   "url": "https://www.youtube.com/shorts/bc50eFYQLxw",
+   "title": "One Domino Falls: Can One Block Stop It? #shorts",
+   "published_at": "2026-12-22T20:14:54Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 12,
-   "likes": 0,
+   "views": 1013,
+   "likes": 6,
    "comments": 0
   },
   {
