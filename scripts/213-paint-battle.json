@@ -1,0 +1,129 @@
+{
+ "id": "213-paint-battle",
+ "title": "12 countries paint one board. The smallest one is out",
+ "series": "The machine",
+ "episode": "",
+ "template": "paint.html",
+ "oneOff": true,
+ "voice": false,
+ "fps": 60,
+ "seconds": 63,
+ "data": {
+  "seed": 1,
+  "bells": [
+   6,
+   11,
+   16,
+   21,
+   26,
+   30.5,
+   35,
+   39.5,
+   44,
+   49,
+   56
+  ],
+  "teams": [
+   [
+    "USA",
+    "#2F55D4"
+   ],
+   [
+    "Canada",
+    "#E5202E"
+   ],
+   [
+    "Brazil",
+    "#FFDF2B"
+   ],
+   [
+    "India",
+    "#FF9A2E"
+   ],
+   [
+    "Philippines",
+    "#38B6FF"
+   ],
+   [
+    "Bangladesh",
+    "#0B7A55"
+   ],
+   [
+    "Malaysia",
+    "#7B4DE0"
+   ],
+   [
+    "Indonesia",
+    "#FF6FA8"
+   ],
+   [
+    "Morocco",
+    "#9B1C3A"
+   ],
+   [
+    "Japan",
+    "#F2F2F6"
+   ],
+   [
+    "Germany",
+    "#8E97AC"
+   ],
+   [
+    "Nigeria",
+    "#62D65F"
+   ]
+  ]
+ },
+ "scenes": [
+  {
+   "at": 0,
+   "say": "Twelve countries, one board. The smallest one is out",
+   "caption": "12 countries. 1 board.|*Smallest one is OUT*"
+  },
+  {
+   "at": 26,
+   "say": "Half of them are gone",
+   "caption": "Half of them|*are gone*"
+  },
+  {
+   "at": 49,
+   "say": "The final",
+   "caption": "The final"
+  },
+  {
+   "at": 56,
+   "say": "The winner takes the board",
+   "caption": "The winner"
+  }
+ ],
+ "follow": "Your country next?|Comment it + follow!",
+ "followAt": 59.2,
+ "followY": 1690,
+ "post": {
+  "linkedin": "12 countries paint one board. At every bell, the smallest one is out.\n\nComputer simulation, just for fun.\n\n#Simulation #Satisfying #Animation",
+  "youtube": {
+   "title": "12 Countries, 1 Board: Smallest One Is OUT 🌍 #shorts",
+   "description": "12 countries fight for one board with paint. Every tile a ball hits changes colour. At every bell, the smallest country is out. The last one takes the whole board.\n\nDid yours win? Write your country in the comments: the most requested ones play the next battle.\n\nSubscribe: your country could be in the next battle.\n\nComputer simulation, just for fun. Images and sounds are original, made by Call Path Notes. Flags: flag-icons (MIT).\n\n#countries #simulation #satisfying #flags #Shorts",
+   "tags": [
+    "country battle",
+    "countries simulation",
+    "territory battle",
+    "flag battle",
+    "country elimination",
+    "pong wars",
+    "satisfying simulation",
+    "oddly satisfying",
+    "last country standing",
+    "ball simulation",
+    "which country wins",
+    "usa",
+    "india",
+    "philippines",
+    "brazil",
+    "morocco",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "12 countries, 1 board. The smallest is OUT at every bell 🔔 Did yours survive? 🌍 Comment your country for the next battle and follow 👇 Computer simulation. #countries #simulation #satisfying #oddlysatisfying #flags"
+ }
+}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+body{margin:0}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="flags.js"></script>
+<script src="kit.js"></script>
+<script src="viral.js"></script>
+<script>
+// Paint battle: 12 countries share a board. A ball that hits a foreign tile paints it and bounces back.
+// At every bell the smallest country is out, its tiles turn grey and the others gain balls. The winner's flag fills the board.
+// data: {seed, teams:[[flag name, colour] x12], bells:[11 times]}. window.trial(seed) sums up a run, to choose one with suspense.
+const N=24,S=40,BX=60,BY=560,FPS=60,SUB=3;let END,D,SIM,SND=[],FL=[],BIG=[],NT,BELL;
+const teamName=i=>D.teams[i][0],col=i=>i<0?'#171E2C':D.teams[i][1];
+const rad=n=>mix(23,15,clamp((n-2)/10)),share=n=>Math.max(2,Math.min(8,Math.round(26/n)));
+function run(seed,maxT){reseed(seed);const own=new Int8Array(N*N),hist=Array.from({length:N*N},()=>[]),cnt=new Int16Array(NT);
+  const order=[...Array(NT).keys()];for(let i=NT-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){const q=order[Math.floor(r/6)*3+Math.floor(c/8)];own[r*N+c]=q;hist[r*N+c].push([-9,q]);cnt[q]++}
+  const B=[],T=[],C=[],caps=[],outs=[];let n=NT,bell=0,alive=new Set(order);
+  const add=(q,t,X,Y)=>{const a=rnd()*TAU;B.push({q,x:X,y:Y,a:Math.abs(Math.sin(2*a))<.45?a+.5:a,born:t,out:-1})};
+  order.forEach((q,k)=>{const cx=(k%3)*8+4,cy=Math.floor(k/3)*6+3;add(q,-1,(cx-1.5)*S,cy*S);add(q,-1,(cx+1.5)*S,cy*S)});
+  for(let f=0;f<=maxT*FPS;f++){const t=f/FPS;
+    if(bell<BELL.length&&t>=BELL[bell]){let lo=-1;for(const q of alive)if(lo<0||cnt[q]<cnt[lo])lo=q;alive.delete(lo);n--;outs.push([t,lo,cnt[lo]]);bell++;
+      for(const b of B)if(b.q===lo&&b.out<0)b.out=t;for(let k=0;k<N*N;k++)if(own[k]===lo){own[k]=-1;hist[k].push([t,-1])}cnt[lo]=0;
+      if(n>1)for(const q of alive){const mine=B.filter(b=>b.q===q&&b.out<0);for(let k=mine.length;k<share(n);k++)add(q,t,mine[0].x,mine[0].y)}}
+    T.push(B.map(b=>[b.x,b.y]));C.push(Int16Array.from(cnt));
+    const V=n===1?1900:mix(860,560,clamp((n-2)/10)),R=rad(n)*.8;
+    for(let s=0;s<SUB;s++)for(const b of B){if(b.out>=0)continue;const d=V/FPS/SUB;
+      for(const ax of [0,1]){const v=ax?Math.sin(b.a):Math.cos(b.a),nx=b.x+(ax?0:v*d),ny=b.y+(ax?v*d:0),px=nx+(ax?0:Math.sign(v)*R),py=ny+(ax?Math.sign(v)*R:0);let hit=0;
+        if(px<0||py<0||px>=N*S||py>=N*S)hit=1;else{const k=Math.floor(py/S)*N+Math.floor(px/S);if(own[k]!==b.q){const old=own[k];if(old>=0){cnt[old]--;hit=1}own[k]=b.q;cnt[b.q]++;hist[k].push([t,b.q]);caps.push([t,b.q,k,old])}}
+        if(hit){b.a=(ax?-b.a:Math.PI-b.a)+(rnd()-.5)*.24;const m=Math.abs(Math.sin(2*b.a));if(m<.35)b.a+=.12}else{b.x=nx;b.y=ny}}}}
+  return{own,hist,B,T,C,caps,outs,winner:[...alive][0]}}
+window.trial=seed=>{const r=run(seed,END);let leads=0,last=-1;const lead=[];for(let f=0;f<r.C.length;f+=30){const c=r.C[f],m=c.indexOf(Math.max(...c));if(m!==last){leads++;last=m;lead.push(teamName(m))}}
+  // Suspense: gap between the two smallest one second before each bell, and how often the danger zone changes hands late.
+  let gap=0,swap=0;r.outs.forEach(o=>{const c=r.C[Math.floor((o[0]-.4)*FPS)],b=[...c].filter(v=>v>0).sort((p,q)=>p-q);gap+=(b[1]-b[0])/(b[0]+b[1]);const e=r.C[Math.floor((o[0]-2)*FPS)];let lo=-1;e.forEach((v,i)=>{if(v>0&&(lo<0||v<e[lo]))lo=i});if(lo!==o[1])swap++});
+  const w=r.C.reduce((m,c)=>Math.min(m,c[r.winner]),999);return{seed,winner:teamName(r.winner),leads,gap:+gap.toFixed(2),swap,low:w,outs:r.outs.map(o=>teamName(o[1])).join(' ')}};
+window.setup=async tl=>{TL=tl;END=tl.duration;D=tl.data;NT=D.teams.length;BELL=D.bells;await fonts();
+  await Promise.all(D.teams.map(async([nm],i)=>{const im=new Image();im.src=FLAGS.find(f=>f[0]===nm)[1];await im.decode();
+    const mk=(z,round)=>{const s=document.createElement('canvas');s.width=s.height=z;const g=s.getContext('2d');g.beginPath();round?g.arc(z/2,z/2,z/2-3,0,7):g.rect(0,0,z,z);g.save();g.clip();g.drawImage(im,0,0,z,z);if(round){const l=g.createRadialGradient(z*.35,z*.3,2,z/2,z/2,z/2);l.addColorStop(0,'rgba(255,255,255,.4)');l.addColorStop(.5,'rgba(255,255,255,0)');l.addColorStop(1,'rgba(0,0,0,.35)');g.fillStyle=l;g.fillRect(0,0,z,z)}g.restore();if(round){g.strokeStyle='#fff';g.lineWidth=z*.06;g.stroke()}return s};FL[i]=mk(128,true);BIG[i]=mk(960,false)}));
+  SIM=run(D.seed,END);sound();window.info={winner:teamName(SIM.winner),outs:SIM.outs.map(o=>[o[0],teamName(o[1]),o[2]])};window.setTime(0)};
+const FIN=()=>BELL.at(-1);
+function sound(){const s=(t,kind,o)=>{if(t>=0&&t<END)SND.push({t,kind,...o})};s(0,'pad',{gain:0});
+  // The battle plays the music: each sixteenth note sounds only if a tile was painted just before it.
+  const st=.125,ch=[[57,60,64,69,72,76],[53,57,60,65,69,72],[48,55,60,64,67,72],[55,59,62,67,71,74]],bass=[33,29,36,31];
+  for(let k=0;k*st<FIN();k++){const t=k*st,bar=Math.floor(k/16)%4,w=SIM.caps.filter(c=>c[0]>t-st&&c[0]<=t),late=clamp(t/FIN());
+    if(w.length){const c=w[Math.floor(w.length/2)];s(t,'note',{midi:ch[bar][(c[1]*5+(c[2]>>2)+k)%6]+12,gain:.13+.05*late,pan:((c[2]%N)/N-.5)*1.1});if(w.length>2&&k%2===0)s(t,'note',{midi:ch[bar][(c[1]+3)%6],gain:.09,pan:-.2})}
+    if(k%4===0)s(t,'thud',{gain:.34+.24*late});if(k%8===6)s(t,'thud',{gain:.2+.2*late});if(k%2)s(t,'click',{gain:.03+.04*late});
+    if(k%16===0||k%16===10)s(t,'piano',{midi:bass[bar]+12,gain:.3,len:1.6})}
+  BELL.forEach((b,i)=>{for(const q of [3,2,1])s(b-q*.5,'beep',{f:[660+i*30,880+i*30],len:.12,gain:.1+.04*(3-q)});s(b,'slam',{gain:.4+.035*i,power:.25+.06*i});s(b,'bell',{midi:81-i%3,gain:.12})});
+  s(BELL.at(-2),'riser',{len:FIN()-BELL.at(-2)-.02,from:55,to:330,gain:.17});s(FIN(),'boom',{gain:.7});[60,64,67,72,76,79,84].forEach((m,j)=>s(FIN()+.12+.09*j,'bell',{midi:m,gain:.24}));
+  for(let i=0;i<24;i++)s(FIN()+.5+i*.055,'note',{midi:[60,64,67,72,76,79][i%6]+(i>11?12:0),gain:.12});[72,76,79,84,88].forEach((m,j)=>s(FIN()+2+.06*j,'bell',{midi:m,gain:.17}))}
+window.sounds=()=>SND;
+const last=(h,t)=>{let k=h.length-1;while(k>0&&h[k][0]>t)k--;return h[k]};
+window.setTime=t=>{const f=t*FPS,i=Math.min(SIM.T.length-1,Math.floor(f)),j=Math.min(SIM.T.length-1,i+1),u=clamp(f-i),A=SIM.T[i],Z=SIM.T[j],C=SIM.C[i];
+  const gone=SIM.outs.filter(o=>o[0]<=t),n=NT-gone.length,won=n===1,next=BELL[gone.length],left=won?9:next-t,prev=gone.length?gone.at(-1)[0]:0,since=t-prev,W=SIM.winner;
+  let lo=-1;if(!won)for(let q=0;q<NT;q++)if(C[q]>0&&(lo<0||C[q]<C[lo]))lo=q;
+  night(1040);const k=gone.length?(won?30:9+n*.4)*Math.exp(-since*8):0;x.save();x.translate(k*Math.sin(t*111),k*Math.cos(t*127));
+  // Board
+  box(BX-14,BY-14,N*S+28,N*S+28,24,'#0A0E17',left<1.6&&!won&&Math.floor(t*6)%2?RED:'#3A4766',6);
+  const pop=[];for(let q=0;q<N*N;q++){const [a,o]=last(SIM.hist[q],t),d=t-a,X=BX+q%N*S,Y=BY+Math.floor(q/N)*S;if(d<.28&&a>=0&&o>=0){pop.push([X,Y,o,d]);continue}
+    let c=col(o);if(o===lo&&left<1.6&&Math.floor(t*8)%2)c=blend(c,'#FFFFFF',.55);x.fillStyle=c;x.fillRect(X+1,Y+1,S-2,S-2);x.fillStyle='rgba(255,255,255,.16)';x.fillRect(X+1,Y+1,S-2,5);x.fillStyle='rgba(0,0,0,.16)';x.fillRect(X+1,Y+S-6,S-2,5)}
+  for(const [X,Y,o,d] of pop){const z=S*(1+.42*Math.exp(-d*14));x.fillStyle=blend('#FFFFFF',col(o),d/.22);x.beginPath();x.roundRect(X+S/2-z/2+1,Y+S/2-z/2+1,z-2,z-2,6);x.fill()}
+  // The winner's flag rolls over the board in a wave from its centre.
+  if(won){for(let q=0;q<N*N;q++){const c=q%N,r=Math.floor(q/N),d=since-.45-Math.hypot(c-11.5,r-11.5)*.075;if(d<=0)continue;const p=clamp(d/.3),w=S*Math.abs(Math.cos((1-p)*Math.PI/2)),X=BX+c*S+S/2;x.drawImage(BIG[W],c*40,r*40,40,40,X-w/2,BY+r*S,w,S)}
+    const g=ramp(since,1.7,.5);if(g>0){const q=((since-1.7)*.55)%1.6-.3,l=x.createLinearGradient(BX+q*960-200,BY,BX+q*960+200,BY+260);l.addColorStop(0,'rgba(255,255,255,0)');l.addColorStop(.5,'rgba(255,255,255,.35)');l.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=l;x.fillRect(BX,BY,960,960)}}
+  // Balls
+  const R=mix(rad(n+1),rad(n),ramp(since,0,.4));SIM.B.forEach((b,q)=>{if(!A[q])return;const e=b.out>=0?t-b.out:-1;if(e>.35)return;if(won&&since>.5)return;const X=BX+mix(A[q][0],Z[q]?Z[q][0]:A[q][0],u),Y=BY+mix(A[q][1],Z[q]?Z[q][1]:A[q][1],u),z=R*spring(t,b.born,.35)*(e>=0?1+3*e:1);
+    x.save();if(e>=0)x.globalAlpha=1-e/.35;x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=10;x.drawImage(FL[b.q],X-z*1.15,Y-z*1.15,z*2.3,z*2.3);x.restore()});
+  if(gone.length&&!won&&since<1.05){const q=gone.at(-1)[1],p=spring(since,0,.3),a=1-ramp(since,.75,.3);at(540,BY+480,p,()=>{box(-370,-105,740,210,44,'rgba(10,14,23,.9)',RED,7);x.drawImage(FL[q],-340,-72,144,144);txt(`${teamName(q)}|*is out*`,-165,-34,68,{align:'left',W:500,hot:RED})},0,a)}
+  x.restore();
+  // Bell timer
+  if(!won){const p=clamp(left/(next-prev)),c=left<1.6?RED:YEL;box(BX,500,960,26,13,'rgba(255,255,255,.14)');box(BX,500,Math.max(26,960*p),26,13,c)}
+  // Countries: share of the board, crosses for those who are out
+  for(let q=0;q<NT;q++){const X=100+q*80,o=gone.find(v=>v[1]===q),Y=1590,h=q===lo&&left<2.2?1.12+.12*Math.sin(t*18):1;x.save();if(o)x.globalAlpha=.3;x.drawImage(FL[q],X-34*h,Y-34*h,68*h,68*h);x.restore();
+    if(o){line([[X-20,Y-20],[X+20,Y+20]],RED,7);line([[X+20,Y-20],[X-20,Y+20]],RED,7)}else{box(X-30,Y+44,60,10,5,'rgba(255,255,255,.15)');box(X-30,Y+44,Math.max(10,60*Math.sqrt(C[q]/576)),10,5,col(q));txt(won?'👑':String(C[q]),X,Y+80,28,{W:78})}}
+  // Headlines
+  let H;const c3=Math.ceil(left/.5);
+  if(won)H=since<3.1?`*${teamName(W)}*|takes the board!`:'Your country lost?|*Comment it*';
+  else if(t<3)H='12 countries. 1 board.|*Smallest one is OUT*';
+  else if(left<1.55)H=`${teamName(lo)}|*out in ${c3}...*`;
+  else if(n===2){const [a,b]=[...C.keys()].filter(q=>C[q]>0);H=`FINAL: ${teamName(a)}|*vs ${teamName(b)}*`}
+  else H={12:'Pick your country|*before the bell*',11:'11 left.|*Who is next?*',10:'Hit a tile,|*it is yours*',9:'9 left.|*Is yours still in?*',8:'Fewer countries,|*more balls*',7:'7 left.|*It gets faster*',6:'Half of them|*are gone*',5:'*Top 5*|Who wins this?',4:'*Final 4*|Last chance to pick',3:'*Final 3*|One mistake = out'}[n];
+  const p=t<3?1:won?spring(since,since<3.1?0:3.1,.4):1;x.save();x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=20;at(540,290,.8+.2*p,()=>rich(H,0,-46,88,{color:'#fff',hot:left<1.55?'#FF7A6B':YEL,font:'Inter',W:960}));x.restore();
+  if(won){reseed(9);const z=since-.4;if(z>0)for(let q=0;q<110;q++){const v=rnd()*1080,sp=300+420*rnd(),y=-60-1300*rnd()+sp*z;if(y<1960)at(v+50*Math.sin(z*3+q),y,1,()=>box(-12,-8,24,16,3,[YEL,RED,SKY,GRN,'#FFFFFF'][q%5]),q+z*(3+q%4))}}
+  signature('#FFFFFF','Computer simulation')};
+</script></html>
