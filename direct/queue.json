@@ -97,7 +97,6 @@
   {"id": "174-tomorrow-both-goals", "date": "2027-01-14", "time": "12:15", "networks": ["youtube"]},
   {"id": "177-tomorrow-voice-list", "date": "2027-01-14", "time": "18:15", "networks": ["youtube"]},
   {"id": "180-tomorrow-pickup-case", "date": "2027-01-15", "time": "12:15", "networks": ["youtube"]},
-  {"id": "215-bot-gear-level-2", "date": "2026-12-29", "time": "10:00", "networks": ["youtube"]},
   {"id": "210-phone-rings", "date": "2026-12-30", "time": "10:00", "networks": ["youtube"]},
   {"id": "211-two-thousand-callers", "date": "2026-12-31", "time": "10:00", "networks": ["youtube"]}
 ]
