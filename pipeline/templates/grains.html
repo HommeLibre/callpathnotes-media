@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+body{margin:0}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="icons.js"></script>
+<script src="kit.js"></script>
+<script src="viral.js"></script>
+<script>
+// The chessboard problem: one grain of rice on the first square, twice as many on each next one, while the camera pulls back.
+// Physics: 25 mg a grain, 800 kg/m3 in bulk, slope of 30 degrees, so a pile of V m3 is (V/pi)^(1/3) m high.
+// data: {start, step (seconds a square), back (second when the camera falls back to one grain)}.
+const M=25e-6,RHO=800,COT=1.732,GY=1500,GL=.0066;let END,D,SND=[],IM={},GR=[],TEX=[],T64;
+const REF=[['coin',.024,'Coin',.8],['mobile-phone',.15,'Phone',.55],['cat',.3,'Cat',.95],['person-standing',1.7,'You',.62],['giraffe',5,'Giraffe',.8],['house',9,'House',.95],['statue-of-liberty',93,'Statue of Liberty',.62],['tokyo-tower',333,'Tokyo Tower',.6],['burj',828,'Burj Khalifa',.3],['snow-capped-mountain',4806,'Mont Blanc',1]];
+const high=n=>Math.cbrt(n*M/RHO/Math.PI);
+const sq=t=>(t-D.start)/D.step;                                   // squares filled, with decimals
+const total=k=>k<=0?1:Math.pow(2,k);
+window.setup=async tl=>{TL=tl;END=tl.duration;D=tl.data;T64=D.start+64*D.step;await fonts();
+  for(const [k,s] of Object.entries(ICONS)){const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);await im.decode();const c=document.createElement('canvas');c.width=c.height=640;c.getContext('2d').drawImage(im,0,0,640,640);
+    // crop to the drawing, so that heights are true
+    const p=c.getContext('2d').getImageData(0,0,640,640).data;let a=640,b=0,l=640,r=0;for(let y=0;y<640;y+=2)for(let q=0;q<640;q+=2)if(p[(y*640+q)*4+3]>40){a=Math.min(a,y);b=Math.max(b,y);l=Math.min(l,q);r=Math.max(r,q)}IM[k]=[c,l,a,r-l+2,b-a+2]}
+  reseed(11);for(let i=0;i<2600;i++){const h=high(i+1)*(i<8?1.15:1),u=(rnd()+rnd()-1)*.98;GR.push([i?u*COT*h*.95:0,i?(1-Math.abs(u))*h*(.35+.65*rnd()):0,(rnd()-.5)*2.2,.88+.24*rnd(),rnd()])}
+  // Pile pictures, 1200 x 346, with finer and finer grains.
+  for(const z of [15,8,4.5,2.4]){const c=document.createElement('canvas');c.width=1240;c.height=400;const g=c.getContext('2d');g.fillStyle='#D9CDB6';g.beginPath();g.moveTo(20,376);g.quadraticCurveTo(560,60,620,34);g.quadraticCurveTo(680,60,1220,376);g.fill();
+    const n=Math.min(26000,Math.round(330000/z/z*1.6));for(let i=0;i<n;i++){const u=rnd()+rnd()-1,top=346*(1-Math.abs(u)),y=rnd()*top,X=620+u*596,Y=376-y-(Math.abs(u)<.06?-6:0),L=clamp(.62+.3*(y/346)+(-.3*u)+.3*(rnd()-.5));g.save();g.translate(X,Y);g.rotate((rnd()-.5)*2.4);g.fillStyle=blend('#A8977B','#FFFDF6',L);g.beginPath();g.ellipse(0,0,z,z*.38,0,0,TAU);g.fill();g.restore()}TEX.push(c)}
+  sound();window.setTime(0)};
+function sound(){const s=(t,kind,o)=>{if(t>=0&&t<END)SND.push({t,kind,...o})};s(0,'pad',{gain:0});
+  const root=[48,50,52,53,55,57,59,60],deg=[0,4,7,12,16,19,24,28],st=D.step;
+  for(let k=0;k<64;k++){const r=k>>3,c=k&7,t=D.start+k*st,m=root[r],e=k/63,min=(r===1||r===2||r===5)?1:0,q=deg[c]-(min&&(deg[c]%12===4)?1:0)-(r===6&&deg[c]%12===7?1:0);
+    s(t,'note',{midi:m+q+12,gain:.34});s(t,'bell',{midi:m+q+24,gain:.07+.05*e});s(t,'pop',{midi:60+c+r*2,gain:.16});s(t,'thud',{gain:.34+.3*e});s(t+st/2,'thud',{gain:.12+.2*e});
+    for(let j=0;j<4;j++)s(t+j*st/4,'click',{gain:(j===2?.13:.07)+.05*e,pan:j%2?.35:-.35});
+    if(c===0){s(t,'piano',{midi:m-12,gain:.42,len:3.4});[0,min?3:4,r===6?6:7].forEach((d,j)=>s(t+.02*j,'piano',{midi:m+d,gain:.17,len:3.6}))}if(c===4)s(t,'piano',{midi:m-12,gain:.3,len:2.6});
+    if(c===7){s(t+st-.5,'whoosh',{gain:.5});s(t+st,'slam',{gain:.3+.35*e,power:.2+.7*e})}}
+  s(T64-3*st,'riser',{len:3*st-.03,from:70,to:420,gain:.2});s(T64,'boom',{gain:.8});[48,60,64,67,72,76].forEach((m,j)=>s(T64+.05*j,'piano',{midi:m,gain:.24,len:4.5}));[72,76,79,84,88].forEach((m,j)=>s(T64+.15+.1*j,'bell',{midi:m,gain:.22}));
+  const b=D.back;s(b-.2,'whoosh',{gain:.7});for(let i=0;i<26;i++)s(b+i*.085,'note',{midi:96-i*1.6|0,gain:.13});s(b+2.35,'pop',{midi:72,gain:.4});[60,64,67,72].forEach((m,j)=>s(b+2.6+.12*j,'note',{midi:m,gain:.26}));s(END-.9,'note',{midi:67,gain:.2})}
+window.sounds=()=>SND;
+const SKY_=['#4A3222','#54402A','#2E5145','#1F5A72','#2A64A0','#2D4C9A','#222C70','#0B0D22'];
+const big=n=>{let s=BigInt(Math.round(n)).toString();return s.replace(/\B(?=(\d{3})+$)/g,',')};
+const kg=v=>v<.1?`${(v*1e3)<1?(v*1e3).toFixed(2):(v*1e3).toFixed(1)} g`:v<1?`${Math.round(v*1e3)} g`:v<1000?`${v<10?v.toFixed(1):Math.round(v)} kg`:v<1e9?`${big(v/1e3)} tonnes`:v<1e12?`${(v/1e9).toFixed(v<1e10?1:0)} million tonnes`:`${(v/1e12).toFixed(v<1e13?1:0)} billion tonnes`;
+const mt=v=>v<.01?`${(v*1e3).toFixed(0)} mm`:v<1?`${Math.round(v*100)} cm`:v<10?`${v.toFixed(1)} m`:v<1000?`${Math.round(v)} m`:`${(v/1000).toFixed(1)} km`;
+// Height of the pile on screen: it swells along each row, then the camera pulls back.
+const pilePx=k=>{const r=Math.min(63.999,Math.max(0,k)),f=r/8%1;return f<.86?mix(125,268,smooth(f/.86)*.6+f/.86*.4):mix(268,125,smooth((f-.86)/.14))};
+function burj(h){x.fillStyle='#AFC3DA';const w=h*.3;for(const [a,b] of [[1,0],[.8,.25],[.58,.45],[.4,.62],[.22,.76]]){x.fillRect(-w*a/2,-h*(b+.26),w*a,h*.27)}x.fillStyle='#8FA6C2';for(const [a,b] of [[1,0],[.8,.25],[.58,.45],[.4,.62],[.22,.76]])x.fillRect(0,-h*(b+.26),w*a/2,h*.27);x.fillRect(-h*.006,-h,h*.012,h*.1)}
+window.setTime=t=>{const back=ramp(t,D.back,2.4),kt=sq(t);let k=clamp(kt/64)*64,fill=Math.min(64,Math.floor(kt)+1);if(kt<0)fill=1;
+  // k is the continuous power of two, stepping with a small ease on every beat.
+  const fl=Math.floor(k),e=smooth((k-fl)/.55);k=kt<=0?0:k>=64?64:fl+e;if(t<D.start+D.step)k=0+(kt>0?0:0);k=Math.max(0,k);
+  let K=k*(1-back);const n=back>0?total(K):kt<1?1:Math.pow(2,Math.min(64,K)),h=high(Math.max(1,n));let px=pilePx(Math.min(63.99,K));if(kt>=62&&back===0)px=mix(px,285,ramp(kt,62.5,1.5));if(back>0)px=mix(285,125,back);const S=px/h,row=Math.min(7,K/8);
+  const c0=SKY_[Math.floor(row)],c1=SKY_[Math.min(7,Math.floor(row)+1)],bg=blend(c0,c1,smooth((row%1-.6)/.4));
+  x.fillStyle=bg;x.fillRect(0,0,1080,1920);const l=x.createRadialGradient(540,1300,40,540,1300,900);l.addColorStop(0,'rgba(255,255,255,.30)');l.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=l;x.fillRect(0,0,1080,1920);
+  if(row>5.6){reseed(3);x.save();x.globalAlpha=clamp((row-5.6)/1);for(let i=0;i<120;i++)dot(rnd()*1080,rnd()*1400,1+2*rnd(),`rgba(255,255,255,${.3+.6*rnd()})`);x.restore()}
+  const beat=kt>0&&kt<64&&t<T64?Math.exp(-(kt%1)*5):0,end=t>=T64?Math.exp(-(t-T64)*4):0,rw=kt>=8&&kt<64?Math.exp(-(kt%8)*2.2):0,sh=rw*9*(row/7)+end*34;x.save();x.translate(sh*Math.sin(t*113),sh*Math.cos(t*97));
+  // Ground
+  const g=x.createLinearGradient(0,GY-40,0,1920);g.addColorStop(0,blend(bg,'#000000',.22));g.addColorStop(1,blend(bg,'#000000',.62));x.fillStyle=g;x.beginPath();x.ellipse(540,GY+330,1100,372,0,0,TAU);x.fill();x.fillRect(-60,GY+330,1200,400);
+  const items=REF.map((r,i)=>({r,p:r[1]*S,s:i%2?1:-1})).filter(o=>o.p>16&&o.p<700);
+  const draw=o=>{const [id,H,name]=o.r,p=o.p,a=clamp((p-16)/18)*clamp((700-p)/170);if(a<=0)return;const X=540+o.s*(p*(id.includes('mountain')?.95:.72)+px*.35),im=IM[id],w=im?p*im[3]/im[4]:p*.3;x.save();x.globalAlpha=a;x.translate(X,GY+(p<px?26:4));
+    x.fillStyle='rgba(0,0,0,.28)';x.beginPath();x.ellipse(0,0,w*.5,Math.max(3,p*.03),0,0,TAU);x.fill();if(im)x.drawImage(im[0],im[1],im[2],im[3],im[4],-w/2,-p,w,p);else burj(p);x.restore();
+    if(p>62&&p<620){const q=clamp((p-62)/40)*clamp((620-p)/80),W=Math.max(150,Math.min(300,name.length*17+30)),lx=Math.max(W/2+16,Math.min(1064-W/2,X));x.save();x.globalAlpha=q;box(lx-W/2,GY-p-84,W,68,20,'rgba(8,10,20,.62)');txt(`${name}|*${mt(H)}*`,lx,GY-p-65,27,{W:W-16});x.restore()}};
+  items.filter(o=>o.p>=px*.95).sort((a,b)=>b.p-a.p).forEach(draw);
+  // The pile
+  const gpx=GL*S;                                                // length of a grain on screen
+  const cone=clamp((Math.log2(n)-8.3)/1.6);
+  x.fillStyle='rgba(0,0,0,.25)';x.beginPath();x.ellipse(540,GY+8,Math.max(gpx*.55,px*COT*1.02),Math.max(6,px*.07),0,0,TAU);x.fill();
+  if(cone>0){const want=Math.log2(15/Math.max(gpx*.5*1.0,.4)),w=px*COT*2*1240/1200,hh=px*400/346;const lv=clamp(want/2.65)*3,a=Math.floor(lv),b=Math.min(3,a+1);x.save();x.globalAlpha=cone;x.drawImage(TEX[a],540-w/2,GY-px-34*px/346,w,hh);if(b>a){x.globalAlpha=cone*(lv-a);x.drawImage(TEX[b],540-w/2,GY-px-34*px/346,w,hh)}x.restore()}
+  if(cone<1){x.save();x.globalAlpha=1-cone*.999;const m=Math.min(GR.length,Math.max(1,Math.round(n)));for(let i=0;i<m;i++){const [X,Y,r,z,q]=GR[i],L=gpx*z;x.save();x.translate(540+X*S,GY-Y*S-L*.17);x.rotate(i?r:-.12);x.fillStyle='#B8A88C';x.beginPath();x.ellipse(0,L*.03,L/2,L*.185,0,0,TAU);x.fill();x.fillStyle=blend('#EFE6D2','#FFFFFF',q);x.beginPath();x.ellipse(0,-L*.012,L*.48,L*.165,0,0,TAU);x.fill();if(L>40){x.fillStyle='rgba(255,255,255,.85)';x.beginPath();x.ellipse(-L*.1,-L*.07,L*.22,L*.03,-.06,0,TAU);x.fill()}x.restore()}x.restore()}
+  // Rice pouring from the board
+  if(kt>1&&t<T64){const dn=clamp((kt-1)/6),N=Math.round(26+90*dn);for(let i=0;i<N;i++){const u=((t*1.5+i*.61803)%1),z=Math.sin(i*91.7)*(10+26*u*dn+8),y=mix(985,GY-px+6,u*u*.6+u*.4);x.save();x.translate(540+z,y);x.rotate(i+t*5);x.fillStyle=i%3?'#FFFDF4':'#E6DAC0';x.beginPath();x.ellipse(0,0,10,3.8,0,0,TAU);x.fill();x.restore()}
+    for(let i=0;i<34*dn;i++){const u=((t*1.1+i*.377)%1),s=i%2?1:-1;x.fillStyle='rgba(255,255,255,.85)';x.beginPath();x.ellipse(540+s*u*px*COT*.93,GY-px*(1-u*.93)-3-7*Math.abs(Math.sin(u*20+i)),6,2.4,s*.5,0,TAU);x.fill()}}
+  items.filter(o=>o.p<px*.95).sort((a,b)=>b.p-a.p).forEach(draw);x.restore();
+  // Board
+  const bx=64,by=388,z=53,shown=back>0?Math.max(1,Math.round(64*(1-back))):fill;box(bx-12,by-12,z*8+24,z*8+24,18,'rgba(6,8,16,.55)',end>.05?YEL:'rgba(255,255,255,.35)',4);
+  for(let q=0;q<64;q++){const c=q%8,r=q>>3,X=bx+c*z,Y=by+r*z,on=q<shown,now=q===shown-1&&t<T64&&back===0;x.fillStyle=on?blend(YEL,'#FF7A3D',q/63):(c+r)%2?'rgba(255,255,255,.10)':'rgba(255,255,255,.24)';if(now){const s=1+.35*beat;x.save();x.shadowColor='#FFE9A0';x.shadowBlur=30;x.fillStyle=blend(YEL,'#FFFFFF',.4+.6*beat);x.fillRect(X+z/2-z*s/2+2,Y+z/2-z*s/2+2,z*s-4,z*s-4);x.restore()}else x.fillRect(X+2,Y+2,z-4,z-4)}
+  const nn=back>0?n:Math.pow(2,shown)-1,tot=back===0?(1n<<BigInt(shown))-1n:null,w=(back>0?Math.max(1,n):nn)*M;
+  const R=(a,b,Y,s=58)=>{txt(a,536,Y,30,{align:'left',W:480,color:'rgba(255,255,255,.72)'});txt(b,536,Y+54,s,{align:'left',W:490})};
+  R('Square',`*${shown}* / 64`,412,72);R('Rice so far',kg(w),562);R('Pile height',mt(high(Math.max(1,back>0?n:nn))),700);
+  x.save();x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=16;at(540,902,1+.05*beat+.12*end,()=>txt(`*${tot?tot.toString().replace(/\B(?=(\d{3})+$)/g,','):big(Math.max(1,nn))}*`,0,0,84,{W:985}));txt(nn<=1.5?'grain of rice':'grains of rice',540,962,34,{color:'rgba(255,255,255,.85)'});x.restore();
+  shout(t,246,86);signature('#FFFFFF','')};
+</script></html>

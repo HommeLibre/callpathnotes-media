@@ -1,0 +1,138 @@
+{
+ "id": "216-rice-doubles",
+ "title": "One grain of rice doubles on 64 squares",
+ "series": "The machine",
+ "episode": "",
+ "template": "grains.html",
+ "oneOff": true,
+ "voice": false,
+ "fps": 60,
+ "seconds": 63,
+ "data": {
+  "start": 0.6,
+  "step": 0.86,
+  "back": 58.9
+ },
+ "scenes": [
+  {
+   "at": 0,
+   "say": "1 grain. 64 squares. It doubles each time",
+   "caption": "1 grain. 64 squares.|*It doubles each time*"
+  },
+  {
+   "at": 3.9,
+   "say": "2, 4, 8, 16... Looks easy",
+   "caption": "2, 4, 8, 16...|*Looks easy*"
+  },
+  {
+   "at": 7.380000000000001,
+   "say": "Row 1 done: 255 grains",
+   "caption": "Row 1 done:|*255 grains*"
+  },
+  {
+   "at": 10.6,
+   "say": "Every beat, twice as much",
+   "caption": "Every beat,|*twice as much*"
+  },
+  {
+   "at": 14.26,
+   "say": "Row 2 done: a bag of rice",
+   "caption": "Row 2 done:|*a bag of rice*"
+  },
+  {
+   "at": 16.8,
+   "say": "Guess the last number. Comment it",
+   "caption": "Guess the last|*number. Comment it*"
+  },
+  {
+   "at": 21.139999999999997,
+   "say": "Row 3 done: 16 million grains",
+   "caption": "Row 3 done:|*16 million grains*"
+  },
+  {
+   "at": 24.68,
+   "say": "The pile is now taller than you",
+   "caption": "The pile is now|*taller than you*"
+  },
+  {
+   "at": 28.02,
+   "say": "Halfway: 107 tonnes",
+   "caption": "Halfway:|*107 tonnes*"
+  },
+  {
+   "at": 31.2,
+   "say": "The second half breaks your brain",
+   "caption": "The second half|*breaks your brain*"
+  },
+  {
+   "at": 34.9,
+   "say": "1 trillion grains. 24 squares left",
+   "caption": "1 trillion grains.|*24 squares left*"
+  },
+  {
+   "at": 38.6,
+   "say": "Say bye to the house",
+   "caption": "Say bye|*to the house*"
+  },
+  {
+   "at": 41.78,
+   "say": "Row 6 done: 7 million tonnes",
+   "caption": "Row 6 done:|*7 million tonnes*"
+  },
+  {
+   "at": 44.46,
+   "say": "Taller than Tokyo Tower",
+   "caption": "Taller than|*Tokyo Tower*"
+  },
+  {
+   "at": 47.04,
+   "say": "More than the world grows in a year",
+   "caption": "More than the world|*grows in a year*"
+  },
+  {
+   "at": 49.96,
+   "say": "Last row. Hold on...",
+   "caption": "Last row.|*Hold on...*"
+  },
+  {
+   "at": 55.59,
+   "say": "800 years of the world's rice",
+   "caption": "800 years|*of the world's rice*"
+  },
+  {
+   "at": 59.3,
+   "say": "And it all started with 1 grain",
+   "caption": "And it all started|*with 1 grain*"
+  }
+ ],
+ "follow": "You pick what doubles next.|Follow!",
+ "followAt": 59.7,
+ "followY": 1690,
+ "post": {
+  "linkedin": "One grain of rice on the first square, twice as many on the next. After 64 squares: a pile higher than Mont Blanc.\n\nComputer animation, rounded figures.\n\n#Maths #Satisfying #Animation",
+  "youtube": {
+   "title": "1 Grain of Rice Doubles 64 Times: Guess the End 🍚🤯 #shorts",
+   "description": "One grain of rice on the first square of a chessboard. Two on the next, then four, then eight... How big is the pile after 64 squares? Guess before the last row.\n\nWhat should double next: a coin, a phone call, a drop of water? Write it in the comments, the best idea is the next video.\n\nSubscribe: you pick what doubles next.\n\nThe chessboard problem: 18,446,744,073,709,551,615 grains. Rounded figures: 25 mg a grain, 800 kg per cubic metre, a 30 degree slope, world production of about 550 million tonnes a year. Computer animation. Images and sounds by Call Path Notes. Icons: Noto Emoji (Apache 2.0).\n\n#satisfying #maths #doubling #oddlysatisfying #Shorts",
+   "tags": [
+    "rice on chessboard",
+    "chessboard problem",
+    "doubling",
+    "exponential growth",
+    "1 grain of rice",
+    "satisfying",
+    "oddly satisfying",
+    "size comparison",
+    "scale comparison",
+    "maths",
+    "math",
+    "how big",
+    "mind blowing",
+    "zoom out",
+    "mont blanc",
+    "simulation",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "1 grain of rice, doubled on 64 squares 🍚 Guess the end before the last row 🤯 What should double next? Comment it and follow 👇 Computer animation. #satisfying #oddlysatisfying #maths #sizecomparison #mindblowing"
+ }
+}
