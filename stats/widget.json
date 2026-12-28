@@ -1,49 +1,21 @@
 {
- "updatedAt": "2026-12-27T12:20:04+01:00",
+ "updatedAt": "2026-12-28T06:34:22+01:00",
  "youtube": {
-  "subscribers": 3,
-  "views": 3641,
-  "videoViews": 4778
+  "subscribers": 12,
+  "views": 5310,
+  "videoViews": 8872
  },
  "tiktok": {
-  "views": 3054,
-  "likes": 46,
-  "posts": 55
+  "views": 3157,
+  "likes": 60,
+  "posts": 64
  },
  "linkedin": {
   "reactions": 0,
-  "impressions": 129
+  "impressions": 151
  },
  "ideasPending": 3,
  "upcoming": [
-  {
-   "id": "142-tomorrow-booking-approval",
-   "title": "The AI host says yes to everyone",
-   "date": "2026-12-27",
-   "time": "12:15",
-   "networks": [
-    "linkedin",
-    "tiktok"
-   ]
-  },
-  {
-   "id": "143-tomorrow-chat-trace",
-   "title": "Four machines, one missing word",
-   "date": "2026-12-27",
-   "time": "18:15",
-   "networks": [
-    "tiktok"
-   ]
-  },
-  {
-   "id": "191-machine-thousand-callers",
-   "title": "1,000 callers. 3 agents.",
-   "date": "2026-12-27",
-   "time": "20:30",
-   "networks": [
-    "tiktok"
-   ]
-  },
   {
    "id": "145-tomorrow-greeting-test",
    "title": "Toaster on fire, four doors",
@@ -51,8 +23,7 @@
    "time": "12:15",
    "networks": [
     "linkedin",
-    "tiktok",
-    "youtube"
+    "tiktok"
    ]
   },
   {
@@ -61,8 +32,7 @@
    "date": "2026-12-28",
    "time": "18:15",
    "networks": [
-    "tiktok",
-    "youtube"
+    "tiktok"
    ]
   },
   {
@@ -71,17 +41,7 @@
    "date": "2026-12-28",
    "time": "20:30",
    "networks": [
-    "tiktok",
-    "youtube"
-   ]
-  },
-  {
-   "id": "201-pause-superpower",
-   "title": "Pause on 2027: What Is Your Superpower? ⚡",
-   "date": "2026-12-28",
-   "time": "21:45",
-   "networks": [
-    "youtube"
+    "tiktok"
    ]
   },
   {
@@ -94,23 +54,49 @@
     "tiktok",
     "youtube"
    ]
+  },
+  {
+   "id": "149-tomorrow-receipt-pdf",
+   "title": "One letter broke this order",
+   "date": "2026-12-29",
+   "time": "18:15",
+   "networks": [
+    "tiktok",
+    "youtube"
+   ]
+  },
+  {
+   "id": "193-call-endless-menu",
+   "title": "The menu that never ends",
+   "date": "2026-12-29",
+   "time": "20:30",
+   "networks": [
+    "tiktok",
+    "youtube"
+   ]
+  },
+  {
+   "id": "202-pause-money",
+   "title": "Pause on 2027: How Rich Will You Be? 💰",
+   "date": "2026-12-29",
+   "time": "21:45",
+   "networks": [
+    "youtube"
+   ]
+  },
+  {
+   "id": "151-tomorrow-side-door",
+   "title": "The AI summary lost one door",
+   "date": "2026-12-30",
+   "time": "12:15",
+   "networks": [
+    "linkedin",
+    "tiktok",
+    "youtube"
+   ]
   }
  ],
  "videos": [
-  {
-   "id": "001-loop",
-   "title": "Why your call gets stuck in a loop",
-   "date": "2026-12-20",
-   "time": "12:52",
-   "tt": 0
-  },
-  {
-   "id": "002-repeat",
-   "title": "Why you repeat your account number",
-   "date": "2026-12-20",
-   "time": "12:55",
-   "tt": 0
-  },
   {
    "id": "003-menu",
    "title": "The most expensive phone menu",
@@ -305,7 +291,7 @@
    "title": "Agents free, calls still waiting",
    "date": "2026-12-23",
    "time": "21:30",
-   "tt": 54
+   "tt": 55
   },
   {
    "id": "079-transfer-context",
@@ -431,28 +417,28 @@
    "title": "A second AI just took over.",
    "date": "2026-12-26",
    "time": "18:15",
-   "tt": 67
+   "tt": 77
   },
   {
    "id": "196-crush-seven",
    "title": "1 ball. 7 crushes. How many balls?",
    "date": "2026-12-26",
    "time": "19:24",
-   "tt": 71
+   "tt": 73
   },
   {
    "id": "199-last-country",
    "title": "32 countries. 1 survives.",
    "date": "2026-12-26",
    "time": "20:00",
-   "tt": 101
+   "tt": 105
   },
   {
    "id": "141-tomorrow-forecast",
    "title": "Fewer calls. Longer conversations.",
    "date": "2026-12-26",
    "time": "20:30",
-   "tt": 67
+   "tt": 77
   },
   {
    "id": "197-trillion-tower",
@@ -465,7 +451,8 @@
    "id": "197-battery-race",
    "title": "1% Battery. 12 Callers Ahead. Would You Risk It?",
    "date": "2026-12-26",
-   "time": "22:40"
+   "time": "22:40",
+   "tt": 5
   },
   {
    "id": "198-hot-mic-cat",
@@ -481,29 +468,53 @@
    "tt": 1
   },
   {
+   "id": "206-press-vs-duck",
+   "title": "10 objects. #1 breaks the press",
+   "date": "2026-12-27",
+   "time": "11:10",
+   "tt": 7
+  },
+  {
    "id": "142-tomorrow-booking-approval",
    "title": "The AI host says yes to everyone",
    "date": "2026-12-27",
    "time": "12:15",
-   "tt": 0
+   "tt": 55
   },
   {
    "id": "143-tomorrow-chat-trace",
    "title": "Four machines, one missing word",
    "date": "2026-12-27",
-   "time": "18:15"
+   "time": "18:15",
+   "tt": 1
   },
   {
    "id": "191-machine-thousand-callers",
    "title": "1,000 callers. 3 agents.",
    "date": "2026-12-27",
-   "time": "20:30"
+   "time": "20:30",
+   "tt": 0
+  },
+  {
+   "id": "208-domino-song",
+   "title": "One missed call starts 2,000 dominoes that play a song",
+   "date": "2026-12-27",
+   "time": "20:34",
+   "tt": 0
+  },
+  {
+   "id": "209-bot-gear",
+   "title": "This bot grows with every call it eats, until one call breaks it",
+   "date": "2026-12-27",
+   "time": "20:36",
+   "tt": 1
   },
   {
    "id": "198-days-left",
    "title": "94% of your time with your parents",
    "date": "2026-12-27",
-   "time": "22:15"
+   "time": "22:15",
+   "tt": 4
   },
   {
    "id": "145-tomorrow-greeting-test",
@@ -527,7 +538,8 @@
    "id": "201-pause-superpower",
    "title": "Pause on 2027: What Is Your Superpower? ⚡",
    "date": "2026-12-28",
-   "time": "21:45"
+   "time": "21:45",
+   "tt": 0
   },
   {
    "id": "148-tomorrow-wrong-manual",
@@ -579,13 +591,13 @@
   },
   {
    "id": "154-tomorrow-refund-denied",
-   "title": "Receipt found. Refund denied.",
+   "title": "This AI found the refund button",
    "date": "2026-12-31",
    "time": "12:15"
   },
   {
    "id": "155-tomorrow-case-fields",
-   "title": "Why show billing to dispatch?",
+   "title": "The driver needed four digits",
    "date": "2026-12-31",
    "time": "18:15"
   },
@@ -632,6 +644,12 @@
    "time": "18:15"
   },
   {
+   "id": "212-secret-upside-down-keypad",
+   "title": "Why your calculator is upside down",
+   "date": "2027-01-02",
+   "time": "20:30"
+  },
+  {
    "id": "163-tomorrow-free-ride",
    "title": "Who said bikes ride free?",
    "date": "2027-01-03",
@@ -641,6 +659,18 @@
    "id": "164-tomorrow-voice-pair",
    "title": "English alone won’t pick the voice.",
    "date": "2027-01-03",
+   "time": "18:15"
+  },
+  {
+   "id": "166-tomorrow-screen-pop",
+   "title": "Right phone. Wrong bike.",
+   "date": "2027-01-04",
+   "time": "12:15"
+  },
+  {
+   "id": "167-tomorrow-new-grader",
+   "title": "Same call. Lower grade.",
+   "date": "2027-01-04",
    "time": "18:15"
   }
  ],
