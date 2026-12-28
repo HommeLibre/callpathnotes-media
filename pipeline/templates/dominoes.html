@@ -12,43 +12,46 @@ body{margin:0}canvas{display:block}
 <script>
 // A chain of 3D dominoes that plays a tune while it falls: straight curves, a double spiral, giants, then a field of
 // dominoes that reveals a picture. One domino falls every 1/12 s, eight per beat, so notes land on real impacts.
+// Optional data: rate (dominoes per second, 12), hues:[from, span], wood (colour of the note dominoes), floor, sky, extra (longer last stretch), emoji, outro [[second, midi]...].
 // data: {song:[[beats, midi]...], chords:[[beats,[midi...]]...], wall:"text on the last giant", picture:["rows of characters"], phone:[title, line]}
-const RATE=12,T0=.75,H=1.7,WD=.92,TH=.2,STEP=.6,FIRST=4,Q=2*Math.PI;let END,D,SND=[],DOM=[],NOTES=[],R3,S3,CAM,SUN,mBody,mPlate,wall,phone,rings=[],FIELD=[],F0,FROW=.6,FT,ZW,path,LEN,NC,glw;
+let RATE=12;const T0=.75,H=1.7,WD=.92,TH=.2,STEP=.6,FIRST=4,Q=2*Math.PI;let END,D,SND=[],DOM=[],NOTES=[],R3,S3,CAM,SUN,mBody,mPlate,wall,phone,rings=[],FIELD=[],F0,FROW=.6,FT,ZW,path,LEN,NC,glw;
 const melody=()=>{let b=0;return D.song.map(([n,m])=>{const q={i:FIRST+Math.round(b*8),m,n};b+=n;return q})};
 function route(){const P=[];const p=(X,Z)=>P.push(new T.Vector3(X,0,Z));let Z=2;for(;Z>-78;Z-=1.5)p(5.2*Math.sin(Z*.27)*clamp((2-Z)/8),Z);
   const xe=P.at(-1).x,b=1.95/Math.PI,r0=2.1,TH4=4*Math.PI,Ro=r0+b*TH4,C=[xe-Ro+3,Z-9];for(let q=1;q<3;q++)p(mix(xe,C[0]+Ro,q/3+.1),Z-2.6*q);
   const inn=[];for(let u=0;u<=TH4+1e-6;u+=.16){const r=r0+b*(TH4-u);inn.push([r*Math.cos(-u),r*Math.sin(-u)])}for(const q of inn)p(C[0]+q[0],C[1]+q[1]);
   for(let k=1;k<8;k++){const a=-Math.PI*k/8;p(C[0]+r0/2+r0/2*Math.cos(a),C[1]+r0/2*Math.sin(a))}p(...C);for(let k=1;k<8;k++){const a=Math.PI*k/8;p(C[0]-r0/2+r0/2*Math.cos(a),C[1]+r0/2*Math.sin(a))}
   for(const q of inn.slice().reverse())p(C[0]-q[0],C[1]-q[1]);
-  let X=C[0]-Ro;Z=C[1]-3;const x0=X;for(let k=0;k<40;k++){p(X+6*smooth(k/12)+2.5*Math.sin(k*.42)*clamp(k/8)*(1-clamp((k-22)/8)),Z);Z-=3}
+  let X=C[0]-Ro;Z=C[1]-3;const x0=X;for(let k=0;k<40+(D.extra||0);k++){p(X+6*smooth(k/12)+2.5*Math.sin(k*.42)*clamp(k/8)*(1-clamp((k-22)/8)),Z);Z-=3}
   const c=new T.CatmullRomCurve3(P,false,'centripetal');c.arcLengthDivisions=6000;return c}
-window.setup=async tl=>{TL=tl;END=tl.duration;D=tl.data;await fonts();NOTES=melody();path=route();LEN=path.getLength();
+window.setup=async tl=>{TL=tl;END=tl.duration;D=tl.data;RATE=D.rate||12;await fonts();NOTES=melody();path=route();LEN=path.getLength();
   const songEnd=NOTES.at(-1).i+Math.round(NOTES.at(-1).n*8);const growFrom=songEnd-84;NC=songEnd+18;let s=0;const set=new Map(NOTES.map(n=>[n.i,n]));
-  for(let i=0;i<NC;i++){const k=1+2.3*Math.pow(clamp((i-growFrom)/(NC-growFrom)),1.25),u=Math.min(1,s/LEN),p=path.getPointAt(u),d=path.getTangentAt(u),n=set.get(i);DOM.push({x:p.x,z:p.z,a:Math.atan2(d.x,d.z),k,n,c:n?'#FFF6DC':null,h:(i*1.9)%360,t:T0+i/RATE,s,step:STEP*k});s+=STEP*k}
+  for(let i=0;i<NC;i++){const k=1+2.3*Math.pow(clamp((i-growFrom)/(NC-growFrom)),1.25),u=Math.min(1,s/LEN),p=path.getPointAt(u),d=path.getTangentAt(u),n=set.get(i);DOM.push({x:p.x,z:p.z,a:Math.atan2(d.x,d.z),k,n,c:n?D.wood||'#FFF6DC':null,h:D.hues?D.hues[0]+D.hues[1]*(.5-.5*Math.cos(i*.045)):(i*1.9)%360,t:T0+i/RATE,s,step:STEP*k});s+=STEP*k}
   const L=DOM.at(-1);ZW=L.z-1.9;F0={x:L.x,z:ZW-5.75};FT=L.t+.12+.75;
   const PX=D.picture,cols=PX[0].length*2,rows=PX.length*3,pal={'#':['#FFD23F','#FFB020'],'.':['#2B3FA8','#7A2FA0'],'r':['#FF5548'],'g':['#58E0A0'],'b':['#5CC8FF'],'w':['#FFFFFF'],'o':['#FF8A3C']};
   reseed(5);for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const ch=PX[Math.floor(r/3)][Math.floor(c/2)],q=pal[ch]||pal['.'];FIELD.push({x:F0.x+(cols/2-.5-c)*1.0,z:F0.z-r*FROW,c:blend(q[0],q[1]||q[0],r/rows),t:FT+r*.142+.0022*Math.pow(c-cols/2+.5,2)*.5+rnd()*.02,r})}
   window.FEND=FT+rows*.142+.6;
-  glw=document.createElement('canvas');glw.width=1080;glw.height=1920;R3=new T.WebGLRenderer({canvas:glw,antialias:true,preserveDrawingBuffer:true});R3.setSize(1080,1920,false);R3.shadowMap.enabled=true;S3=new T.Scene();S3.background=new T.Color('#131B33');S3.fog=new T.Fog('#131B33',34,85);
+  glw=document.createElement('canvas');glw.width=1080;glw.height=1920;R3=new T.WebGLRenderer({canvas:glw,antialias:true,preserveDrawingBuffer:true});R3.setSize(1080,1920,false);R3.shadowMap.enabled=true;S3=new T.Scene();S3.background=new T.Color(D.sky||'#131B33');S3.fog=new T.Fog(D.sky||'#131B33',34,85);
   CAM=new T.PerspectiveCamera(46,1080/1920,.3,260);SUN=new T.DirectionalLight('#FFF4E0',2.9);SUN.castShadow=true;SUN.shadow.mapSize.set(2048,2048);SUN.shadow.bias=-.0006;SUN.shadow.normalBias=.03;S3.add(SUN,SUN.target,new T.HemisphereLight('#FFFFFF','#8C94C8',2.7));
-  const fl=new T.Mesh(new T.PlaneGeometry(700,900),new T.MeshStandardMaterial({color:'#27355F',roughness:.75}));fl.rotation.x=-Math.PI/2;fl.position.z=-200;fl.receiveShadow=true;S3.add(fl);
+  const fl=new T.Mesh(new T.PlaneGeometry(700,900),new T.MeshStandardMaterial({color:D.floor||'#27355F',roughness:.75}));fl.rotation.x=-Math.PI/2;fl.position.z=-200;fl.receiveShadow=true;S3.add(fl);
   const n=DOM.length+FIELD.length,geo=new T.BoxGeometry(1,1,1);geo.translate(0,.5,-.5);   // pivot: bottom edge on the side it falls to
   mBody=new T.InstancedMesh(geo,new T.MeshStandardMaterial({roughness:.32,metalness:.02}),n);mBody.castShadow=mBody.receiveShadow=true;mBody.frustumCulled=false;const c=new T.Color();DOM.forEach((d,i)=>mBody.setColorAt(i,d.c?c.set(d.c):c.setHSL(d.h/360,.86,.55)));FIELD.forEach((d,i)=>mBody.setColorAt(DOM.length+i,c.set('#E9EEFA')));
   const pg=new T.BoxGeometry(1,1,.12);pg.translate(0,.5,-1.05);mPlate=new T.InstancedMesh(pg,new T.MeshStandardMaterial({roughness:.4}),FIELD.length);mPlate.receiveShadow=true;mPlate.frustumCulled=false;FIELD.forEach((d,i)=>mPlate.setColorAt(i,c.set(d.c)));S3.add(mBody,mPlate);
   const face=(w,h,f)=>{const q=document.createElement('canvas');q.width=w;q.height=h;f(q.getContext('2d'),w,h);const tx=new T.CanvasTexture(q);tx.colorSpace=T.SRGBColorSpace;tx.anisotropy=8;return new T.MeshStandardMaterial({map:tx,roughness:.45})};
   const wg=new T.BoxGeometry(1,1,1);wg.translate(0,.5,-.5);const red=new T.MeshStandardMaterial({color:'#FF4B4B',roughness:.4}),wt=face(2048,410,(g,w,h)=>{g.fillStyle='#FF4B4B';g.fillRect(0,0,w,h);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';const l=D.wall.split('|');g.font='600 96px Inter';l.forEach((q,i)=>g.fillText(q,w/2,h/2+(i-(l.length-1)/2)*120+4))});
   wall=new T.Mesh(wg,[red,red,red,red,wt,red]);wall.scale.set(cols,6,.5);wall.castShadow=wall.receiveShadow=true;S3.add(wall);
-  const pt=face(540,1080,(g,w,h)=>{g.fillStyle='#0E1424';g.fillRect(0,0,w,h);g.fillStyle='#1E2A4C';g.fillRect(24,24,w-48,h-48);g.textAlign='center';g.font='240px "Noto Color Emoji"';g.fillText('📞',w/2,430);g.fillStyle='#FF6A5E';g.font='600 86px Inter';g.fillText(D.phone[0],w/2,640);g.fillStyle='#fff';g.font='600 62px Inter';g.fillText(D.phone[1],w/2,750)}),dk=new T.MeshStandardMaterial({color:'#0E1424',roughness:.3});
+  const pt=face(540,1080,(g,w,h)=>{g.fillStyle='#0E1424';g.fillRect(0,0,w,h);g.fillStyle='#1E2A4C';g.fillRect(24,24,w-48,h-48);g.textAlign='center';g.font='240px "Noto Color Emoji"';g.fillText(D.emoji||'📞',w/2,430);g.fillStyle='#FF6A5E';g.font='600 86px Inter';g.fillText(D.phone[0],w/2,640);g.fillStyle='#fff';g.font='600 62px Inter';g.fillText(D.phone[1],w/2,750)}),dk=new T.MeshStandardMaterial({color:'#0E1424',roughness:.3});
   phone=new T.Mesh(wg,[dk,dk,dk,dk,pt,pt]);phone.scale.set(1.5,3,.24);phone.castShadow=true;S3.add(phone);
   for(let k=0;k<7;k++){const m=new T.Mesh(new T.RingGeometry(.86,1,48),new T.MeshBasicMaterial({color:'#FFE9A0',transparent:true,depthWrite:false,blending:T.AdditiveBlending,fog:false}));m.rotation.x=-Math.PI/2;S3.add(m);rings.push(m)}
   sound();window.info={dominoes:DOM.length+FIELD.length+1,chain:DOM.length,field:FIELD.length,lastChain:L.t,FT,FEND,LEN,used:s};window.setTime(0)};
 function sound(){const s=(t,kind,o)=>{if(t>=0&&t<END)SND.push({t,kind,...o})};s(0,'pad',{gain:0});s(.1,'beep',{f:[440,480],len:.18,gain:.14});s(.32,'beep',{f:[440,480],len:.18,gain:.14});s(T0-.08,'slam',{gain:.35,power:.1});
   DOM.forEach((d,i)=>{s(d.t+.06,'click',{gain:.2+.06*(i%2),pan:.3*Math.sin(i*.1)});if(d.k>1.25)s(d.t+.05,'thud',{gain:Math.min(.6,.16*d.k)})});
   for(const n of NOTES){const t=DOM[n.i].t+.06;s(t,'note',{midi:n.m,gain:.42});s(t,'piano',{midi:n.m,gain:.3,len:Math.max(1.2,n.n*.8)});s(t,'bell',{midi:n.m+12,gain:.1})}
-  let b=0;for(const[n,c]of D.chords){const t=DOM[FIRST+Math.round(b*8)].t+.06;c.forEach((m,j)=>s(t+.02*j,'piano',{midi:m,gain:j?.12:.24,len:n*.7+.6}));if(n>=4)c.slice(1).forEach((m,j)=>s(t+1.333,'piano',{midi:m,gain:.1,len:1.6}));b+=n}
+  let b=0;for(const[n,c]of D.chords){const t=DOM[FIRST+Math.round(b*8)].t+.06;c.forEach((m,j)=>s(t+.02*j,'piano',{midi:m,gain:j?.12:.24,len:n*.7+.6}));if(n>=4)c.slice(1).forEach((m,j)=>s(t+16/RATE,'piano',{midi:m,gain:.1,len:1.6}));b+=n}
   const w=DOM.at(-1).t+.12;s(w-1.6,'riser',{len:1.6,from:60,to:300,gain:.22});s(FT-.02,'boom',{gain:.7});s(FT,'slam',{gain:.6,power:1});
   const sc=[53,57,60,65,69,72,77,81,84,89],rows=D.picture.length*3;for(let r=0;r<rows;r++){const t=FT+r*.142;for(let k=0;k<3;k++)s(t+k*.045,'click',{gain:.3,pan:(k-1)*.5});if(r%2===0)s(t,'note',{midi:sc[(r/2|0)%10>5?10-(r/2|0)%10:(r/2|0)%10]+(r>rows/2?12:0),gain:.24})}
-  s(FEND-1.6,'riser',{len:1.5,from:200,to:900,gain:.12});[41,53,57,60,65].forEach((m,j)=>s(FEND,'piano',{midi:m,gain:.26,len:4.5}));[77,81,84,89].forEach((m,j)=>s(FEND+.09*j,'bell',{midi:m,gain:.2}));s(FEND,'boom',{gain:.35})}
+  s(FEND-1.6,'riser',{len:1.5,from:200,to:900,gain:.12});[41,53,57,60,65].forEach((m,j)=>s(FEND,'piano',{midi:m,gain:.26,len:4.5}));[77,81,84,89].forEach((m,j)=>s(FEND+.09*j,'bell',{midi:m,gain:.2}));s(FEND,'boom',{gain:.35});
+  for(const[t,m]of D.outro||[]){s(t,'note',{midi:m,gain:.36});s(t,'piano',{midi:m,gain:.3,len:1.6});s(t,'bell',{midi:m+12,gain:.09})}   // a last phrase under the final captions
+}
 window.sounds=()=>SND;
 const touch=Math.asin((STEP-TH)/H),rest=Math.acos(TH/STEP);
 const tilt=(e,flat)=>{const c=1/RATE;return e<=0?0:e<c?touch*Math.pow(e/c,1.4):touch+((flat||rest)-touch)*(1-Math.exp(-(e-c)*6.5)*Math.cos((e-c)*3))};
@@ -62,7 +65,7 @@ window.setTime=t=>{O=O||new T.Object3D();const wt=DOM.at(-1).t+.12,wa=t<wt?0:Mat
   // Rings under the notes just played
   let k=0;for(let j=NOTES.length-1;j>=0&&k<rings.length;j--){const n=NOTES[j],d=DOM[n.i],e=t-d.t;if(e<0)continue;if(e>1)break;const m=rings[k++];m.visible=true;m.position.set(d.x,.03,d.z);const q=(.8+3.2*Math.sqrt(e))*d.k;m.scale.set(q,q,q);m.material.opacity=.85*(1-e)}for(;k<rings.length;k++)rings[k].visible=false;
   // Camera: follows the wave, rises over the spiral, swings round to face the falling field.
-  const intro=1-ramp(t,.7,2.4),g=at2(t,1.1),far=at2(t+.55,1.1),songT=DOM.at(-1).t,sp=ramp(t,16.2,3.5)*(1-ramp(t,33.5,3.5)),turn=ramp(t,songT-7.5,8),top=ramp(t,FT-1.0,2.6),yaw=.55*Math.sin(t*.23+.5)*(1-turn)+Math.PI*turn;
+  const intro=1-ramp(t,.7,2.4),g=at2(t,1.1),far=at2(t+.55,1.1),songT=DOM.at(-1).t,st=T0+(t-T0)*RATE/12,sp=ramp(st,16.2,3.5)*(1-ramp(st,33.5,3.5)),turn=ramp(t,songT-7.5,8),top=ramp(t,FT-1.0,2.6),yaw=.55*Math.sin(t*.23+.5)*(1-turn)+Math.PI*turn;
   const sc=g[2],R=2.4*intro+mix(8.8*(.75+.42*sc),13,sp)+3*turn*(1-top),Y=mix(6.4*(.75+.4*sc),17,sp)+2*turn;let lx=mix(g[0],far[0],.25),lz=mix(g[1],far[1],.25)+1.2*intro;
   const rows=D.picture.length*3,fc=[F0.x,F0.z-rows*FROW/2+.6];
   const p=[mix(lx+Math.sin(yaw)*R,fc[0],top),mix(Y-1.6*intro,63,top),mix(lz+Math.cos(yaw)*R-1.5*intro,fc[1]-9,top)],q=[mix(lx,fc[0],top),mix(.8*sc,0,top),mix(lz-.6,fc[1],top)];const zo=ramp(t,FEND+.2,6);CAM.position.set(p[0],p[1]-3*zo*top,p[2]);CAM.lookAt(q[0],q[1],q[2]);CAM.setViewOffset(1080,1920,0,mix(-120,-60,top),1080,1920);

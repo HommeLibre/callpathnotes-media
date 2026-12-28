@@ -1,0 +1,623 @@
+{
+ "id": "214-domino-wrong-note",
+ "title": "One of these dominoes plays a wrong note",
+ "series": "The machine",
+ "episode": "",
+ "template": "dominoes.html",
+ "webgl": true,
+ "oneOff": true,
+ "voice": false,
+ "fps": 60,
+ "seconds": 63,
+ "data": {
+  "rate": 13,
+  "hues": [
+   150,
+   120
+  ],
+  "wood": "#FFD98A",
+  "floor": "#4A2A5E",
+  "sky": "#1C0F2B",
+  "extra": 14,
+  "emoji": "🎵",
+  "song": [
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    70
+   ],
+   [
+    1,
+    72
+   ],
+   [
+    1,
+    72
+   ],
+   [
+    1,
+    70
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    1,
+    65
+   ],
+   [
+    1,
+    65
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1.5,
+    69
+   ],
+   [
+    0.5,
+    67
+   ],
+   [
+    2,
+    67
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    70
+   ],
+   [
+    1,
+    72
+   ],
+   [
+    1,
+    72
+   ],
+   [
+    1,
+    70
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    1,
+    65
+   ],
+   [
+    1,
+    65
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1.5,
+    67
+   ],
+   [
+    0.5,
+    65
+   ],
+   [
+    2,
+    65
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    65
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    0.5,
+    69
+   ],
+   [
+    0.5,
+    70
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    65
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    0.5,
+    69
+   ],
+   [
+    0.5,
+    70
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    1,
+    65
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    2,
+    60
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    70
+   ],
+   [
+    1,
+    72
+   ],
+   [
+    1,
+    73
+   ],
+   [
+    1,
+    70
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    1,
+    65
+   ],
+   [
+    1,
+    65
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1.5,
+    67
+   ],
+   [
+    0.5,
+    65
+   ],
+   [
+    2,
+    65
+   ]
+  ],
+  "chords": [
+   [
+    4,
+    [
+     41,
+     57,
+     60
+    ]
+   ],
+   [
+    4,
+    [
+     36,
+     55,
+     58
+    ]
+   ],
+   [
+    4,
+    [
+     41,
+     57,
+     60
+    ]
+   ],
+   [
+    2,
+    [
+     41,
+     57,
+     60
+    ]
+   ],
+   [
+    2,
+    [
+     36,
+     55,
+     58
+    ]
+   ],
+   [
+    4,
+    [
+     41,
+     57,
+     60
+    ]
+   ],
+   [
+    4,
+    [
+     36,
+     55,
+     58
+    ]
+   ],
+   [
+    4,
+    [
+     41,
+     57,
+     60
+    ]
+   ],
+   [
+    2,
+    [
+     36,
+     55,
+     58
+    ]
+   ],
+   [
+    2,
+    [
+     41,
+     57,
+     60
+    ]
+   ],
+   [
+    4,
+    [
+     36,
+     55,
+     58
+    ]
+   ],
+   [
+    4,
+    [
+     36,
+     55,
+     58
+    ]
+   ],
+   [
+    4,
+    [
+     36,
+     55,
+     58
+    ]
+   ],
+   [
+    4,
+    [
+     36,
+     55,
+     58
+    ]
+   ],
+   [
+    4,
+    [
+     41,
+     57,
+     60
+    ]
+   ],
+   [
+    4,
+    [
+     36,
+     55,
+     58
+    ]
+   ],
+   [
+    4,
+    [
+     41,
+     57,
+     60
+    ]
+   ],
+   [
+    2,
+    [
+     36,
+     55,
+     58
+    ]
+   ],
+   [
+    2,
+    [
+     41,
+     57,
+     60
+    ]
+   ]
+  ],
+  "wall": "DID YOU|HEAR IT?",
+  "phone": [
+   "1 wrong",
+   "note"
+  ],
+  "picture": [
+   "...............",
+   ".r...b...g...o.",
+   "..#####........",
+   "..#...#........",
+   "..#...#...#....",
+   "..#...#........",
+   "..#...#...#....",
+   "..#...#........",
+   "..#####........",
+   "...............",
+   "..#####.#####..",
+   "......#.....#..",
+   "......#.....#..",
+   "...####..####..",
+   "......#.....#..",
+   "......#.....#..",
+   "..#####.#####..",
+   "...............",
+   ".o...g...b...r.",
+   "..............."
+  ],
+  "outro": [
+   [
+    54.6,
+    69
+   ],
+   [
+    55.1,
+    69
+   ],
+   [
+    55.6,
+    70
+   ],
+   [
+    56.1,
+    72
+   ],
+   [
+    56.6,
+    72
+   ],
+   [
+    57.1,
+    70
+   ],
+   [
+    57.6,
+    69
+   ],
+   [
+    58.1,
+    67
+   ],
+   [
+    58.6,
+    65
+   ],
+   [
+    59.1,
+    65
+   ],
+   [
+    59.6,
+    67
+   ],
+   [
+    60.1,
+    69
+   ],
+   [
+    60.6,
+    67
+   ],
+   [
+    61.35,
+    65
+   ],
+   [
+    61.6,
+    65
+   ],
+   [
+    54.6,
+    41
+   ],
+   [
+    56.6,
+    36
+   ],
+   [
+    58.6,
+    41
+   ],
+   [
+    60.6,
+    36
+   ],
+   [
+    61.6,
+    41
+   ]
+  ]
+ },
+ "scenes": [
+  {
+   "at": 0,
+   "say": "1 of these notes is WRONG",
+   "caption": "1 of these notes|*is WRONG*"
+  },
+  {
+   "at": 4.5,
+   "say": "Can you hear it?",
+   "caption": "Can you|*hear it?*"
+  },
+  {
+   "at": 10.5,
+   "say": "All good so far...",
+   "caption": "All good|*so far...*"
+  },
+  {
+   "at": 17,
+   "say": "Don't look away. Just listen",
+   "caption": "Don't look away.|*Just listen*"
+  },
+  {
+   "at": 24.5,
+   "say": "Still all good",
+   "caption": "Still|*all good*"
+  },
+  {
+   "at": 29.5,
+   "say": "Sounds right? Are you sure?",
+   "caption": "Sounds right?|*Are you sure?*"
+  },
+  {
+   "at": 36,
+   "say": "Heard it? Comment the second",
+   "caption": "Heard it?|*Comment the second*"
+  },
+  {
+   "at": 43,
+   "say": "The floor has the answer",
+   "caption": "The floor|*has the answer*"
+  },
+  {
+   "at": 51.6,
+   "say": "It was at 0:33",
+   "caption": "It was at|*0:33*"
+  },
+  {
+   "at": 55,
+   "say": "Go back and listen again",
+   "caption": "Go back|*and listen again*"
+  },
+  {
+   "at": 58.8,
+   "say": "Which song should fall next?",
+   "caption": "Which song|*should fall next?*"
+  }
+ ],
+ "follow": "You pick the next song.|Follow!",
+ "followAt": 59.4,
+ "followY": 1690,
+ "post": {
+  "linkedin": "Thousands of dominoes play a famous tune. One note is wrong.\n\nComputer animation.\n\n#Dominoes #Satisfying #Animation",
+  "youtube": {
+   "title": "1 Wrong Note: Can You Hear It? 🎵 2,300 Dominoes #shorts",
+   "description": "More than 2,300 dominoes play a tune you know. One note is wrong. Can you hear it before the floor gives the answer?\n\nWrite the second you heard it, and the song that should fall next: the next chain plays a song from your ideas (free, traditional tunes).\n\nSubscribe: you pick the next song.\n\nComputer animation. Images, sounds and arrangement are original, made by Call Path Notes. The melody is Beethoven's Ode to Joy (public domain).\n\n#dominoes #satisfying #oddlysatisfying #musicchallenge #Shorts",
+   "tags": [
+    "dominoes",
+    "domino chain reaction",
+    "wrong note",
+    "can you hear it",
+    "hearing test",
+    "music challenge",
+    "domino song",
+    "dominoes play music",
+    "ode to joy",
+    "chain reaction",
+    "satisfying",
+    "oddly satisfying",
+    "3d animation",
+    "guess the song",
+    "ear training",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "1 of these notes is WRONG 🎵 Can you hear it before the floor tells you? 🎧 Comment the second, pick the next song and follow 👇 Computer animation. #dominoes #satisfying #oddlysatisfying #musicchallenge #canyouhearit"
+ }
+}
