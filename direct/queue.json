@@ -71,6 +71,7 @@
   {"id": "205-call-prove-human", "date": "2027-01-01", "time": "20:30", "networks": ["youtube"]},
   {"id": "160-tomorrow-case-handoff", "date": "2027-01-02", "time": "12:15", "networks": ["youtube"]},
   {"id": "161-tomorrow-low-ratings", "date": "2027-01-02", "time": "18:15", "networks": ["youtube"]},
+  {"id": "212-secret-upside-down-keypad", "date": "2027-01-02", "time": "20:30", "networks": ["youtube"]},
   {"id": "163-tomorrow-free-ride", "date": "2027-01-03", "time": "12:15", "networks": ["youtube"]},
   {"id": "164-tomorrow-voice-pair", "date": "2027-01-03", "time": "18:15", "networks": ["youtube"]},
   {"id": "166-tomorrow-screen-pop", "date": "2027-01-04", "time": "12:15", "networks": ["youtube"]},
