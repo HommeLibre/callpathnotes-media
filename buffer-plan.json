@@ -84,6 +84,5 @@
   {"date": "2027-01-13", "time": "18:15", "id": "171-tomorrow-verify-again", "mode": "publish", "networks": ["tiktok"]},
   {"date": "2027-01-14", "time": "12:15", "id": "174-tomorrow-both-goals", "mode": "publish", "networks": ["linkedin", "tiktok"]},
   {"date": "2027-01-14", "time": "18:15", "id": "177-tomorrow-voice-list", "mode": "publish", "networks": ["tiktok"]},
-  {"date": "2027-01-15", "time": "12:15", "id": "180-tomorrow-pickup-case", "mode": "publish", "networks": ["linkedin", "tiktok"]},
-  {"date": "2027-01-03", "time": "20:30", "id": "215-bot-gear-level-2", "mode": "publish", "networks": ["tiktok"]}
+  {"date": "2027-01-15", "time": "12:15", "id": "180-tomorrow-pickup-case", "mode": "publish", "networks": ["linkedin", "tiktok"]}
 ]
