@@ -1,10 +1,10 @@
 {
- "collected_at": "2026-12-29T02:10:49+01:00",
+ "collected_at": "2026-12-29T06:25:13+01:00",
  "channel": {
   "id": "UC8ZPdptQ0vMn690rjvIcy9Q",
   "title": "Call Path Notes",
-  "subscribers": 19,
-  "views": 9327,
+  "subscribers": 20,
+  "views": 15342,
   "videos": 72
  },
  "videos": [
@@ -16,9 +16,9 @@
    "published_at": "2026-12-28T19:40:35Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1251,
-   "likes": 25,
-   "comments": 5
+   "views": 1519,
+   "likes": 30,
+   "comments": 6
   },
   {
    "id": "146-tomorrow-workload",
@@ -28,7 +28,7 @@
    "published_at": "2026-12-28T17:15:11Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 8,
+   "views": 10,
    "likes": 1,
    "comments": 0
   },
@@ -40,8 +40,8 @@
    "published_at": "2026-12-28T13:46:35Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 43,
-   "likes": 1,
+   "views": 44,
+   "likes": 2,
    "comments": 0
   },
   {
@@ -52,7 +52,7 @@
    "published_at": "2026-12-28T13:35:09Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 231,
+   "views": 251,
    "likes": 1,
    "comments": 2
   },
@@ -64,9 +64,9 @@
    "published_at": "2026-12-28T13:11:31Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1542,
-   "likes": 68,
-   "comments": 18
+   "views": 1724,
+   "likes": 86,
+   "comments": 23
   },
   {
    "id": "",
@@ -76,7 +76,7 @@
    "published_at": "2026-12-28T13:10:12Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1188,
+   "views": 1193,
    "likes": 6,
    "comments": 1
   },
@@ -100,8 +100,8 @@
    "published_at": "2026-12-28T10:15:10Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1136,
-   "likes": 12,
+   "views": 1222,
+   "likes": 14,
    "comments": 1
   },
   {
@@ -112,8 +112,8 @@
    "published_at": "2026-12-28T08:01:07Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 183,
-   "likes": 0,
+   "views": 198,
+   "likes": 1,
    "comments": 1
   },
   {
@@ -124,8 +124,8 @@
    "published_at": "2026-12-27T19:36:49Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 557,
-   "likes": 11,
+   "views": 558,
+   "likes": 10,
    "comments": 0
   },
   {
@@ -148,7 +148,7 @@
    "published_at": "2026-12-27T19:34:56Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1557,
+   "views": 1563,
    "likes": 7,
    "comments": 0
   },
@@ -208,7 +208,7 @@
    "published_at": "2026-12-27T10:10:51Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 174,
+   "views": 175,
    "likes": 2,
    "comments": 0
   },
@@ -220,9 +220,9 @@
    "published_at": "2026-12-27T09:00:18Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1809,
+   "views": 1848,
    "likes": 30,
-   "comments": 16
+   "comments": 18
   },
   {
    "id": "198-hot-mic-cat",
@@ -292,7 +292,7 @@
    "published_at": "2026-12-26T19:00:47Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1433,
+   "views": 1439,
    "likes": 4,
    "comments": 0
   },
