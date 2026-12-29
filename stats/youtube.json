@@ -1,13 +1,49 @@
 {
- "collected_at": "2026-12-29T14:43:48+01:00",
+ "collected_at": "2026-12-29T23:45:59+01:00",
  "channel": {
   "id": "UC8ZPdptQ0vMn690rjvIcy9Q",
   "title": "Call Path Notes",
   "subscribers": 20,
-  "views": 15342,
-  "videos": 77
+  "views": 17236,
+  "videos": 79
  },
  "videos": [
+  {
+   "id": "202-pause-money",
+   "video_id": "oit3SPCrEIM",
+   "url": "https://www.youtube.com/shorts/oit3SPCrEIM",
+   "title": "Pause on 2027: How Rich Will You Be? 💰 #shorts",
+   "published_at": "2026-12-29T20:45:38Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 797,
+   "likes": 33,
+   "comments": 7
+  },
+  {
+   "id": "210-phone-rings",
+   "video_id": "7nnoXA33kZU",
+   "url": "https://www.youtube.com/shorts/7nnoXA33kZU",
+   "title": "24 Phone Rings, 1 Beat: Wait for 0:15 📞 #shorts",
+   "published_at": "2026-12-29T18:44:11Z",
+   "privacy": "private",
+   "publish_at": "2026-12-30T09:00:00Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "149-tomorrow-receipt-pdf",
+   "video_id": "Lv_c8PCkX40",
+   "url": "https://www.youtube.com/shorts/Lv_c8PCkX40",
+   "title": "1 Letter Broke This Order. Can You Spot It? 🦆 #shorts",
+   "published_at": "2026-12-29T17:15:14Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 2,
+   "likes": 0,
+   "comments": 0
+  },
   {
    "id": "148-tomorrow-wrong-manual",
    "video_id": "WUjE5g7ORRs",
@@ -16,9 +52,9 @@
    "published_at": "2026-12-29T11:15:30Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 341,
-   "likes": 3,
-   "comments": 0
+   "views": 934,
+   "likes": 2,
+   "comments": 1
   },
   {
    "id": "218-ball-cancan",
@@ -28,7 +64,7 @@
    "published_at": "2026-12-29T10:20:22Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 807,
+   "views": 1076,
    "likes": 6,
    "comments": 4
   },
@@ -40,7 +76,7 @@
    "published_at": "2026-12-29T08:06:40Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 43,
+   "views": 94,
    "likes": 0,
    "comments": 0
   },
@@ -52,8 +88,8 @@
    "published_at": "2026-12-29T05:30:19Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 757,
-   "likes": 7,
+   "views": 969,
+   "likes": 11,
    "comments": 0
   },
   {
@@ -64,31 +100,7 @@
    "published_at": "2026-12-29T05:29:19Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 72,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "202-pause-money",
-   "video_id": "oit3SPCrEIM",
-   "url": "https://www.youtube.com/shorts/oit3SPCrEIM",
-   "title": "Pause on 2027: How Rich Will You Be? 💰 #shorts",
-   "published_at": "2026-12-29T05:25:19Z",
-   "privacy": "private",
-   "publish_at": "2026-12-29T20:45:00Z",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "149-tomorrow-receipt-pdf",
-   "video_id": "Lv_c8PCkX40",
-   "url": "https://www.youtube.com/shorts/Lv_c8PCkX40",
-   "title": "1 Letter Broke This Order. Can You Spot It? 🦆 #shorts",
-   "published_at": "2026-12-29T05:25:16Z",
-   "privacy": "private",
-   "publish_at": "2026-12-29T17:15:00Z",
-   "views": 1,
+   "views": 103,
    "likes": 0,
    "comments": 0
   },
@@ -100,8 +112,8 @@
    "published_at": "2026-12-28T19:40:35Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1776,
-   "likes": 30,
+   "views": 1886,
+   "likes": 31,
    "comments": 6
   },
   {
@@ -112,7 +124,7 @@
    "published_at": "2026-12-28T17:15:11Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 13,
+   "views": 15,
    "likes": 1,
    "comments": 0
   },
@@ -124,7 +136,7 @@
    "published_at": "2026-12-28T13:46:35Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 55,
+   "views": 74,
    "likes": 2,
    "comments": 0
   },
@@ -136,7 +148,7 @@
    "published_at": "2026-12-28T13:35:09Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 271,
+   "views": 285,
    "likes": 1,
    "comments": 2
   },
@@ -148,7 +160,7 @@
    "published_at": "2026-12-28T13:11:31Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1889,
+   "views": 1919,
    "likes": 93,
    "comments": 26
   },
@@ -160,7 +172,7 @@
    "published_at": "2026-12-28T13:10:12Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1198,
+   "views": 1206,
    "likes": 6,
    "comments": 1
   },
@@ -172,7 +184,7 @@
    "published_at": "2026-12-28T11:15:02Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 11,
+   "views": 10,
    "likes": 0,
    "comments": 0
   },
@@ -184,8 +196,8 @@
    "published_at": "2026-12-28T10:15:10Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1267,
-   "likes": 14,
+   "views": 1262,
+   "likes": 15,
    "comments": 1
   },
   {
@@ -196,7 +208,7 @@
    "published_at": "2026-12-28T08:01:07Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 202,
+   "views": 220,
    "likes": 1,
    "comments": 1
   },
@@ -208,7 +220,7 @@
    "published_at": "2026-12-27T19:36:49Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 563,
+   "views": 562,
    "likes": 10,
    "comments": 0
   },
@@ -232,8 +244,8 @@
    "published_at": "2026-12-27T19:34:56Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1575,
-   "likes": 8,
+   "views": 1620,
+   "likes": 9,
    "comments": 0
   },
   {
@@ -268,7 +280,7 @@
    "published_at": "2026-12-27T13:30:52Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 236,
+   "views": 238,
    "likes": 1,
    "comments": 0
   },
@@ -304,7 +316,7 @@
    "published_at": "2026-12-27T09:00:18Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1938,
+   "views": 1975,
    "likes": 31,
    "comments": 21
   },
@@ -316,7 +328,7 @@
    "published_at": "2026-12-26T22:50:08Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 42,
+   "views": 43,
    "likes": 0,
    "comments": 0
   },
@@ -328,7 +340,7 @@
    "published_at": "2026-12-26T21:40:33Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 14,
+   "views": 15,
    "likes": 2,
    "comments": 0
   },
@@ -340,7 +352,7 @@
    "published_at": "2026-12-26T21:15:30Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 2,
+   "views": 3,
    "likes": 0,
    "comments": 0
   },
@@ -352,7 +364,7 @@
    "published_at": "2026-12-26T20:35:21Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1151,
+   "views": 1153,
    "likes": 10,
    "comments": 0
   },
@@ -364,7 +376,7 @@
    "published_at": "2026-12-26T19:30:34Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 8,
+   "views": 17,
    "likes": 1,
    "comments": 0
   },
@@ -376,7 +388,7 @@
    "published_at": "2026-12-26T19:00:47Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1447,
+   "views": 1457,
    "likes": 4,
    "comments": 0
   },
@@ -388,7 +400,7 @@
    "published_at": "2026-12-26T18:24:52Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1071,
+   "views": 1067,
    "likes": 9,
    "comments": 2
   },
@@ -496,7 +508,7 @@
    "published_at": "2026-12-25T02:59:56Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 2,
+   "views": 6,
    "likes": 1,
    "comments": 0
   },
@@ -808,7 +820,7 @@
    "published_at": "2026-12-22T12:30:02Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 9,
+   "views": 10,
    "likes": 0,
    "comments": 0
   },
