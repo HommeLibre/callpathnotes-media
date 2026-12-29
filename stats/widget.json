@@ -1,49 +1,21 @@
 {
- "updatedAt": "2026-12-28T12:20:15+01:00",
+ "updatedAt": "2026-12-29T06:32:39+01:00",
  "youtube": {
-  "subscribers": 12,
-  "views": 5310,
-  "videoViews": 8872
+  "subscribers": 20,
+  "views": 15342,
+  "videoViews": 16062
  },
  "tiktok": {
-  "views": 3157,
-  "likes": 60,
-  "posts": 66
+  "views": 3316,
+  "likes": 62,
+  "posts": 73
  },
  "linkedin": {
   "reactions": 0,
-  "impressions": 151
+  "impressions": 187
  },
  "ideasPending": 3,
  "upcoming": [
-  {
-   "id": "145-tomorrow-greeting-test",
-   "title": "Toaster on fire, four doors",
-   "date": "2026-12-28",
-   "time": "12:15",
-   "networks": [
-    "linkedin",
-    "tiktok"
-   ]
-  },
-  {
-   "id": "146-tomorrow-workload",
-   "title": "Same calls. One side drowns.",
-   "date": "2026-12-28",
-   "time": "18:15",
-   "networks": [
-    "tiktok"
-   ]
-  },
-  {
-   "id": "192-call-sorry-bot",
-   "title": "The bot that says sorry",
-   "date": "2026-12-28",
-   "time": "20:30",
-   "networks": [
-    "tiktok"
-   ]
-  },
   {
    "id": "148-tomorrow-wrong-manual",
    "title": "32 rulebooks, one answer",
@@ -51,17 +23,7 @@
    "time": "12:15",
    "networks": [
     "linkedin",
-    "tiktok",
-    "youtube"
-   ]
-  },
-  {
-   "id": "149-tomorrow-receipt-pdf",
-   "title": "One letter broke this order",
-   "date": "2026-12-29",
-   "time": "18:15",
-   "networks": [
-    "youtube"
+    "tiktok"
    ]
   },
   {
@@ -70,15 +32,14 @@
    "date": "2026-12-29",
    "time": "20:30",
    "networks": [
-    "tiktok",
-    "youtube"
+    "tiktok"
    ]
   },
   {
-   "id": "202-pause-money",
-   "title": "Pause on 2027: How Rich Will You Be? 💰",
-   "date": "2026-12-29",
-   "time": "21:45",
+   "id": "210-phone-rings",
+   "title": "24 phone rings that all land on one beat",
+   "date": "2026-12-30",
+   "time": "10:00",
    "networks": [
     "youtube"
    ]
@@ -93,58 +54,46 @@
     "tiktok",
     "youtube"
    ]
+  },
+  {
+   "id": "152-tomorrow-goodbye",
+   "title": "The line snaps, the AI says fail",
+   "date": "2026-12-30",
+   "time": "18:15",
+   "networks": [
+    "youtube"
+   ]
+  },
+  {
+   "id": "195-machine-lost-call",
+   "title": "Watch one call get lost",
+   "date": "2026-12-30",
+   "time": "20:30",
+   "networks": [
+    "tiktok",
+    "youtube"
+   ]
+  },
+  {
+   "id": "203-pause-misses",
+   "title": "Pause on 2027: Who Secretly Misses You? 💔",
+   "date": "2026-12-30",
+   "time": "21:45",
+   "networks": [
+    "youtube"
+   ]
+  },
+  {
+   "id": "211-two-thousand-callers",
+   "title": "2,000 bouncing callers draw four pictures",
+   "date": "2026-12-31",
+   "time": "10:00",
+   "networks": [
+    "youtube"
+   ]
   }
  ],
  "videos": [
-  {
-   "id": "003-menu",
-   "title": "The most expensive phone menu",
-   "date": "2026-12-21",
-   "time": "08:30",
-   "tt": 0
-  },
-  {
-   "id": "004-bot",
-   "title": "The bot that refused to transfer me",
-   "date": "2026-12-21",
-   "time": "11:00",
-   "tt": 1
-  },
-  {
-   "id": "005-disconnect",
-   "title": "Why your call suddenly disconnects",
-   "date": "2026-12-21",
-   "time": "13:30",
-   "tt": 613
-  },
-  {
-   "id": "006-journey",
-   "title": "What happens when you dial support?",
-   "date": "2026-12-21",
-   "time": "17:00",
-   "tt": 576
-  },
-  {
-   "id": "007-callback",
-   "title": "Why the promised callback never comes",
-   "date": "2026-12-21",
-   "time": "19:30",
-   "tt": 605
-  },
-  {
-   "id": "124-satisfying-flow",
-   "title": "Stuck in the menu?",
-   "date": "2026-12-21",
-   "time": "20:47",
-   "tt": 529
-  },
-  {
-   "id": "125-satisfying-sort",
-   "title": "100 calls. One queue.",
-   "date": "2026-12-21",
-   "time": "20:56",
-   "tt": 1
-  },
   {
    "id": "127-satisfying-rhythm",
    "title": "12 missed calls. Everyone redials.",
@@ -290,7 +239,7 @@
    "title": "Agents free, calls still waiting",
    "date": "2026-12-23",
    "time": "21:30",
-   "tt": 55
+   "tt": 56
   },
   {
    "id": "079-transfer-context",
@@ -423,7 +372,7 @@
    "title": "1 ball. 7 crushes. How many balls?",
    "date": "2026-12-26",
    "time": "19:24",
-   "tt": 73
+   "tt": 74
   },
   {
    "id": "199-last-country",
@@ -478,7 +427,7 @@
    "title": "The AI host says yes to everyone",
    "date": "2026-12-27",
    "time": "12:15",
-   "tt": 55
+   "tt": 56
   },
   {
    "id": "143-tomorrow-chat-trace",
@@ -516,10 +465,38 @@
    "tt": 4
   },
   {
+   "id": "213-paint-battle",
+   "title": "12 countries paint one board. The smallest one is out",
+   "date": "2026-12-28",
+   "time": "09:01",
+   "tt": 5
+  },
+  {
+   "id": "214-domino-wrong-note",
+   "title": "One of these dominoes plays a wrong note",
+   "date": "2026-12-28",
+   "time": "11:15",
+   "tt": 5
+  },
+  {
    "id": "145-tomorrow-greeting-test",
    "title": "Toaster on fire, four doors",
    "date": "2026-12-28",
    "time": "12:15"
+  },
+  {
+   "id": "216-rice-doubles",
+   "title": "One grain of rice doubles on 64 squares",
+   "date": "2026-12-28",
+   "time": "14:35",
+   "tt": 8
+  },
+  {
+   "id": "215-bot-gear-level-2",
+   "title": "Level 2: the bot eats 1,000 calls until mom calls",
+   "date": "2026-12-28",
+   "time": "14:46",
+   "tt": 56
   },
   {
    "id": "146-tomorrow-workload",
@@ -532,6 +509,13 @@
    "title": "The bot that says sorry",
    "date": "2026-12-28",
    "time": "20:30"
+  },
+  {
+   "id": "217-ball-mountain-king",
+   "title": "One ball plays a song and never stops speeding up",
+   "date": "2026-12-28",
+   "time": "20:40",
+   "tt": 3
   },
   {
    "id": "201-pause-superpower",
@@ -562,7 +546,15 @@
    "id": "202-pause-money",
    "title": "Pause on 2027: How Rich Will You Be? 💰",
    "date": "2026-12-29",
-   "time": "21:45"
+   "time": "21:45",
+   "tt": 2
+  },
+  {
+   "id": "210-phone-rings",
+   "title": "24 phone rings that all land on one beat",
+   "date": "2026-12-30",
+   "time": "10:00",
+   "tt": 0
   },
   {
    "id": "151-tomorrow-side-door",
@@ -587,6 +579,13 @@
    "title": "Pause on 2027: Who Secretly Misses You? 💔",
    "date": "2026-12-30",
    "time": "21:45"
+  },
+  {
+   "id": "211-two-thousand-callers",
+   "title": "2,000 bouncing callers draw four pictures",
+   "date": "2026-12-31",
+   "time": "10:00",
+   "tt": 3
   },
   {
    "id": "154-tomorrow-refund-denied",
@@ -614,13 +613,13 @@
   },
   {
    "id": "157-tomorrow-outage",
-   "title": "That quiet Monday was an outage.",
+   "title": "One of these Mondays is fake",
    "date": "2027-01-01",
    "time": "12:15"
   },
   {
    "id": "158-tomorrow-upsell",
-   "title": "Penalized for skipping the upsell?",
+   "title": "This sofa eats people",
    "date": "2027-01-01",
    "time": "18:15"
   },
@@ -671,7 +670,19 @@
    "title": "Same call. Lower grade.",
    "date": "2027-01-04",
    "time": "18:15"
+  },
+  {
+   "id": "169-tomorrow-stale-status",
+   "title": "That late break might be old news.",
+   "date": "2027-01-05",
+   "time": "12:15"
+  },
+  {
+   "id": "170-tomorrow-missing-quote",
+   "title": "The caller never said refund.",
+   "date": "2027-01-05",
+   "time": "18:15"
   }
  ],
- "alert": null
+ "alert": "La vidéo 192 (The bot that says sorry), prévue le 28/12 à 20 h 30, n'est plus sur YouTube."
 }
