@@ -1,48 +1,103 @@
 {
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "topics": [
-  "\"Amazon Connect\"",
-  "\"IVR\"",
-  "\"customer service\" \"AI agent\"",
-  "\"Genesys Cloud\"",
-  "\"customer experience\" \"contact center\"",
-  "\"workforce management\" \"contact center\"",
-  "\"voice bot\" \"customer service\"",
-  "\"call center\" \"quality assurance\""
+  "\"CCaaS\" \"contact center\"",
+  "\"call center\" \"customer experience\"",
+  "\"contact center\" shorts",
+  "\"call center\" tips",
+  "\"agent assist\"",
+  "\"Five9\" OR \"NICE CXone\" OR \"Talkdesk\"",
+  "\"customer support\" \"AI\"",
+  "\"Salesforce\" \"contact center\""
  ],
  "videos": [
   {
-   "video_id": "_HhCcB2JYhc",
-   "url": "https://www.youtube.com/watch?v=_HhCcB2JYhc",
-   "title": "IVR Voice Over Demo | Professional Voice Artist Showcase 🎙️ | #shorts #voice",
-   "channel": "Saksham On Mic - The Voice Artist ",
-   "topic": "\"IVR\"",
+   "video_id": "DwJ3T7Ku6Is",
+   "url": "https://www.youtube.com/watch?v=DwJ3T7Ku6Is",
+   "title": "2026 ZKast #240- Why AI Is Burning Out Contact Center Agents (Plus Five9 & Webex One) | Whats New CX",
+   "channel": "Zeus Kerravala",
+   "topic": "\"CCaaS\" \"contact center\"",
    "published": "2026-12-27",
-   "views": 91,
-   "comments": 2,
-   "description": "A showcase of IVR (Interactive Voice Response) voice-over, featuring different voice styles and telephone interaction prompts.\nLooking for a voice for your business, brand or telephone system? Let's collaborate.\n\n#IVR #VoiceOver #VoiceArtist #Shorts"
-  },
-  {
-   "video_id": "tyCyWHMyChU",
-   "url": "https://www.youtube.com/watch?v=tyCyWHMyChU",
-   "title": "Amazon Connect Customer Updates: Agentic CX Designer and Live Sync | Ep21",
-   "channel": "Serve7 Technology",
-   "topic": "\"Amazon Connect\"",
-   "published": "2026-12-19",
-   "views": 56,
+   "views": 24814,
    "comments": 0,
-   "description": "Agentic CX designer is generally available, and Live Sync lets an AI agent work the screen with your customer. What changed in Amazon Connect Customer.\n\nFrank Mirecki and Vanja Andrin break down this month's Amazon Connect Customer releases: what changed, why it matters and how we'd use it. Then, in Solution Square, Dan Perlman runs a Live Sync demo built in agentic CX designer.\n\nThree things to watch for:\n• Running the floor gets easier: live scheduling metrics, routing step data and active-active resiliency.\n• Your AI is only as good as its knowledge: new connectors for ServiceNow, SharePoin"
+   "description": "It’s CX event season! In this episode of What's New in CX, Zeus Kerravala (ZK Research) and Juanita Coley (Solid Rock) unpack the biggest real-world trends emerging from recent analyst events—including Talkdesk CAB, Five9 in Seattle, and Webex One.   \n\nNow that companies are actually deploying AI in the contact center, a new problem is surfacing: handing off mundane tasks to bots leaves human agents with nothing but complex, high-stakes calls—leading to burnout and churn. \n\nZeus and Juanita dive into why traditional workforce management tools aren’t built for a hybrid human + AI workforce, how"
   },
   {
-   "video_id": "wwSnGtX7IQo",
-   "url": "https://www.youtube.com/watch?v=wwSnGtX7IQo",
-   "title": "This is How Your Votes Are Removed Through IVR Calls! @NaraChandrababuNaiduofficial",
-   "channel": "Jaganaithene Chesthadu",
-   "topic": "\"IVR\"",
-   "published": "2026-12-11",
-   "views": 460,
+   "video_id": "8QkP5x-8JCE",
+   "url": "https://www.youtube.com/watch?v=8QkP5x-8JCE",
+   "title": "Every Channel, One Queue | Acepeak Omnichannel #Shorts",
+   "channel": "Acepeak ",
+   "topic": "\"contact center\" shorts",
+   "published": "2026-12-03",
+   "views": 737,
+   "comments": 10,
+   "description": "Email, a call, WhatsApp. Three days, one customer, and they expect the same answer every time.\n\nWith Acepeak, every channel lands in one queue: voice, SMS, web chat, WhatsApp, Instagram, Messenger, Telegram and X. Skills-based routing matches language, tier and product. Shared memory of every past conversation. Live sentiment, with the summary sent to your CRM. Supervisors can listen, whisper or barge in.\n\nYour omnichannel contact center, one queue.\n\nLearn more at https://acepeak.com\n\n#Acepeak #Omnichannel #ContactCenter #CustomerExperience #CustomerSupport #Shorts"
+  },
+  {
+   "video_id": "kb3WE470hzY",
+   "url": "https://www.youtube.com/watch?v=kb3WE470hzY",
+   "title": "Call Center Interview Questions and Answers 2026 | Common Customer Service Job Interview Tips to Ace",
+   "channel": "ScholarForge",
+   "topic": "\"call center\" \"customer experience\"",
+   "published": "2026-12-05",
+   "views": 791,
+   "comments": 0,
+   "description": "Call Center Interview Questions and Answers 2026 | Common Customer Service Job Interview Tips to Ace\n\nPrepare for your next job interview with these call center interview questions and answers for 2026. Explore common questions, practical response techniques and useful ways to communicate your strengths for customer service and call center jobs. Whether you are preparing for your first interview or pursuing a new opportunity, understanding what employers look for can help you respond with greater clarity and confidence.\n\nCall center interviews often focus on communication skills, active listen"
+  },
+  {
+   "video_id": "moYG-Pf5gX0",
+   "url": "https://www.youtube.com/watch?v=moYG-Pf5gX0",
+   "title": "Will AI replace the call center? Not in our business, and here’s why.",
+   "channel": "Chad Peterman | Can't Stop the Growth",
+   "topic": "\"call center\" \"customer experience\"",
+   "published": "2026-12-24",
+   "views": 236,
+   "comments": 0,
+   "description": ""
+  },
+  {
+   "video_id": "4EbWB89vUcM",
+   "url": "https://www.youtube.com/watch?v=4EbWB89vUcM",
+   "title": "Call Center English Part 8: Acknowledge Customer Frustration",
+   "channel": "Call Center English",
+   "topic": "\"call center\" \"customer experience\"",
+   "published": "2026-12-24",
+   "views": 243,
+   "comments": 0,
+   "description": "Learn a short empathy phrase for recognizing a customer's frustration. Save it for your next support call. Part 9 is next. Comment NEXT for the next phrase.\n\n#CallCenterEnglish #CustomerServiceEnglish #EnglishForWork #CustomerSupport #LearnEnglish"
+  },
+  {
+   "video_id": "mWRJy8fWxig",
+   "url": "https://www.youtube.com/watch?v=mWRJy8fWxig",
+   "title": "🎧 The Harsh Reality Of Being A Call Center Agent",
+   "channel": "Bianno Bella",
+   "topic": "\"call center\" \"customer experience\"",
+   "published": "2026-12-21",
+   "views": 163,
+   "comments": 0,
+   "description": "Have you ever wondered what happens on the other end of the line when you call customer service? Many people dream of corporate success, but the reality for thousands of workers involves long hours, demanding metrics, and constant verbal abuse from frustrated callers.\n\nIn this video, a dedicated call center agent shares her personal journey from graduation to the challenging environment of a support desk. She opens up about the emotional toll of dealing with aggressive complaints and the mental exhaustion that comes with the job. By pulling back the curtain on this often overlooked industry, w"
+  },
+  {
+   "video_id": "Vqg_sVxroZQ",
+   "url": "https://www.youtube.com/watch?v=Vqg_sVxroZQ",
+   "title": "Call Center Mock Call Practice: 10 Calls | You Are the Agent | Customer Service English",
+   "channel": "Everyday English Power",
+   "topic": "\"call center\" tips",
+   "published": "2026-12-10",
+   "views": 189,
    "comments": 1,
-   "description": "Jaganaithene Chesthadu"
+   "description": "You are the call center agent. In this mock call practice you answer 10 customer service calls in English: an internet outage, a late order, a wrong size, a double charge, a locked account, a cancellation, a high bill, a missed technician visit, a broken delivery, and a customer who asks for a manager.\n\nHow to practice:\n1. Listen to the customer.\n2. The narrator tells you what to do.\n3. Listen to the agent's answer. The words light up as she speaks.\n4. Repeat it. The words light up again at the same speed.\n\n87 agent lines in 10 calls, about 39 minutes. Use this lesson for call center training,"
+  },
+  {
+   "video_id": "LS4XWNTo4Vo",
+   "url": "https://www.youtube.com/watch?v=LS4XWNTo4Vo",
+   "title": "Inbound vs outbound call centres | Vennlisk CIMA SCS",
+   "channel": "Procountancy",
+   "topic": "\"call center\" tips",
+   "published": "2026-12-20",
+   "views": 150,
+   "comments": 0,
+   "description": "Outbound call centres are a different world: sales targets, commission, scripts, high staff turnover. Inbound, like Vennlisk, is about empathy, and the pre-seen stresses it.\n\n📞 Getting to know Vennlisk? Our free SCS materials will help. 🔗 Link to our website in the channel bio.\n\n#CIMA #SCS #Vennlisk"
   }
  ]
 }
