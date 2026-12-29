@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+body{margin:0}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script src="viral.js"></script>
+<script>
+// A sofa eats the caller while a robot keeps selling them an armchair. Then one rule: repair first.
+// data: {pitch:[s...], gulp (s), burp (s), rule (s, second take), free (s, the caller is out)}; the bubbles are the `say` of scenes with a speaker.
+function bot(X,Y,s,t,c,mood=0,talk=0){at(X,Y,s,()=>{line([[0,-92],[0,-125]],'#8FA3C8',9);dot(0,-132,13,c);box(-150,-92,300,176,48,'#DCE6F7');box(-122,-66,244,96,34,'#10182B');for(const q of [-52,52]){x.beginPath();x.ellipse(q,-18,17,20*(Math.sin(t*2.1)>.985?.1:1),0,0,TAU);x.fillStyle=c;x.fill()}
+  x.beginPath();if(talk>0){x.ellipse(0,54,24,5+15*talk,0,0,TAU);x.fillStyle='#10182B';x.fill();return}if(mood<0)x.arc(0,72,26,Math.PI+.4,-.4);else x.arc(0,42,26,.3,Math.PI-.3);x.strokeStyle='#10182B';x.lineWidth=9;x.stroke()})}
+const SX=400,SEAT=1090,FLOOR=1330;let END,D,SND=[];
+window.setup=async tl=>{TL=tl;END=tl.duration;D=tl.data;await fonts();const e=(t,kind,o)=>{if(t>=0&&t<END)SND.push({t,kind,...o})};e(0,'pad',{gain:.015});
+  for(let t=.3;t<D.gulp;t+=mix(.75,.26,t/D.gulp)){e(t,'thud',{gain:.4});e(t+.08,'squeak',{len:.16,gain:.07})}
+  D.pitch.forEach((a,i)=>{e(a,'bell',{midi:76+i*3,gain:.3});e(a+.12,'bell',{midi:81+i*3,gain:.3});e(a+.3,'slam',{gain:.35+.1*i,power:.3})});
+  e(D.gulp-.8,'riser',{len:.78,from:80,to:520,gain:.26});e(D.gulp,'slam',{gain:1,power:1});e(D.gulp,'boom',{gain:.6});for(let i=0;i<4;i++)e(D.gulp+.35+i*.24,'thud',{gain:.7});e(D.burp,'pop',{midi:44,gain:.9});e(D.burp+.02,'squeak',{len:.3,gain:.16});
+  e(D.rule,'whoosh',{gain:.6});e(D.rule+.35,'slam',{gain:.6,power:.4});e(D.free-.5,'riser',{len:.48,from:120,to:700,gain:.2});e(D.free,'pop',{midi:60,gain:.9});[60,64,67,72].forEach((n,j)=>e(D.free+.1+.08*j,'bell',{midi:n+12,gain:.28}));window.setTime(0)};
+window.sounds=()=>SND;
+// How deep the caller is: 0 sitting, 1 gone. Every sales pitch is one more bite.
+function deep(t){if(t>=D.rule)return .62*(1-spring(t,D.free,.5));let d=.2+.03*t/2;D.pitch.forEach((a,i)=>{d+=.19*spring(t,a+.3,.35)});return t>=D.gulp?1.5:Math.min(.86,d)}
+const chew=t=>t>=D.gulp&&t<D.burp?Math.abs(Math.sin((t-D.gulp-.1)*13)):t<D.gulp?.25+.25*Math.sin(t*7):0;
+function person(t,d){const free=t>=D.free,p=free?clamp((t-D.free)/.75):0,jump=free?-110*4*p*(1-p)-14*(1-0)*Math.abs(Math.sin(t*7))*p:0,X=SX+(free?0:7*Math.sin(t*23)),Y=mix(770,1115,d)+jump+(free?95*p:0),wv=free?.4:1;
+  // Body, waving arms, face.
+  if(free){for(const q of[-1,1]){line([[X+q*36,Y+240],[X+q*58,1250+8*Math.sin(t*12+q)]],'#3D6FD6',54);box(X+q*66-42,1246+8*Math.sin(t*12+q),84,48,22,'#7A4A22')}}box(X-74,Y+62,148,free?210:330,54,'#E4613F');for(const q of[-1,1]){const a=-1.15+.42*wv*Math.sin(t*15+q),L=175,ex=X+q*(64+Math.cos(a)*L*.62),ey=Y+100+Math.sin(a)*L;line([[X+q*62,Y+108],[X+q*(92+30*Math.cos(a)),Y+60],[ex,ey]],'#E4613F',38);dot(ex,ey,27,'#F6D9BE')}
+  emoji(free?'🥳':d>.55?'😱':d>.35?'😨':'😟',X,Y,178,free?.12*Math.sin(t*9):.09*Math.sin(t*12))}
+function sofaBack(t,c){const o=26*c;x.save();x.translate(0,-o);box(SX-330,770,660,430,74,'#7A4FD0');box(SX-300,800,290,350,52,'#8F63E8');box(SX+10,800,290,350,52,'#8F63E8');const mad=t<D.free;
+  for(const q of[-1,1]){const X=SX+q*225,Y=868;dot(X,Y,44,WHITE);const f=t<D.gulp?0:t<D.burp?1:0;dot(X-q*(mad?12:0),Y+(mad?10:0),20,INK);if(f)box(X-48,Y-48,96,56,20,'#8F63E8');if(mad)line([[X+q*44,Y-62],[X-q*40,Y-36]],'#3C2275',15)}x.restore()
+  // The mouth: a dark gap with spring teeth.
+  box(SX-290,1010-o*.4,580,150,50,'#1B0D38');for(let i=0;i<9;i++){const X=SX-250+i*62.5,q=[];for(let j=0;j<7;j++)q.push([X+(j%2?13:-13),1022-o*.4+j*9]);line(q,'#DCE6F7',7)}}
+function sofaFront(t,c){const o=18*c;for(let i=0;i<9;i++){const X=SX-250+i*62.5;x.beginPath();x.moveTo(X-20,SEAT+22+o);x.lineTo(X,SEAT-24+o);x.lineTo(X+20,SEAT+22+o);x.fillStyle='#F4F7FF';x.fill()}
+  box(SX-318,SEAT+10+o,636,150,46,'#8F63E8');line([[SX,SEAT+30+o],[SX,SEAT+140+o]],'#6A41BD',7);box(SX-330,SEAT+140,660,92,34,'#6A41BD');for(const q of[-1,1]){box(SX+q*335-62,930,124,392,58,'#7A4FD0');dot(SX+q*335,992,40,'#8F63E8');box(SX+q*335-26,1310,52,34,8,'#C08A4A')}}
+function bubble(X,Y,s,text,fill,color,tail,size=52){x.font=`600 ${size}px Inter`;const L=text.split('|'),w=Math.max(...L.map(l=>x.measureText(l).width))+70,h=L.length*size*1.18+46;const cx=Math.max(w/2+40,Math.min(1040-w/2,X));at(cx,Y,s,()=>{box(-w/2,-h/2,w,h,38,fill);const q=Math.max(-w/2+60,Math.min(w/2-60,tail-cx));x.beginPath();x.moveTo(q-26,h/2-4);x.lineTo(q+26,h/2-4);x.lineTo(q+(tail>cx?18:-6),h/2+46);x.fillStyle=fill;x.fill();rich(text,0,-(L.length-1)*size*.59,size,{color,hot:'#D8342A',font:'Inter',W:1000,lh:1.18})})}
+window.setTime=t=>{night(950);const two=t>=D.rule,G=t-D.gulp,c=two?0:chew(t),k=(G>0&&!two?52*Math.exp(-G*4):0)+D.pitch.reduce((s,a)=>s+(t>a+.3?13*Math.exp(-(t-a-.3)*7):0),0),z=two?1:1+.05*ramp(t,0,D.gulp);
+  x.save();x.translate(540+k*Math.sin(t*121),1000+k*Math.cos(t*137));x.scale(z,z);x.translate(-540,-910);
+  x.fillStyle='#101830';x.fillRect(-100,FLOOR,1300,800);line([[-100,FLOOR],[1200,FLOOR]],'#33456F',7);const d=deep(t);
+  sofaBack(t,c);const free=t>=D.free;if(!free&&d<1.2){x.save();x.beginPath();x.rect(0,300,1080,SEAT-300+20);x.clip();person(t,d);x.restore()}sofaFront(t,c);if(free)person(t,d);
+  // After the burp: one shoe is all that is left.
+  if(t>=D.burp&&!two){const p=clamp((t-D.burp)/.6);emoji('👞',mix(SX,SX+60,p),mix(1040,1290,p)-330*4*p*(1-p)*.8,120,p*6.6)}
+  // Robot, its armchair on offer, or its toolbox.
+  const sp=TL.scenes.find(s=>s.speaker==='ai'&&t>=s.start&&t<s.end-.35),R=[905,1060];line([[R[0],R[1]+80],[R[0],R[1]+190]],'#8FA3C8',60);box(R[0]-90,R[1]+100,180,150,34,'#AFC0DE');box(R[0]-60,R[1]+240,120,34,14,'#8FA3C8');rich(two?'FIX':'SALE',R[0],R[1]+176,two?64:54,{color:two?'#0E7A4C':'#B3231A',font:'Inter'});bot(R[0],R[1]+6*Math.sin(t*5),.82,t,two?GRN:YEL,0,sp?.3+.7*Math.abs(Math.sin(t*14)):0);
+  if(two&&!free){const q=ramp(t,D.rule+.5,.3),h=[SX+95,980];line([[R[0]-80,R[1]+140],[mix(R[0]-80,h[0],q),mix(R[1]+140,h[1],q)]],YEL,22);if(q>0)emoji('🔧',R[0]-110,R[1]+150,120,Math.sin(t*20)*.4)}
+  D.pitch.forEach((a,i)=>{if(!two&&t>=a){const s=spring(t,a,.4);at([835,985,910][i],[1410,1410,1545][i],s,()=>{x.save();x.scale(.62,.62);box(-105,-130,210,190,42,'#2FA39A');box(-120,-10,240,92,30,'#3FBDB3');box(-142,-52,58,142,26,'#258C84');box(84,-52,58,142,26,'#258C84');x.restore();box(-52,-30,104,46,12,YEL);rich(['$499','-20%','-50%'][i],0,-6,34,{color:INK,font:'Inter'})})}});
+  x.restore();
+  if(G>0&&G<.12){x.fillStyle=`rgba(255,255,255,${.8*(1-G/.12)})`;x.fillRect(0,0,1080,1920)}
+  if(two){const w=1-ramp(t,D.rule,.3);x.fillStyle=`rgba(255,255,255,${.9*w})`;x.fillRect(0,0,1080,1920);at(540,540,spring(t,D.rule+.35,.45),()=>{box(-400,-92,800,184,40,WHITE);emoji('🔧',-300,0,110);rich('1. FIX',-225,2,84,{color:'#0E7A4C',font:'Inter',align:'left'});rich('2. SELL',80,2,70,{color:'#A9B4C8',font:'Inter',align:'left',W:300})})}
+  TL.scenes.forEach(s=>{if(!s.speaker||t<s.start-.05||t>s.end+.25)return;const nx=TL.scenes[TL.scenes.indexOf(s)+1]?.start??1e9,a=spring(t,s.start-.05,.35)*(1-ramp(t,Math.min(s.end+.05,nx-.17),.12)),me=s.speaker==='caller';bubble(me?SX:880,520,a,s.bubble,me?'#FFE1DA':WHITE,INK,me?SX:905)});
+  // Anger of the caller, until the sofa wins.
+  if(!two){let v=.18+.05*t/3;D.pitch.forEach(a=>v+=.24*spring(t,a+.3,.4));v=t>=D.gulp?1:clamp(v);const Y=1510;txt('ANGER',60,Y-2,46,{align:'left'});box(245,Y-32,490,64,32,'#1B2744','#465B93',5);box(251,Y-26,Math.max(52,478*v),52,26,blend('#FFD75E','#FF3B30',v));emoji(t>=D.burp?'💀':v>.8?'🤬':v>.45?'😡':'😠',251+Math.max(52,478*v)-20,Y,86)}
+  const g=x.createLinearGradient(0,0,0,420);g.addColorStop(0,'rgba(11,15,24,1)');g.addColorStop(.75,'rgba(11,15,24,.9)');g.addColorStop(1,'rgba(11,15,24,0)');x.fillStyle=g;x.fillRect(0,0,1080,420);shout(t,250,90);signature('#FFFFFF')};
+</script></html>

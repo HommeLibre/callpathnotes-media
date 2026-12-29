@@ -1,174 +1,115 @@
 {
-  "id": "158-tomorrow-upsell",
-  "title": "Penalized for skipping the upsell?",
-  "series": "Contact center of tomorrow",
-  "episode": "Contact center of tomorrow · 29",
-  "template": "tomorrow.html",
-  "scenes": [
-    {
-      "say": "Penalized for skipping the upsell?",
-      "show": {
-        "hook": "Penalized for skipping the upsell?",
-        "icon": "star",
-        "bg": "ink"
-      }
-    },
-    {
-      "say": "My new sofa just swallowed a spring. I found it the hard way.",
-      "show": {
-        "voice": {
-          "badge": "Complaint line",
-          "turns": [
-            [
-              "caller",
-              "My new sofa just swallowed a spring. I found it the hard way."
-            ],
-            [
-              "ai",
-              "I'm sorry about that spring. Can we send someone to repair the sofa?"
-            ]
-          ],
-          "upto": 1
-        }
-      },
-      "speaker": "caller"
-    },
-    {
-      "say": "I'm sorry about that spring. Can we send someone to repair the sofa?",
-      "show": {
-        "voice": {
-          "badge": "Complaint line",
-          "turns": [
-            [
-              "caller",
-              "My new sofa just swallowed a spring. I found it the hard way."
-            ],
-            [
-              "ai",
-              "I'm sorry about that spring. Can we send someone to repair the sofa?"
-            ]
-          ],
-          "upto": 2
-        }
-      },
-      "speaker": "ai"
-    },
-    {
-      "say": "Complaint heard, apology made, repair offered. So far, so good.",
-      "show": {
-        "score": {
-          "head": "Draft scorecard",
-          "items": [
-            [
-              "Heard complaint",
-              true
-            ],
-            [
-              "Apologized",
-              true
-            ],
-            [
-              "Offered repair",
-              true
-            ],
-            [
-              "Offered upgrade",
-              false
-            ]
-          ],
-          "upto": 3
-        }
-      }
-    },
-    {
-      "say": "Simulated example. Three out of four checks pass. Skipping the upgrade drops the score to seventy five percent.",
-      "show": {
-        "score": {
-          "head": "Draft scorecard",
-          "items": [
-            [
-              "Heard complaint",
-              true
-            ],
-            [
-              "Apologized",
-              true
-            ],
-            [
-              "Offered repair",
-              true
-            ],
-            [
-              "Offered upgrade",
-              false
-            ]
-          ],
-          "upto": 4,
-          "score": 75
-        }
-      },
-      "caption": "Simulated example. 3 out of 4 checks pass. Skipping the upgrade drops the score to 75%."
-    },
-    {
-      "say": "Would you sell a matching armchair right now?",
-      "show": {
-        "big": "Offer an armchair?",
-        "sub": "Complaint in progress",
-        "bg": "coral"
-      }
-    },
-    {
-      "say": "A complaint isn't a sales call. Mark that check not applicable.",
-      "show": {
-        "big": "Upgrade · N/A",
-        "sub": "Complaint excluded",
-        "bg": "cream"
-      }
-    },
-    {
-      "say": "Save this scoring rule. Check eligibility and attempts. Track acceptance only for offers made.",
-      "show": {
-        "list": [
-          "Check eligibility first",
-          "Score attempts on eligible calls",
-          "Track acceptance for offers made"
-        ],
-        "head": "Offer scoring",
-        "upto": 3
-      }
-    },
-    {
-      "say": "Follow Call Path Notes for the contact center of tomorrow.",
-      "show": {
-        "big": "Call Path Notes",
-        "sub": "Was an offer appropriate?",
-        "bg": "ink"
-      }
-    }
+ "id": "158-tomorrow-upsell",
+ "title": "This sofa eats people",
+ "series": "Contact center of tomorrow",
+ "episode": "Contact center of tomorrow · 29",
+ "template": "sofa.html",
+ "fps": 60,
+ "seconds": 22.0,
+ "data": {
+  "pitch": [
+   4.4,
+   8.6,
+   10.4
   ],
-  "post": {
-    "linkedin": "Should skipping an upsell on a complaint cost an agent points?\n\nIn this simulation the agent passes 3 of 4 equal checks for 75% because the draft scorecard expects an upgrade offer. Automated evaluation criteria can specify N/A for complaints, so review AI eligibility decisions before grading attempts and acceptance.\n\nBefore the next scorecard review:\n\n1. Check eligibility first.\n2. Score attempts on eligible calls.\n3. Track acceptance for offers made.\n\nWhich complaints would you exclude from offer scoring?\n\nContact center of tomorrow · 29\n\nSimulated example. Voice-over is AI-generated.\n\n#QualityAssurance #Upselling #ContactCenter",
-    "youtube": {
-      "title": "Why a Missed Upsell Can Distort a Call Quality Score #shorts",
-      "description": "Should skipping an upsell on a complaint cost an agent points? In this simulation the agent passes 3 of 4 equal checks for 75% because the draft scorecard expects an upgrade offer. Automated evaluation criteria can specify N/A for complaints, so review AI eligibility decisions before grading attempts and acceptance.\n\nThe practice: Check eligibility first. Score attempts on eligible calls. Track acceptance for offers made.\n\nEpisode 29 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#QualityAssurance #Upselling #ContactCenter #Shorts",
-      "tags": [
-        "upsell call quality score",
-        "N/A evaluation criteria",
-        "complaint call scoring",
-        "upsell eligibility",
-        "offer acceptance",
-        "sales attempt",
-        "automated call evaluation",
-        "agent quality score",
-        "AI grading",
-        "quality assurance",
-        "call monitoring",
-        "contact center",
-        "call center",
-        "customer service",
-        "Call Path Notes"
-      ]
-    },
-    "tiktok": "Save the upsell check behind this 75% complaint score. #qualityassurance #upselling #contactcenter #callcenter #customerservice"
+  "gulp": 11.9,
+  "burp": 13.2,
+  "rule": 15.4,
+  "free": 17.1
+ },
+ "scenes": [
+  {
+   "at": 0.05,
+   "say": "This sofa eats people.",
+   "caption": "This sofa|*EATS people*"
+  },
+  {
+   "at": 2.0,
+   "say": "Help! My sofa is eating me!",
+   "speaker": "caller",
+   "bubble": "Help! My sofa|is *eating me!*",
+   "caption": "Call for help,|*FAST*"
+  },
+  {
+   "at": 4.4,
+   "say": "Would you like a matching armchair?",
+   "speaker": "ai",
+   "bubble": "Would you like a|*matching armchair?*",
+   "caption": "The AI|*has an OFFER*"
+  },
+  {
+   "at": 6.8,
+   "say": "No! Get me out!",
+   "speaker": "caller",
+   "bubble": "No! *Get me out!*"
+  },
+  {
+   "at": 8.6,
+   "say": "It's twenty percent off!",
+   "speaker": "ai",
+   "bubble": "It's *20% off!*",
+   "caption": "It keeps|*SELLING*"
+  },
+  {
+   "at": 10.4,
+   "say": "Fifty percent!",
+   "speaker": "ai",
+   "bubble": "*50%!*"
+  },
+  {
+   "at": 12.05,
+   "say": "Gulp.",
+   "caption": "*GULP.*"
+  },
+  {
+   "at": 13.6,
+   "say": "So... is that a yes?",
+   "speaker": "ai",
+   "bubble": "So... *is that a yes?*",
+   "caption": "The AI|*is still SELLING*"
+  },
+  {
+   "at": 15.5,
+   "say": "Fix first. Sell later.",
+   "caption": "Fix first.|*Sell LATER*"
+  },
+  {
+   "at": 18.1,
+   "say": "Worst moment to sell you something?",
+   "caption": "Worst moment|*to sell to you?*"
+  },
+  {
+   "at": 20.4,
+   "say": "Follow for the next one."
   }
+ ],
+ "post": {
+  "linkedin": "The sofa is eating the caller. The AI is offering a matching armchair.\n\nIn this simulation the assistant pitches three times during a complaint, because every call is expected to carry an offer. A scorecard that takes points off when nobody sells on a complaint teaches exactly that. For those calls, the offer question should be \"not applicable\".\n\nBefore the next scorecard review:\n\n1. Check eligibility first.\n2. Score attempts on eligible calls.\n3. Track acceptance for offers made.\n\nWhich complaints would you exclude from offer scoring?\n\nContact center of tomorrow · 29\n\nSimulated example. Voice-over is AI-generated.\n\n#QualityAssurance #Upselling #ContactCenter",
+  "youtube": {
+   "title": "This Sofa EATS People. The AI Keeps Selling 🛋️ #shorts",
+   "description": "A sofa swallows its owner. They call for help, and the AI on the line offers a matching armchair. Then 20% off. Then 50%. Watch the sofa at every offer.\n\nWhat was the worst moment someone tried to sell you something? Tell us in the comments.\n\nEpisode 29 of the series Contact center of tomorrow: a complaint is not a sales call, so an upsell check should be marked not applicable there. Simulated example, AI-generated voices. Call Path Notes is an independent publication by the founder of ConnectOps.\n\nSubscribe: a new AI fail every day.\n\n#Funny #AI #Animation #CustomerService #Shorts",
+   "tags": [
+    "AI fail",
+    "funny animation",
+    "sofa eats people",
+    "robot salesman",
+    "customer service fail",
+    "funny robot",
+    "AI customer service",
+    "worst sales pitch",
+    "cartoon",
+    "upsell",
+    "upsell call quality score",
+    "complaint call scoring",
+    "quality assurance",
+    "contact center",
+    "call center",
+    "customer service",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "This sofa EATS people and the AI keeps selling 🛋️ Worst moment someone tried to sell you something? Simulated example. Voices are AI-generated. Follow: a new AI fail every day. #funny #ai #fail #animation #customerservice"
+ },
+ "follow": "A new AI fail|every day. Follow!",
+ "followY": 1625
 }

@@ -14,8 +14,8 @@ One line per episode still in the old format, in the order of the calendar. The 
 | 152-tomorrow-goodbye | New page: the line is a rope over a gap; it snaps in the middle of "We're open until..." and the AI still stamps FAIL: no goodbye. Question: fair or not? | done 2026-12-27 |
 | 154-tomorrow-refund-denied | New page: a robot at a vault, the refund button pressed faster and faster, the money rains; then one lock: look yes, pay no. Question: would you give AI your wallet? | done 2026-12-28 |
 | 155-tomorrow-case-fields | relay: the driver asked for one gate code; each machine adds more private lines to the card until it explodes. Question: what does the driver need? | done 2026-12-28 |
-| 157-tomorrow-outage | New page: a call curve as a roller coaster; the cart falls in the hole of the outage; the forecast copies the hole. Question: spot the fake Monday | |
-| 158-tomorrow-upsell | New page: a sofa swallows people while the robot keeps selling an armchair, meter of anger rises. Question: worst moment to sell? | |
+| 157-tomorrow-outage | New page: a call curve as a roller coaster; the cart falls in the hole of the outage; the forecast copies the hole. Question: spot the fake Monday | done 2026-12-29 |
+| 158-tomorrow-upsell | New page: a sofa swallows people while the robot keeps selling an armchair, meter of anger rises. Question: worst moment to sell? | done 2026-12-29 |
 | 160-tomorrow-case-handoff | relay: leaking tap becomes boiler repair at the transfer. Result: a dry boiler and a flood | |
 | 161-tomorrow-low-ratings | lights: twenty calls, three go red. Who do you blame? Zoom: the label had no barcode | |
 | 163-tomorrow-free-ride | relay: "bikes welcome with a reservation" becomes "bikes travel free". Which machine added a word? | |

@@ -1,182 +1,98 @@
 {
-  "id": "157-tomorrow-outage",
-  "title": "That quiet Monday was an outage.",
-  "series": "Contact center of tomorrow",
-  "episode": "Contact center of tomorrow · 28",
-  "template": "tomorrow.html",
-  "scenes": [
-    {
-      "say": "That quiet Monday was an outage.",
-      "show": {
-        "hook": "That quiet Monday was an outage.",
-        "icon": "chart",
-        "bg": "coral"
-      }
-    },
-    {
-      "say": "Watch the returns desk. Calls fall off a cliff, then bounce straight back.",
-      "show": {
-        "forecast": {
-          "head": "Recorded calls",
-          "label": "Returns calls per Monday",
-          "history": [
-            72,
-            75,
-            71,
-            5,
-            74
-          ],
-          "predict": [
-            61,
-            62,
-            63
-          ],
-          "ticks": [
-            "History",
-            "Forecast"
-          ],
-          "step": 1
-        }
-      }
-    },
-    {
-      "say": "In this simulated example, keep that dip and the forecast comes out low.",
-      "show": {
-        "forecast": {
-          "head": "Recorded calls",
-          "label": "Returns calls per Monday",
-          "history": [
-            72,
-            75,
-            71,
-            5,
-            74
-          ],
-          "predict": [
-            61,
-            62,
-            63
-          ],
-          "ticks": [
-            "History",
-            "Forecast"
-          ],
-          "step": 2
-        }
-      }
-    },
-    {
-      "say": "Check the incident log. The phones were down. Was demand really that low?",
-      "show": {
-        "big": "Monday outage",
-        "sub": "Demand unknown",
-        "bg": "ink"
-      }
-    },
-    {
-      "say": "Historical imports can override unusual patterns. Try an estimate from nearby Mondays.",
-      "show": {
-        "forecast": {
-          "head": "Adjusted history",
-          "label": "Returns calls per Monday",
-          "history": [
-            72,
-            75,
-            71,
-            73,
-            74
-          ],
-          "predict": [
-            73,
-            74,
-            73
-          ],
-          "ticks": [
-            "History",
-            "Forecast"
-          ],
-          "step": 1
-        }
-      }
-    },
-    {
-      "say": "Our revised forecast comes out higher. Better? We don't know yet.",
-      "show": {
-        "forecast": {
-          "head": "Adjusted history",
-          "label": "Returns calls per Monday",
-          "history": [
-            72,
-            75,
-            71,
-            73,
-            74
-          ],
-          "predict": [
-            73,
-            74,
-            73
-          ],
-          "ticks": [
-            "History",
-            "Forecast"
-          ],
-          "step": 2
-        }
-      }
-    },
-    {
-      "say": "Wait for Monday's actual calls and compare both errors.",
-      "show": {
-        "big": "Which was closer?",
-        "sub": "Compare each forecast with actuals",
-        "bg": "coral"
-      }
-    },
-    {
-      "say": "Save this forecast check. Log the outage, document your estimate, then score both forecasts against actual calls.",
-      "show": {
-        "list": [
-          "Log the outage and affected interval",
-          "Record the replacement and why",
-          "Compare both errors against actuals"
-        ],
-        "head": "Forecast corrections",
-        "upto": 3
-      }
-    },
-    {
-      "say": "Follow Call Path Notes for the contact center of tomorrow.",
-      "show": {
-        "big": "Call Path Notes",
-        "sub": "Keep the original forecast",
-        "bg": "ink"
-      }
-    }
+ "id": "157-tomorrow-outage",
+ "title": "One of these Mondays is fake",
+ "series": "Contact center of tomorrow",
+ "episode": "Contact center of tomorrow · 28",
+ "template": "coaster.html",
+ "fps": 60,
+ "seconds": 23.4,
+ "data": {
+  "mondays": [
+   72,
+   75,
+   71,
+   5,
+   74
   ],
-  "post": {
-    "linkedin": "Should a phone outage shape next Monday’s call forecast?\n\nHistorical imports can override abnormal contact patterns. Replacing the outage dip with an estimate raises this simulated forecast, but only actual calls can tell us which version came closer.\n\nBefore the next forecast adjustment:\n\n1. Log the outage and affected interval.\n2. Record the replacement and why.\n3. Compare both errors against actuals.\n\nWhat evidence would justify replacing a dip?\n\nContact center of tomorrow · 28\n\nSimulated example. Voice-over is AI-generated.\n\n#WorkforceManagement #Forecasting #ContactCenter",
-    "youtube": {
-      "title": "How to Check a Call Forecast After an Outage #shorts",
-      "description": "Should a phone outage shape next Monday’s call forecast? Historical imports can override abnormal contact patterns. Replacing the outage dip with an estimate raises this simulated forecast, but only actual calls can tell us which version came closer.\n\nThe practice: Log the outage and affected interval. Record the replacement and why. Compare both errors against actuals.\n\nEpisode 28 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#WorkforceManagement #Forecasting #ContactCenter #Shorts",
-      "tags": [
-        "call forecast after outage",
-        "override historical call data",
-        "abnormal contact patterns",
-        "forecast correction",
-        "Monday call volumes",
-        "forecast error",
-        "actual versus forecast",
-        "historical imports",
-        "demand planning",
-        "workforce forecasting",
-        "workforce management",
-        "contact center",
-        "call center",
-        "customer service",
-        "Call Path Notes"
-      ]
-    },
-    "tiktok": "Save this forecast check before replacing an outage dip. #workforcemanagement #forecasting #contactcenter #callcenter #customerservice"
+  "fake": 3,
+  "drop": 7.6,
+  "plan": 12.5,
+  "pour": 14.0,
+  "fix": 18.0
+ },
+ "scenes": [
+  {
+   "at": 0.05,
+   "say": "One of these Mondays is fake.",
+   "caption": "One of these|*Mondays is FAKE*"
+  },
+  {
+   "at": 2.9,
+   "say": "Can you spot it?",
+   "caption": "Can you|*spot it?*"
+  },
+  {
+   "at": 7.75,
+   "say": "Five calls?",
+   "caption": "Only|*5 calls?!*"
+  },
+  {
+   "at": 9.4,
+   "say": "Nobody was calm. The phones were dead.",
+   "caption": "The phones|*were DEAD*"
+  },
+  {
+   "at": 12.6,
+   "say": "The AI counts it anyway.",
+   "caption": "The AI|*counts it anyway*"
+  },
+  {
+   "at": 15.8,
+   "say": "Fourteen callers, no agent.",
+   "caption": "Next Monday|*goes wrong*"
+  },
+  {
+   "at": 18.1,
+   "say": "Throw out the fake one.",
+   "caption": "Throw out|*the FAKE one*"
+  },
+  {
+   "at": 20.2,
+   "say": "Did you spot it?",
+   "caption": "Did you|*spot it?*"
+  },
+  {
+   "at": 21.7,
+   "say": "Follow for the next one."
   }
+ ],
+ "post": {
+  "linkedin": "One of these five Mondays is fake. The forecast believed it.\n\nIn this simulation the phones were down on the fourth Monday, so only 5 calls were recorded. A plain average of the five Mondays plans 59 agents, one per call. Without the outage it plans 73. The 14 callers in between find nobody. Real forecasting tools are smarter than an average, but a recorded outage can still pull them down.\n\nBefore the next forecast adjustment:\n\n1. Log the outage and affected interval.\n2. Record the replacement and why.\n3. Compare both errors against actuals.\n\nWhat evidence would justify replacing a dip?\n\nContact center of tomorrow · 28\n\nSimulated example. Voice-over is AI-generated.\n\n#WorkforceManagement #Forecasting #ContactCenter",
+  "youtube": {
+   "title": "One of These Mondays Is FAKE 🎢 #shorts",
+   "description": "Five Mondays, one roller coaster. Every peak is a day of phone calls, and one of them is fake. Ride along, find it, then see what happens when an AI plans next Monday with it.\n\nDid you spot it before the drop? Tell us in the comments.\n\nEpisode 28 of the series Contact center of tomorrow: when the phones are down, the recorded calls are not the real demand, so the outage has to be corrected before the forecast. Simplified forecast: a plain average of the five Mondays, one agent per call. Simulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\nSubscribe: a new AI fail every day.\n\n#Simulation #RollerCoaster #AI #ContactCenter #Shorts",
+   "tags": [
+    "roller coaster simulation",
+    "AI fail",
+    "spot the fake",
+    "satisfying",
+    "simulation",
+    "roller coaster crash",
+    "AI forecast",
+    "can you spot it",
+    "call forecast after outage",
+    "override historical call data",
+    "forecast error",
+    "workforce forecasting",
+    "workforce management",
+    "contact center",
+    "call center",
+    "customer service",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "One of these Mondays is FAKE 🎢 Did you spot it before the drop? Simulated example. Voice-over is AI-generated. Follow: a new AI fail every day. #simulation #rollercoaster #ai #fail #callcenter"
+ },
+ "follow": "A new AI fail|every day. Follow!",
+ "followY": 1625
 }
