@@ -1,0 +1,212 @@
+{
+ "id": "221-follow-the-ball",
+ "title": "Follow the ball under the cups, 7 levels",
+ "series": "The machine",
+ "episode": "",
+ "template": "cups.html",
+ "oneOff": true,
+ "voice": false,
+ "fps": 60,
+ "seconds": 62.8,
+ "data": {
+  "seed": 11,
+  "intro": 2.1,
+  "levels": [
+   {
+    "n": 3,
+    "q": 0.62,
+    "per": 1,
+    "pairs": 1,
+    "turn": 0
+   },
+   {
+    "n": 3,
+    "q": 0.55,
+    "per": 1,
+    "pairs": 1,
+    "turn": 0
+   },
+   {
+    "n": 4,
+    "q": 0.53,
+    "per": 1,
+    "pairs": 2,
+    "turn": 0
+   },
+   {
+    "n": 5,
+    "q": 0.5,
+    "per": 1,
+    "pairs": 2,
+    "turn": 0
+   },
+   {
+    "n": 5,
+    "q": 0.48,
+    "per": 1,
+    "pairs": 2,
+    "turn": 0.9
+   },
+   {
+    "n": 7,
+    "q": 0.46,
+    "per": 1,
+    "pairs": 3,
+    "turn": 0.8
+   },
+   {
+    "n": 7,
+    "q": 0.44,
+    "per": 2,
+    "pairs": 2,
+    "turn": 0.6
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "at": 0,
+   "say": "Follow the ball. Level 7 is brutal",
+   "caption": "Follow the ball.|*Level 7 is brutal*"
+  },
+  {
+   "at": 2.1,
+   "say": "Level 1: warm-up",
+   "caption": "Level 1:|*warm-up*"
+  },
+  {
+   "at": 7.06,
+   "say": "Where is it? Pick a number",
+   "caption": "Where is it?|*Pick a number*"
+  },
+  {
+   "at": 8.92,
+   "say": "Easy, right? It gets worse",
+   "caption": "Easy, right?|*It gets worse*"
+  },
+  {
+   "at": 12.02,
+   "say": "Level 2: faster",
+   "caption": "Level 2:|*faster*"
+  },
+  {
+   "at": 16.42,
+   "say": "Where is it? Pick a number",
+   "caption": "Where is it?|*Pick a number*"
+  },
+  {
+   "at": 18.07,
+   "say": "Still in? Good",
+   "caption": "Still in?|*Good*"
+  },
+  {
+   "at": 20.82,
+   "say": "Level 3: 4 cups",
+   "caption": "Level 3:|*4 cups*"
+  },
+  {
+   "at": 25.06,
+   "say": "Where is it? Pick a number",
+   "caption": "Where is it?|*Pick a number*"
+  },
+  {
+   "at": 26.65,
+   "say": "Got it? Be honest",
+   "caption": "Got it?|*Be honest*"
+  },
+  {
+   "at": 29.3,
+   "say": "Level 4: 2 swaps at once",
+   "caption": "Level 4:|*2 swaps at once*"
+  },
+  {
+   "at": 33.3,
+   "say": "Where is it? Pick a number",
+   "caption": "Where is it?|*Pick a number*"
+  },
+  {
+   "at": 34.8,
+   "say": "No guessing! Did you see it?",
+   "caption": "No guessing!|*Did you see it?*"
+  },
+  {
+   "at": 37.3,
+   "say": "Level 5: the table turns",
+   "caption": "Level 5:|*the table turns*"
+  },
+  {
+   "at": 41.14,
+   "say": "Where is it? Pick a number",
+   "caption": "Where is it?|*Pick a number*"
+  },
+  {
+   "at": 42.58,
+   "say": "Still here? Nice eyes",
+   "caption": "Still here?|*Nice eyes*"
+  },
+  {
+   "at": 44.98,
+   "say": "Level 6: 7 cups",
+   "caption": "Level 6:|*7 cups*"
+  },
+  {
+   "at": 48.66,
+   "say": "Where is it? Pick a number",
+   "caption": "Where is it?|*Pick a number*"
+  },
+  {
+   "at": 50.04,
+   "say": "One level left. Focus",
+   "caption": "One level left.|*Focus*"
+  },
+  {
+   "at": 52.34,
+   "say": "Level 7: BRUTAL",
+   "caption": "Level 7:|*BRUTAL*"
+  },
+  {
+   "at": 55.86,
+   "say": "Where is it? Pick a number",
+   "caption": "Where is it?|*Pick a number*"
+  },
+  {
+   "at": 57.18,
+   "say": "Did you get it?",
+   "caption": "*Did you get it?*"
+  },
+  {
+   "at": 58.78,
+   "say": "What level did you reach? Comment",
+   "caption": "What level did|*you reach? Comment*"
+  }
+ ],
+ "follow": "Level 8 is next.|Follow to play it!",
+ "followAt": 59.38,
+ "followY": 1660,
+ "post": {
+  "linkedin": "Follow the ball: 7 levels, 3 to 7 cups, faster every time. What level did you reach?\n\nComputer animation.\n\n#Focus #Game #Animation",
+  "youtube": {
+   "title": "Follow the Ball 👀 Level 7 Is BRUTAL: What Level Are You? #shorts",
+   "description": "You told us the last ball was too easy to follow. So here are 7 levels: more cups, more swaps, more speed. The ball is really under the cup, no trick.\n\nWhat level did you reach? Write it in the comments, and be honest.\n\nSubscribe: level 8 is next.\n\nMusic: Rondo alla Turca by W. A. Mozart (public domain), arranged and synthesised by Call Path Notes. Computer animation.\n\n#followtheball #eyetest #challenge #satisfying #Shorts",
+   "tags": [
+    "follow the ball",
+    "cup game",
+    "shell game",
+    "where is the ball",
+    "eye test",
+    "focus test",
+    "challenge",
+    "brain game",
+    "can you follow",
+    "level 7",
+    "satisfying",
+    "oddly satisfying",
+    "guess the cup",
+    "attention test",
+    "addictive game",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "You said the last one was too easy 😏 Follow the ball: 7 levels, the last one is BRUTAL 👀 What level did you reach? Comment it and follow for level 8 👇 Computer animation. #followtheball #eyetest #challenge #satisfying #braingame"
+ }
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+body{margin:0}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script src="viral.js"></script>
+<script>
+// Balls locked in rings break one ring on every beat of a tune: each bounce is a note, and a new ball brings a new voice.
+// data: {start, q0, q1 (seconds per beat, first and last), rings (glass rings, one a beat), gold (beats spent on the last one), voices:[{color, from (beat), notes:[[beats, midi]...], v}], bass:[midi per beat], chords:[[midi]...]}.
+const CX=540,CY=985,R0=262,GAP=31,BR=27,SEG=30;let END,D,SND=[],V=[],TB=[],BREAK=[],OUT,NR;
+const beatT=b=>{const i=Math.min(TB.length-2,Math.floor(b));return mix(TB[i],TB[i+1],b-i)};
+window.setup=async tl=>{TL=tl;END=tl.duration;D=tl.data;await fonts();NR=D.rings;const total=NR+D.gold;let s=D.start;for(let i=0;i<=total+4;i++){TB.push(s);s+=mix(D.q0,D.q1,clamp(i/total))}
+  for(let i=0;i<NR;i++)BREAK.push(TB[i]);OUT=TB[NR-1+D.gold];BREAK.push(OUT);reseed(D.seed||3);
+  V=D.voices.map((v,k)=>{let b=v.from,a=-Math.PI/2+k*1.7,dir=k%2?-1:1;const born=k?beatT(b)-.55:-1,hits=[];let pt=born-.35;
+    for(const [n,m] of v.notes){if(b>NR-1+D.gold+.001)break;const t=beatT(b);if(m){const dt=Math.max(.05,t-pt),c=Math.min(.97,v.v*dt/(2*(R0-BR))),d=2*Math.asin(c);if(rnd()<.16)dir=-dir;a+=dir*(d+(rnd()-.5)*.22);hits.push({t,m,a,x:Math.cos(a)*(R0-BR),y:Math.sin(a)*(R0-BR)});pt=t}b+=n}
+    return{...v,born,hits}});
+  sound();window.info={out:OUT,hits:V.map(v=>v.hits.length),last:TB[total]};window.setTime(0)};
+function sound(){const s=(t,kind,o)=>{if(t>=0&&t<END)SND.push({t,kind,...o})};s(0,'pad',{gain:0});
+  V.forEach((v,k)=>v.hits.forEach((h,i)=>{const e=clamp(h.t/OUT),pan=h.x/R0*.6,g=v.gain||1;s(h.t,'note',{midi:h.m+(v.up||0),gain:.3*g,pan});s(h.t,'piano',{midi:h.m,gain:.23*g,len:1.3});if(k===0&&e>.6)s(h.t,'bell',{midi:h.m+12,gain:.045,pan})}));
+  for(let i=0;i<NR+D.gold-1;i++){const t=TB[i],e=i/(NR+D.gold),b=D.bass[i%8],q=TB[i+1]-t;s(t,'piano',{midi:b,gain:.34,len:2});s(t,'piano',{midi:b+12,gain:.16,len:1.4});if(i>=8)for(const m of D.chords[i%8])s(t,'piano',{midi:m,gain:.07+.06*e,len:1.6});
+    s(t,'thud',{gain:.3+.35*e});if(i<NR){s(t,'crack',{gain:.12+.05*e});s(t,'pop',{midi:62+i%8,gain:.14})}if(i>=16){s(t+q/2,'click',{gain:.12})}if(i>=32)for(const u of [.25,.75])s(t+q*u,'click',{gain:.07});if(i>=NR)s(t,'slam',{gain:.22+.05*(i-NR),power:.3})}
+  s(TB[NR],'riser',{len:OUT-TB[NR]-.02,from:73,to:587,gain:.15});s(OUT,'boom',{gain:.85});s(OUT,'shatter',{gain:.55});[38,50,57,62,66,69,74].forEach(m=>s(OUT,'piano',{midi:m,gain:.24,len:4.5}));
+  [62,66,69,74,78,81,86,90,93].forEach((m,i)=>{s(OUT+.5+i*.11,'bell',{midi:m,gain:.17});s(OUT+.5+i*.11,'note',{midi:m,gain:.2})});
+  // Rings come back one by one on the opening tune, down to the last frame: the loop starts again on it.
+  const T=[78,76,74,73,71,69,71,73];const a=OUT+1.9;for(let i=0;a+i*.5<END-.12;i++){const t=a+i*.5;s(t,'note',{midi:T[i%8],gain:.26});s(t,'piano',{midi:T[i%8]-12,gain:.24,len:1.4});s(t,'piano',{midi:D.bass[i%8],gain:.24,len:1.4});s(t+.25,'note',{midi:D.chords[i%8][1]+12,gain:.13})}
+  s(.02,'piano',{midi:50,gain:.35,len:1.4});s(.02,'bell',{midi:74,gain:.12})}
+window.sounds=()=>SND;
+const HUES=['#FF5E8A','#FF7A59','#FFB04A','#FFE05E','#9BEF6B','#4FE3B0','#4CC9FF','#6E8BFF','#B67BFF'];
+const hue=i=>{const f=(i*.42)%HUES.length,k=Math.floor(f);return blend(HUES[k],HUES[(k+1)%HUES.length],f-k)};
+const spin=(i,t)=>(i%2?-1:1)*(.10+.03*(i%3))*t+i*.7;
+const pos=(v,t)=>{const H=v.hits;let lo=0,hi=H.length;while(lo<hi){const m=(lo+hi)>>1;H[m].t<=t?lo=m+1:hi=m}const p=lo?H[lo-1]:{t:Math.max(0,v.born-.02),x:0,y:0},n=H[lo];if(!n)return{x:p.x,y:p.y,i:lo,p};const u=clamp((t-p.t)/(n.t-p.t));return{x:mix(p.x,n.x,u),y:mix(p.y,n.y,u),i:lo,p}};
+function ring(R,i,t,a,gold,crack){const n=gold?1:SEG,w=gold?44:19;x.globalAlpha=a;if(gold){const g=x.createLinearGradient(CX-R,CY-R,CX+R,CY+R);g.addColorStop(0,'#FFF3B8');g.addColorStop(.35,'#FFC93C');g.addColorStop(.6,'#B97A10');g.addColorStop(1,'#FFE78A');x.strokeStyle=g;x.lineWidth=w;x.beginPath();x.arc(CX,CY,R+w/2,0,TAU);x.stroke();x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=4;x.beginPath();x.arc(CX,CY,R+9,0,TAU);x.stroke();
+    if(crack>0){reseed(77);for(let q=0;q<26;q++){const A=rnd()*TAU,j=(rnd()-.5)*.09,j2=(rnd()-.5)*.1;if(q/26>crack)continue;line([[CX+Math.cos(A)*R,CY+Math.sin(A)*R],[CX+Math.cos(A+j)*(R+20),CY+Math.sin(A+j)*(R+20)],[CX+Math.cos(A+j2)*(R+w),CY+Math.sin(A+j2)*(R+w)]],'#3B2404',6)}}}
+  else{const c=hue(i),sp=spin(i,t),d=TAU/n;x.lineCap='butt';x.strokeStyle=c;x.lineWidth=w;x.beginPath();for(let q=0;q<n;q++){const A=sp+q*d;x.moveTo(CX+Math.cos(A+.018)*(R+w/2),CY+Math.sin(A+.018)*(R+w/2));x.arc(CX,CY,R+w/2,A+.018,A+d-.018)}x.stroke();x.strokeStyle='rgba(255,255,255,.4)';x.lineWidth=4;x.beginPath();for(let q=0;q<n;q++){const A=sp+q*d;x.moveTo(CX+Math.cos(A+.03)*(R+w-4),CY+Math.sin(A+.03)*(R+w-4));x.arc(CX,CY,R+w-4,A+.03,A+d-.03)}x.stroke()}x.globalAlpha=1}
+const rad=k=>R0+k*GAP+Math.max(0,k-9)*4;
+window.setTime=t=>{let j=0;while(j<=NR&&BREAK[j]<=t)j++;const lastB=j?BREAK[j-1]:-9,s=t-lastB,out=t>=OUT,e=clamp(t/OUT),re=t-(OUT+1.15);
+  night(CY);const tint=hue(j);x.save();x.globalAlpha=.07+.1*Math.exp(-s*6);x.fillStyle=tint;x.fillRect(0,0,1080,1920);x.restore();
+  let k=(4+7*e)*Math.exp(-s*11);if(j===NR&&!out){const g=V[0].hits.filter(h=>h.t<=t&&h.t>BREAK[NR-1]).at(-1);if(g)k=Math.max(k,9*Math.exp(-(t-g.t)*12))}if(out)k=44*Math.exp(-(t-OUT)*4);
+  x.save();x.translate(k*Math.sin(t*127),k*Math.cos(t*113));
+  // Rings: the next one closes in as soon as one breaks
+  if(!out){const u=1-Math.pow(1-clamp(s/.32),3);for(let r=Math.min(NR,j+19);r>=j;r--){const q=r-j,R=mix(rad(q+1),rad(q),j?u:1);if(R>1050)continue;const gold=r===NR;ring(gold?R:R*(1+.012*Math.exp(-s*9)),r,t,gold?1:Math.max(.16,1-q*.062),gold,gold&&j===NR?clamp((t-BREAK[NR-1])/(OUT-BREAK[NR-1])):0)}}
+  else if(re>0){// rebuilt for the loop, from the outside in
+    for(let q=19;q>=0;q--){const a=(19-q)*.13,p=1-Math.pow(1-clamp((re-a)/.6),3);if(p<=0)continue;ring(rad(q)+(1-p)*700,q,t-END,Math.max(.16,1-q*.062)*p,false,0)}}
+  // Number of rings left, behind the balls
+  if(!out){const n=NR+1-j,p=1+.28*Math.exp(-s*9);at(CX,CY-6,p,()=>{txt(String(n),0,0,n>9?210:240,{hot:YEL,a:.3+.5*Math.exp(-s*5)});txt(n>1?'rings left':'GOLD ring',0,124,40,{a:.55})})}
+  else if(re>.4)at(CX,CY-6,spring(re,1.5,.4),()=>{txt(String(NR+1),0,0,210,{a:.3});txt('rings left',0,124,40,{a:.55})});
+  // Shards of the last rings
+  for(let r=Math.max(0,j-3);r<j;r++){const d=t-BREAK[r],gold=r===NR;if(d>(gold?2.6:1.5))continue;reseed(r*31+5);const n=gold?150:SEG,sp=spin(r,BREAK[r]);for(let q=0;q<n;q++){const A=sp+(q+.5)*TAU/n,v=(gold?380+rnd()*1500:300+rnd()*430),dr=v*(1-Math.exp(-d*2.2))/2.2,X=CX+Math.cos(A)*(R0+14+dr),Y=CY+Math.sin(A)*(R0+14+dr)+(gold?420:620)*d*d,w=gold?30+rnd()*34:TAU*R0/n*.8,h=gold?26:17,o=A+Math.PI/2+d*(rnd()-.5)*13,al=1-clamp((d-(gold?1.5:.6))/.9);if(Y>1980||X<-60||X>1140||al<=0)continue;x.save();x.globalAlpha=al;x.translate(X,Y);x.rotate(o);x.fillStyle=gold?['#FFD75E','#FFF1B0','#D9981E'][q%3]:blend('#FFFFFF',hue(r),clamp(d*6));x.beginPath();x.roundRect(-w/2,-h/2,w,h,4);x.fill();x.restore()}
+    if(d<.55){x.globalAlpha=.75*(1-d/.55);x.strokeStyle=gold?'#FFF3B8':hue(r);x.lineWidth=(gold?26:12)*(1-d/.55)+1;x.beginPath();x.arc(CX,CY,R0+(gold?1500:560)*Math.sqrt(d),0,TAU);x.stroke();x.globalAlpha=1}}
+  // Fireworks between the last ring and the new ones
+  if(out)for(let q=0;q<7;q++){const d=t-OUT-.35-q*.24;if(d<0||d>1.1)continue;reseed(q*17+3);const X=170+rnd()*740,Y=560+rnd()*760;for(let g=0;g<34;g++){const A=g*TAU/34,v=(g%2?520:330)*(1-Math.exp(-d*4))/1.3;x.globalAlpha=Math.min(1,2.2*(1-d/1.1));dot(X+Math.cos(A)*v,Y+Math.sin(A)*v+190*d*d,15*(1-d/1.5),hue(q*3+(g%2)*2))}x.globalAlpha=1}
+  // Balls
+  V.forEach((v,n)=>{if(t<v.born)return;if(out){const d=t-OUT;if(d>2.2)return;const h=v.hits.at(-1),sx=Math.cos(h.a+n*1.3),X=CX+h.x+sx*520*d,Y=CY+h.y-(1050-n*120)*d+1150*d*d;for(let q=8;q>0;q--){const z=Math.max(0,d-q*.022);x.globalAlpha=.09*(9-q)/2;dot(CX+h.x+sx*520*z,CY+h.y-(1050-n*120)*z+1150*z*z,BR*(1-q*.07),v.color)}x.globalAlpha=1;ball(X,Y,v,9,0);return}
+    const T=[];for(let q=0;q<=16;q++){const z=t-q*.017;if(z<v.born)break;const p=pos(v,z);T.push([CX+p.x,CY+p.y])}for(let q=T.length-1;q>0;q--){x.globalAlpha=.55*Math.pow(1-q/17,1.6);line([T[q],T[q-1]],v.color,BR*1.75*(1-q/19))}x.globalAlpha=1;
+    const p=pos(v,t),h=p.i?p.p:null,since=h?t-h.t:9;if(h&&since<.4){const u=since/.4;x.globalAlpha=1-u;for(let q=0;q<9;q++){const A=h.a+Math.PI+(q-4)*.3,d=(60+190*((q*37%10)/10))*Math.sqrt(u);dot(CX+h.x*1.09+Math.cos(A)*d,CY+h.y*1.09+Math.sin(A)*d,7*(1-u),q%2?'#FFFFFF':v.color)}x.lineWidth=16*(1-u);x.strokeStyle=v.color;x.beginPath();x.arc(CX,CY,R0+6,h.a-.34,h.a+.34);x.stroke();x.globalAlpha=1}
+    ball(CX+p.x,CY+p.y,v,since,h?h.a:0,spring(t,v.born,.4));if(n&&t-v.born<1.1){const u=t-v.born;x.globalAlpha=clamp(1-u);x.strokeStyle=v.color;x.lineWidth=8;x.beginPath();x.arc(CX+p.x,CY+p.y,40+150*u,0,TAU);x.stroke();x.globalAlpha=1}});
+  if(out&&re>1)at(CX,CY-R0*.0,spring(re,1.1,.5),()=>ball(Math.sin(re*2)*0,-BR*0,V[0],9,0));
+  x.restore();if(out){const f=Math.exp(-(t-OUT)*6);if(f>.02){x.fillStyle=`rgba(255,250,225,${.9*f})`;x.fillRect(0,0,1080,1920)}}
+  const f=x.createLinearGradient(0,0,0,470);f.addColorStop(0,'rgba(11,15,24,.97)');f.addColorStop(.7,'rgba(11,15,24,.82)');f.addColorStop(1,'rgba(11,15,24,0)');x.fillStyle=f;x.fillRect(0,0,1080,470);
+  const lo=x.createLinearGradient(0,1540,0,1760);lo.addColorStop(0,'rgba(11,15,24,0)');lo.addColorStop(1,'rgba(11,15,24,.88)');x.fillStyle=lo;x.fillRect(0,1540,1080,380);
+  shout(t,262,92);
+  if(!out){box(150,1640,780,22,11,'rgba(255,255,255,.16)');box(150,1640,Math.max(22,780*clamp(j/(NR+1))),22,11,tint);V.forEach((v,n)=>{const on=spring(t,v.born,.4),X=540+(n-(V.length-1)/2)*84;x.globalAlpha=.25;dot(X,1706,20,'#7785A6');x.globalAlpha=1;at(X,1706,on,()=>dot(0,0,24,v.color))})}
+  signature('#FFFFFF','Computer animation')};
+function ball(X,Y,v,since,a,z=1){const q=.32*Math.exp(-since*18);x.save();x.translate(X,Y);x.rotate(a);x.scale(z*(1-q),z*(1+q));x.shadowColor=v.color;x.shadowBlur=42;dot(0,0,BR,v.color);x.shadowBlur=0;x.rotate(-a);const g=x.createRadialGradient(-8,-10,2,0,0,BR);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.45,'rgba(255,255,255,.25)');g.addColorStop(1,'rgba(0,0,0,.18)');dot(0,0,BR,g);x.restore()}
+</script></html>
