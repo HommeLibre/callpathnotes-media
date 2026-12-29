@@ -1,13 +1,37 @@
 {
- "collected_at": "2026-12-28T15:34:51+01:00",
+ "collected_at": "2026-12-29T02:10:49+01:00",
  "channel": {
   "id": "UC8ZPdptQ0vMn690rjvIcy9Q",
   "title": "Call Path Notes",
-  "subscribers": 13,
-  "views": 8644,
-  "videos": 70
+  "subscribers": 19,
+  "views": 9327,
+  "videos": 72
  },
  "videos": [
+  {
+   "id": "217-ball-mountain-king",
+   "video_id": "xzmWqvr-J6c",
+   "url": "https://www.youtube.com/shorts/xzmWqvr-J6c",
+   "title": "This Ball Plays a Song and Never Slows Down 😵 Don't Blink #shorts",
+   "published_at": "2026-12-28T19:40:35Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 1251,
+   "likes": 25,
+   "comments": 5
+  },
+  {
+   "id": "146-tomorrow-workload",
+   "video_id": "mvL6OJTCXq4",
+   "url": "https://www.youtube.com/shorts/mvL6OJTCXq4",
+   "title": "Same Calls. Why Is One Side Drowning? 😰 #shorts",
+   "published_at": "2026-12-28T17:15:11Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 8,
+   "likes": 1,
+   "comments": 0
+  },
   {
    "id": "215-bot-gear-level-2",
    "video_id": "Y0vJaYn1F2A",
@@ -16,7 +40,7 @@
    "published_at": "2026-12-28T13:46:35Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 9,
+   "views": 43,
    "likes": 1,
    "comments": 0
   },
@@ -28,9 +52,9 @@
    "published_at": "2026-12-28T13:35:09Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 8,
+   "views": 231,
    "likes": 1,
-   "comments": 0
+   "comments": 2
   },
   {
    "id": "201-pause-superpower",
@@ -40,9 +64,9 @@
    "published_at": "2026-12-28T13:11:31Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 245,
-   "likes": 16,
-   "comments": 1
+   "views": 1542,
+   "likes": 68,
+   "comments": 18
   },
   {
    "id": "",
@@ -52,9 +76,9 @@
    "published_at": "2026-12-28T13:10:12Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 444,
-   "likes": 5,
-   "comments": 0
+   "views": 1188,
+   "likes": 6,
+   "comments": 1
   },
   {
    "id": "145-tomorrow-greeting-test",
@@ -64,7 +88,7 @@
    "published_at": "2026-12-28T11:15:02Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 0,
+   "views": 10,
    "likes": 0,
    "comments": 0
   },
@@ -76,9 +100,9 @@
    "published_at": "2026-12-28T10:15:10Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 614,
-   "likes": 6,
-   "comments": 0
+   "views": 1136,
+   "likes": 12,
+   "comments": 1
   },
   {
    "id": "213-paint-battle",
@@ -88,21 +112,9 @@
    "published_at": "2026-12-28T08:01:07Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 158,
+   "views": 183,
    "likes": 0,
    "comments": 1
-  },
-  {
-   "id": "146-tomorrow-workload",
-   "video_id": "mvL6OJTCXq4",
-   "url": "https://www.youtube.com/shorts/mvL6OJTCXq4",
-   "title": "Same Calls. Why Is One Side Drowning? 😰 #shorts",
-   "published_at": "2026-12-28T05:24:40Z",
-   "privacy": "private",
-   "publish_at": "2026-12-28T17:15:00Z",
-   "views": 2,
-   "likes": 1,
-   "comments": 0
   },
   {
    "id": "209-bot-gear",
@@ -112,8 +124,8 @@
    "published_at": "2026-12-27T19:36:49Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 542,
-   "likes": 10,
+   "views": 557,
+   "likes": 11,
    "comments": 0
   },
   {
@@ -124,7 +136,7 @@
    "published_at": "2026-12-27T19:35:08Z",
    "privacy": "private",
    "publish_at": "2026-12-29T23:00:00Z",
-   "views": 3,
+   "views": 2,
    "likes": 1,
    "comments": 0
   },
@@ -136,7 +148,7 @@
    "published_at": "2026-12-27T19:34:56Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1456,
+   "views": 1557,
    "likes": 7,
    "comments": 0
   },
@@ -148,7 +160,7 @@
    "published_at": "2026-12-27T19:30:03Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 55,
+   "views": 56,
    "likes": 2,
    "comments": 0
   },
@@ -172,7 +184,7 @@
    "published_at": "2026-12-27T13:30:52Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 233,
+   "views": 236,
    "likes": 1,
    "comments": 0
   },
@@ -196,7 +208,7 @@
    "published_at": "2026-12-27T10:10:51Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 168,
+   "views": 174,
    "likes": 2,
    "comments": 0
   },
@@ -208,8 +220,8 @@
    "published_at": "2026-12-27T09:00:18Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1639,
-   "likes": 29,
+   "views": 1809,
+   "likes": 30,
    "comments": 16
   },
   {
@@ -268,7 +280,7 @@
    "published_at": "2026-12-26T19:30:34Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 7,
+   "views": 8,
    "likes": 1,
    "comments": 0
   },
@@ -280,7 +292,7 @@
    "published_at": "2026-12-26T19:00:47Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1416,
+   "views": 1433,
    "likes": 4,
    "comments": 0
   },
@@ -292,7 +304,7 @@
    "published_at": "2026-12-26T18:24:52Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1066,
+   "views": 1071,
    "likes": 9,
    "comments": 2
   },
@@ -364,7 +376,7 @@
    "published_at": "2026-12-25T11:15:05Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 3,
+   "views": 4,
    "likes": 1,
    "comments": 0
   },
@@ -412,7 +424,7 @@
    "published_at": "2026-12-25T02:59:52Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 5,
+   "views": 7,
    "likes": 1,
    "comments": 0
   },
