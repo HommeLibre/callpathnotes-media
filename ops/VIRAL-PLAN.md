@@ -16,8 +16,8 @@ One line per episode still in the old format, in the order of the calendar. The 
 | 155-tomorrow-case-fields | relay: the driver asked for one gate code; each machine adds more private lines to the card until it explodes. Question: what does the driver need? | done 2026-12-28 |
 | 157-tomorrow-outage | New page: a call curve as a roller coaster; the cart falls in the hole of the outage; the forecast copies the hole. Question: spot the fake Monday | done 2026-12-29 |
 | 158-tomorrow-upsell | New page: a sofa swallows people while the robot keeps selling an armchair, meter of anger rises. Question: worst moment to sell? | done 2026-12-29 |
-| 160-tomorrow-case-handoff | relay: leaking tap becomes boiler repair at the transfer. Result: a dry boiler and a flood | |
-| 161-tomorrow-low-ratings | lights: twenty calls, three go red. Who do you blame? Zoom: the label had no barcode | |
+| 160-tomorrow-case-handoff | relay: leaking tap becomes boiler repair at the transfer. Result: a dry boiler and a flood | done 2026-12-30 |
+| 161-tomorrow-low-ratings | New page (tomato.html): twenty calls, three go red, the crowd throws tomatoes at the agent. Who do you blame? Zoom: the label had no barcode | done 2026-12-30 |
 | 163-tomorrow-free-ride | relay: "bikes welcome with a reservation" becomes "bikes travel free". Which machine added a word? | |
 | 164-tomorrow-voice-pair | New page: one sentence, two voices race on two waveforms; the brief just said English. Question: which voice do you trust? | |
 | 166-tomorrow-screen-pop | New page: one phone number, two bikes, red and blue, on a spinning wheel; it stops on Dad's. Question: guess before it stops | |

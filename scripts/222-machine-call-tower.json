@@ -1,0 +1,87 @@
+{
+ "id": "222-machine-call-tower",
+ "title": "How high before it falls?",
+ "series": "The machine",
+ "episode": "The machine · 3",
+ "template": "mallet.html",
+ "fps": 60,
+ "seconds": 22.6,
+ "data": {
+  "first": 5,
+  "every": 0.5,
+  "swing": 1.0,
+  "fall": 10.5,
+  "again": 13.6
+ },
+ "scenes": [
+  {
+   "at": 0.05,
+   "say": "Two calls in, one answered. How high before it falls?",
+   "caption": "2 calls in, 1 out.|*How HIGH can it go?*"
+  },
+  {
+   "at": 4.5,
+   "say": "The longer they wait, the angrier they get.",
+   "caption": "The longer they wait,|*the ANGRIER*"
+  },
+  {
+   "at": 7.8,
+   "say": "Make your guess. Now.",
+   "caption": "Make your guess.|*NOW*"
+  },
+  {
+   "at": 11.4,
+   "say": "Sixteen callers.",
+   "caption": "It fell at|*16 CALLERS*"
+  },
+  {
+   "at": 13.5,
+   "say": "Now add one agent.",
+   "caption": "Now add|*ONE agent*"
+  },
+  {
+   "at": 15.7,
+   "say": "Two in, two out. It never grows.",
+   "caption": "2 in, 2 out.|*It never GROWS*"
+  },
+  {
+   "at": 18.8,
+   "say": "What was your guess?",
+   "caption": "What was|*YOUR guess?*"
+  },
+  {
+   "at": 20.7,
+   "say": "Follow for the next one."
+  }
+ ],
+ "follow": "A new simulation|every day. Follow!",
+ "followY": 1640,
+ "post": {
+  "linkedin": "Two calls arrive while one gets answered. How long does the tower stand?\n\nIn this simulation every block is a caller. New calls land on top, the agent answers the oldest one at the bottom. With one agent the line grows by one caller every second until it falls at 16. With a second agent, the same arrivals never build a tower at all.\n\nA waiting line does not need a big problem to collapse. It only needs calls to arrive a little faster than they are answered, for long enough.\n\nLook at your busiest half hour: are you answering as fast as calls arrive?\n\nSimulated example. Voice-over is AI-generated.\n\n#ContactCenter #WorkforceManagement #CustomerService",
+  "youtube": {
+   "title": "How High Before the Tower FALLS? 🔨 Guess Now #shorts",
+   "description": "Every block is a caller. Two land on top while the mallet knocks one out at the bottom. The faces get angrier, the tower leans... how high does it go? Guess before it falls, then watch what one more agent changes.\n\nWhat was your guess? Tell us in the comments.\n\nSimulated example: 2 calls arrive every second, one agent answers 1 call a second. Voice-over is AI-generated. Call Path Notes is an independent publication by the founder of ConnectOps.\n\nSubscribe: a new simulation every day.\n\n#Satisfying #Simulation #Animation #Shorts",
+   "tags": [
+    "satisfying simulation",
+    "tower falling",
+    "guess the number",
+    "daruma otoshi",
+    "block tower",
+    "satisfying animation",
+    "how high before it falls",
+    "physics simulation",
+    "stacking blocks",
+    "tower collapse",
+    "angry customers",
+    "waiting line",
+    "queue theory",
+    "on hold",
+    "contact center",
+    "call center",
+    "customer service",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "How high before the tower falls? 🔨 Write your guess before the end. Simulated example. Voice-over is AI-generated. Follow: a new simulation every day. #satisfying #simulation #guess #tower #customerservice"
+ }
+}

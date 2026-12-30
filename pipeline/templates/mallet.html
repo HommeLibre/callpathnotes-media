@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+body{margin:0}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script src="viral.js"></script>
+<script>
+// The waiting line as a tower of blocks: calls land on top, an agent's mallet knocks out the oldest one at the bottom.
+// data: {first (blocks on frame 0), every (s between calls), swing (s between answers of one agent), fall (s), again (s, second take with two agents)}.
+const BW=300,BH=92,BY=1455,COL=['#E4613F','#1F8F85','#EDAE3D','#5C6FD6','#C24F8E'];let END,D,SND=[],A=[],B=[],HITS=[],DEB=[],N=0;
+window.setup=async tl=>{TL=tl;END=tl.duration;D=tl.data;await fonts();reseed(12);const e=(t,kind,o)=>{if(t>=0&&t<END)SND.push({t,kind,...o})};
+  const take=(t0,t1,agents,L,first)=>{for(let i=0;i<first;i++)L.push({n:i+1,at:first>0&&t0>0?t0-.35+i*.07:-9+i*.5,born:t0-(first-i)*D.every});for(let t=t0+.3;t<t1;t+=D.every)L.push({n:L.length+1,at:t,born:t});
+    let k=0;for(let t=t0+.55;t<t1;t+=D.swing/agents,k++){if(!L[k])break;L[k].out=t;L[k].side=agents>1&&k%2?-1:1;HITS.push([t,L[k].side])}};
+  take(0,D.fall,1,A,D.first);take(D.again,END+2,2,B,D.first);
+  const left=A.filter(b=>b.at<=D.fall&&!(b.out<=D.fall));N=left.length;window.info={fell:N,hits:HITS.length,max2:Math.max(...Array.from({length:80},(_,i)=>count(B,D.again+i*.1)))};
+  // The fall: every block leaves with the lean it had, then bounces on the floor.
+  left.forEach((b,i)=>{const p=place(i,D.fall),q={b,X:p[0],Y:p[1],r:p[2],vx:-(120+i*58)-60*rnd(),vy:-60*rnd(),w:-(.6+i*.13)-rnd()*1.5,tr:[]};for(let f=0;f<240;f++){q.tr.push([q.X,q.Y,q.r]);const dt=1/60;q.vy+=2300*dt;q.X+=q.vx*dt;q.Y+=q.vy*dt;q.r+=q.w*dt;const lim=-BH/2-10*(i%5);if(q.Y>lim){q.Y=lim;if(q.vy>120&&f/60<1.6)e(D.fall+f/60,'thud',{gain:Math.min(.7,q.vy/2400)});q.vy*=-.38;q.vx*=.72;q.w*=.55}}DEB.push(q)});
+  e(0,'pad',{gain:.013});const sc=[60,62,64,67,69,72,74,76,79,81,84,86,88,91];
+  A.forEach(b=>{if(b.at>0&&b.at<D.fall)e(b.at,'note',{midi:sc[Math.min(13,Math.max(0,count(A,b.at)-3))],gain:.34})});B.forEach((b,i)=>{e(b.at,'note',{midi:[60,64,67,72][i%4]+12,gain:.3})});
+  HITS.forEach(([t,s])=>{e(t,'thud',{gain:.6});e(t,'click',{gain:.7});e(t+.1,'thud',{gain:.35})});e(D.fall-1.2,'riser',{len:1.18,from:70,to:420,gain:.25});e(D.fall,'crack',{gain:.8});e(D.fall+.75,'boom',{gain:.8});e(D.again-.4,'whoosh',{gain:.5});window.setTime(0)};
+window.sounds=()=>SND;
+const drop=d=>d<=0?0:d<.13?(d/.13)**2:1-.09*Math.exp(-(d-.13)*14)*Math.abs(Math.sin((d-.13)*30));
+const count=(L,t)=>L.filter(b=>b.at<=t&&!(b.out<=t)).length;
+const soft=(L,t)=>L.reduce((s,b)=>s+ramp(t,b.at-.3,.5)-(b.out?ramp(t,b.out,.4):0),0);
+// Bend of the tower: a curve whose angle grows with the height. Returns x, y (up is negative), angle.
+function bend(t){if(t>=D.again)return .004*Math.sin(t*3);const n=soft(A,t),g=clamp((n-6)/10),last=ramp(t,D.fall-1,1);return -(.004+.026*g*g)*Math.sin(t*2.3+.6)*(1-last)-.052*last}
+function place(u,t){const k=bend(t)||1e-6,h=(u+.5)*BH,a=k*(u+.5);const c=k/BH;return[(1-Math.cos(a))/c,-Math.sin(a)/c,a]}
+function face(b,t){const w=t-b.born;return w<2.2?'🙂':w<4.4?'😐':w<6.6?'😠':'🤬'}
+function block(b,X,Y,r,t){at(X,Y,1,()=>{const c=COL[b.n%5];box(-BW/2,-BH/2+3,BW,BH-6,20,c);box(-BW/2+8,-BH/2+9,BW-16,16,8,'rgba(255,255,255,.28)');box(-BW/2,BH/2-19,BW,16,10,'rgba(0,0,0,.2)');emoji(face(b,t),-88,0,66);txt('CALL '+b.n,38,3,44)},r)}
+function tower(L,t){L.forEach((b,i)=>{if(t<b.at-.3)return;
+  if(b.out&&t>=b.out){const d=t-b.out;if(d<1.1)block(b,-b.side*1700*d,-BH/2+1500*d*d-260*d,-b.side*7*d,t);return}
+  let u=0;for(let j=0;j<i;j++){const q=L[j];u+=q.out?1-drop(t-q.out):1}const p=place(u,t),f=clamp((b.at-t)/.3),sq=t>b.at?.0:0;block(b,p[0],p[1]-900*f*f,p[2]*(1-f),t)})}
+function mallet(side,t,busy,p){let a=1.05;for(const [h,s] of HITS){if(s!==side)continue;const d=t-h;if(d>-.3&&d<=0)a=Math.min(a,mix(1.25,0,((d+.3)/.3)**3));else if(d>0&&d<.45)a=Math.min(a,mix(0,1.05,smooth((d-.05)/.4)))}
+  x.save();x.scale(side,1);x.translate(mix(700,0,p),0);x.save();x.translate(370,40);x.rotate(a);line([[0,0],[-60,-86]],'#C08A4A',26);x.translate(-85,-100);x.rotate(.0);box(-105,-44,130,108,22,'#F4F7FF','#8FA3C8',7);x.restore();
+  box(330,-20,130,150,46,'#1F8F85');x.save();x.translate(395,-88);x.scale(side,1);agentFace(0,0,1.15,busy,INK,a<.25?1:0,t);x.restore();x.restore()}
+window.setTime=t=>{night(1000);const two=t>=D.again-.4,L=two?B:A,down=t>=D.fall&&!two,n=two?soft(B,t):down?N:soft(A,t),fit=v=>Math.max(.56,Math.min(1,1000/((v+1.6)*BH)));
+  let z=fit(n);if(down)z=mix(fit(N),.8,ramp(t,D.fall+.3,1));if(two)z=mix(.8,fit(D.first+.5),ramp(t,D.again-.4,.5));
+  const sh=(t>D.fall+.7?34*Math.exp(-(t-D.fall-.7)*4):0)+HITS.reduce((s,[h])=>s+(t>h&&t<h+.5?5*Math.exp(-(t-h)*14):0),0)+(t>D.fall-1&&t<D.fall?7*(t-D.fall+1):0);
+  x.save();x.translate(540+sh*Math.sin(t*121),BY+sh*Math.cos(t*137));x.scale(z,z);
+  x.fillStyle='#101830';x.fillRect(-1600,0,3200,1400);line([[-1600,0],[1600,0]],'#35446E',8);box(-190,0,380,34,12,'#8FA3C8');
+  if(down)DEB.forEach(q=>{const v=q.tr[Math.min(239,Math.floor((t-D.fall)*60))];block(q.b,v[0],v[1],v[2],D.fall)});else tower(L,t);
+  const busy=two?0:clamp((n-6)/5);mallet(1,t,busy,1);if(two)mallet(-1,t,0,spring(t,D.again-.35,.5));x.restore();
+  // Counter of callers in the tower
+  const c=two?count(B,t):down?N:count(A,t),hot=c>10;at(905,640,down?1.25+.05*Math.sin(t*10):1+.12*Math.exp(-((t*2)%1)*6),()=>{box(-135,-120,270,240,46,'#10182B',hot?RED:c>7?YEL:GRN,8);txt(String(c),0,-22,130,{color:hot?RED:WHITE});txt('waiting',0,74,42,{color:'#C4D0E8'})});
+  const g=x.createLinearGradient(0,0,0,400);g.addColorStop(0,'rgba(11,15,24,1)');g.addColorStop(.75,'rgba(11,15,24,.85)');g.addColorStop(1,'rgba(11,15,24,0)');x.fillStyle=g;x.fillRect(0,0,1080,400);shout(t,240,90);signature('#FFFFFF')};
+</script></html>
