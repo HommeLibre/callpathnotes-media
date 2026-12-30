@@ -1,0 +1,496 @@
+{
+ "series": "The machine",
+ "episode": "",
+ "oneOff": true,
+ "voice": false,
+ "fps": 60,
+ "id": "226-two-gold-balls",
+ "title": "Follow both gold balls on the William Tell gallop",
+ "template": "track.html",
+ "seconds": 62,
+ "data": {
+  "seed": 21,
+  "unit": 0.13,
+  "pickup": 2,
+  "tints": [
+   "#B67BFF",
+   "#FF6BD0",
+   "#FF5548"
+  ],
+  "song": [
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    2,
+    64
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    2,
+    64
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    2,
+    69
+   ],
+   [
+    2,
+    71
+   ],
+   [
+    2,
+    73
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    2,
+    64
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    2,
+    69
+   ],
+   [
+    1,
+    73
+   ],
+   [
+    1,
+    73
+   ],
+   [
+    2,
+    71
+   ],
+   [
+    2,
+    68
+   ],
+   [
+    2,
+    64
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    2,
+    64
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    2,
+    64
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    2,
+    69
+   ],
+   [
+    2,
+    71
+   ],
+   [
+    2,
+    73
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    73
+   ],
+   [
+    5,
+    76
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1,
+    73
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    2,
+    69
+   ],
+   [
+    2,
+    73
+   ],
+   [
+    2,
+    69
+   ]
+  ],
+  "bass": [
+   [
+    4,
+    45,
+    [
+     57,
+     61,
+     64
+    ]
+   ],
+   [
+    4,
+    45,
+    [
+     57,
+     61,
+     64
+    ]
+   ],
+   [
+    4,
+    45,
+    [
+     57,
+     61,
+     64
+    ]
+   ],
+   [
+    4,
+    45,
+    [
+     57,
+     61,
+     64
+    ]
+   ],
+   [
+    4,
+    45,
+    [
+     57,
+     61,
+     64
+    ]
+   ],
+   [
+    4,
+    45,
+    [
+     57,
+     61,
+     64
+    ]
+   ],
+   [
+    4,
+    40,
+    [
+     56,
+     59,
+     62
+    ]
+   ],
+   [
+    4,
+    40,
+    [
+     56,
+     59,
+     62
+    ]
+   ],
+   [
+    4,
+    45,
+    [
+     57,
+     61,
+     64
+    ]
+   ],
+   [
+    4,
+    45,
+    [
+     57,
+     61,
+     64
+    ]
+   ],
+   [
+    4,
+    45,
+    [
+     57,
+     61,
+     64
+    ]
+   ],
+   [
+    4,
+    45,
+    [
+     57,
+     61,
+     64
+    ]
+   ],
+   [
+    4,
+    45,
+    [
+     57,
+     61,
+     64
+    ]
+   ],
+   [
+    4,
+    40,
+    [
+     56,
+     59,
+     62
+    ]
+   ],
+   [
+    4,
+    45,
+    [
+     57,
+     61,
+     64
+    ]
+   ],
+   [
+    4,
+    45,
+    [
+     57,
+     61,
+     64
+    ]
+   ]
+  ],
+  "levels": [
+   {
+    "n": 4,
+    "golds": [
+     0,
+     1
+    ],
+    "v": 560,
+    "from": 0,
+    "white": 2.8,
+    "stop": 12.4,
+    "show": 15.4,
+    "unit": 0.14
+   },
+   {
+    "n": 6,
+    "golds": [
+     0,
+     1
+    ],
+    "v": 720,
+    "from": 17.2,
+    "white": 19.4,
+    "stop": 30.2,
+    "show": 33.2,
+    "unit": 0.127,
+    "up": 12
+   },
+   {
+    "n": 8,
+    "golds": [
+     0,
+     1
+    ],
+    "v": 900,
+    "from": 35,
+    "white": 37.2,
+    "stop": 51,
+    "show": 54.4,
+    "unit": 0.113,
+    "up": 12
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "at": 0,
+   "say": "Follow BOTH gold balls. Can you pass level 3?",
+   "caption": "Follow *BOTH* gold balls.|*Can you pass level 3?*"
+  },
+  {
+   "at": 2.8,
+   "say": "Now they're white. Watch both",
+   "caption": "Now they're white.|*Watch both*"
+  },
+  {
+   "at": 8,
+   "say": "2 balls. Only 2 eyes",
+   "caption": "2 balls.|*Only 2 eyes*"
+  },
+  {
+   "at": 12.4,
+   "say": "Which 2? A, B, C or D?",
+   "caption": "Which 2?|*A, B, C or D?*"
+  },
+  {
+   "at": 15.4,
+   "say": "Got both? That was the easy one",
+   "caption": "Got both?|*That was the easy one*"
+  },
+  {
+   "at": 17.2,
+   "say": "Level 2: 6 balls, faster",
+   "caption": "Level 2:|*6 balls, faster*"
+  },
+  {
+   "at": 19.4,
+   "say": "Don't lose the second one",
+   "caption": "Don't lose|*the second one*"
+  },
+  {
+   "at": 25,
+   "say": "You know this song",
+   "caption": "You know|*this song*"
+  },
+  {
+   "at": 30.2,
+   "say": "Pick 2 letters. Quick!",
+   "caption": "Pick 2 letters.|*Quick!*"
+  },
+  {
+   "at": 33.2,
+   "say": "Both right? Or just one?",
+   "caption": "Both right?|*Or just one?*"
+  },
+  {
+   "at": 35,
+   "say": "Level 3: 8 balls. Lock on both",
+   "caption": "Level 3: 8 balls.|*Lock on both*"
+  },
+  {
+   "at": 37.2,
+   "say": "Do NOT blink",
+   "caption": "Do NOT|*blink*"
+  },
+  {
+   "at": 43,
+   "say": "Lost one already? Be honest",
+   "caption": "Lost one already?|*Be honest*"
+  },
+  {
+   "at": 47.5,
+   "say": "Hold on... almost",
+   "caption": "Hold on...|*almost*"
+  },
+  {
+   "at": 51,
+   "say": "LAST ONE: pick 2 letters!",
+   "caption": "LAST ONE:|*pick 2 letters!*"
+  },
+  {
+   "at": 54.4,
+   "say": "Did you get BOTH?",
+   "caption": "Did you get|*BOTH?*"
+  },
+  {
+   "at": 57.2,
+   "say": "What level did you pass? 1, 2 or 3?",
+   "caption": "What level did you pass?|*1, 2 or 3?*"
+  }
+ ],
+ "follow": "Next time: 3 gold balls.|Follow!",
+ "followAt": 58,
+ "followY": 1690,
+ "post": {
+  "linkedin": "Two gold balls, three levels, one famous gallop: can your eyes follow both?\n\nComputer animation.\n\n#EyeTest #Music #Animation",
+  "youtube": {
+   "title": "Follow BOTH Gold Balls 👀 Can You Pass Level 3? (Sound On) #shorts",
+   "description": "One gold ball was too easy? Now follow TWO. They turn white, they hide among 8 identical balls, and the music speeds up. Pick your 2 letters before the reveal.\n\nWhat level did you pass: 1, 2 or 3? Tell us in the comments.\n\nSubscribe: next time, 3 gold balls.\n\nMusic: William Tell Overture (finale) by Gioachino Rossini (public domain), arranged and synthesised by Call Path Notes. Computer animation.\n\n#eyetest #satisfying #bouncingball #challenge #Shorts",
+   "tags": [
+    "follow the ball",
+    "follow two balls",
+    "eye test",
+    "focus test",
+    "brain test",
+    "challenge",
+    "satisfying",
+    "bouncing ball",
+    "ball bouncing to music",
+    "william tell overture",
+    "rossini",
+    "can you follow",
+    "attention test",
+    "ball simulation",
+    "music simulation",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "Follow BOTH gold balls 👀 One was too easy, so now there are 2. What level did you pass: 1, 2 or 3? Comment it and follow for 3 gold balls 👇 Computer animation. #eyetest #satisfying #bouncingball #challenge #focus"
+ }
+}

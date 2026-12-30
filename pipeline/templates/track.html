@@ -10,12 +10,12 @@ body{margin:0}canvas{display:block}
 <script src="viral.js"></script>
 <script>
 // Eye test on a tune: one gold ball turns white among identical balls in a ring. Every note is the bounce of one of them. Freeze, letters, countdown, reveal.
-// data: {unit (seconds per sixteenth), song:[[sixteenths, midi]...], bass:[[sixteenths, midi]...], seed, levels:[{n (balls), v (px/s), from, white, stop, show, unit}]}
+// data: {unit (seconds per sixteenth), song:[[sixteenths, midi]...], bass:[[sixteenths, midi]...], seed, levels:[{n (balls), v (px/s), from, white, stop, show, unit, golds (indexes of the balls to follow, [0] by default), up (semitones)}], tints:[one colour per level]}
 // Each level plays the tune from `song` index `at`. The trajectories are straight lines between two bounces, so the ball can really be followed.
 const CX=540,CY=985,R0=455,BR=52;let END,D,SND=[],L=[];
 const NAMES='ABCDEFGH',COL=['#5CC8FF','#58E0A0','#C9F56A','#FF9A4B','#FF6BD0','#B67BFF','#FF5E6E','#6E8BFF'];
 window.setup=async tl=>{TL=tl;END=tl.duration;D=tl.data;await fonts();
-  D.levels.forEach((l,k)=>{reseed(D.seed+k*101);const notes=[];let t=l.from+.12;for(let i=l.at||0;t<l.stop-.05;i=(i+1)%D.song.length){const [n,m]=D.song[i];if(m)notes.push({t,m,len:n*l.unit});t+=n*l.unit}
+  D.levels.forEach((l,k)=>{reseed(D.seed+k*101);const notes=[];let t=l.from+.12;for(let i=l.at||0;t<l.stop-.05;i=(i+1)%D.song.length){const [n,m]=D.song[i];if(m)notes.push({t,m:m+(l.up||0),len:n*l.unit});t+=n*l.unit}
     const balls=Array.from({length:l.n},(_,i)=>{const a=i/l.n*TAU+rnd()*.5,r=.25+.5*rnd();return{hits:[{t:l.from-.001,x:Math.cos(a)*R0*r,y:Math.sin(a)*R0*r,a}],next:0}});
     const lim=R0-BR,minGap=l.gap||.42;
     // Each note goes to the ball that has waited the longest: every ball keeps a steady rhythm.
@@ -28,8 +28,8 @@ window.setup=async tl=>{TL=tl;END=tl.duration;D=tl.data;await fonts();
     // last leg: everyone stops inside the ring, well apart
     const spots=[];for(const b of balls){const h=b.hits.at(-1);let best=null;for(let j=0;j<400;j++){const a=rnd()*TAU,r=Math.sqrt(rnd())*(lim-30),X=Math.cos(a)*r,Y=Math.sin(a)*r,d=Math.hypot(X-h.x,Y-h.y);if(spots.some(s=>Math.hypot(s[0]-X,s[1]-Y)<BR*3.6))continue;const c=Math.abs(d-l.v*(l.stop-h.t));if(!best||c<best.c)best={c,x:X,y:Y}}spots.push([best.x,best.y]);b.hits.push({t:l.stop,x:best.x,y:best.y,end:1})}
     // letters read from left to right
-    const ord=balls.map((_,i)=>i).sort((a,b)=>spots[a][0]-spots[b][0]);balls.forEach((b,i)=>b.name=NAMES[ord.indexOf(i)]);L.push({...l,notes,balls,gold:l.gold||0})});
-  window.info=L.map(l=>({answer:l.balls[l.gold].name,notes:l.notes.length,free:l.notes.filter(n=>n.free).length,speeds:l.balls.map(b=>b.hits.slice(1).map((h,i)=>Math.round(Math.hypot(h.x-b.hits[i].x,h.y-b.hits[i].y)/(h.t-b.hits[i].t)))).map(v=>[Math.min(...v),Math.max(...v)])}));sound();window.setTime(0)};
+    const ord=balls.map((_,i)=>i).sort((a,b)=>spots[a][0]-spots[b][0]);balls.forEach((b,i)=>b.name=NAMES[ord.indexOf(i)]);L.push({...l,notes,balls,golds:l.golds||[l.gold||0]})});
+  window.info=L.map(l=>({answer:l.golds.map(g=>l.balls[g].name).sort().join(' + '),notes:l.notes.length,free:l.notes.filter(n=>n.free).length,speeds:l.balls.map(b=>b.hits.slice(1).map((h,i)=>Math.round(Math.hypot(h.x-b.hits[i].x,h.y-b.hits[i].y)/(h.t-b.hits[i].t)))).map(v=>[Math.min(...v),Math.max(...v)])}));sound();window.setTime(0)};
 function sound(){const s=(t,kind,o)=>{if(t>=0&&t<END)SND.push({t,kind,...o})};s(0,'pad',{gain:0});s(.02,'thud',{gain:.4});
   L.forEach((l,k)=>{l.notes.forEach(n=>{const pan=n.b==null?0:0;s(n.t,'piano',{midi:n.m,gain:.36,len:Math.max(.5,n.len*2.2)});s(n.t,'note',{midi:n.m,gain:.24,pan})});
     let t=l.from+.12+(D.pickup||0)*l.unit;for(let i=0;t<l.stop-.1;i=(i+1)%D.bass.length){const [n,b,c]=D.bass[i];if(b){s(t,'piano',{midi:b,gain:.32,len:.8});s(t,'thud',{gain:.2+.08*k});for(const m of c||[])s(t+n*l.unit/2,'piano',{midi:m,gain:.14,len:.4});s(t+n*l.unit/2,'click',{gain:.1+.04*k})}t+=n*l.unit}
@@ -41,7 +41,7 @@ function sound(){const s=(t,kind,o)=>{if(t>=0&&t<END)SND.push({t,kind,...o})};s(
 window.sounds=()=>SND;
 const pos=(b,t)=>{const H=b.hits;let i=0;while(i<H.length-1&&H[i+1].t<=t)i++;const p=H[i],n=H[i+1];if(!n)return{x:p.x,y:p.y,i,p};const u=clamp((t-p.t)/(n.t-p.t));return{x:mix(p.x,n.x,u),y:mix(p.y,n.y,u),i,p}};
 function sphere(X,Y,c,z=1,glowing=0,sq=0,a=0){x.save();x.translate(X,Y);x.rotate(a);x.scale(z*(1-sq),z*(1+sq));if(glowing){x.shadowColor=c;x.shadowBlur=60}dot(0,0,BR,c);x.shadowBlur=0;x.rotate(-a);const g=x.createRadialGradient(-13,-15,3,0,0,BR);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.4,'rgba(255,255,255,.2)');g.addColorStop(1,'rgba(10,20,50,.38)');dot(0,0,BR,g);x.restore()}
-window.setTime=t=>{let k=0;L.forEach((l,i)=>{if(t>=l.from)k=i});const l=L[k],play=t<l.stop,shown=t>=l.show,tint=['#5CC8FF','#FF9A4B','#FF5E6E'][k%3];
+window.setTime=t=>{let k=0;L.forEach((l,i)=>{if(t>=l.from)k=i});const l=L[k],play=t<l.stop,shown=t>=l.show,tint=(D.tints||['#5CC8FF','#FF9A4B','#FF5E6E'])[k%3];
   night(CY);x.save();x.globalAlpha=.16;x.fillStyle=tint;x.fillRect(0,0,1080,1920);x.restore();
   const last=[...l.notes].reverse().find(n=>n.t<=t),since=last&&play?t-last.t:9,sh=t-l.show,kk=shown?26*Math.exp(-sh*6):0;
   x.save();x.translate(kk*Math.sin(t*127),kk*Math.cos(t*113));
@@ -50,13 +50,14 @@ window.setTime=t=>{let k=0;L.forEach((l,i)=>{if(t>=l.from)k=i});const l=L[k],pla
   if(play)at(CX,CY,1+.05*Math.exp(-since*8),()=>txt(String(k+1),0,-10,430,{a:.1}));
   l.balls.forEach((b,i)=>b.hits.forEach((h,j)=>{if(!j||h.end)return;const d=t-h.t;if(d<0||d>.55)return;const u=d/.55,c=COL[(j*3+i)%8];x.globalAlpha=1-u;x.strokeStyle=c;x.lineWidth=22*(1-u)+2;x.lineCap='round';x.beginPath();x.arc(CX,CY,R0+8,h.a-.2-.1*u,h.a+.2+.1*u);x.stroke();for(let q=0;q<7;q++){const A=h.a+Math.PI+(q-3)*.36,r=40+150*Math.sqrt(u);dot(CX+h.x*1.08+Math.cos(A)*r,CY+h.y*1.08+Math.sin(A)*r,8*(1-u),c)}x.globalAlpha=1}));
   const mark=1-ramp(t,l.white,.35);
-  l.balls.forEach((b,i)=>{const p=pos(b,Math.min(t,l.stop)),me=i===l.gold,z=t<l.from+.4&&k?spring(t,l.from,.4):1,c=me?blend('#F3F6FF','#FFC21F',shown?1:mark):'#F3F6FF';
+  const order=l.balls.map((b,i)=>[b,i]);if(mark>0||shown)order.sort((a,b)=>l.golds.includes(a[1])-l.golds.includes(b[1]));   // gold is never hidden
+  order.forEach(([b,i])=>{const p=pos(b,Math.min(t,l.stop)),me=l.golds.includes(i),z=t<l.from+.4&&k?spring(t,l.from,.4):1,c=me?blend('#F3F6FF','#FFC21F',shown?1:mark):'#F3F6FF';
     if(play)for(let q=7;q>0;q--){const w=pos(b,Math.max(l.from,t-q*.016));x.globalAlpha=.05*(8-q);dot(CX+w.x,CY+w.y,BR*(1-q*.07),c)}x.globalAlpha=shown&&!me?.28:1;
     const d=p.i?t-p.p.t:9;sphere(CX+p.x,CY+p.y,c,(shown&&me?1.25+.08*Math.sin(sh*9):1)*z,me&&(mark>.05||shown),play?.22*Math.exp(-d*18):0,p.p.a||0);
     if(me&&mark>0&&play){x.globalAlpha=mark;x.strokeStyle='#FFD75E';x.lineWidth=7;x.beginPath();x.arc(CX+p.x,CY+p.y,BR+16+6*Math.sin(t*12),0,TAU);x.stroke()}x.globalAlpha=1;
     if(!play){const s=spring(t,l.stop+.08+i*.03,.35);at(CX+p.x,CY+p.y+2,s,()=>txt(b.name,0,0,62,{color:me&&shown?'#5B3A00':'#17223F',a:shown&&!me?.35:1}))}});
-  if(shown){const b=l.balls[l.gold],p=b.hits.at(-1);for(let q=0;q<3;q++){const u=(sh*.9+q/3)%1;x.globalAlpha=.7*(1-u);x.strokeStyle='#FFD75E';x.lineWidth=9*(1-u)+1;x.beginPath();x.arc(CX+p.x,CY+p.y,60+170*u,0,TAU);x.stroke()}
-    x.globalAlpha=1;if(sh<1.6){reseed(k*7+9);for(let q=0;q<90;q++){const A=rnd()*TAU,v=250+rnd()*900,r=v*(1-Math.exp(-sh*2.4))/2.4;x.globalAlpha=clamp(1.6-sh);dot(CX+p.x+Math.cos(A)*r,CY+p.y+Math.sin(A)*r+300*sh*sh,5+rnd()*9,[...COL,'#FFD75E'][q%9])}x.globalAlpha=1}}
+  if(shown)for(const g of l.golds){const b=l.balls[g],p=b.hits.at(-1);for(let q=0;q<3;q++){const u=(sh*.9+q/3)%1;x.globalAlpha=.7*(1-u);x.strokeStyle='#FFD75E';x.lineWidth=9*(1-u)+1;x.beginPath();x.arc(CX+p.x,CY+p.y,60+170*u,0,TAU);x.stroke()}
+    x.globalAlpha=1;if(sh<1.6){reseed(k*7+9+g*31);for(let q=0;q<90;q++){const A=rnd()*TAU,v=250+rnd()*900,r=v*(1-Math.exp(-sh*2.4))/2.4;x.globalAlpha=clamp(1.6-sh);dot(CX+p.x+Math.cos(A)*r,CY+p.y+Math.sin(A)*r+300*sh*sh,5+rnd()*9,[...COL,'#FFD75E'][q%9])}x.globalAlpha=1}}
   x.restore();
   shout(t,262,92);
   // countdown under the ring while everything is frozen
