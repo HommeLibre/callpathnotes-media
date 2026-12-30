@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30T06:37:30+01:00",
+ "updatedAt": "2026-12-30T06:37:40+01:00",
  "youtube": {
   "subscribers": 21,
   "views": 20262,
@@ -659,5 +659,5 @@
    "time": "18:15"
   }
  ],
- "alert": "3 vidéos retirées de YouTube avant leur sortie (192, 193, 198 « 94 % ») : à vérifier."
+ "alert": "3 vidéos programmées ne sont plus sur YouTube (192, 193, 198 « 94 % ») : à vérifier."
 }
