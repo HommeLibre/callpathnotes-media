@@ -1,49 +1,21 @@
 {
- "updatedAt": "2026-12-29T12:20:24+01:00",
+ "updatedAt": "2026-12-30T06:37:30+01:00",
  "youtube": {
-  "subscribers": 20,
-  "views": 15342,
-  "videoViews": 16062
+  "subscribers": 21,
+  "views": 20262,
+  "videoViews": 21702
  },
  "tiktok": {
-  "views": 3316,
-  "likes": 62,
-  "posts": 75
+  "views": 3385,
+  "likes": 63,
+  "posts": 77
  },
  "linkedin": {
   "reactions": 0,
-  "impressions": 187
+  "impressions": 201
  },
- "ideasPending": 3,
+ "ideasPending": 2,
  "upcoming": [
-  {
-   "id": "148-tomorrow-wrong-manual",
-   "title": "32 rulebooks, one answer",
-   "date": "2026-12-29",
-   "time": "12:15",
-   "networks": [
-    "linkedin",
-    "tiktok"
-   ]
-  },
-  {
-   "id": "193-call-endless-menu",
-   "title": "The menu that never ends",
-   "date": "2026-12-29",
-   "time": "20:30",
-   "networks": [
-    "tiktok"
-   ]
-  },
-  {
-   "id": "210-phone-rings",
-   "title": "24 phone rings that all land on one beat",
-   "date": "2026-12-30",
-   "time": "10:00",
-   "networks": [
-    "youtube"
-   ]
-  },
   {
    "id": "151-tomorrow-side-door",
    "title": "The AI summary lost one door",
@@ -51,17 +23,7 @@
    "time": "12:15",
    "networks": [
     "linkedin",
-    "tiktok",
-    "youtube"
-   ]
-  },
-  {
-   "id": "152-tomorrow-goodbye",
-   "title": "The line snaps, the AI says fail",
-   "date": "2026-12-30",
-   "time": "18:15",
-   "networks": [
-    "youtube"
+    "tiktok"
    ]
   },
   {
@@ -70,17 +32,7 @@
    "date": "2026-12-30",
    "time": "20:30",
    "networks": [
-    "tiktok",
-    "youtube"
-   ]
-  },
-  {
-   "id": "203-pause-misses",
-   "title": "Pause on 2027: Who Secretly Misses You? 💔",
-   "date": "2026-12-30",
-   "time": "21:45",
-   "networks": [
-    "youtube"
+    "tiktok"
    ]
   },
   {
@@ -91,86 +43,60 @@
    "networks": [
     "youtube"
    ]
+  },
+  {
+   "id": "154-tomorrow-refund-denied",
+   "title": "This AI found the refund button",
+   "date": "2026-12-31",
+   "time": "12:15",
+   "networks": [
+    "linkedin",
+    "tiktok",
+    "youtube"
+   ]
+  },
+  {
+   "id": "155-tomorrow-case-fields",
+   "title": "The driver needed four digits",
+   "date": "2026-12-31",
+   "time": "18:15",
+   "networks": [
+    "tiktok",
+    "youtube"
+   ]
+  },
+  {
+   "id": "194-secret-hold-music",
+   "title": "Why hold music sounds awful",
+   "date": "2026-12-31",
+   "time": "20:30",
+   "networks": [
+    "tiktok",
+    "youtube"
+   ]
+  },
+  {
+   "id": "204-pause-first-call",
+   "title": "Pause on 2027: Who Calls You First? 📞",
+   "date": "2026-12-31",
+   "time": "21:45",
+   "networks": [
+    "youtube"
+   ]
+  },
+  {
+   "id": "157-tomorrow-outage",
+   "title": "One of these Mondays is fake",
+   "date": "2027-01-01",
+   "time": "12:15",
+   "networks": [
+    "linkedin",
+    "tiktok",
+    "youtube"
+   ]
   }
  ],
  "videos": [
-  {
-   "id": "127-satisfying-rhythm",
-   "title": "12 missed calls. Everyone redials.",
-   "date": "2026-12-22",
-   "time": "06:28",
-   "tt": 0
-  },
-  {
-   "id": "126-satisfying-fold",
-   "title": "Why ask twice?",
-   "date": "2026-12-22",
-   "time": "07:33",
-   "tt": 2
-  },
-  {
-   "id": "008-friday-change",
-   "title": "One small change took the phone line down",
-   "date": "2026-12-22",
-   "time": "08:30",
-   "tt": 4
-  },
-  {
-   "id": "009-shared-greeting",
-   "title": "Test a greeting safely",
-   "date": "2026-12-22",
-   "time": "11:00",
-   "tt": 1
-  },
-  {
-   "id": "010-queue-map",
-   "title": "Why sales calls hit billing",
-   "date": "2026-12-22",
-   "time": "13:30",
-   "tt": 3
-  },
-  {
-   "id": "018-aws-call-path",
-   "title": "One call, seven AWS services",
-   "date": "2026-12-22",
-   "time": "15:30",
-   "tt": 4
-  },
-  {
-   "id": "011-holiday-hours",
-   "title": "Closed again on Monday?",
-   "date": "2026-12-22",
-   "time": "17:00",
-   "tt": 2
-  },
-  {
-   "id": "012-callback-window",
-   "title": "Which callback is due first?",
-   "date": "2026-12-22",
-   "time": "19:30",
-   "tt": 8
-  },
-  {
-   "id": "128-satisfying-domino",
-   "title": "One step fails. Watch the rest.",
-   "date": "2026-12-22",
-   "time": "20:58",
-   "tt": 1
-  },
-  {
-   "id": "019-aws-audio-path",
-   "title": "Where the audio of a call goes",
-   "date": "2026-12-22",
-   "time": "21:30",
-   "tt": 3
-  },
-  {
-   "id": "129-satisfying-weave",
-   "title": "Why the wait?",
-   "date": "2026-12-22",
-   "time": "22:52",
-   "tt": 3
-  },
   {
    "id": "013-resolution-cost",
    "title": "Cheaper calls, costlier fixes",
@@ -496,7 +422,7 @@
    "title": "Level 2: the bot eats 1,000 calls until mom calls",
    "date": "2026-12-28",
    "time": "14:46",
-   "tt": 56
+   "tt": 57
   },
   {
    "id": "146-tomorrow-workload",
@@ -525,11 +451,39 @@
    "tt": 0
   },
   {
+   "id": "221-follow-the-ball",
+   "title": "Follow the ball under the cups, 7 levels",
+   "date": "2026-12-29",
+   "time": "06:29",
+   "tt": 3
+  },
+  {
+   "id": "220-fifty-rings",
+   "title": "4 balls play a song and break 50 rings",
+   "date": "2026-12-29",
+   "time": "06:30",
+   "tt": 25
+  },
+  {
+   "id": "219-paint-battle-2",
+   "title": "Paint battle, round 2: 12 new countries, the smallest one is out",
+   "date": "2026-12-29",
+   "time": "09:06",
+   "tt": 1
+  },
+  {
+   "id": "218-ball-cancan",
+   "title": "Follow the ball: it plays the Can-Can faster and faster",
+   "date": "2026-12-29",
+   "time": "11:20",
+   "tt": 77
+  },
+  {
    "id": "148-tomorrow-wrong-manual",
    "title": "32 rulebooks, one answer",
    "date": "2026-12-29",
    "time": "12:15",
-   "tt": 0
+   "tt": 35
   },
   {
    "id": "149-tomorrow-receipt-pdf",
@@ -541,7 +495,8 @@
    "id": "193-call-endless-menu",
    "title": "The menu that never ends",
    "date": "2026-12-29",
-   "time": "20:30"
+   "time": "20:30",
+   "tt": 1
   },
   {
    "id": "202-pause-money",
@@ -579,7 +534,8 @@
    "id": "203-pause-misses",
    "title": "Pause on 2027: Who Secretly Misses You? 💔",
    "date": "2026-12-30",
-   "time": "21:45"
+   "time": "21:45",
+   "tt": 0
   },
   {
    "id": "211-two-thousand-callers",
@@ -632,13 +588,13 @@
   },
   {
    "id": "160-tomorrow-case-handoff",
-   "title": "Transferred. Wrong ticket.",
+   "title": "4 machines. Watch the TAP",
    "date": "2027-01-02",
    "time": "12:15"
   },
   {
    "id": "161-tomorrow-low-ratings",
-   "title": "Satisfaction fell. Blame the agent?",
+   "title": "3 bad ratings. Blame Zoe!",
    "date": "2027-01-02",
    "time": "18:15"
   },
@@ -659,6 +615,12 @@
    "title": "English alone won’t pick the voice.",
    "date": "2027-01-03",
    "time": "18:15"
+  },
+  {
+   "id": "222-machine-call-tower",
+   "title": "How high before it falls?",
+   "date": "2027-01-03",
+   "time": "20:30"
   },
   {
    "id": "166-tomorrow-screen-pop",
@@ -683,7 +645,19 @@
    "title": "The caller never said refund.",
    "date": "2027-01-05",
    "time": "18:15"
+  },
+  {
+   "id": "172-tomorrow-slow-lookup",
+   "title": "The bot went quiet. Why?",
+   "date": "2027-01-06",
+   "time": "12:15"
+  },
+  {
+   "id": "173-tomorrow-early-shift",
+   "title": "Two bids. One early shift.",
+   "date": "2027-01-06",
+   "time": "18:15"
   }
  ],
- "alert": "La vidéo 192 (The bot that says sorry), prévue le 28/12 à 20 h 30, n'est plus sur YouTube."
+ "alert": "3 vidéos retirées de YouTube avant leur sortie (192, 193, 198 « 94 % ») : à vérifier."
 }
