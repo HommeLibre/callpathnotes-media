@@ -19,7 +19,7 @@ window.setup=async tl=>{TL=tl;END=tl.duration;D=tl.data;await fonts();reseed(31)
   for(let t=D.turn,k=0;t<D.boom;t+=mix(.2,.06,(t-D.turn)/(D.boom-D.turn)),k++)throwAt(t,745+(rnd()-.5)*400,960+(rnd()-.5)*330,.7+.4*rnd(),1);
   for(const q of TH){e(q.land-.3,'whoosh',{gain:.1});e(q.land,'thud',{gain:q.s>2?1:.55});e(q.land+.01,'pop',{midi:q.s>2?38:50+Math.floor(q.rot*2),gain:q.s>2?1:.35})}
   e(D.big-.75,'riser',{len:.73,from:90,to:480,gain:.25});e(D.big,'slam',{gain:.9,power:1});
-  e(D.play,'crack',{gain:.5});e(D.play+.1,'click',{gain:.5});e(D.wipe,'whoosh',{gain:.5});e(D.wipe+.1,'squeak',{len:.4,gain:.12});[0,.45,.9].forEach(k=>{e(D.wipe+.75+k,'beep',{gain:.2});e(D.wipe+.8+k,'click',{gain:.5})});
+  e(D.play,'crack',{gain:.5});e(D.play+.1,'click',{gain:.5});e(D.wipe,'whoosh',{gain:.5});e(D.wipe+.1,'squeak',{len:.4,gain:.12});[0,.45,.9].forEach(k=>{e(D.wipe+.75+k,'beep',{f:[660,880],len:.12,gain:.2});e(D.wipe+.8+k,'click',{gain:.5})});
   e(D.boom-.6,'riser',{len:.58,from:120,to:700,gain:.25});e(D.boom,'boom',{gain:.9});e(D.boom,'shatter',{gain:.4});[60,64,67,72].forEach((n,j)=>e(D.boom+.7+.08*j,'bell',{midi:n+12,gain:.26}));window.info={throws:TH.length};window.setTime(0)};
 window.sounds=()=>SND;
 const rr=(s,k)=>{const v=Math.sin(s*12.9898+k*78.233)*43758.5453;return v-Math.floor(v)};
