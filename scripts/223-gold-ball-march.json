@@ -1,0 +1,757 @@
+{
+ "series": "The machine",
+ "episode": "",
+ "oneOff": true,
+ "voice": false,
+ "fps": 60,
+ "id": "223-gold-ball-march",
+ "title": "Follow the gold ball on the Turkish March",
+ "template": "track.html",
+ "seconds": 62,
+ "data": {
+  "seed": 11,
+  "unit": 0.13,
+  "pickup": 4,
+  "song": [
+   [
+    1,
+    71
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    68
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    4,
+    72
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1,
+    72
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    1,
+    72
+   ],
+   [
+    4,
+    76
+   ],
+   [
+    1,
+    77
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    1,
+    75
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    1,
+    83
+   ],
+   [
+    1,
+    81
+   ],
+   [
+    1,
+    80
+   ],
+   [
+    1,
+    81
+   ],
+   [
+    1,
+    83
+   ],
+   [
+    1,
+    81
+   ],
+   [
+    1,
+    80
+   ],
+   [
+    1,
+    81
+   ],
+   [
+    4,
+    84
+   ],
+   [
+    2,
+    81
+   ],
+   [
+    2,
+    84
+   ],
+   [
+    2,
+    83
+   ],
+   [
+    2,
+    81
+   ],
+   [
+    2,
+    79
+   ],
+   [
+    2,
+    81
+   ],
+   [
+    2,
+    83
+   ],
+   [
+    2,
+    81
+   ],
+   [
+    2,
+    79
+   ],
+   [
+    2,
+    81
+   ],
+   [
+    2,
+    83
+   ],
+   [
+    2,
+    81
+   ],
+   [
+    2,
+    79
+   ],
+   [
+    2,
+    78
+   ],
+   [
+    4,
+    76
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    68
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    4,
+    72
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1,
+    72
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    1,
+    72
+   ],
+   [
+    4,
+    76
+   ],
+   [
+    1,
+    77
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    1,
+    75
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    1,
+    83
+   ],
+   [
+    1,
+    81
+   ],
+   [
+    1,
+    80
+   ],
+   [
+    1,
+    81
+   ],
+   [
+    1,
+    83
+   ],
+   [
+    1,
+    81
+   ],
+   [
+    1,
+    80
+   ],
+   [
+    1,
+    81
+   ],
+   [
+    4,
+    84
+   ],
+   [
+    2,
+    81
+   ],
+   [
+    2,
+    84
+   ],
+   [
+    2,
+    83
+   ],
+   [
+    2,
+    81
+   ],
+   [
+    2,
+    79
+   ],
+   [
+    2,
+    81
+   ],
+   [
+    2,
+    83
+   ],
+   [
+    2,
+    81
+   ],
+   [
+    2,
+    79
+   ],
+   [
+    2,
+    81
+   ],
+   [
+    2,
+    83
+   ],
+   [
+    2,
+    81
+   ],
+   [
+    2,
+    79
+   ],
+   [
+    2,
+    78
+   ],
+   [
+    4,
+    76
+   ],
+   [
+    2,
+    76
+   ],
+   [
+    2,
+    77
+   ],
+   [
+    2,
+    79
+   ],
+   [
+    2,
+    79
+   ],
+   [
+    1,
+    81
+   ],
+   [
+    1,
+    79
+   ],
+   [
+    1,
+    77
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    4,
+    74
+   ],
+   [
+    2,
+    76
+   ],
+   [
+    2,
+    77
+   ],
+   [
+    2,
+    79
+   ],
+   [
+    2,
+    79
+   ],
+   [
+    1,
+    81
+   ],
+   [
+    1,
+    79
+   ],
+   [
+    1,
+    77
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    4,
+    74
+   ],
+   [
+    2,
+    72
+   ],
+   [
+    2,
+    74
+   ],
+   [
+    2,
+    76
+   ],
+   [
+    2,
+    76
+   ],
+   [
+    1,
+    77
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1,
+    72
+   ],
+   [
+    4,
+    71
+   ],
+   [
+    2,
+    72
+   ],
+   [
+    2,
+    74
+   ],
+   [
+    2,
+    76
+   ],
+   [
+    2,
+    76
+   ],
+   [
+    1,
+    77
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1,
+    72
+   ],
+   [
+    4,
+    71
+   ]
+  ],
+  "bass": [
+   [
+    4,
+    45,
+    [
+     57,
+     60,
+     64
+    ]
+   ],
+   [
+    4,
+    45,
+    [
+     57,
+     60,
+     64
+    ]
+   ],
+   [
+    4,
+    45,
+    [
+     57,
+     60,
+     64
+    ]
+   ],
+   [
+    4,
+    45,
+    [
+     57,
+     60,
+     64
+    ]
+   ],
+   [
+    4,
+    45,
+    [
+     57,
+     60,
+     64
+    ]
+   ],
+   [
+    4,
+    45,
+    [
+     57,
+     60,
+     64
+    ]
+   ],
+   [
+    4,
+    40,
+    [
+     55,
+     59,
+     64
+    ]
+   ],
+   [
+    4,
+    40,
+    [
+     55,
+     59,
+     64
+    ]
+   ],
+   [
+    4,
+    40,
+    [
+     55,
+     59,
+     64
+    ]
+   ],
+   [
+    4,
+    40,
+    [
+     55,
+     59,
+     64
+    ]
+   ],
+   [
+    4,
+    40,
+    [
+     55,
+     59,
+     64
+    ]
+   ],
+   [
+    4,
+    40,
+    [
+     55,
+     59,
+     64
+    ]
+   ],
+   [
+    4,
+    40,
+    [
+     55,
+     59,
+     64
+    ]
+   ],
+   [
+    4,
+    40,
+    [
+     55,
+     59,
+     64
+    ]
+   ],
+   [
+    4,
+    40,
+    [
+     55,
+     59,
+     64
+    ]
+   ],
+   [
+    4,
+    40,
+    [
+     55,
+     59,
+     64
+    ]
+   ]
+  ],
+  "levels": [
+   {
+    "n": 3,
+    "v": 620,
+    "from": 0,
+    "white": 2.6,
+    "stop": 12.4,
+    "show": 15.4,
+    "unit": 0.14
+   },
+   {
+    "n": 5,
+    "v": 800,
+    "from": 17.2,
+    "white": 19.2,
+    "stop": 30.2,
+    "show": 33.2,
+    "unit": 0.125
+   },
+   {
+    "n": 8,
+    "v": 1000,
+    "from": 35,
+    "white": 37,
+    "stop": 51,
+    "show": 54.4,
+    "unit": 0.11
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "at": 0,
+   "say": "Follow the GOLD ball. Level 3 is brutal",
+   "caption": "Follow the *GOLD* ball.|*Level 3 is brutal*"
+  },
+  {
+   "at": 2.6,
+   "say": "Now it's white. Don't blink",
+   "caption": "Now it's white.|*Don't blink*"
+  },
+  {
+   "at": 8,
+   "say": "No camera to help you",
+   "caption": "No camera|*to help you*"
+  },
+  {
+   "at": 12.4,
+   "say": "Where is it? A, B or C?",
+   "caption": "Where is it?|*A, B or C?*"
+  },
+  {
+   "at": 15.4,
+   "say": "Got it? Too easy",
+   "caption": "Got it?|*Too easy*"
+  },
+  {
+   "at": 17.2,
+   "say": "Level 2: 5 balls, faster",
+   "caption": "Level 2:|*5 balls, faster*"
+  },
+  {
+   "at": 19.2,
+   "say": "Stay on it...",
+   "caption": "Stay|*on it...*"
+  },
+  {
+   "at": 25,
+   "say": "You know this song",
+   "caption": "You know|*this song*"
+  },
+  {
+   "at": 30.2,
+   "say": "Where is it? A, B, C, D or E?",
+   "caption": "Where is it?|*A, B, C, D or E?*"
+  },
+  {
+   "at": 33.2,
+   "say": "Still in the game?",
+   "caption": "Still|*in the game?*"
+  },
+  {
+   "at": 35,
+   "say": "Level 3: 8 balls. Can you still see it?",
+   "caption": "Level 3: 8 balls.|*Can you still see it?*"
+  },
+  {
+   "at": 37,
+   "say": "Do NOT blink",
+   "caption": "Do NOT|*blink*"
+  },
+  {
+   "at": 43,
+   "say": "Lost it yet? Be honest",
+   "caption": "Lost it yet?|*Be honest*"
+  },
+  {
+   "at": 47.5,
+   "say": "Hold on... almost",
+   "caption": "Hold on...|*almost*"
+  },
+  {
+   "at": 51,
+   "say": "LAST ONE: pick a letter!",
+   "caption": "LAST ONE:|*pick a letter!*"
+  },
+  {
+   "at": 54.4,
+   "say": "Did you get it?",
+   "caption": "Did you|*get it?*"
+  },
+  {
+   "at": 57.2,
+   "say": "What level did you pass? 1, 2 or 3?",
+   "caption": "What level did you pass?|*1, 2 or 3?*"
+  }
+ ],
+ "follow": "You pick the next song.|Follow!",
+ "followAt": 58,
+ "followY": 1690,
+ "post": {
+  "linkedin": "Three levels, one gold ball, one famous tune: how long can your eyes follow it?\n\nComputer animation.\n\n#EyeTest #Music #Animation",
+  "youtube": {
+   "title": "Follow the GOLD Ball 👀 Level 3 Is BRUTAL (Sound On) #shorts",
+   "description": "You said the camera made it too easy. So: no camera, more balls, faster music. Follow the gold ball after it turns white, then pick a letter before the reveal.\n\nWhat level did you pass: 1, 2 or 3? Tell us, and pick the next song.\n\nSubscribe: you pick the next song.\n\nMusic: Rondo alla Turca (Turkish March) by Wolfgang Amadeus Mozart (public domain), arranged and synthesised by Call Path Notes. Computer animation.\n\n#eyetest #satisfying #bouncingball #challenge #Shorts",
+   "tags": [
+    "follow the ball",
+    "eye test",
+    "focus test",
+    "brain test",
+    "challenge",
+    "satisfying",
+    "bouncing ball",
+    "ball bouncing to music",
+    "turkish march",
+    "rondo alla turca",
+    "mozart",
+    "can you follow",
+    "attention test",
+    "ball simulation",
+    "music simulation",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "Follow the GOLD ball 👀 No camera to help you this time. What level did you pass: 1, 2 or 3? Comment it, pick the next song and follow 👇 Computer animation. #eyetest #satisfying #bouncingball #challenge #focus"
+ }
+}
