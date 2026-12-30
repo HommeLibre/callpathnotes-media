@@ -1,13 +1,97 @@
 {
- "collected_at": "2026-12-30T13:59:24+01:00",
+ "collected_at": "2026-12-30T23:50:37+01:00",
  "channel": {
   "id": "UC8ZPdptQ0vMn690rjvIcy9Q",
   "title": "Call Path Notes",
-  "subscribers": 22,
-  "views": 20262,
-  "videos": 85
+  "subscribers": 26,
+  "views": 22152,
+  "videos": 90
  },
  "videos": [
+  {
+   "id": "154-tomorrow-refund-denied",
+   "video_id": "-Nzf2PgB5Zo",
+   "url": "https://www.youtube.com/shorts/-Nzf2PgB5Zo",
+   "title": "This AI Found the REFUND Button 💸 #shorts",
+   "published_at": "2026-12-30T21:14:40Z",
+   "privacy": "private",
+   "publish_at": "2026-12-31T11:15:00Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "211-two-thousand-callers",
+   "video_id": "VbouVWFsDyo",
+   "url": "https://www.youtube.com/shorts/VbouVWFsDyo",
+   "title": "2,000 Beads Land Together and Draw This 🤯 Wait for 0:45 #shorts",
+   "published_at": "2026-12-30T21:14:37Z",
+   "privacy": "private",
+   "publish_at": "2026-12-31T09:00:00Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "203-pause-misses",
+   "video_id": "HNZt9myVLDU",
+   "url": "https://www.youtube.com/shorts/HNZt9myVLDU",
+   "title": "Pause on 2027: Who Secretly Misses You? 💔 #shorts",
+   "published_at": "2026-12-30T20:45:16Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 406,
+   "likes": 19,
+   "comments": 2
+  },
+  {
+   "id": "195-machine-lost-call",
+   "video_id": "fsgUw1pAEPI",
+   "url": "https://www.youtube.com/shorts/fsgUw1pAEPI",
+   "title": "Watch One Call Get Lost Forever #shorts",
+   "published_at": "2026-12-30T19:30:19Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 1,
+   "likes": 1,
+   "comments": 0
+  },
+  {
+   "id": "152-tomorrow-goodbye",
+   "video_id": "HYrFkoaB57I",
+   "url": "https://www.youtube.com/shorts/HYrFkoaB57I",
+   "title": "The Line Snaps. The AI Still Says FAIL 😳 #shorts",
+   "published_at": "2026-12-30T17:15:19Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 4,
+   "likes": 1,
+   "comments": 0
+  },
+  {
+   "id": "227-will-they-meet",
+   "video_id": "IMTHIuBz2xQ",
+   "url": "https://www.youtube.com/shorts/IMTHIuBz2xQ",
+   "title": "2 Balls, 1 Song: Will They EVER Meet? 🥹 Wait for the End #shorts",
+   "published_at": "2026-12-30T15:12:14Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 1062,
+   "likes": 14,
+   "comments": 1
+  },
+  {
+   "id": "226-two-gold-balls",
+   "video_id": "qUaNzNy9I74",
+   "url": "https://www.youtube.com/shorts/qUaNzNy9I74",
+   "title": "Follow BOTH Gold Balls 👀 Can You Pass Level 3? (Sound On) #shorts",
+   "published_at": "2026-12-30T15:10:36Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 402,
+   "likes": 3,
+   "comments": 0
+  },
   {
    "id": "151-tomorrow-side-door",
    "video_id": "fIR2wujwSIM",
@@ -16,8 +100,8 @@
    "published_at": "2026-12-30T11:15:38Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 0,
-   "likes": 0,
+   "views": 3,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -28,8 +112,8 @@
    "published_at": "2026-12-30T09:00:15Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 557,
-   "likes": 10,
+   "views": 1039,
+   "likes": 15,
    "comments": 0
   },
   {
@@ -40,8 +124,8 @@
    "published_at": "2026-12-30T08:19:00Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 2,
-   "likes": 0,
+   "views": 5,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -52,9 +136,9 @@
    "published_at": "2026-12-30T08:13:26Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1007,
-   "likes": 28,
-   "comments": 6
+   "views": 1981,
+   "likes": 52,
+   "comments": 10
   },
   {
    "id": "225-sixty-rings-2027",
@@ -64,44 +148,8 @@
    "published_at": "2026-12-30T08:10:27Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 971,
-   "likes": 10,
-   "comments": 0
-  },
-  {
-   "id": "203-pause-misses",
-   "video_id": "HNZt9myVLDU",
-   "url": "https://www.youtube.com/shorts/HNZt9myVLDU",
-   "title": "Pause on 2027: Who Secretly Misses You? 💔 #shorts",
-   "published_at": "2026-12-30T05:25:18Z",
-   "privacy": "private",
-   "publish_at": "2026-12-30T20:45:00Z",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "195-machine-lost-call",
-   "video_id": "fsgUw1pAEPI",
-   "url": "https://www.youtube.com/shorts/fsgUw1pAEPI",
-   "title": "Watch One Call Get Lost Forever #shorts",
-   "published_at": "2026-12-30T05:25:16Z",
-   "privacy": "private",
-   "publish_at": "2026-12-30T19:30:00Z",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "152-tomorrow-goodbye",
-   "video_id": "HYrFkoaB57I",
-   "url": "https://www.youtube.com/shorts/HYrFkoaB57I",
-   "title": "The Line Snaps. The AI Still Says FAIL 😳 #shorts",
-   "published_at": "2026-12-30T05:25:14Z",
-   "privacy": "private",
-   "publish_at": "2026-12-30T17:15:00Z",
-   "views": 0,
-   "likes": 0,
+   "views": 1084,
+   "likes": 11,
    "comments": 0
   },
   {
@@ -112,9 +160,9 @@
    "published_at": "2026-12-29T23:00:35Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 89,
-   "likes": 7,
-   "comments": 0
+   "views": 290,
+   "likes": 15,
+   "comments": 1
   },
   {
    "id": "202-pause-money",
@@ -124,9 +172,9 @@
    "published_at": "2026-12-29T20:45:38Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1526,
-   "likes": 51,
-   "comments": 14
+   "views": 1765,
+   "likes": 61,
+   "comments": 16
   },
   {
    "id": "149-tomorrow-receipt-pdf",
@@ -136,8 +184,8 @@
    "published_at": "2026-12-29T17:15:14Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 13,
-   "likes": 0,
+   "views": 17,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -148,8 +196,8 @@
    "published_at": "2026-12-29T11:15:30Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 939,
-   "likes": 2,
+   "views": 942,
+   "likes": 3,
    "comments": 1
   },
   {
@@ -160,8 +208,8 @@
    "published_at": "2026-12-29T10:20:22Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1122,
-   "likes": 6,
+   "views": 1116,
+   "likes": 7,
    "comments": 4
   },
   {
@@ -172,7 +220,7 @@
    "published_at": "2026-12-29T08:06:40Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 138,
+   "views": 182,
    "likes": 0,
    "comments": 0
   },
@@ -184,8 +232,8 @@
    "published_at": "2026-12-29T05:30:19Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1018,
-   "likes": 12,
+   "views": 1030,
+   "likes": 13,
    "comments": 0
   },
   {
@@ -196,8 +244,8 @@
    "published_at": "2026-12-29T05:29:19Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 162,
-   "likes": 1,
+   "views": 190,
+   "likes": 2,
    "comments": 0
   },
   {
@@ -208,8 +256,8 @@
    "published_at": "2026-12-28T19:40:35Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1917,
-   "likes": 31,
+   "views": 1946,
+   "likes": 32,
    "comments": 6
   },
   {
@@ -220,7 +268,7 @@
    "published_at": "2026-12-28T17:15:11Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 24,
+   "views": 25,
    "likes": 1,
    "comments": 0
   },
@@ -244,7 +292,7 @@
    "published_at": "2026-12-28T13:35:09Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 291,
+   "views": 289,
    "likes": 1,
    "comments": 2
   },
@@ -256,8 +304,8 @@
    "published_at": "2026-12-28T13:11:31Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1924,
-   "likes": 93,
+   "views": 1927,
+   "likes": 94,
    "comments": 26
   },
   {
@@ -268,7 +316,7 @@
    "published_at": "2026-12-28T13:10:12Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1222,
+   "views": 1235,
    "likes": 6,
    "comments": 1
   },
@@ -292,8 +340,8 @@
    "published_at": "2026-12-28T10:15:10Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1295,
-   "likes": 15,
+   "views": 1317,
+   "likes": 16,
    "comments": 1
   },
   {
@@ -328,7 +376,7 @@
    "published_at": "2026-12-27T19:34:56Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1627,
+   "views": 1651,
    "likes": 9,
    "comments": 0
   },
@@ -400,8 +448,8 @@
    "published_at": "2026-12-27T09:00:18Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 2004,
-   "likes": 31,
+   "views": 2021,
+   "likes": 32,
    "comments": 21
   },
   {
@@ -448,7 +496,7 @@
    "published_at": "2026-12-26T20:35:21Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1156,
+   "views": 1158,
    "likes": 10,
    "comments": 0
   },
@@ -472,7 +520,7 @@
    "published_at": "2026-12-26T19:00:47Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1469,
+   "views": 1475,
    "likes": 4,
    "comments": 0
   },
@@ -532,7 +580,7 @@
    "published_at": "2026-12-25T17:15:25Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 3,
+   "views": 4,
    "likes": 2,
    "comments": 0
   },
@@ -592,7 +640,7 @@
    "published_at": "2026-12-25T02:59:56Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 6,
+   "views": 7,
    "likes": 1,
    "comments": 0
   },
@@ -1000,7 +1048,7 @@
    "published_at": "2026-12-21T12:30:36Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 16,
+   "views": 17,
    "likes": 1,
    "comments": 0
   },
