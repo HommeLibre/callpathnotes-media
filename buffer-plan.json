@@ -60,6 +60,7 @@
   {"date": "2027-01-02", "time": "20:30", "id": "212-secret-upside-down-keypad", "mode": "publish", "networks": ["tiktok"]},
   {"date": "2027-01-03", "time": "12:15", "id": "163-tomorrow-free-ride", "mode": "publish", "networks": ["linkedin", "tiktok"]},
   {"date": "2027-01-03", "time": "18:15", "id": "164-tomorrow-voice-pair", "mode": "publish", "networks": ["tiktok"]},
+  {"date": "2027-01-03", "time": "20:30", "id": "222-machine-call-tower", "mode": "publish", "networks": ["tiktok"]},
   {"date": "2027-01-04", "time": "12:15", "id": "166-tomorrow-screen-pop", "mode": "publish", "networks": ["linkedin", "tiktok"]},
   {"date": "2027-01-04", "time": "18:15", "id": "167-tomorrow-new-grader", "mode": "publish", "networks": ["tiktok"]},
   {"date": "2027-01-05", "time": "12:15", "id": "169-tomorrow-stale-status", "mode": "publish", "networks": ["linkedin", "tiktok"]},
