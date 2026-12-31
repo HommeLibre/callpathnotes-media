@@ -184,7 +184,33 @@ def squeal(e):
     return (np.sin(ph) + 0.4 * np.sin(1.51 * ph)) * np.sin(np.pi * t / length) ** 0.7
 
 
-RICH = {f.__name__: f for f in (slam, boom, shatter, crack, riser, drone, piano, pop, squeak, whistle, chug, hiss, squeal)}
+def meow(e):
+    """Small kitten: a buzzy voice whose mouth opens then closes ("mew"). from/to in Hz."""
+    length = e.get("len", 0.45)
+    t = np.arange(int(SR * length)) / SR
+    u = t / length
+    f = e.get("from", 650) + (e.get("to", 850) - e.get("from", 650)) * np.sin(np.pi * np.minimum(1, u * 1.15)) ** 0.8 + 9 * np.sin(2 * np.pi * 17 * t)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    centre = 1100 + 1500 * np.sin(np.pi * u) ** 1.2
+    s = sum(np.sin(k * ph) / k ** 0.7 * (0.12 + np.exp(-((k * f - centre) / 700) ** 2)) for k in range(1, 9))
+    return 0.6 * s * np.minimum(1, t / 0.035) * np.minimum(1, (length - t) / 0.14) ** 1.3
+
+
+def poof(e):
+    """Something soft lands in powder snow."""
+    t = np.arange(int(SR * 0.5)) / SR
+    return (noise_band(len(t), 250, 2600) * np.exp(-t * 13) + 0.35 * noise_band(len(t), 3000, 9000) * np.exp(-t * 9)) * np.minimum(1, t / 0.006)
+
+
+def boing(e):
+    """Spring: a tone that climbs while it wobbles."""
+    t = np.arange(int(SR * 0.6)) / SR
+    f = e.get("from", 200) * (1 + 0.9 * t / 0.6) * (1 + 0.16 * np.sin(2 * np.pi * 15 * t) * np.exp(-t * 3))
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    return (np.sin(ph) + 0.4 * np.sin(2 * ph) + 0.2 * np.sin(3 * ph)) * np.exp(-t * 6) * np.minimum(1, t / 0.003)
+
+
+RICH = {f.__name__: f for f in (slam, boom, shatter, crack, riser, drone, piano, pop, squeak, whistle, chug, hiss, squeal, meow, poof, boing)}
 
 
 def voice(event):

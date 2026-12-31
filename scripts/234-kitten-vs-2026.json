@@ -1,0 +1,573 @@
+{
+ "series": "The machine",
+ "episode": "",
+ "oneOff": true,
+ "voice": false,
+ "webgl": true,
+ "fps": 60,
+ "id": "234-kitten-vs-2026",
+ "title": "This kitten must squash 2026",
+ "template": "kitten.html",
+ "seconds": 62.5,
+ "data": {
+  "q": 0.47,
+  "start": 0.1,
+  "song": [
+   [
+    1,
+    60
+   ],
+   [
+    1.5,
+    65
+   ],
+   [
+    0.5,
+    65
+   ],
+   [
+    1,
+    65
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1.5,
+    67
+   ],
+   [
+    0.5,
+    65
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1.5,
+    65
+   ],
+   [
+    0.5,
+    65
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    72
+   ],
+   [
+    3,
+    74
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1.5,
+    72
+   ],
+   [
+    0.5,
+    69
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    65
+   ],
+   [
+    1.5,
+    67
+   ],
+   [
+    0.5,
+    65
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1.5,
+    65
+   ],
+   [
+    0.5,
+    62
+   ],
+   [
+    1,
+    62
+   ],
+   [
+    1,
+    60
+   ],
+   [
+    3,
+    65
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1.5,
+    72
+   ],
+   [
+    0.5,
+    69
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    65
+   ],
+   [
+    1.5,
+    67
+   ],
+   [
+    0.5,
+    65
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1.5,
+    72
+   ],
+   [
+    0.5,
+    69
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    72
+   ],
+   [
+    3,
+    74
+   ],
+   [
+    1,
+    77
+   ],
+   [
+    1.5,
+    72
+   ],
+   [
+    0.5,
+    69
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    65
+   ],
+   [
+    1.5,
+    67
+   ],
+   [
+    0.5,
+    65
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1.5,
+    65
+   ],
+   [
+    0.5,
+    62
+   ],
+   [
+    1,
+    62
+   ],
+   [
+    1,
+    60
+   ],
+   [
+    3,
+    65
+   ]
+  ],
+  "chords": [
+   [
+    1,
+    [
+     36
+    ]
+   ],
+   [
+    4,
+    [
+     41,
+     57,
+     60
+    ]
+   ],
+   [
+    4,
+    [
+     36,
+     55,
+     58
+    ]
+   ],
+   [
+    4,
+    [
+     41,
+     57,
+     60
+    ]
+   ],
+   [
+    4,
+    [
+     46,
+     58,
+     62
+    ]
+   ],
+   [
+    4,
+    [
+     41,
+     57,
+     60
+    ]
+   ],
+   [
+    4,
+    [
+     36,
+     55,
+     58
+    ]
+   ],
+   [
+    2,
+    [
+     46,
+     58,
+     62
+    ]
+   ],
+   [
+    2,
+    [
+     36,
+     55,
+     58
+    ]
+   ],
+   [
+    4,
+    [
+     41,
+     57,
+     60
+    ]
+   ],
+   [
+    4,
+    [
+     41,
+     57,
+     60
+    ]
+   ],
+   [
+    4,
+    [
+     36,
+     55,
+     58
+    ]
+   ],
+   [
+    4,
+    [
+     41,
+     57,
+     60
+    ]
+   ],
+   [
+    4,
+    [
+     46,
+     58,
+     62
+    ]
+   ],
+   [
+    4,
+    [
+     41,
+     57,
+     60
+    ]
+   ],
+   [
+    4,
+    [
+     36,
+     55,
+     58
+    ]
+   ],
+   [
+    2,
+    [
+     46,
+     58,
+     62
+    ]
+   ],
+   [
+    2,
+    [
+     36,
+     55,
+     58
+    ]
+   ],
+   [
+    3,
+    [
+     41,
+     57,
+     60
+    ]
+   ]
+  ],
+  "words": [
+   {
+    "text": "STRESS",
+    "colors": [
+     [
+      "#FF5A4E",
+      "#7E1420",
+      "#FFD0C4"
+     ]
+    ]
+   },
+   {
+    "text": "BILLS",
+    "colors": [
+     [
+      "#46C27A",
+      "#0E5238",
+      "#D8FFE4"
+     ],
+     [
+      "#2FA7C9",
+      "#0C3F62",
+      "#D2F6FF"
+     ]
+    ]
+   },
+   {
+    "text": "DRAMA",
+    "colors": [
+     [
+      "#A766F0",
+      "#3B1672",
+      "#EBD6FF"
+     ]
+    ]
+   },
+   {
+    "text": "MONDAY",
+    "colors": [
+     [
+      "#3F86F5",
+      "#122C7C",
+      "#D3E6FF"
+     ]
+    ]
+   },
+   {
+    "text": "BAD",
+    "colors": [
+     [
+      "#5B5F78",
+      "#1B1C2E",
+      "#D5D8EA"
+     ]
+    ]
+   },
+   {
+    "text": "LUCK",
+    "colors": [
+     [
+      "#5B5F78",
+      "#1B1C2E",
+      "#D5D8EA"
+     ]
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "at": 0,
+   "say": "This kitten must squash 2026",
+   "caption": "This kitten must|*squash 2026*"
+  },
+  {
+   "at": 2.92,
+   "say": "2026 is too strong!",
+   "caption": "2026 is|*too strong!*"
+  },
+  {
+   "at": 5.27,
+   "say": "So it trains. Stomp STRESS",
+   "caption": "So it trains.|*Stomp STRESS*"
+  },
+  {
+   "at": 10.44,
+   "say": "Every squash makes it FLUFFIER",
+   "caption": "Every squash makes|*it FLUFFIER*"
+  },
+  {
+   "at": 15.14,
+   "say": "DRAMA? Wait for it...",
+   "caption": "DRAMA?|*Wait for it...*"
+  },
+  {
+   "at": 17.49,
+   "say": "FLAT.",
+   "caption": "*FLAT.*"
+  },
+  {
+   "at": 18.9,
+   "say": "MONDAY always comes back",
+   "caption": "MONDAY always|*comes back*"
+  },
+  {
+   "at": 25.01,
+   "say": "Stay down!",
+   "caption": "*Stay down!*"
+  },
+  {
+   "at": 26.42,
+   "say": "Bad luck? Not in 2027",
+   "caption": "Bad luck?|*Not in 2027*"
+  },
+  {
+   "at": 30.65,
+   "say": "MAXIMUM FLUFF",
+   "caption": "*MAXIMUM FLUFF*"
+  },
+  {
+   "at": 32.53,
+   "say": "Now... 2026 Watch the wiggle",
+   "caption": "Now... 2026|*Watch the wiggle*"
+  },
+  {
+   "at": 36.44,
+   "say": "BYE, 2026!",
+   "caption": "*BYE, 2026!*"
+  },
+  {
+   "at": 38.64,
+   "say": "Pull the rope 3... 2... 1...",
+   "caption": "Pull the rope|*3... 2... 1...*"
+  },
+  {
+   "at": 41.93,
+   "say": "HAPPY NEW YEAR!",
+   "caption": "*HAPPY|NEW YEAR!*"
+  },
+  {
+   "at": 49.45,
+   "say": "Someone sent you this kitten",
+   "caption": "Someone sent you|*this kitten*"
+  },
+  {
+   "at": 55.09,
+   "say": "What should it squash next?",
+   "caption": "What should it|*squash next?*"
+  }
+ ],
+ "follow": "You pick what it|squashes next. Follow!",
+ "followAt": 56.03,
+ "followY": 1700,
+ "post": {
+  "linkedin": "One small kitten against 2026. It trains on STRESS, BILLS, DRAMA and MONDAY, then flattens the year.\n\nWhat should it squash next?\n\nComputer animation.\n\n#HappyNewYear #2027 #Animation",
+  "youtube": {
+   "title": "This Kitten Must Squash 2026 🐾 Watch It Get FLUFFIER #shorts",
+   "description": "2026 is too strong for one small kitten. So it trains: STRESS, BILLS, DRAMA, MONDAY, BAD LUCK. Every squash makes it fluffier... then comes the wiggle.\n\nHappy New Year 2027! Send this kitten to someone who needs it.\n\nWhat should it squash next? Write ONE word in the comments. Subscribe: you pick the next one.\n\nMusic: Auld Lang Syne (traditional), arranged and synthesised by Call Path Notes. Computer animation.\n\n#happynewyear #2027 #kitten #satisfying #Shorts",
+   "tags": [
+    "happy new year 2027",
+    "new year 2027",
+    "2027",
+    "cute kitten",
+    "kitten",
+    "cat",
+    "cute cat",
+    "kitten animation",
+    "satisfying",
+    "oddly satisfying",
+    "squash",
+    "balloon",
+    "goodbye 2026",
+    "new year countdown",
+    "3d animation",
+    "fluffy cat",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "This kitten must squash 2026 🐾 Every squash makes it FLUFFIER. What should it squash next? 👇 One word, and follow: you pick the next one. Send it to someone for 2027 ❤️ Computer animation. #happynewyear #2027 #kitten #satisfying #cat"
+ }
+}
