@@ -150,7 +150,41 @@ def squeak(e):
     return 0.6 * s * np.minimum(1, t / 0.012) * np.minimum(1, (length - t) / 0.05)
 
 
-RICH = {f.__name__: f for f in (slam, boom, shatter, crack, riser, drone, piano, pop, squeak)}
+def whistle(e):
+    """Steam whistle: a warm chord of three pipes with breath, a small scoop up at the start and down at the end."""
+    length = e.get("len", 1.6)
+    t = np.arange(int(SR * length)) / SR
+    bend = 1 - 0.07 * np.exp(-t * 14) - 0.09 * np.maximum(0, (t - length + 0.35) / 0.35) ** 2
+    s = np.zeros(len(t))
+    for f, g in ((466, 1), (554, 0.85), (698, 0.7)):
+        ph = 2 * np.pi * np.cumsum(f * bend * (1 + 0.004 * np.sin(2 * np.pi * 5.5 * t))) / SR
+        s += g * (np.sin(ph) + 0.35 * np.sin(2 * ph) + 0.15 * np.sin(3 * ph))
+    s = s / 2.5 + 0.25 * noise_band(len(t), 500, 4500)
+    return s * np.minimum(1, t / 0.06) * np.minimum(1, (length - t) / 0.3)
+
+
+def chug(e):
+    """One puff of a steam engine. up=True for the heavier beat."""
+    t = np.arange(int(SR * 0.34)) / SR
+    return (noise_band(len(t), 180, 2400) * np.exp(-t * 15) + (0.7 if e.get("up") else 0.4) * np.sin(2 * np.pi * 62 * t) * np.exp(-t * 13)) * np.minimum(1, t / 0.012)
+
+
+def hiss(e):
+    length = e.get("len", 2)
+    t = np.arange(int(SR * length)) / SR
+    return noise_band(len(t), 1800, 9000) * np.minimum(1, t / 0.12) * (1 - t / length) ** 1.6
+
+
+def squeal(e):
+    """Brakes."""
+    length = e.get("len", 1.2)
+    t = np.arange(int(SR * length)) / SR
+    f = 2300 - 500 * t / length + 25 * np.sin(2 * np.pi * 17 * t)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    return (np.sin(ph) + 0.4 * np.sin(1.51 * ph)) * np.sin(np.pi * t / length) ** 0.7
+
+
+RICH = {f.__name__: f for f in (slam, boom, shatter, crack, riser, drone, piano, pop, squeak, whistle, chug, hiss, squeal)}
 
 
 def voice(event):

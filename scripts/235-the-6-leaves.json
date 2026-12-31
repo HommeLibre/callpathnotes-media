@@ -1,0 +1,488 @@
+{
+ "id": "235-the-6-leaves",
+ "title": "The 6 of 2026 takes the last train, and the 7 arrives at midnight",
+ "series": "The machine",
+ "episode": "",
+ "template": "train.html",
+ "webgl": true,
+ "oneOff": true,
+ "voice": false,
+ "fps": 30,
+ "seconds": 62,
+ "data": {
+  "song": [
+   [
+    1,
+    60
+   ],
+   [
+    1.5,
+    65
+   ],
+   [
+    0.5,
+    65
+   ],
+   [
+    1,
+    65
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1.5,
+    67
+   ],
+   [
+    0.5,
+    65
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1.5,
+    65
+   ],
+   [
+    0.5,
+    65
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    72
+   ],
+   [
+    3,
+    74
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1.5,
+    72
+   ],
+   [
+    0.5,
+    69
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    65
+   ],
+   [
+    1.5,
+    67
+   ],
+   [
+    0.5,
+    65
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1.5,
+    65
+   ],
+   [
+    0.5,
+    62
+   ],
+   [
+    1,
+    62
+   ],
+   [
+    1,
+    60
+   ],
+   [
+    3,
+    65
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1.5,
+    72
+   ],
+   [
+    0.5,
+    69
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    65
+   ],
+   [
+    1.5,
+    67
+   ],
+   [
+    0.5,
+    65
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1.5,
+    72
+   ],
+   [
+    0.5,
+    69
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    72
+   ],
+   [
+    3,
+    74
+   ],
+   [
+    1,
+    77
+   ],
+   [
+    1.5,
+    72
+   ],
+   [
+    0.5,
+    69
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    65
+   ],
+   [
+    1.5,
+    67
+   ],
+   [
+    0.5,
+    65
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1.5,
+    65
+   ],
+   [
+    0.5,
+    62
+   ],
+   [
+    1,
+    62
+   ],
+   [
+    1,
+    60
+   ],
+   [
+    3,
+    65
+   ]
+  ],
+  "chords": [
+   [
+    1,
+    [
+     36
+    ]
+   ],
+   [
+    4,
+    [
+     41,
+     57,
+     60
+    ]
+   ],
+   [
+    4,
+    [
+     36,
+     55,
+     58
+    ]
+   ],
+   [
+    4,
+    [
+     41,
+     57,
+     60
+    ]
+   ],
+   [
+    4,
+    [
+     46,
+     58,
+     62
+    ]
+   ],
+   [
+    4,
+    [
+     41,
+     57,
+     60
+    ]
+   ],
+   [
+    4,
+    [
+     36,
+     55,
+     58
+    ]
+   ],
+   [
+    2,
+    [
+     46,
+     58,
+     62
+    ]
+   ],
+   [
+    2,
+    [
+     36,
+     55,
+     58
+    ]
+   ],
+   [
+    4,
+    [
+     41,
+     57,
+     60
+    ]
+   ],
+   [
+    4,
+    [
+     41,
+     57,
+     60
+    ]
+   ],
+   [
+    4,
+    [
+     36,
+     55,
+     58
+    ]
+   ],
+   [
+    4,
+    [
+     41,
+     57,
+     60
+    ]
+   ],
+   [
+    4,
+    [
+     46,
+     58,
+     62
+    ]
+   ],
+   [
+    4,
+    [
+     41,
+     57,
+     60
+    ]
+   ],
+   [
+    4,
+    [
+     36,
+     55,
+     58
+    ]
+   ],
+   [
+    2,
+    [
+     46,
+     58,
+     62
+    ]
+   ],
+   [
+    2,
+    [
+     36,
+     55,
+     58
+    ]
+   ],
+   [
+    3,
+    [
+     41,
+     57,
+     60
+    ]
+   ]
+  ]
+ },
+ "scenes": [
+  {
+   "at": 0,
+   "say": "The 6 has to leave tonight",
+   "caption": "The *6* has|to leave tonight"
+  },
+  {
+   "at": 5.6,
+   "say": "One last hug",
+   "caption": "One last|*hug*"
+  },
+  {
+   "at": 12.2,
+   "say": "What should it take away?",
+   "caption": "What should it|*take away?*"
+  },
+  {
+   "at": 17.5,
+   "say": "Goodbye, 2026",
+   "caption": "Goodbye,|*2026*"
+  },
+  {
+   "at": 21.8,
+   "say": "Thank you for everything",
+   "caption": "Thank you|*for everything*"
+  },
+  {
+   "at": 25.6,
+   "say": "1 minute to midnight",
+   "caption": "1 minute|*to midnight*"
+  },
+  {
+   "at": 29,
+   "say": "And still no 7...",
+   "caption": "And still|*no 7...*"
+  },
+  {
+   "at": 32.4,
+   "say": "Wait. Listen!",
+   "caption": "Wait.|*Listen!*"
+  },
+  {
+   "at": 38.6,
+   "say": "It's the 7!",
+   "caption": "It's|*the 7!*"
+  },
+  {
+   "at": 43.1,
+   "say": "Run, little 7!",
+   "caption": "Run,|*little 7!*"
+  },
+  {
+   "at": 47.6,
+   "say": "3 2 1",
+   "caption": "3 2 1"
+  },
+  {
+   "at": 50.6,
+   "say": "Happy New Year 2027!",
+   "caption": "Happy New Year|*2027!*"
+  },
+  {
+   "at": 54.9,
+   "say": "Send this to someone you love",
+   "caption": "Send this to someone|*you love*"
+  }
+ ],
+ "follow": "You pick the next story.|Follow!",
+ "followAt": 57.2,
+ "followY": 1690,
+ "post": {
+  "linkedin": "The 6 of 2026 takes the last train. At midnight, someone else steps off.\n\nHappy New Year 2027.\n\nComputer animation.\n\n#HappyNewYear #2027 #Animation",
+  "youtube": {
+   "title": "The 6 Has to Leave... Watch Who Arrives at Midnight 🚂 Happy New Year 2027 #shorts",
+   "description": "It is 11:55 PM on December 31. The 6 of 2026 hugs its friends, takes its suitcase and gets on the last train. 2, 0 and 2 are alone on the platform, one minute to midnight... then a light appears.\n\nWhat should 2026 take away in its suitcase? Tell us in the comments, and send this to someone you love.\n\nSubscribe: you pick the next story.\n\nMusic: Auld Lang Syne (traditional), arranged and synthesised by Call Path Notes. Computer animation, original characters and pictures.\n\n#happynewyear #2027 #newyear #animation #Shorts",
+   "tags": [
+    "happy new year 2027",
+    "2027",
+    "happy new year",
+    "new year 2027",
+    "goodbye 2026",
+    "new year countdown",
+    "new year animation",
+    "2026 to 2027",
+    "new year wishes",
+    "cute animation",
+    "3d animation",
+    "train",
+    "auld lang syne",
+    "midnight",
+    "fireworks",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "The 6 has to leave tonight 🥹🚂 Watch who arrives at midnight. What should 2026 take away in its suitcase? Comment it, send this to someone you love and follow 👇 Computer animation. #happynewyear #2027 #newyear #goodbye2026 #animation"
+ }
+}
