@@ -1,0 +1,604 @@
+{
+ "series": "The machine",
+ "episode": "",
+ "oneOff": true,
+ "voice": false,
+ "fps": 60,
+ "id": "233-love-money-luck-2027",
+ "title": "Follow love, money and luck: catch all 3 for 2027",
+ "template": "track.html",
+ "seconds": 62,
+ "data": {
+  "seed": 27,
+  "unit": 0.13,
+  "pickup": 2,
+  "tints": [
+   "#FF6BA8",
+   "#FFB02E",
+   "#3FCF8E"
+  ],
+  "song": [
+   [
+    2,
+    69
+   ],
+   [
+    2,
+    73
+   ],
+   [
+    2,
+    73
+   ],
+   [
+    2,
+    73
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    6,
+    76
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    2,
+    73
+   ],
+   [
+    2,
+    73
+   ],
+   [
+    2,
+    73
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    6,
+    76
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    2,
+    73
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    2,
+    74
+   ],
+   [
+    2,
+    73
+   ],
+   [
+    4,
+    71
+   ],
+   [
+    2,
+    68
+   ],
+   [
+    2,
+    69
+   ],
+   [
+    2,
+    76
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1,
+    73
+   ],
+   [
+    2,
+    74
+   ],
+   [
+    2,
+    76
+   ],
+   [
+    2,
+    78
+   ],
+   [
+    4,
+    76
+   ],
+   [
+    2,
+    69
+   ],
+   [
+    2,
+    76
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1,
+    73
+   ],
+   [
+    2,
+    74
+   ],
+   [
+    2,
+    76
+   ],
+   [
+    2,
+    78
+   ],
+   [
+    4,
+    76
+   ],
+   [
+    2,
+    69
+   ],
+   [
+    2,
+    78
+   ],
+   [
+    2,
+    76
+   ],
+   [
+    2,
+    74
+   ],
+   [
+    1,
+    73
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    2,
+    69
+   ],
+   [
+    4,
+    71
+   ],
+   [
+    2,
+    69
+   ]
+  ],
+  "bass": [
+   [
+    4,
+    45,
+    [
+     57,
+     61,
+     64
+    ]
+   ],
+   [
+    4,
+    45,
+    [
+     57,
+     61,
+     64
+    ]
+   ],
+   [
+    4,
+    45,
+    [
+     57,
+     61,
+     64
+    ]
+   ],
+   [
+    4,
+    45,
+    [
+     57,
+     61,
+     64
+    ]
+   ],
+   [
+    4,
+    45,
+    [
+     57,
+     61,
+     64
+    ]
+   ],
+   [
+    4,
+    45,
+    [
+     57,
+     61,
+     64
+    ]
+   ],
+   [
+    4,
+    45,
+    [
+     57,
+     61,
+     64
+    ]
+   ],
+   [
+    4,
+    45,
+    [
+     57,
+     61,
+     64
+    ]
+   ],
+   [
+    4,
+    45,
+    [
+     57,
+     61,
+     64
+    ]
+   ],
+   [
+    4,
+    38,
+    [
+     57,
+     62,
+     66
+    ]
+   ],
+   [
+    4,
+    40,
+    [
+     56,
+     59,
+     62
+    ]
+   ],
+   [
+    4,
+    40,
+    [
+     56,
+     59,
+     62
+    ]
+   ],
+   [
+    4,
+    45,
+    [
+     57,
+     61,
+     64
+    ]
+   ],
+   [
+    4,
+    38,
+    [
+     57,
+     62,
+     66
+    ]
+   ],
+   [
+    4,
+    38,
+    [
+     57,
+     62,
+     66
+    ]
+   ],
+   [
+    4,
+    45,
+    [
+     57,
+     61,
+     64
+    ]
+   ],
+   [
+    4,
+    45,
+    [
+     57,
+     61,
+     64
+    ]
+   ],
+   [
+    4,
+    38,
+    [
+     57,
+     62,
+     66
+    ]
+   ],
+   [
+    4,
+    38,
+    [
+     57,
+     62,
+     66
+    ]
+   ],
+   [
+    4,
+    45,
+    [
+     57,
+     61,
+     64
+    ]
+   ],
+   [
+    4,
+    38,
+    [
+     57,
+     62,
+     66
+    ]
+   ],
+   [
+    4,
+    38,
+    [
+     57,
+     62,
+     66
+    ]
+   ],
+   [
+    4,
+    40,
+    [
+     56,
+     59,
+     62
+    ]
+   ],
+   [
+    4,
+    40,
+    [
+     56,
+     59,
+     62
+    ]
+   ]
+  ],
+  "levels": [
+   {
+    "n": 5,
+    "golds": [
+     0,
+     1,
+     2
+    ],
+    "v": 520,
+    "from": 0,
+    "white": 3.2,
+    "stop": 12.4,
+    "show": 15.4,
+    "unit": 0.15
+   },
+   {
+    "n": 6,
+    "golds": [
+     0,
+     1,
+     2
+    ],
+    "v": 640,
+    "from": 17.2,
+    "white": 20,
+    "stop": 30.2,
+    "show": 33.2,
+    "unit": 0.135,
+    "up": 0
+   },
+   {
+    "n": 8,
+    "golds": [
+     0,
+     1,
+     2
+    ],
+    "v": 800,
+    "from": 35,
+    "white": 38,
+    "stop": 51,
+    "show": 54.4,
+    "unit": 0.12,
+    "up": 12
+   }
+  ],
+  "marks": [
+   "❤️",
+   "💰",
+   "🍀"
+  ]
+ },
+ "scenes": [
+  {
+   "at": 0,
+   "say": "LOVE, MONEY, LUCK. Catch all 3 for 2027",
+   "caption": "LOVE, MONEY, LUCK.|*Catch all 3 for 2027*"
+  },
+  {
+   "at": 3.2,
+   "say": "Now they're white. Don't lose them",
+   "caption": "Now they're white.|*Don't lose them*"
+  },
+  {
+   "at": 8,
+   "say": "3 balls. Only 2 eyes",
+   "caption": "3 balls.|*Only 2 eyes*"
+  },
+  {
+   "at": 12.4,
+   "say": "Pick 3 letters. Quick!",
+   "caption": "Pick 3 letters.|*Quick!*"
+  },
+  {
+   "at": 15.4,
+   "say": "Which one did you lose?",
+   "caption": "Which one|*did you lose?*"
+  },
+  {
+   "at": 17.2,
+   "say": "Level 2: 6 balls, faster",
+   "caption": "Level 2:|*6 balls, faster*"
+  },
+  {
+   "at": 20,
+   "say": "Don't lose the money",
+   "caption": "Don't lose|*the money*"
+  },
+  {
+   "at": 25,
+   "say": "You know this song",
+   "caption": "You know|*this song*"
+  },
+  {
+   "at": 30.2,
+   "say": "Pick 3 letters. Quick!",
+   "caption": "Pick 3 letters.|*Quick!*"
+  },
+  {
+   "at": 33.2,
+   "say": "Love, money, luck: all 3?",
+   "caption": "Love, money, luck:|*all 3?*"
+  },
+  {
+   "at": 35,
+   "say": "Level 3: 8 balls. This is your 2027",
+   "caption": "Level 3: 8 balls.|*This is your 2027*"
+  },
+  {
+   "at": 38,
+   "say": "Do NOT blink",
+   "caption": "Do NOT|*blink*"
+  },
+  {
+   "at": 43,
+   "say": "Lost one already? Be honest",
+   "caption": "Lost one already?|*Be honest*"
+  },
+  {
+   "at": 47.5,
+   "say": "Hold on... almost",
+   "caption": "Hold on...|*almost*"
+  },
+  {
+   "at": 51,
+   "say": "LAST ONE: pick 3 letters!",
+   "caption": "LAST ONE:|*pick 3 letters!*"
+  },
+  {
+   "at": 54.4,
+   "say": "What do you take into 2027?",
+   "caption": "What do you take|*into 2027?*"
+  },
+  {
+   "at": 57.2,
+   "say": "Love, money or luck? Comment yours",
+   "caption": "Love, money or luck?|*Comment yours*"
+  }
+ ],
+ "follow": "You pick the next song.|Follow!",
+ "followAt": 58,
+ "followY": 1690,
+ "post": {
+  "linkedin": "Love, money, luck: three gold balls, one famous spring tune. Can you take all three into 2027?\n\nJust for fun. Computer animation.\n\n#2027 #EyeTest #Animation",
+  "youtube": {
+   "title": "LOVE, MONEY or LUCK? Catch All 3 for 2027 👀 #shorts",
+   "description": "Three gold balls: love, money and luck. They turn white, they hide among identical balls, and the music speeds up. Follow all three and pick your letters before the reveal: what you still have at level 3 is what you take into 2027.\n\nLove, money or luck: what did you keep? Tell us in the comments.\n\nSubscribe: you pick the next song.\n\nJust for fun. Music: Spring (The Four Seasons) by Antonio Vivaldi (public domain), arranged and synthesised by Call Path Notes. Computer animation.\n\n#2027 #eyetest #satisfying #challenge #Shorts",
+   "tags": [
+    "2027",
+    "new year 2027",
+    "love money luck",
+    "follow the ball",
+    "follow three balls",
+    "eye test",
+    "focus test",
+    "brain test",
+    "challenge",
+    "satisfying",
+    "bouncing ball",
+    "ball bouncing to music",
+    "vivaldi spring",
+    "four seasons",
+    "attention test",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "LOVE ❤️ MONEY 💰 LUCK 🍀 Catch all 3 for 2027 👀 Which one did you lose? Comment what you keep, and follow 👇 Just for fun. Computer animation. #2027 #newyear #eyetest #satisfying #challenge"
+ }
+}

@@ -10,7 +10,7 @@ body{margin:0}canvas{display:block}
 <script src="viral.js"></script>
 <script>
 // Eye test on a tune: one gold ball turns white among identical balls in a ring. Every note is the bounce of one of them. Freeze, letters, countdown, reveal.
-// data: {unit (seconds per sixteenth), song:[[sixteenths, midi]...], bass:[[sixteenths, midi]...], seed, levels:[{n (balls), v (px/s), from, white, stop, show, unit, golds (indexes of the balls to follow, [0] by default), up (semitones)}], tints:[one colour per level]}
+// data: {unit (seconds per sixteenth), song:[[sixteenths, midi]...], bass:[[sixteenths, midi]...], seed, levels:[{n (balls), v (px/s), from, white, stop, show, unit, golds (indexes of the balls to follow, [0] by default), up (semitones)}], tints:[one colour per level], marks:[emoji drawn on each ball to follow, before it turns white and after the reveal]}
 // Each level plays the tune from `song` index `at`. The trajectories are straight lines between two bounces, so the ball can really be followed.
 const CX=540,CY=985,R0=455,BR=52;let END,D,SND=[],L=[];
 const NAMES='ABCDEFGH',COL=['#5CC8FF','#58E0A0','#C9F56A','#FF9A4B','#FF6BD0','#B67BFF','#FF5E6E','#6E8BFF'];
@@ -55,6 +55,7 @@ window.setTime=t=>{let k=0;L.forEach((l,i)=>{if(t>=l.from)k=i});const l=L[k],pla
     if(play)for(let q=7;q>0;q--){const w=pos(b,Math.max(l.from,t-q*.016));x.globalAlpha=.05*(8-q);dot(CX+w.x,CY+w.y,BR*(1-q*.07),c)}x.globalAlpha=shown&&!me?.28:1;
     const d=p.i?t-p.p.t:9;sphere(CX+p.x,CY+p.y,c,(shown&&me?1.25+.08*Math.sin(sh*9):1)*z,me&&(mark>.05||shown),play?.22*Math.exp(-d*18):0,p.p.a||0);
     if(me&&mark>0&&play){x.globalAlpha=mark;x.strokeStyle='#FFD75E';x.lineWidth=7;x.beginPath();x.arc(CX+p.x,CY+p.y,BR+16+6*Math.sin(t*12),0,TAU);x.stroke()}x.globalAlpha=1;
+    const g0=D.marks&&me?l.golds.indexOf(i):-1;if(g0>=0&&mark>0&&play)emoji(D.marks[g0],CX+p.x,CY+p.y,66,0,mark);if(g0>=0&&shown){const z=spring(t,l.show+.25+g0*.18,.4);if(z>0)emoji(D.marks[g0],CX+p.x,CY+p.y-112,104*z)}
     if(!play){const s=spring(t,l.stop+.08+i*.03,.35);at(CX+p.x,CY+p.y+2,s,()=>txt(b.name,0,0,62,{color:me&&shown?'#5B3A00':'#17223F',a:shown&&!me?.35:1}))}});
   if(shown)for(const g of l.golds){const b=l.balls[g],p=b.hits.at(-1);for(let q=0;q<3;q++){const u=(sh*.9+q/3)%1;x.globalAlpha=.7*(1-u);x.strokeStyle='#FFD75E';x.lineWidth=9*(1-u)+1;x.beginPath();x.arc(CX+p.x,CY+p.y,60+170*u,0,TAU);x.stroke()}
     x.globalAlpha=1;if(sh<1.6){reseed(k*7+9+g*31);for(let q=0;q<90;q++){const A=rnd()*TAU,v=250+rnd()*900,r=v*(1-Math.exp(-sh*2.4))/2.4;x.globalAlpha=clamp(1.6-sh);dot(CX+p.x+Math.cos(A)*r,CY+p.y+Math.sin(A)*r+300*sh*sh,5+rnd()*9,[...COL,'#FFD75E'][q%9])}x.globalAlpha=1}}
