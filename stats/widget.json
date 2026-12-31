@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T06:30:26+01:00",
+ "updatedAt": "2026-12-31T12:19:49+01:00",
  "youtube": {
   "subscribers": 26,
   "views": 22152,
@@ -8,7 +8,7 @@
  "tiktok": {
   "views": 3806,
   "likes": 69,
-  "posts": 85
+  "posts": 89
  },
  "linkedin": {
   "reactions": 0,
@@ -514,7 +514,8 @@
    "id": "154-tomorrow-refund-denied",
    "title": "This AI found the refund button",
    "date": "2026-12-31",
-   "time": "12:15"
+   "time": "12:15",
+   "tt": 0
   },
   {
    "id": "155-tomorrow-case-fields",
@@ -600,6 +601,12 @@
    "title": "Same call. Lower grade.",
    "date": "2027-01-04",
    "time": "18:15"
+  },
+  {
+   "id": "230-call-two-bots",
+   "title": "Two support bots call each other",
+   "date": "2027-01-04",
+   "time": "20:30"
   },
   {
    "id": "169-tomorrow-stale-status",
