@@ -57,7 +57,7 @@ Since 25/12/2026 the 20:30 slot belongs to these three series (MMO's choice afte
 | Series | What it is | Models |
 |---|---|---|
 | `The machine` | A physical machine that shows one idea: marbles, a track, a door. Satisfying first, lesson second. | `191-machine-thousand-callers` (crowd.html), `195-machine-lost-call` (loop.html) |
-| `The call` | A tiny comedy between a caller and an absurd system. The last line leads back into the first. | `192-call-sorry-bot` (bot.html), `193-call-endless-menu` (keypad.html) |
+| `The call` | A tiny comedy between a caller and an absurd system. The last line leads back into the first. | `192-call-sorry-bot` (bot.html), `193-call-endless-menu` (keypad.html), `230-call-two-bots` (callback.html) |
 | `The secret` | One everyday thing people noticed and never understood, shown and heard. Check the fact in two sources and say "often" when it is not always true. | `194-secret-hold-music` (hold.html), `212-secret-upside-down-keypad` (layouts.html) |
 
 One script a day, the series in turn. No `oneOff`, so the plan gives it the next free 20:30. A new idea deserves a new page: start from `pipeline/templates/kit.js` (colours, marbles, headlines, easing) and never publish the same picture twice with other words. `bot.html` and `keypad.html` can be reused with new dialogue, one time in three at most.
@@ -107,7 +107,7 @@ Owner's decision, 26/12/2026. It replaces the length, structure and visuals of "
 
 | Page | What happens | Data | Model |
 |---|---|---|---|
-| `relay.html` | A message crosses four machines; one loses or changes a word. The camera falls with it, then rewinds to the guilty one | `start`, `steps` (`name`, `emoji`, `text`, `at`, `lost`), `result`, `rewind`, `culprit`, `verdict` | 143, 149, 151 |
+| `relay.html` | A message crosses four machines; one loses or changes a word. The camera falls with it, then rewinds to the guilty one | `start`, `steps` (`name`, `emoji`, `text`, `at`, `lost` or `added`), `result`, `rewind`, `culprit`, `verdict` | 143, 149, 151 |
 | `split.html` | Two agents, the same calls at the same moments, one difference; one side overflows | `calls`, `over`, `left`/`right` (`label`, `each`), `reveal` | 146 |
 | `roof.html` | An AI host lets everybody in until the roof falls; then a human limit | `max`, `asks`, `collapse`, `rebuild` | 142 |
 | `arena.html` | 32 flags, one gap, one survivor | `seed`, `swap`, `heads` | 148 (`window.trial(seed)` to choose a run) |
@@ -119,6 +119,7 @@ Owner's decision, 26/12/2026. It replaces the length, structure and visuals of "
 | `sofa.html` | A sofa eats the caller, one more bite at every sales pitch, until GULP; then repair first | `pitch`, `gulp`, `burp`, `rule`, `free`; scenes with a `speaker` take a `bubble` | 158 |
 | `tomato.html` | A crowd throws tomatoes at an agent for a few bad ratings; the recording is played, then the real culprit rolls in and takes them | `calls`, `bad`, `name`, `big`, `play`, `wipe`, `turn`, `boom`; scenes with a `speaker` take a `bubble` | 161 |
 | `mallet.html` | Calls land on a tower, an agent's mallet knocks the oldest one out at the bottom; it leans and falls, then two agents keep it low | `first`, `every`, `swing`, `fall`, `again` (`window.info.fell` gives the height at the fall: put it in the caption) | 222 |
+| `voices.html` | Two voices surf their sound waves, race and tie; the order never said which one; one more word decides | `line`, `go`, `tie`, `order`, `orderAt`, `fix`, `fixAt`, `winner`, `vote`; a scene with `lane` 0 or 1 is that voice speaking | 164 |
 | `press.html` | Countdown of things under the press; each bursts into balls of its own colours, the floor opens once, the last one breaks the press (67 s, no voice) | `rounds` (`thing` from `things.js`, `no`, `in`, `hits`, `keep`, `grind`), `drain`, `last` | 206. Round 2 is promised to viewers: read the comments of 206 first |
 | `dominoes.html` (208, three.js, needs `"webgl": true`) | 3D domino chain that plays a tune while it falls, then uncovers a picture. Data: `song` as [beats, midi] (traditional tunes only), `chords`, `wall`, `picture` (rows of characters), `phone`. A new song or a new picture is a new script, no code. About 5 min to render |  |  |
 | `gear.html` (209, 215: level 2 with `hole`, `types`, `cap`, `goldSize`, `hello`; level 3 is picked by viewers) | A bot gear in a glass ring that grows with every call it eats, until one call breaks it. One level = one script: `waves`, `grow` (calls to fill the ring), `crack`, `gold`, `burst`. Watch `left` and the `g` table in the page's `info` when tuning |  |  |

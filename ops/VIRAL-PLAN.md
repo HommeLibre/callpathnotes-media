@@ -18,8 +18,8 @@ One line per episode still in the old format, in the order of the calendar. The 
 | 158-tomorrow-upsell | New page: a sofa swallows people while the robot keeps selling an armchair, meter of anger rises. Question: worst moment to sell? | done 2026-12-29 |
 | 160-tomorrow-case-handoff | relay: leaking tap becomes boiler repair at the transfer. Result: a dry boiler and a flood | done 2026-12-30 |
 | 161-tomorrow-low-ratings | New page (tomato.html): twenty calls, three go red, the crowd throws tomatoes at the agent. Who do you blame? Zoom: the label had no barcode | done 2026-12-30 |
-| 163-tomorrow-free-ride | relay: "bikes welcome with a reservation" becomes "bikes travel free". Which machine added a word? | |
-| 164-tomorrow-voice-pair | New page: one sentence, two voices race on two waveforms; the brief just said English. Question: which voice do you trust? | |
+| 163-tomorrow-free-ride | relay: "bikes welcome with a reservation" becomes "bikes travel free". Which machine added a word? | done 2026-12-31 |
+| 164-tomorrow-voice-pair | New page: one sentence, two voices race on two waveforms; the brief just said English. Question: which voice do you trust? | done 2026-12-31 |
 | 166-tomorrow-screen-pop | New page: one phone number, two bikes, red and blue, on a spinning wheel; it stops on Dad's. Question: guess before it stops | |
 | 167-tomorrow-new-grader | split: the same call before two AI judges; one gives 100, the other 75. Which one is right? | |
 | 169-tomorrow-stale-status | New page: a photo four minutes old next to the live picture; spot the difference; the manager shouts at the photo | |

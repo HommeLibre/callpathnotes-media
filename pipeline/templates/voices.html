@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+body{margin:0}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script src="viral.js"></script>
+<script>
+// Two voices surf their own sound wave, race to the line and tie: the order only said "English". Then one word decides.
+// data: {line, names:[2], go (s), tie (s), order, orderAt (s), fix, fixAt (s), winner (0|1), vote (s)}. A scene with "lane": 0|1 is that voice speaking.
+const LY=[665,1315],COL=[CORAL,TEAL],HOT=['#FF9A78','#5FE0D2'],X0=175,X1=335,XF=905,MID=970;let D,S,END,SND=[];
+window.setup=async tl=>{TL=tl;D=tl.data;S=tl.scenes;END=tl.duration;await fonts();await document.fonts.load('240px "Noto Color Emoji"');const s=(t,kind,o)=>{if(t>=0&&t<END)SND.push({t,kind,...o})};
+  s(0,'pad',{gain:.015});s(.02,'whoosh',{gain:.3});S.forEach(q=>{if(q.lane!=null)s(q.start-.12,'whoosh',{gain:.2})});
+  for(let k=0;k<3;k++)s(D.go-.9+k*.3,'note',{midi:69,gain:.3});s(D.go,'note',{midi:81,gain:.4});
+  for(let t=D.go,g=.34;t<D.tie-.05;t+=g,g=Math.max(.12,g*.92))s(t,'thud',{gain:.5});s(D.tie-1.3,'riser',{len:1.28,from:80,to:480,gain:.2});
+  s(D.tie,'boom',{gain:.8});s(D.tie,'shatter',{gain:.3});s(D.orderAt,'slam',{gain:.6,power:.5});s(D.fixAt,'slam',{gain:.8,power:.9});
+  [72,76,79,84].forEach((m,j)=>s(D.fixAt+.15+j*.09,'bell',{midi:m,gain:.24}));s(D.vote,'whoosh',{gain:.25});window.setTime(0)};
+window.sounds=()=>SND;
+const lead=t=>Math.sin((t-D.go)*3.4);                         // who is ahead during the race
+function px(i,t){const q=S.find(v=>v.lane===i),a=X0+(X1-X0)*(q?ramp(t,q.start,Math.max(.5,q.end-q.start)):0)+10*Math.sin(t*2+i*2);if(t<D.go)return a;
+  const u=clamp((t-D.go)/(D.tie-D.go)),e=u*u*.45+u*.55,r=mix(X1,XF-95,e)+(i?-1:1)*85*lead(t)*Math.sin(Math.PI*u);if(t<D.tie)return r;
+  const w=spring(t,D.tie,.7);return mix(XF-95,430,clamp(w))}
+function power(i,t){const q=S.find(v=>v.lane===i);let p=.24;if(q&&t>q.start&&t<speechEnd(q))p=.55+.45*Math.abs(Math.sin(t*13)*Math.sin(t*5.7+1));
+  if(t>D.go-.1&&t<D.tie)p=.45+.5*(t-D.go)/(D.tie-D.go);if(t>D.tie)p=mix(.12,p,0)+.8*Math.exp(-(t-D.tie)*2.5);
+  if(t>D.fixAt)p=i===D.winner?.7+.2*Math.sin(t*9):.05;if(t>D.vote)p=.5+.25*Math.sin(t*7+i*2);return p}
+const wave=(i,X,t,p)=>LY[i]+100*p*(Math.sin(X*.013-t*9+i)*.6+Math.sin(X*.031-t*14+i*2)*.4);
+function lane(i,t){const p=power(i,t),off=t>D.fixAt&&t<D.vote&&i!==D.winner?ramp(t,D.fixAt,.3):0,c=blend(HOT[i],'#46516E',off),Y=LY[i];
+  x.save();x.globalAlpha=1;box(40,Y-205,1000,370,46,'rgba(20,29,50,.72)',off?'#2A3450':blend('#2A3450',HOT[i],p*.8),6);
+  for(let k=0;k<47;k++){const X=75+k*20.2,h=14+190*p*Math.abs(Math.sin(k*1.7+t*11+i)*Math.sin(k*.53-t*6));x.globalAlpha=.2;box(X-6,Y+50-h/2,12,h,6,c)}x.globalAlpha=1;
+  const pts=[];for(let X=62;X<=1018;X+=12)pts.push([X,wave(i,X,t,p)+62]);glow(pts,c,11);
+  x.restore();
+  if(t<D.tie+.05||t<D.tie)for(let r=0;r<11;r++)for(let q=0;q<2;q++){x.fillStyle=(r+q)%2?'#FFFFFF':'#11182A';x.fillRect(XF+q*30,Y-190+r*31,30,31)}
+  else{const e=t-D.tie;if(e<1.4)for(let r=0;r<11;r++)for(let q=0;q<2;q++){const k=r*2+q;at(XF+q*30-(300+k*31%260)*e,Y-190+r*31-(500-k*37%420)*e+1100*e*e,1,()=>{x.fillStyle=(r+q)%2?'#FFFFFF':'#11182A';x.fillRect(-15,-15,30,30)},e*(k%2?9:-7),1-ramp(e,1,.4))}}
+  const X=px(i,t),sy=wave(i,X,t,p)-34,e=t-D.tie,rot=e>0&&e<.7?-TAU*ramp(t,D.tie,.7):t>D.go&&e<0?.16+.08*Math.sin(t*15+i):.05*Math.sin(t*4+i);
+  if(t>D.go&&e<0)for(let k=1;k<5;k++)line([[X-105-k*34,sy-50+k*24],[X-60-k*34,sy-50+k*24]],'rgba(255,255,255,.35)',7);
+  at(X,sy,1.18,()=>{box(-88,72,176,22,11,c);const speak=S.some(v=>v.lane===i&&t>v.start&&t<speechEnd(v))?p:0;agentFace(0,0,1,e>0&&t<D.fixAt?.6:t>D.go&&e<0?.35:0,blend(COL[i],'#4A5470',off),speak,t);
+    if(speak){x.fillStyle=INK;x.beginPath();x.ellipse(0,33,14,5+15*speak,0,0,TAU);x.fill()}},rot,1-.35*off);
+  at(112,Y-140,1,()=>{dot(0,0,46,c);rich(String(i+1),0,3,62,{color:INK,font:'Inter'})});
+  if(off)emoji('💤',X+130,sy-70-14*Math.sin(t*3),100,.1,off);
+  if(t>D.fixAt&&t<D.vote&&i===D.winner)emoji('🏆',X+190,sy-10,190*spring(t,D.fixAt+.1,.5),.1*Math.sin(t*6));
+  if(t>D.vote)at(780,Y-40,spring(t,D.vote+i*.12,.45)*(1+.05*Math.sin(t*6+i*3)),()=>rich('Voice '+(i+1),0,0,104,{color:HOT[i],font:'Inter',W:420}))}
+window.setTime=t=>{night(980);const e=t-D.tie,sh=(e>0?30*Math.exp(-e*5):0)+(t>D.orderAt?14*Math.exp(-(t-D.orderAt)*8):0)+(t>D.fixAt?22*Math.exp(-(t-D.fixAt)*7):0);
+  x.save();x.translate(sh*Math.sin(t*117),sh*Math.cos(t*131));lane(0,t);lane(1,t);
+  // The middle: the sentence, the race, then the order that never said which English.
+  if(t<D.go-1){const k=S.findIndex(q=>q.lane!=null&&t>q.start&&t<q.end),i=k<0?-1:S[k].lane;at(540,MID,1+(i<0?.015*Math.sin(t*4):.03),()=>{x.save();shadow(true,30,12,.5);if(i>=0){x.fillStyle='#FFFFFF';x.beginPath();const d=i?1:-1;x.moveTo(-330,d*60);x.lineTo(-290,d*135);x.lineTo(-250,d*60);x.fill()}box(-440,-92,880,184,46,'#FFFFFF',i<0?YEL:HOT[i],10);x.restore();rich(D.line,0,3,66,{color:INK,hot:CORAL,font:'Inter',W:800})})}
+  else if(t<D.go){const k=Math.min(2,Math.floor((t-D.go+.9)/.3));if(k>=0)at(540,MID,1.25-.8*((t-D.go+.9)%.3),()=>rich(String(3-k),0,0,190,{color:YEL,font:'Inter'}))}
+  else if(e<0){const i=px(0,t)>px(1,t)?0:1;at(540,MID,1+.05*Math.sin(t*18),()=>rich('Voice '+(i+1)+' leads!',0,0,110,{color:HOT[i],font:'Inter'}))}
+  else if(t<D.orderAt)at(540,MID,spring(t,D.tie,.4)*1.1,()=>{box(-330,-105,660,210,40,RED);rich('IT’S A TIE',0,4,124,{color:WHITE,font:'Inter',W:600})},-.05);
+  else{const p=spring(t,D.orderAt,.45),f=t>D.fixAt?spring(t,D.fixAt,.35):0;at(540,MID,mix(2.2,1,clamp(p*1.0)),()=>{x.save();shadow(true,44,18,.6);box(-430,-118,860,236,22,'#FFF8E6',f?GRN:YEL,10);x.restore();rich('THE ORDER',-385,-72,36,{color:'#8A7B5C',font:'Inter',align:'left'});
+      rich(D.order,f?-130*clamp(f):0,24,104,{color:INK,font:'Inter',W:560});
+      if(f)at(285,18,mix(2.4,1,clamp(f)),()=>{box(-105,-72,210,144,26,GRN);rich(D.fix,0,4,108,{color:INK,font:'Inter'})},-.1,clamp(f*2));
+      else if(t>D.orderAt+.5)at(360,-62,spring(t,D.orderAt+.5,.4),()=>rich('?',0,0,150,{color:RED,font:'Inter'}),.15*Math.sin(t*7))},-.025,clamp(p*3))}
+  if(t>D.fixAt&&t<D.vote){reseed(4);const d=t-D.fixAt;for(let k=0;k<46;k++){const a=rnd()*TAU,v=300+rnd()*650,c=[YEL,GRN,SKY,CORAL][k%4];at(540+Math.cos(a)*v*d,LY[D.winner]-60+Math.sin(a)*v*d+700*d*d,1,()=>{x.fillStyle=c;x.fillRect(-10,-6,20,12)},d*7+k,1-ramp(d,1,.6))}}
+  if(e>0&&e<.18){x.globalAlpha=.8*(1-e/.18);x.fillStyle='#FFFFFF';x.fillRect(-60,-60,1200,2040);x.globalAlpha=1}
+  x.restore();shout(t,262,96);signature('#FFFFFF','Simulated example · AI-generated voices')};
+</script></html>

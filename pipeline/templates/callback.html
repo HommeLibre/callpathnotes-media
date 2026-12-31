@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+body{margin:0}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script src="viral.js"></script>
+<script>
+// Two support bots, each on its own phone, end up on hold with each other while the caller has tea.
+// Scenes: "speaker" ai (left phone), agent (right phone) or caller; "act": {"b": 0|1 second phone there, "ring": 1, "anger": 0..1, "join": 0|1, "cool": 0|1, "love": 0|1}. data: {queue:[start, end]}
+let S,END,SND=[];
+window.setup=async tl=>{TL=tl;S=tl.scenes;END=tl.duration;await fonts();await document.fonts.load('240px "Noto Color Emoji"');const s=(t,kind,o)=>{if(t>=0&&t<END)SND.push({t,kind,...o})};
+  S.forEach((q,i)=>{const a=q.act,p=i?S[i-1].act:a;if(a.ring)for(let k=0;k<9;k++)s(q.start-.75+k*.065,'note',{midi:k%2?88:84,gain:.3});if(a.b&&!p.b)s(q.start-.8,'whoosh',{gain:.35});
+    if(a.join&&!p.join){s(q.start-.05,'whoosh',{gain:.35});s(q.start+.45,'slam',{gain:.6,power:.4})}if(a.anger>.6&&q.speaker==='caller')s(q.start-.05,'thud',{gain:1});
+    if(a.love&&!p.love)[72,76,79,84].forEach((m,j)=>s(q.start+.1+j*.1,'bell',{midi:m,gain:.24}))});
+  [60,64,67,72,67,64].forEach((m,j)=>{for(let r=0;r<Math.floor(END/2.4);r++)s(.3+r*2.4+j*.4,'note',{midi:m,gain:.07})});window.setTime(0)};
+window.sounds=()=>SND;
+const talk=(s,t)=>t>s.start&&t<speechEnd(s)?.35+.65*Math.abs(Math.sin(t*17)*Math.sin(t*7.3+1)):0;
+function robot(X,Y,t,mood,speak){at(X,Y+6*Math.sin(t*2.2),1+.03*speak,()=>{
+  const c=mood==='pass'?'#6CE3A0':mood==='expire'?'#FFB199':MINT;line([[0,-120],[0,-160]],'#B9C6D6',11);dot(0,-170,18,c);
+  shadow(true,34,14,.3);const g=x.createLinearGradient(0,-120,0,120);g.addColorStop(0,'#FFFFFF');g.addColorStop(1,'#C6D2E1');box(-155,-120,310,240,84,g);shadow(false);box(-178,-38,34,84,16,TEAL);box(144,-38,34,84,16,TEAL);
+  box(-124,-86,248,170,56,'#101824');const blink=((t+.7)%2.7)<.1?.12:1;x.fillStyle=x.strokeStyle=c;x.lineCap='round';
+  for(const e of [-1,1]){x.beginPath();if(mood==='pass'){x.lineWidth=12;x.arc(e*56,-14,23,Math.PI*1.1,-Math.PI*.1);x.stroke()}else{x.ellipse(e*56,-22,20,24*blink,0,0,TAU);x.fill()}}
+  x.beginPath();if(speak){x.ellipse(0,44,30+12*speak,5+18*speak,0,0,TAU);x.fill()}else{x.lineWidth=9;x.arc(0,28,26,.25,Math.PI-.25);x.stroke()}},.03*Math.sin(t*1.7))}
+function human(X,Y,t,anger,speak,glad,cool=0){const sh=anger>.5?(anger-.4)*11*Math.sin(t*55):0,skin=blend('#F1CDA8','#E5583C',anger*.85);at(X+sh,Y+4*Math.sin(t*2+1),1+.04*speak,()=>{
+  dot(0,-24,134,'#3A2A24');x.fillStyle=skin;x.beginPath();x.ellipse(0,6,106,116,0,0,TAU);x.fill();x.fillStyle='#3A2A24';x.beginPath();x.moveTo(-112,-22);x.quadraticCurveTo(-50,-126,42,-108);x.quadraticCurveTo(106,-90,112,-18);x.quadraticCurveTo(50,-72,-10,-64);x.quadraticCurveTo(-70,-58,-112,-22);x.fill();
+  const blink=((t+1)%3.3)<.1?.1:1;for(const e of [-1,1]){x.fillStyle='#fff';x.beginPath();x.ellipse(e*40,2,20,(23-8*anger)*blink,0,0,TAU);x.fill();dot(e*40,4,9*blink,INK);line([[e*66,-36-10*anger],[e*20,-36+20*anger]],'#3A2A24',11)}
+  x.beginPath();if(speak){x.fillStyle=INK;x.ellipse(0,66,20+16*anger,6+(17+17*anger)*speak,0,0,TAU);x.fill()}else{x.strokeStyle=INK;x.lineWidth=8;x.lineCap='round';glad?x.arc(0,54,26,.2,Math.PI-.2):anger>.3?x.arc(0,84,22,Math.PI*1.2,-Math.PI*.2):(x.moveTo(-18,66),x.lineTo(18,66));x.stroke()}
+  if(cool>0)at(0,-60*(1-cool),1,()=>{box(-74,-20,66,42,16,INK);box(8,-20,66,42,16,INK);line([[-104,-14],[104,-14]],INK,9);line([[-58,-8],[-40,10]],'rgba(255,255,255,.5)',6);line([[24,-8],[42,10]],'rgba(255,255,255,.5)',6)},0,cool);
+  if(anger>.6)for(const e of [-1,1])for(let k=0;k<3;k++){const u=(t*1.5+k/3)%1;x.globalAlpha=(1-u)*(anger-.5)*1.8;dot(e*(135+70*u),-90-60*u,12+22*u,'#FFFFFF');x.globalAlpha=1}})}
+function phone(X,Y,s,rot,label,c,t,speak,n,mood){at(X,Y,s,()=>{shadow(true,46,20,.35);box(-205,-330,410,660,62,INK);shadow(false);const g=x.createLinearGradient(0,-300,0,300);g.addColorStop(0,c);g.addColorStop(1,blend(c,INK,.55));box(-183,-308,366,616,44,g);box(-50,-292,100,22,11,INK);
+  rich(label,0,-226,46,{color:'#FFFFFF',font:'Inter',W:330});at(0,-10,.92,()=>robot(0,0,t,mood,speak));
+  box(-150,170,300,104,30,'rgba(255,255,255,.94)');rich('On hold: *'+n+'*',0,224,44,{color:INK,font:'Inter',W:270});},rot)}
+window.setTime=t=>{let i=0;S.forEach((s,k)=>{if(t>=s.start-.12)i=k});const s=S[i],q=i?S[i-1]:s;
+  // Every value slides from one scene to the next. The second phone rings its way in before its first line.
+  const v=(k,d=.4,lag=0)=>i?mix(q.act[k]||0,s.act[k]||0,ramp(t,s.start-.12+lag,d)):s.act[k]||0,nx=S[i+1];
+  let b=v('b');if(nx&&nx.act.b&&!s.act.b)b=spring(t,nx.start-.8,.5);if(s.act.b&&!q.act.b)b=1;const join=v('join',.55),cool=v('cool',.5,.6),anger=v('anger',.3),love=v('love',.3);
+  const ringing=nx&&nx.act.ring&&t>nx.start-.8||s.act.ring&&t<s.start?1:0,quake=anger>.6?(anger-.5)*24:0;
+  x.fillStyle=blend(blend(CREAM,'#F0A088',anger),'#CFE9E2',cool);x.fillRect(0,0,1080,1920);x.save();x.translate(quake*Math.sin(t*61),quake*.6*Math.cos(t*53));
+  // The caller, behind a table that hides the shoulders.
+  const me=s.speaker==='caller'?talk(s,t):0;x.fillStyle=blend('#4F7BB5','#2FA48F',cool);x.beginPath();x.roundRect(330,1520,420,330,130);x.fill();at(540,1405,1.35,()=>human(0,0,t,anger,me,cool>.5,cool));
+  box(-40,1690,1160,300,30,'#B98B5E');box(-40,1690,1160,26,8,'#CFA377');
+  if(cool>.02){emoji('🫖',210,1640,200,0,cool);emoji('🍵',830-60*Math.sin(clamp((t%3)/3)*Math.PI),1640-90*Math.sin(clamp((t%3)/3)*Math.PI),170,-.1,cool)}
+  const n=Math.round(mix(TL.data.queue[0],TL.data.queue[1],t/END)),bump=join*Math.exp(-Math.max(0,t-(S.find(z=>z.act.join)||s).start-.45)*6)*30;
+  const ax=mix(mix(540,285,b),318+bump,join),bx=mix(mix(1400,795,b),762-bump,join),rk=ringing*Math.sin(t*70);
+  const A=s.speaker==='ai'?talk(s,t):0,B=s.speaker==='agent'?talk(s,t):0;
+  phone(ax,850+8*Math.sin(t*2.1),mix(1.12,1,b)*(1+.03*A),mix(-.03,.13,join)+.02*Math.sin(t*1.9)-.05*b*(1-join),'Support bot',NAVY,t,A,n,love>.5?'pass':'');
+  phone(bx+10*rk,850+8*Math.sin(t*2.3+1),1+.03*B,mix(.07,-.13,join)+.09*rk,'Callback bot',CORAL,t+1.1,B,n+1,love>.5?'pass':'');
+  if(ringing)for(const e of [-1,1])for(let k=0;k<3;k++)line([[bx+e*(225+k*28),560-k*26],[bx+e*(250+k*32),520-k*30]],CORAL,14);
+  if(love>.02){for(let k=0;k<7;k++){const u=(t*.55+k/7)%1;emoji('💕',540+130*Math.sin(k*2.4+t*2),900-480*u,110*(.6+.5*Math.sin(u*3)),.2*Math.sin(t*3+k),love*(1-u))}}
+  x.restore();headlines(t,262,118,{hot:s.speaker==='ai'?NAVY:s.speaker==='agent'?CORAL:TEAL,W:980});signature(INK,'Simulated call · AI-generated voices')};
+</script></html>

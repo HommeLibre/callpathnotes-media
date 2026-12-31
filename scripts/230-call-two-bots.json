@@ -1,0 +1,134 @@
+{
+ "id": "230-call-two-bots",
+ "title": "Two support bots call each other",
+ "series": "The call",
+ "episode": "The call · 4",
+ "template": "callback.html",
+ "fps": 60,
+ "data": {
+  "queue": [
+   40,
+   63
+  ]
+ },
+ "scenes": [
+  {
+   "at": 0.05,
+   "speaker": "ai",
+   "say": "You are number forty. Want a callback?",
+   "caption": "Want a|*callback?*",
+   "act": {
+    "b": 0
+   }
+  },
+  {
+   "speaker": "caller",
+   "say": "Yes, please!",
+   "caption": "Yes,|*please!*",
+   "act": {
+    "b": 0
+   }
+  },
+  {
+   "at": 4.6,
+   "speaker": "agent",
+   "say": "This is your callback. Please hold.",
+   "caption": "Your callback.|*Please HOLD.*",
+   "act": {
+    "b": 1,
+    "ring": 1,
+    "anger": 0.3
+   }
+  },
+  {
+   "speaker": "caller",
+   "say": "But you called me!",
+   "caption": "But *YOU*|called *ME!*",
+   "act": {
+    "b": 1,
+    "anger": 1
+   }
+  },
+  {
+   "speaker": "caller",
+   "say": "Fine. Talk to each other.",
+   "caption": "Fine. Talk to|*EACH OTHER.*",
+   "act": {
+    "b": 1,
+    "anger": 0.35,
+    "join": 1
+   }
+  },
+  {
+   "speaker": "agent",
+   "say": "Please hold.",
+   "caption": "Please|*hold.*",
+   "act": {
+    "b": 1,
+    "join": 1,
+    "cool": 1
+   }
+  },
+  {
+   "speaker": "ai",
+   "say": "No, you hold.",
+   "caption": "No, *YOU*|hold.",
+   "act": {
+    "b": 1,
+    "join": 1,
+    "cool": 1
+   }
+  },
+  {
+   "speaker": "agent",
+   "say": "Your call is very important to me.",
+   "caption": "Your call is|*important* to me.",
+   "act": {
+    "b": 1,
+    "join": 1,
+    "cool": 1,
+    "love": 1
+   }
+  },
+  {
+   "speaker": "ai",
+   "say": "Oh! Want a callback?",
+   "caption": "Oh! Want a|*callback?*",
+   "act": {
+    "b": 1,
+    "join": 1,
+    "cool": 1,
+    "love": 1
+   }
+  }
+ ],
+ "follow": "A new video|every day. Follow!",
+ "followY": 1790,
+ "post": {
+  "linkedin": "\"This is your callback. Please hold.\"\n\nThe caller did the right thing: they gave up their place on the line and accepted a callback. Then the callback put them on hold.\n\nIt is a joke, but it can happen. One possible reason is that the callback is dialled before an agent is free, so the customer answers and waits a second time.\n\nBefore you offer callbacks, request one on your own line and count the seconds between \"hello\" and a real person.\n\nHow long is it today?\n\nSimulated call. Voices are AI-generated.\n\n#CustomerExperience #ConversationalAI #ContactCenter",
+  "youtube": {
+   "title": "I Made Two Support Bots Call Each Other 🤖📞 #shorts",
+   "description": "The bot offers a callback. The callback puts the caller on hold. So the caller puts the two phones together and goes to make some tea.\n\nWho hangs up first? Tell us in the comments.\n\nSimulated call. Voices are AI-generated. Call Path Notes is an independent publication.\n\nSubscribe: a new video every day.\n\n#Robot #Funny #AI #Shorts",
+   "tags": [
+    "two bots talking",
+    "ai talking to ai",
+    "robots call each other",
+    "please hold",
+    "on hold",
+    "funny robot",
+    "robot comedy",
+    "ai fail",
+    "animated comedy",
+    "funny animation",
+    "customer support fail",
+    "callback",
+    "funny customer service",
+    "contact center",
+    "call center",
+    "customer service",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "Two support bots, one call. Who hangs up first? 🤖📞 Simulated call. Voices are AI-generated. Follow: a new video every day. #robot #funny #ai #comedy #customerservice"
+ }
+}

@@ -10,7 +10,7 @@ body{margin:0}canvas{display:block}
 <script src="viral.js"></script>
 <script>
 // One message falls through a tower of machines; each may change it. The camera follows, then rewinds to the guilty one.
-// data: {who, start, steps:[{name,emoji,text,at,lost?}], result:{emoji,text,at}, rewind (s), culprit (index), verdict}. *stars* mark the word to watch.
+// data: {who, start, steps:[{name,emoji,text,at,lost? or added?}], result:{emoji,text,at}, rewind (s), culprit (index), verdict}. *stars* mark the word to watch.
 const GAP=900,SY=980;let END,D,SND=[];const MY=i=>SY+430+i*GAP,OUTY=i=>MY(i)+430;
 const plain=s=>s.replace(/\*/g,'');
 window.setup=async tl=>{TL=tl;END=tl.duration;D=tl.data;await fonts();const s=(t,kind,o)=>{if(t>=0&&t<END)SND.push({t,kind,...o})};s(0,'pad',{gain:.015});s(0.02,'whoosh',{gain:.3});
@@ -20,7 +20,7 @@ window.setup=async tl=>{TL=tl;END=tl.duration;D=tl.data;await fonts();const s=(t
   for(let t=.3;t<D.result.at;t+=.5)s(t,'thud',{gain:.2});window.setTime(0)};
 window.sounds=()=>SND;
 const textAt=i=>i<0?D.start:D.steps[i].text;
-const changed=i=>D.steps[i].lost||[];      // words this machine loses, written in the script
+const changed=i=>D.steps[i].lost||D.steps[i].added||[];      // words this machine loses (or adds), written in the script
 function card(X,Y,s,text,o={}){const {rot=0,bad=0}=o;at(X,Y,s,()=>{x.save();shadow(true,40,16,.6);const L=text.split('|').length,h=L>1?250:184;box(-440,-h/2,880,h,46,bad?'#FFE3DF':'#FFFFFF',bad?RED:YEL,10);x.restore();rich(text,0,-(L-1)*42,82,{color:INK,hot:'#E4613F',font:'Inter',W:800})},rot)}
 function machine(i,t){const q=D.steps[i],Y=MY(i),d=t-q.at,work=d>-.05&&d<.55,bad=changed(i).length>0,rew=t>D.rewind+.85&&i===D.culprit,c=rew?(Math.sin(t*16)>0?RED:'#FF9A8F'):d<.5?'#7F95C9':bad?RED:GRN;
   const j=work?9*Math.sin(t*90):0,sq=work?.05*Math.exp(-Math.max(0,d)*7):0;x.save();x.translate(540+j,Y);x.scale(1+sq,1-sq*2);
@@ -38,10 +38,12 @@ window.setTime=t=>{night(960);const S=D.steps,n=S.length;
   line([[540,-200],[540,OUTY(n-1)-190]],'#1E2948',150);for(let k=0;k<60;k++){const Y=((k*170+t*260)%(n*GAP+1800))-200;if(Y<OUTY(n-1)-200)line([[500,Y],[540,Y+34],[580,Y]],'rgba(92,200,255,.28)',9)}
   for(let k=0;k<n;k++)if(Math.abs(MY(k)-cam-960)<1500)machine(k,t);
   // Words knocked out by a machine fly off in red.
-  for(let k=0;k<n;k++){const e=t-S[k].at-.5;if(e>0&&e<1.7)changed(k).forEach((w,q,a)=>{const v=(q-(a.length-1)/2)*260+(q%2?240:-240);at(540+v*e,MY(k)+190-560*e+1100*e*e,1,()=>{x.font='600 84px Inter';const W=x.measureText(w).width+50;box(-W/2,-60,W,120,24,RED);rich(w,0,2,84,{color:WHITE,font:'Inter'})},(q%2?1:-1)*e*1.5,1-ramp(e,1.2,.5))})}
+  for(let k=0;k<n;k++){const e=t-S[k].at-.5;if(D.steps[k].added){       // an added word drops in from the side and lands above the card
+      if(t>S[k].at+.45&&t<S[k].at+2.1){const u=spring(t,S[k].at+.45,.5),out=ramp(t,S[k].at+1.8,.25);D.steps[k].added.forEach(w=>at(540+620*(1-u),OUTY(k)-255,(1+.05*Math.sin(t*20))*(1-out),()=>{x.font='600 104px Inter';const W=x.measureText('+ '+w).width+70;box(-W/2,-72,W,144,28,RED);rich('+ '+w,0,2,104,{color:WHITE,font:'Inter'})},-.07+.9*(1-u)))}continue}
+    if(e>0&&e<1.7)changed(k).forEach((w,q,a)=>{const v=(q-(a.length-1)/2)*260+(q%2?240:-240);at(540+v*e,MY(k)+190-560*e+1100*e*e,1,()=>{x.font='600 84px Inter';const W=x.measureText(w).width+50;box(-W/2,-60,W,120,24,RED);rich(w,0,2,84,{color:WHITE,font:'Inter'})},(q%2?1:-1)*e*1.5,1-ramp(e,1.2,.5))})}
   if(t<D.rewind+.5){if(!hide&&t<D.result.at)card(540,y,s,textAt(i),{bad:changed(D.culprit).length>0&&i>=0&&t>=S[D.culprit].at,rot:.025*Math.sin(t*5)});
     if(t>=D.result.at){const p=spring(t,D.result.at,.5),Y=OUTY(n-1)+60;emoji(D.result.emoji,540,Y+170,330*Math.max(.01,p),.06*Math.sin(t*9));card(540,Y-110,p,D.result.text,{bad:1})}}
-  if(i<0&&t<S[0].at-.1){txt(D.who,540,y-150,46,{color:'#C4D0E8'})}
+  if(i<0&&t<S[0].at-.1){txt(D.who,540,y-172,46,{color:'#C4D0E8'})}
   if(t>D.rewind+.95){const p=spring(t,D.rewind+.95,.45);at(540,MY(D.culprit)+330,p,()=>{box(-450,-105,900,210,46,RED);rich(D.verdict,0,-(D.verdict.split('|').length-1)*40,72,{color:WHITE,hot:YEL,font:'Inter',W:840})})}
   x.restore();
   const g=x.createLinearGradient(0,0,0,430);g.addColorStop(0,'rgba(11,15,24,1)');g.addColorStop(.8,'rgba(11,15,24,.92)');g.addColorStop(1,'rgba(11,15,24,0)');x.fillStyle=g;x.fillRect(0,0,1080,430);const h=x.createLinearGradient(0,1700,0,1830);h.addColorStop(0,'rgba(11,15,24,0)');h.addColorStop(.5,'rgba(11,15,24,.9)');h.addColorStop(1,'rgba(11,15,24,1)');x.fillStyle=h;x.fillRect(0,1700,1080,220);shout(t,250,90);signature('#FFFFFF')};
