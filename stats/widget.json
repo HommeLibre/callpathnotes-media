@@ -1,39 +1,21 @@
 {
- "updatedAt": "2026-12-30T12:19:28+01:00",
+ "updatedAt": "2026-12-31T06:30:26+01:00",
  "youtube": {
-  "subscribers": 21,
-  "views": 20262,
-  "videoViews": 21702
+  "subscribers": 26,
+  "views": 22152,
+  "videoViews": 30030
  },
  "tiktok": {
-  "views": 3385,
-  "likes": 63,
-  "posts": 80
+  "views": 3806,
+  "likes": 69,
+  "posts": 85
  },
  "linkedin": {
   "reactions": 0,
-  "impressions": 201
+  "impressions": 234
  },
  "ideasPending": 2,
  "upcoming": [
-  {
-   "id": "151-tomorrow-side-door",
-   "title": "The AI summary lost one door",
-   "date": "2026-12-30",
-   "time": "12:15",
-   "networks": [
-    "linkedin"
-   ]
-  },
-  {
-   "id": "211-two-thousand-callers",
-   "title": "2,000 bouncing callers draw four pictures",
-   "date": "2026-12-31",
-   "time": "10:00",
-   "networks": [
-    "youtube"
-   ]
-  },
   {
    "id": "154-tomorrow-refund-denied",
    "title": "This AI found the refund button",
@@ -41,8 +23,7 @@
    "time": "12:15",
    "networks": [
     "linkedin",
-    "tiktok",
-    "youtube"
+    "tiktok"
    ]
   },
   {
@@ -51,8 +32,7 @@
    "date": "2026-12-31",
    "time": "18:15",
    "networks": [
-    "tiktok",
-    "youtube"
+    "tiktok"
    ]
   },
   {
@@ -61,17 +41,7 @@
    "date": "2026-12-31",
    "time": "20:30",
    "networks": [
-    "tiktok",
-    "youtube"
-   ]
-  },
-  {
-   "id": "204-pause-first-call",
-   "title": "Pause on 2027: Who Calls You First? 📞",
-   "date": "2026-12-31",
-   "time": "21:45",
-   "networks": [
-    "youtube"
+    "tiktok"
    ]
   },
   {
@@ -94,79 +64,40 @@
     "tiktok",
     "youtube"
    ]
+  },
+  {
+   "id": "205-call-prove-human",
+   "title": "Prove you are human",
+   "date": "2027-01-01",
+   "time": "20:30",
+   "networks": [
+    "tiktok",
+    "youtube"
+   ]
+  },
+  {
+   "id": "160-tomorrow-case-handoff",
+   "title": "4 machines. Watch the TAP",
+   "date": "2027-01-02",
+   "time": "12:15",
+   "networks": [
+    "linkedin",
+    "tiktok",
+    "youtube"
+   ]
+  },
+  {
+   "id": "161-tomorrow-low-ratings",
+   "title": "3 bad ratings. Blame Zoe!",
+   "date": "2027-01-02",
+   "time": "18:15",
+   "networks": [
+    "tiktok",
+    "youtube"
+   ]
   }
  ],
  "videos": [
-  {
-   "id": "013-resolution-cost",
-   "title": "Cheaper calls, costlier fixes",
-   "date": "2026-12-23",
-   "time": "08:30",
-   "tt": 1
-  },
-  {
-   "id": "014-hold-estimate",
-   "title": "Two minutes, they said",
-   "date": "2026-12-23",
-   "time": "11:00",
-   "tt": 1
-  },
-  {
-   "id": "130-tomorrow-press-one",
-   "title": "Nobody presses 1 anymore",
-   "date": "2026-12-23",
-   "time": "12:15",
-   "tt": 1
-  },
-  {
-   "id": "015-no-input",
-   "title": "Why you reach the wrong team",
-   "date": "2026-12-23",
-   "time": "13:30",
-   "tt": 4
-  },
-  {
-   "id": "090-aws-bot-handoff",
-   "title": "Why the agent asks again after the bot",
-   "date": "2026-12-23",
-   "time": "15:30",
-   "tt": 1
-  },
-  {
-   "id": "016-time-zone",
-   "title": "Open, but the message says closed",
-   "date": "2026-12-23",
-   "time": "17:00",
-   "tt": 2
-  },
-  {
-   "id": "131-tomorrow-tuesday",
-   "title": "Wait! Make that Tuesday!",
-   "date": "2026-12-23",
-   "time": "18:15",
-   "tt": 2
-  },
-  {
-   "id": "017-greeting-log",
-   "title": "Who changed the greeting?",
-   "date": "2026-12-23",
-   "time": "19:30",
-   "tt": 44
-  },
-  {
-   "id": "132-tomorrow-refund-proof",
-   "title": "Refunded? The ledger’s empty.",
-   "date": "2026-12-23",
-   "time": "20:30",
-   "tt": 3
-  },
-  {
-   "id": "091-aws-routing-profiles",
-   "title": "Agents free, calls still waiting",
-   "date": "2026-12-23",
-   "time": "21:30",
-   "tt": 56
-  },
   {
    "id": "079-transfer-context",
    "title": "Start again, please",
@@ -506,6 +437,27 @@
    "tt": 2
   },
   {
+   "id": "225-sixty-rings-2027",
+   "title": "60 rings to break before 2027",
+   "date": "2026-12-30",
+   "time": "09:10",
+   "tt": 86
+  },
+  {
+   "id": "223-gold-ball-march",
+   "title": "Follow the gold ball on the Turkish March",
+   "date": "2026-12-30",
+   "time": "09:13",
+   "tt": 78
+  },
+  {
+   "id": "224-country-race-2027",
+   "title": "20 countries race to 2027",
+   "date": "2026-12-30",
+   "time": "09:19",
+   "tt": 74
+  },
+  {
    "id": "210-phone-rings",
    "title": "24 phone rings that all land on one beat",
    "date": "2026-12-30",
@@ -517,6 +469,20 @@
    "title": "The AI summary lost one door",
    "date": "2026-12-30",
    "time": "12:15"
+  },
+  {
+   "id": "226-two-gold-balls",
+   "title": "Follow both gold balls on the William Tell gallop",
+   "date": "2026-12-30",
+   "time": "16:10",
+   "tt": 28
+  },
+  {
+   "id": "227-will-they-meet",
+   "title": "Two balls play Fur Elise with a wall between them",
+   "date": "2026-12-30",
+   "time": "16:12",
+   "tt": 77
   },
   {
    "id": "152-tomorrow-goodbye",
@@ -566,7 +532,8 @@
    "id": "204-pause-first-call",
    "title": "Pause on 2027: Who Calls You First? 📞",
    "date": "2026-12-31",
-   "time": "21:45"
+   "time": "21:45",
+   "tt": 77
   },
   {
    "id": "157-tomorrow-outage",
@@ -606,13 +573,13 @@
   },
   {
    "id": "163-tomorrow-free-ride",
-   "title": "Who said bikes ride free?",
+   "title": "4 machines. One word too many",
    "date": "2027-01-03",
    "time": "12:15"
   },
   {
    "id": "164-tomorrow-voice-pair",
-   "title": "English alone won’t pick the voice.",
+   "title": "Two voices, one order",
    "date": "2027-01-03",
    "time": "18:15"
   },
@@ -657,7 +624,19 @@
    "title": "Two bids. One early shift.",
    "date": "2027-01-06",
    "time": "18:15"
+  },
+  {
+   "id": "175-tomorrow-confirm-change",
+   "title": "Right address. Wrong field.",
+   "date": "2027-01-07",
+   "time": "12:15"
+  },
+  {
+   "id": "176-tomorrow-rerank",
+   "title": "The right answer came second.",
+   "date": "2027-01-07",
+   "time": "18:15"
   }
  ],
- "alert": "3 vidéos programmées ne sont plus sur YouTube (192, 193, 198 « 94 % ») : à vérifier."
+ "alert": null
 }
