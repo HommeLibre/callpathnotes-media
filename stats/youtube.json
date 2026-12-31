@@ -1,13 +1,73 @@
 {
- "collected_at": "2026-12-31T14:18:10+01:00",
+ "collected_at": "2026-12-31T23:44:24+01:00",
  "channel": {
   "id": "UC8ZPdptQ0vMn690rjvIcy9Q",
   "title": "Call Path Notes",
-  "subscribers": 29,
-  "views": 28564,
-  "videos": 97
+  "subscribers": 30,
+  "views": 31620,
+  "videos": 102
  },
  "videos": [
+  {
+   "id": "204-pause-first-call",
+   "video_id": "W_XLvwSR7LQ",
+   "url": "https://www.youtube.com/shorts/W_XLvwSR7LQ",
+   "title": "Pause on 2027: Who Calls You First? 📞 #shorts",
+   "published_at": "2026-12-31T20:45:20Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 1,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "234-kitten-vs-2026",
+   "video_id": "c0jyXCe0DSM",
+   "url": "https://www.youtube.com/shorts/c0jyXCe0DSM",
+   "title": "This Kitten Must Squash 2026 🐾 Watch It Get FLUFFIER #shorts",
+   "published_at": "2026-12-31T20:11:26Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "235-the-6-leaves",
+   "video_id": "c0a7cQQ5eKQ",
+   "url": "https://www.youtube.com/shorts/c0a7cQQ5eKQ",
+   "title": "The 6 Has to Leave... Watch Who Arrives at Midnight 🚂 Happy New Year 2027 #shorts",
+   "published_at": "2026-12-31T20:05:44Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 3,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "194-secret-hold-music",
+   "video_id": "3y8tbQhhCKc",
+   "url": "https://www.youtube.com/shorts/3y8tbQhhCKc",
+   "title": "Why Hold Music Sounds So Awful #shorts",
+   "published_at": "2026-12-31T19:30:21Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 3,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "155-tomorrow-case-fields",
+   "video_id": "eOHy3saLPM4",
+   "url": "https://www.youtube.com/shorts/eOHy3saLPM4",
+   "title": "The Driver Needed 4 Digits. Got Your Whole Life 😳 #shorts",
+   "published_at": "2026-12-31T17:15:27Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 3,
+   "likes": 0,
+   "comments": 0
+  },
   {
    "id": "154-tomorrow-refund-denied",
    "video_id": "-Nzf2PgB5Zo",
@@ -16,7 +76,7 @@
    "published_at": "2026-12-31T11:15:06Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1,
+   "views": 8,
    "likes": 1,
    "comments": 0
   },
@@ -40,9 +100,9 @@
    "published_at": "2026-12-31T08:19:39Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 243,
-   "likes": 3,
-   "comments": 1
+   "views": 415,
+   "likes": 10,
+   "comments": 5
   },
   {
    "id": "233-love-money-luck-2027",
@@ -52,7 +112,7 @@
    "published_at": "2026-12-31T07:48:53Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 27,
+   "views": 30,
    "likes": 1,
    "comments": 0
   },
@@ -64,7 +124,7 @@
    "published_at": "2026-12-31T07:46:47Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 34,
+   "views": 76,
    "likes": 1,
    "comments": 0
   },
@@ -76,7 +136,7 @@
    "published_at": "2026-12-31T07:43:53Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 86,
+   "views": 164,
    "likes": 2,
    "comments": 0
   },
@@ -88,45 +148,9 @@
    "published_at": "2026-12-31T05:29:49Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 921,
-   "likes": 6,
+   "views": 1085,
+   "likes": 8,
    "comments": 1
-  },
-  {
-   "id": "204-pause-first-call",
-   "video_id": "W_XLvwSR7LQ",
-   "url": "https://www.youtube.com/shorts/W_XLvwSR7LQ",
-   "title": "Pause on 2027: Who Calls You First? 📞 #shorts",
-   "published_at": "2026-12-31T05:24:38Z",
-   "privacy": "private",
-   "publish_at": "2026-12-31T20:45:00Z",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "194-secret-hold-music",
-   "video_id": "3y8tbQhhCKc",
-   "url": "https://www.youtube.com/shorts/3y8tbQhhCKc",
-   "title": "Why Hold Music Sounds So Awful #shorts",
-   "published_at": "2026-12-31T05:24:36Z",
-   "privacy": "private",
-   "publish_at": "2026-12-31T19:30:00Z",
-   "views": 1,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "155-tomorrow-case-fields",
-   "video_id": "eOHy3saLPM4",
-   "url": "https://www.youtube.com/shorts/eOHy3saLPM4",
-   "title": "The Driver Needed 4 Digits. Got Your Whole Life 😳 #shorts",
-   "published_at": "2026-12-31T05:24:34Z",
-   "privacy": "private",
-   "publish_at": "2026-12-31T17:15:00Z",
-   "views": 1,
-   "likes": 0,
-   "comments": 0
   },
   {
    "id": "203-pause-misses",
@@ -136,9 +160,9 @@
    "published_at": "2026-12-30T20:45:16Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1321,
-   "likes": 37,
-   "comments": 8
+   "views": 1455,
+   "likes": 40,
+   "comments": 10
   },
   {
    "id": "195-machine-lost-call",
@@ -160,7 +184,7 @@
    "published_at": "2026-12-30T17:15:19Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 24,
+   "views": 23,
    "likes": 1,
    "comments": 0
   },
@@ -172,7 +196,7 @@
    "published_at": "2026-12-30T15:12:14Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1109,
+   "views": 1118,
    "likes": 15,
    "comments": 1
   },
@@ -184,7 +208,7 @@
    "published_at": "2026-12-30T15:10:36Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 458,
+   "views": 465,
    "likes": 5,
    "comments": 1
   },
@@ -220,7 +244,7 @@
    "published_at": "2026-12-30T08:19:00Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 5,
+   "views": 6,
    "likes": 1,
    "comments": 0
   },
@@ -232,7 +256,7 @@
    "published_at": "2026-12-30T08:13:26Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 2241,
+   "views": 2240,
    "likes": 57,
    "comments": 11
   },
@@ -244,7 +268,7 @@
    "published_at": "2026-12-30T08:10:27Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1108,
+   "views": 1099,
    "likes": 11,
    "comments": 0
   },
@@ -256,9 +280,9 @@
    "published_at": "2026-12-29T23:00:35Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 525,
-   "likes": 32,
-   "comments": 1
+   "views": 539,
+   "likes": 34,
+   "comments": 2
   },
   {
    "id": "202-pause-money",
@@ -268,7 +292,7 @@
    "published_at": "2026-12-29T20:45:38Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1791,
+   "views": 1789,
    "likes": 64,
    "comments": 16
   },
@@ -292,7 +316,7 @@
    "published_at": "2026-12-29T11:15:30Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1011,
+   "views": 1009,
    "likes": 3,
    "comments": 1
   },
@@ -304,7 +328,7 @@
    "published_at": "2026-12-29T10:20:22Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1122,
+   "views": 1126,
    "likes": 7,
    "comments": 4
   },
@@ -328,7 +352,7 @@
    "published_at": "2026-12-29T05:30:19Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1054,
+   "views": 1084,
    "likes": 15,
    "comments": 0
   },
@@ -352,7 +376,7 @@
    "published_at": "2026-12-28T19:40:35Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1972,
+   "views": 1984,
    "likes": 33,
    "comments": 7
   },
@@ -376,7 +400,7 @@
    "published_at": "2026-12-28T13:46:35Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 80,
+   "views": 82,
    "likes": 2,
    "comments": 0
   },
@@ -400,7 +424,7 @@
    "published_at": "2026-12-28T13:11:31Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1933,
+   "views": 1937,
    "likes": 94,
    "comments": 26
   },
@@ -436,7 +460,7 @@
    "published_at": "2026-12-28T10:15:10Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1357,
+   "views": 1363,
    "likes": 17,
    "comments": 1
   },
@@ -472,7 +496,7 @@
    "published_at": "2026-12-27T19:34:56Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1667,
+   "views": 1672,
    "likes": 9,
    "comments": 0
   },
@@ -544,9 +568,21 @@
    "published_at": "2026-12-27T09:00:18Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 2028,
+   "views": 2027,
    "likes": 32,
    "comments": 21
+  },
+  {
+   "id": "198-hot-mic-cat",
+   "video_id": "jr3QCJhkF2M",
+   "url": "https://www.youtube.com/shorts/jr3QCJhkF2M",
+   "title": "She Forgot to Mute. Her Cat Got Hired. #shorts",
+   "published_at": "2026-12-26T22:50:08Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 44,
+   "likes": 0,
+   "comments": 0
   },
   {
    "id": "198-hot-mic-cat",
@@ -573,6 +609,18 @@
    "comments": 0
   },
   {
+   "id": "197-battery-race",
+   "video_id": "WGcA3fb329M",
+   "url": "https://www.youtube.com/shorts/WGcA3fb329M",
+   "title": "1% Battery. 12 Callers Ahead. Would You Risk It? #shorts",
+   "published_at": "2026-12-26T21:40:33Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 16,
+   "likes": 2,
+   "comments": 0
+  },
+  {
    "id": "",
    "video_id": "TUnhtpS1xCI",
    "url": "https://www.youtube.com/shorts/TUnhtpS1xCI",
@@ -580,23 +628,11 @@
    "published_at": "2026-12-26T21:15:30Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 5,
+   "views": 6,
    "likes": 0,
    "comments": 0
   },
   {
-   "id": "197-trillion-tower",
-   "video_id": "7VqlA37GcDU",
-   "url": "https://www.youtube.com/shorts/7VqlA37GcDU",
-   "title": "How Tall Is $1 Trillion in $100 Bills? 😳 #shorts",
-   "published_at": "2026-12-26T20:35:21Z",
-   "privacy": "public",
-   "publish_at": "",
-   "views": 1159,
-   "likes": 10,
-   "comments": 0
-  },
-  {
    "id": "141-tomorrow-forecast",
    "video_id": "PZG0AuW_v9c",
    "url": "https://www.youtube.com/shorts/PZG0AuW_v9c",
@@ -604,19 +640,7 @@
    "published_at": "2026-12-26T19:30:34Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 17,
-   "likes": 1,
-   "comments": 0
-  },
-  {
-   "id": "141-tomorrow-forecast",
-   "video_id": "PZG0AuW_v9c",
-   "url": "https://www.youtube.com/shorts/PZG0AuW_v9c",
-   "title": "How to Read a Call Center Forecast Before the Rush #shorts",
-   "published_at": "2026-12-26T19:30:34Z",
-   "privacy": "public",
-   "publish_at": "",
-   "views": 17,
+   "views": 18,
    "likes": 1,
    "comments": 0
   },
