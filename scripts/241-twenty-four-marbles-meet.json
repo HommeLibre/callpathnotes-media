@@ -1,0 +1,239 @@
+{
+ "id": "241-twenty-four-marbles-meet",
+ "title": "24 marbles at 24 speeds meet again once",
+ "series": "The machine",
+ "episode": "",
+ "template": "lanes.html",
+ "webgl": true,
+ "oneOff": true,
+ "voice": false,
+ "fps": 60,
+ "seconds": 63.6,
+ "data": {
+  "n": 24,
+  "k": 24,
+  "start": 0.6,
+  "cycle": 60,
+  "chords": [
+   [
+    48,
+    52,
+    55,
+    62
+   ],
+   [
+    43,
+    47,
+    50,
+    57
+   ],
+   [
+    45,
+    48,
+    52,
+    59
+   ],
+   [
+    41,
+    45,
+    48,
+    55
+   ],
+   [
+    48,
+    52,
+    55,
+    62
+   ],
+   [
+    43,
+    47,
+    50,
+    57
+   ],
+   [
+    45,
+    48,
+    52,
+    59
+   ],
+   [
+    41,
+    45,
+    48,
+    55
+   ],
+   [
+    45,
+    48,
+    52,
+    59
+   ],
+   [
+    41,
+    45,
+    48,
+    55
+   ],
+   [
+    48,
+    52,
+    55,
+    62
+   ],
+   [
+    43,
+    47,
+    50,
+    57
+   ],
+   [
+    45,
+    48,
+    52,
+    59
+   ],
+   [
+    41,
+    45,
+    48,
+    55
+   ],
+   [
+    43,
+    47,
+    50,
+    57
+   ],
+   [
+    43,
+    47,
+    50,
+    57
+   ]
+  ],
+  "lines": [
+   [
+    0.25,
+    4
+   ],
+   [
+    0.3333333333333333,
+    3
+   ],
+   [
+    0.5,
+    2
+   ],
+   [
+    0.6666666666666666,
+    3
+   ],
+   [
+    0.75,
+    4
+   ]
+  ]
+ },
+ "scenes": [
+  {
+   "at": 0,
+   "say": "24 marbles, 24 speeds",
+   "caption": "24 marbles,|*24 speeds*"
+  },
+  {
+   "at": 3.6,
+   "say": "They meet again only ONCE",
+   "caption": "They meet again|*only ONCE*"
+  },
+  {
+   "at": 8.2,
+   "say": "Pick a colour and follow it",
+   "caption": "Pick a colour|*and follow it*"
+  },
+  {
+   "at": 14.85,
+   "say": "Wait... 4 lines!",
+   "caption": "Wait...|*4 lines!*"
+  },
+  {
+   "at": 17,
+   "say": "Gone. Look closer...",
+   "caption": "Gone. Look|*closer...*"
+  },
+  {
+   "at": 19.85,
+   "say": "Now 3 lines!",
+   "caption": "Now|*3 lines!*"
+  },
+  {
+   "at": 22,
+   "say": "Chaos again...",
+   "caption": "Chaos|*again...*"
+  },
+  {
+   "at": 29.85,
+   "say": "2 perfect lines!",
+   "caption": "2 perfect|*lines!*"
+  },
+  {
+   "at": 32.4,
+   "say": "Nobody touches them",
+   "caption": "Nobody|*touches them*"
+  },
+  {
+   "at": 39.85,
+   "say": "3 lines again",
+   "caption": "3 lines|*again*"
+  },
+  {
+   "at": 44.85,
+   "say": "4 lines... see it?",
+   "caption": "4 lines...|*see it?*"
+  },
+  {
+   "at": 49.5,
+   "say": "Will they really meet?",
+   "caption": "Will they really|*meet?*"
+  },
+  {
+   "at": 54.6,
+   "say": "Here it comes...",
+   "caption": "Here it|*comes...*"
+  },
+  {
+   "at": 60.6,
+   "say": "PERFECT! All 24 at once",
+   "caption": "PERFECT!|*All 24 at once*"
+  }
+ ],
+ "follow": "You pick the next tune.|Follow!",
+ "followAt": 61.0,
+ "followY": 1700,
+ "post": {
+  "linkedin": "24 marbles, 24 speeds, one meeting point.\n\nComputer animation.\n\n#Animation #Physics #Satisfying",
+  "youtube": {
+   "title": "24 Marbles, 24 Speeds: They Meet Only ONCE 🤯 Wait for It #shorts",
+   "description": "24 marbles leave together, each at its own speed. They fall apart, form 4 lines, 3 lines, 2 lines, and meet again only once, 60 seconds later. Every marble plays a chime.\n\nWhich colour did you follow? Tell us, and pick the next tune.\n\nSubscribe: you pick the next tune.\n\nThis is a pendulum wave: each marble makes one more round trip per minute than the one before. Original music made by the marbles, synthesised by Call Path Notes. Computer animation.\n\n#satisfying #pendulumwave #marble #oddlysatisfying #Shorts",
+   "tags": [
+    "satisfying",
+    "oddly satisfying",
+    "pendulum wave",
+    "marbles",
+    "marble",
+    "physics",
+    "simulation",
+    "3d animation",
+    "asmr",
+    "relaxing",
+    "satisfying music",
+    "rainbow",
+    "wait for it",
+    "synchronized",
+    "hypnotic",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "24 marbles, 24 speeds 🤯 They meet only ONCE. Wait for it 👀 Which colour did you follow? Comment it and follow: you pick the next tune 👇 Computer animation. #satisfying #oddlysatisfying #pendulumwave #marble #asmr"
+ }
+}
