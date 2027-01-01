@@ -220,6 +220,8 @@ def voice(event):
     if kind in RICH:
         return RICH[kind](event) * event.get("gain", 0.3)
     length = {"note": 0.9, "bell": 2.2, "click": 0.05, "thud": 0.35, "whoosh": 1.3, "beep": 0.32}[kind]
+    if kind == "beep" and "tone" in event:  # a steady telephone tone of "tone" seconds (ringing, busy)
+        length = event["tone"]
     t = np.arange(int(SR * length)) / SR
     if kind in ("note", "bell"):
         f = hz(event["midi"])

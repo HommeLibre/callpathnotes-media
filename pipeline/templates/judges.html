@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+body{margin:0}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script src="viral.js"></script>
+<script>
+// The same agent before two AI judges: every point lifts both platforms, the last one opens a trapdoor on one side only.
+// data: {rows: [labels], marks: [s...] (both tick), pass (s), fail (s), score (s), quote (s), words, yes, no, vote (s)}.
+const CX=[285,795],COL=['#7FC6FF','#FFB26B'],AG='#3E8BFF';let D,S,END,SND=[];
+// Robot head. mood: 1 happy, 0 neutral, -1 angry; talk 0..1 opens the mouth.
+function robot(X,Y,s,c,mood,talk,t){at(X,Y,s,()=>{line([[0,-78],[0,-112]],'#9DB0D0',9);dot(0,-118,13,Math.sin(t*9)>0?YEL:CORAL);box(-112,-30,224,60,20,'#7C8DB0');box(-94,-80,188,160,44,c,'#FFFFFF',6);box(-72,-48,144,70,30,'#101827');
+  for(const q of [-1,1]){if(mood<0)line([[q*52,-34],[q*20,-16]],RED,12);else if(mood>0){x.beginPath();x.arc(q*34,-6,17,Math.PI,0);x.strokeStyle=GRN;x.lineWidth=10;x.stroke()}else dot(q*34,-13,14,SKY)}
+  box(-34,36,68,10+26*talk,9,'#101827')})}
+window.setup=async tl=>{TL=tl;D=tl.data;S=tl.scenes;END=tl.duration;await fonts();await document.fonts.load('240px "Noto Color Emoji"');const s=(t,kind,o)=>{if(t>=0&&t<END)SND.push({t,kind,...o})};s(0,'pad',{gain:.015});s(.02,'whoosh',{gain:.25});
+  D.marks.forEach((t,i)=>{s(t,'bell',{midi:72+i*4,gain:.3});s(t,'slam',{gain:.3,power:.2});s(t+.05,'whoosh',{gain:.15})});for(let k=0,t=D.marks.at(-1)+.7;t<D.pass-.06;k++,t+=Math.max(.07,.2-k*.012))s(t,'thud',{gain:.4});
+  s(D.pass,'bell',{midi:84,gain:.35});[72,76,79].forEach((m,i)=>s(D.pass+i*.06,'note',{midi:m,gain:.25,pan:-.5}));s(D.pass+.1,'riser',{len:D.fail-D.pass-.12,from:90,to:520,gain:.2});s(D.fail,'slam',{gain:1,power:1,pan:.3});s(D.fail+.1,'squeak',{len:.7,gain:.25,pan:.4});s(D.fail+.85,'boom',{gain:.7});
+  s(D.score,'whoosh',{gain:.2});s(D.quote,'slam',{gain:.5,power:.4});s(D.quote+.7,'click',{gain:.6});s(D.quote+1.3,'click',{gain:.6});s(D.vote,'pop',{midi:72,gain:.4});s(D.vote+.15,'pop',{midi:76,gain:.4});window.setTime(0)};
+window.sounds=()=>SND;
+const TOP=1440,STEP=78,done=(i,t)=>D.marks.reduce((a,m)=>a+spring(t,m,.45),0)+(i?0:spring(t,D.pass,.45));
+function man(X,Y,s,o,t){at(X,Y,s,()=>{box(-64,62,128,70,34,AG);agentFace(0,0,1,o.busy,AG,o.talk,t);if(o.talk>.02){x.fillStyle='#F6D9BE';x.fillRect(-20,22,40,26);x.fillStyle=INK;x.beginPath();x.ellipse(0,34,13,4+15*o.talk,0,0,TAU);x.fill()}if(o.arms)for(const q of [-1,1])line([[q*56,84],[q*104,30+18*Math.sin(t*26+q)]],AG,24);if(o.crown)emoji('\u{1F451}',0,-96,118*o.crown,.06*Math.sin(t*6))},o.rot||0)}
+window.setTime=t=>{night(1000);const fe=t-D.fail,sh=fe>0?34*Math.exp(-fe*5):0;x.save();x.translate(sh*Math.sin(t*117),sh*Math.cos(t*129));
+  const foot=x.createLinearGradient(0,1640,0,1800);foot.addColorStop(0,'rgba(11,15,24,0)');foot.addColorStop(1,'rgba(11,15,24,.85)');const q=S.find(v=>v.speaker==='agent'),tk=q&&t>q.start&&t<speechEnd(q)?.2+.8*Math.abs(Math.sin(t*14)*Math.sin(t*5.9)):0,wait=t>D.marks.at(-1)+.6&&t<D.fail?ramp(t,D.marks.at(-1)+.6,.5):0;
+  line([[540,400],[540,1900]],'rgba(255,255,255,.12)',5);
+  for(const i of [0,1]){const X=CX[i],n=done(i,t),bad=i&&fe>0,Y=TOP-n*STEP+(t<D.marks[0]?7*Math.sin(t*5+i*2):0),open=i?clamp(fe/.12):0;
+    // platform
+    const g=x.createLinearGradient(X-130,0,X+130,0);g.addColorStop(0,'#4B5D88');g.addColorStop(.5,'#6F84B5');g.addColorStop(1,'#3A4A70');
+    if(!bad)box(X-105,Y+150,210,1950-Y,18,g);else{const d=fe;for(const r of [-1,1])box(X+r*78-27,Y+150,54,1950-Y,14,g);box(X-51,Y+150,102,1950-Y,0,'#05070C')}
+    for(const r of [-1,1])at(X+r*130,Y+140,1,()=>{box(r>0?-130:0,-12,130,26,8,bad?RED:n>3.5?GRN:'#DCE6FF')},-r*open*1.45*(1-.12*Math.sin(Math.max(0,fe)*12)*Math.exp(-Math.max(0,fe)*3)));
+    // agent
+    if(!bad)man(X,Y,1.06,{busy:wait*(.9),talk:tk,crown:!i&&t>D.pass?spring(t,D.pass+.05,.4):0,arms:!i&&t>D.pass&&t<D.quote},t);
+    else if(fe<.9)man(X,Y-50*Math.sin(Math.min(1,fe*5)*Math.PI)+1700*fe*fe,1.06,{busy:1,talk:.9,arms:1,rot:fe*3.4},t);
+    else{const up=spring(t,D.fail+1.05,.5);if(up>0){const yy=mix(1700,Y+120,up);x.save();x.beginPath();x.rect(X-130,0,260,Y+190);x.clip();man(X,yy,1,{busy:.9,talk:0,rot:-.08+.04*Math.sin(t*5)},t);at(X+34,yy-44,1,()=>{box(-34,-11,68,22,10,'#F3D2A2','#C99B62',3)},.6);x.restore()}}
+    x.fillStyle=foot;x.fillRect(X-150,1640,300,300);
+    // scoreboard
+    box(X-205,606,410,276,30,'rgba(13,19,34,.9)',bad?RED:!i&&t>D.pass?GRN:blend(COL[i],'#2A3450',.35),7);
+    D.rows.forEach((r,k)=>{const yy=641+k*69,last=k===D.rows.length-1,at0=last?(i?D.fail:D.pass):D.marks[k],on=t>=at0,p=on?spring(t,at0,.35):0;if(last&&wait&&!on)box(X-194,yy-31,388,62,16,`rgba(255,215,94,${.18+.16*Math.sin(t*16)})`);rich(r,X-180,yy+2,42,{color:on?WHITE:'#8C9ABB',font:'Inter',align:'left',W:280});
+      if(!on)box(X+124,yy-24,48,48,12,null,'#5E6E95',5);else at(X+148,yy,mix(2.2,1,clamp(p)),()=>{const no=last&&i;box(-26,-26,52,52,13,no?RED:GRN);if(no){line([[-12,-12],[12,12]],WHITE,9);line([[-12,12],[12,-12]],WHITE,9)}else line([[-13,0],[-3,11],[14,-11]],INK,9)})});
+    // judge
+    const m=t>D.vote?0:i?(fe>0?-1:0):(t>D.pass?1:0),hit=[...D.marks,i?D.fail:D.pass].reduce((a,v)=>a+(t>v?Math.exp(-(t-v)*9):0),0);robot(X,500+16*hit,.94,COL[i],m,wait*.3*Math.abs(Math.sin(t*20+i)),t+i*.35);
+    if(t>D.score&&t<D.quote+9){const p=spring(t,D.score+i*1.0,.4);at(X,i?1010:1390,t>D.quote&&!i?0:p*(t>D.quote?0:1),()=>{rich(i?'75%':'100%',0,0,150,{color:i?RED:GRN,font:'Inter'})})}}
+  if(q&&t>q.start-.1&&t<D.marks[0]-.1){const p=spring(t,q.start-.1,.4)*(1-ramp(t,D.marks[0]-.3,.2));at(540,1115,p,()=>{for(const r of [-1,1]){x.fillStyle=WHITE;x.beginPath();x.moveTo(r*200,90);x.lineTo(r*245,185);x.lineTo(r*290,90);x.fill()}box(-470,-120,940,230,46,WHITE,YEL,9);rich('We\u2019ll fix your kettle.|'+D.words,0,-42,64,{color:INK,hot:CORAL,font:'Inter',W:860,lh:1.25})})}
+  if(t>D.quote){const p=spring(t,D.quote,.45);at(540,1408,mix(1.9,1,clamp(p)),()=>{x.save();shadow(true,40,16,.6);box(-470,-72,940,140,34,'#FFF8E6',YEL,10);x.restore();rich(D.words,0,0,74,{color:INK,hot:CORAL,font:'Inter',W:860})},-.02,clamp(p*3));
+    [D.yes,D.no].forEach((w,i)=>at(CX[i],1545,spring(t,D.quote+.7+i*.6,.4)*(t>D.vote?1+.05*Math.sin(t*8+i*3):1),()=>{box(-215,-54,430,108,28,i?RED:GRN);rich(w,0,4,62,{color:i?WHITE:INK,font:'Inter',W:390})},i?.05:-.05))}
+  if(t>D.pass){reseed(4);const d=t-D.pass;for(let k=0;k<36&&d<1.4;k++){const a=rnd()*TAU,v=200+rnd()*520,c=[YEL,GRN,SKY][k%3];at(CX[0]+Math.cos(a)*v*d,1050+Math.sin(a)*v*d+700*d*d,1,()=>{x.fillStyle=c;x.fillRect(-9,-6,18,12)},d*8+k,1-ramp(d,.8,.6))}}
+  if(fe>0&&fe<.15){x.globalAlpha=.65*(1-fe/.15);x.fillStyle='#FF8A80';x.fillRect(-60,-60,1200,2040);x.globalAlpha=1}
+  x.restore();shout(t,250,96);signature('#FFFFFF','Simulated example \u00b7 AI-generated voices')};
+</script></html>

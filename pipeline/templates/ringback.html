@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+body{margin:0}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script src="viral.js"></script>
+<script>
+// The ring you hear is not their phone: two halves of one call, two different sounds, then the machine that plays yours.
+// data: {rings: [[s, len]...] (what the caller hears), plays: [[s, len]...] (what their phone does), cable (s), robot (s), answer (s)}.
+const C1='#E4613F',C2='#1F8F85',SEP=950;let D,S,END,SND=[];const DUCK=[72,72,79,79,81,81,79,77,77,76,76,74,74,72];
+// Robot head. mood: 1 happy, 0 neutral, -1 angry; talk 0..1 opens the mouth.
+function robot(X,Y,s,c,mood,talk,t){at(X,Y,s,()=>{line([[0,-78],[0,-112]],'#9DB0D0',9);dot(0,-118,13,Math.sin(t*9)>0?YEL:CORAL);box(-112,-30,224,60,20,'#7C8DB0');box(-94,-80,188,160,44,c,'#FFFFFF',6);box(-72,-48,144,70,30,'#101827');
+  for(const q of [-1,1]){if(mood<0)line([[q*52,-34],[q*20,-16]],RED,12);else if(mood>0){x.beginPath();x.arc(q*34,-6,17,Math.PI,0);x.strokeStyle=GRN;x.lineWidth=10;x.stroke()}else dot(q*34,-13,14,SKY)}
+  box(-34,36,68,10+26*talk,9,'#101827')})}
+window.setup=async tl=>{TL=tl;D=tl.data;S=tl.scenes;END=tl.duration;await fonts();await document.fonts.load('240px "Noto Color Emoji"');const s=(t,kind,o)=>{if(t>=0&&t<END)SND.push({t,kind,...o})};s(0,'pad',{gain:0});
+  D.rings.forEach(([a,l])=>s(a,'beep',{f:[440,480],tone:l,gain:.34}));let k=0;D.plays.forEach(([a,l])=>{for(let u=0;u<l-.1;u+=.17){const m=DUCK[k++%14],f=440*2**((m-69)/12);s(a+u,'squeak',{len:.13,gain:.1});s(a+u,'note',{midi:m,gain:.42});if(k%2)s(a+u,'thud',{gain:.25})}});
+  s(D.plays[0][0],'meow',{from:700,to:1100,len:.5,gain:.3});s(D.robot-.25,'whoosh',{gain:.5});s(D.robot+.05,'slam',{gain:.4,power:.3});s(D.answer,'boing',{gain:.35});s(END-.45,'whoosh',{gain:.25});window.setTime(0)};
+window.sounds=()=>SND;
+const live=(L,t)=>{const q=L.find(([a,l])=>t>=a&&t<a+l);return q?clamp((t-q[0])/.06+(q[0]<.1?1:0))*clamp((q[0]+q[1]-t)/.08):0};
+function person(X,Y,s,mood,t,o={}){at(X,Y,s,()=>{box(-120,96,240,190,80,'#F4EEE3');dot(0,0,112,'#F2C9A1');x.fillStyle='#3A2418';x.beginPath();x.arc(0,-18,115,Math.PI*1.0,0);x.quadraticCurveTo(70,-70,-10,-52);x.quadraticCurveTo(-80,-46,-115,-18);x.fill();
+  const w=mood===2?1:0;for(const q of [-1,1]){if(w){dot(q*40,4,27,WHITE);dot(q*40,4,11,INK)}else dot(q*40,8,13,INK);if(mood===1)line([[q*62,-30],[q*24,-36]],INK,9)}
+  x.beginPath();if(w){x.ellipse(0,62,24,30,0,0,TAU);x.fillStyle='#7A2A22';x.fill()}else{x.moveTo(-26,58);x.lineTo(26,mood===1?50:58);x.strokeStyle=INK;x.lineWidth=10;x.stroke()}
+  at(128,12,1,()=>{box(-25,-82,50,164,16,'#10182A');box(-17,-70,34,120,8,'#3E8BFF')},.12)},o.rot||0)}
+function waves(X,Y,p,c,t,dir=1){for(let k=0;k<4;k++){const u=(t*2.2+k/4)%1;x.save();x.globalAlpha*=p*(1-u);x.beginPath();x.arc(X,Y,60+u*210,dir>0?-.75:Math.PI-.75,dir>0?.75:Math.PI+.75);x.strokeStyle=c;x.lineWidth=15;x.lineCap='round';x.stroke();x.restore()}}
+function sleeper(X,Y,t){const b=1+.035*Math.sin(t*2.6);at(X,Y,1,()=>{const O='#F2A03D',K='#C9741F';x.beginPath();x.arc(110,-62,70,-.6,1.5);x.strokeStyle=K;x.lineWidth=34;x.lineCap='round';x.stroke();x.fillStyle=O;x.beginPath();x.ellipse(30,-72*b,150,74*b,0,0,TAU);x.fill();for(const k of [-10,35,80])line([[k,-140*b],[k+12,-104*b]],K,13);
+  for(const q of [-1,1]){x.fillStyle=O;x.beginPath();x.moveTo(-105+q*62,-70);x.lineTo(-105+q*58,-150);x.lineTo(-105+q*12,-112);x.fill()}x.fillStyle=O;x.beginPath();x.ellipse(-105,-64,76,62,0,0,TAU);x.fill();for(const q of [-1,1]){x.beginPath();x.arc(-105+q*30,-72,14,.2,Math.PI-.2);x.strokeStyle=INK;x.lineWidth=7;x.stroke()}dot(-105,-50,8,'#E4613F');line([[-120,-34],[-105,-40],[-90,-34]],INK,5)})}
+window.setTime=t=>{const r=live(D.rings,t),p=live(D.plays,t),first=D.plays[0][0],rob=ramp(t,D.robot-.25,.45)*(1-ramp(t,D.answer-.9,.4)),ans=t>D.answer?spring(t,D.answer,.4)*(1-ramp(t,END-.3,.28)):0;
+  x.fillStyle=blend('#B9452A',C1,.55+.45*r);x.fillRect(0,0,1080,SEP);x.fillStyle=blend('#14665F',C2,.45+.55*p);x.fillRect(0,SEP,1080,970);
+  x.fillStyle='rgba(0,0,0,.2)';x.fillRect(0,0,1080,372);
+  // Top: what you hear.
+  const jx=r*5*Math.sin(t*70);person(300+jx,690-60*ans*Math.exp(-Math.max(0,t-D.answer)*2),1.02,ans>.1?2:r>.2?1:0,t,{rot:.03*Math.sin(t*3)});
+  waves(470,690,r,WHITE,t);if(r>0)at(770,660,1+.06*Math.sin(t*40),()=>rich('RIIING',0,0,138,{color:WHITE,font:'Inter',W:440}),-.07,r);else if(!ans)at(770,660,1,()=>rich('...',0,-20,150,{color:'rgba(255,255,255,.6)',font:'Inter'}));
+  if(ans>.01)at(765,650,ans,()=>{x.fillStyle=WHITE;x.beginPath();x.moveTo(-190,30);x.lineTo(-262,60);x.lineTo(-180,80);x.fill();box(-205,-105,410,220,52,WHITE);rich('Hello?',0,6,118,{color:INK,font:'Inter',W:350})},.03*Math.sin(t*8));
+  box(60,396,300,70,35,'rgba(0,0,0,.34)');rich('YOU HEAR',210,433,42,{color:WHITE,font:'Inter'});
+  // Bottom: their phone, and a cat that was asleep.
+  box(0,1420,1080,500,0,'#8A5A3A');box(0,1420,1080,22,0,'#A9744E');
+  const hop=p*46*Math.abs(Math.sin(t*18.5)),woke=t>first&&t<D.robot?1:0;at(350+p*26*Math.sin(t*9),1300-hop,1.5,()=>{shadow(true,24,14,.4);box(-62,-112,124,218,26,'#10182A');shadow(false);box(-51,-98,102,184,14,p>0?blend('#FFD75E','#FF7AC0',.5+.5*Math.sin(t*14)):ans>.1?'#58E0A0':'#27324A');
+    if(p>0)emoji('\u{1F986}',0,-8,92,.25*Math.sin(t*18));else if(ans>.1)emoji('\u{1F44B}',0,-8,80,.3*Math.sin(t*14));else rich('silent',0,-4,28,{color:'#8C9ABB',font:'Inter'})},p*.22*Math.sin(t*18.5));
+  if(p>0)for(let k=0;k<5;k++){const u=(t*.9+k/5)%1;at(230+k*75+30*Math.sin(t*4+k),1180-u*190,1,()=>rich(k%2?'\u266A':'\u266B',0,0,90,{color:k%2?YEL:WHITE,font:'Inter'}),.2*Math.sin(t*5+k),p*(1-u))}
+  const jump=t>first?230*Math.abs(Math.sin(Math.min(1,(t-first)/.55)*Math.PI)):0;const cat=woke?(p>0?'\u{1F640}':'\u{1F63E}'):'\u{1F63A}';
+  if(woke)emoji(cat,800,1290-jump-hop*.35,250,p*.1*Math.sin(t*20));else{sleeper(790,1420,t);for(let k=0;k<3;k++){const u=(t*.45+k/3)%1;rich('z',880+k*26+u*40,1180-u*130,56+u*40,{color:WHITE,font:'Inter',a:(1-u)*.9})}}
+  box(60,978,382,70,35,'rgba(0,0,0,.34)');rich('THEIR PHONE',251,1015,42,{color:WHITE,font:'Inter'});
+  // The wire between them.
+  x.fillStyle=CREAM;x.fillRect(0,SEP-9,1080,18);
+  // The machine in the middle, playing the ring for you.
+  if(rob>0){const H=560*rob;x.save();x.beginPath();x.rect(0,SEP-H,1080,H*2);x.clip();const g=x.createRadialGradient(540,SEP,40,540,SEP,800);g.addColorStop(0,'#33477A');g.addColorStop(1,'#0E1424');x.fillStyle=g;x.fillRect(0,SEP-600,1080,1200);
+    const hit=Math.abs(Math.sin((t-D.robot)*13));robot(360,930,2.0,'#8FA4CC',1,.2+.3*hit,t);line([[500,1130],[640,1080-60*hit]],'#9DB0D0',30);dot(640,1080-60*hit,30,CORAL);at(790,1010,1,()=>{emoji('\u{1F514}',0,0,300)},.22*Math.sin((t-D.robot)*26));
+    for(let k=0;k<4;k++){const u=((t-D.robot)*1.6+k/4)%1;x.globalAlpha=1-u;x.beginPath();x.arc(790,1010,150+u*190,0,TAU);x.strokeStyle=YEL;x.lineWidth=9;x.stroke()}x.globalAlpha=1;
+    at(790,760,1+.05*Math.sin(t*30),()=>rich('RIIING',0,0,100,{color:WHITE,font:'Inter'}),-.06);x.restore();x.fillStyle=YEL;x.fillRect(0,SEP-H-8,1080,16);x.fillRect(0,SEP+H-8,1080,16)}
+  shout(t,262,104);signature('#FFFFFF','Simulated call \u00b7 AI-generated voices')};
+</script></html>

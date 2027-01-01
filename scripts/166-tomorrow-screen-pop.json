@@ -1,196 +1,97 @@
 {
-  "id": "166-tomorrow-screen-pop",
-  "title": "Right phone. Wrong bike.",
-  "series": "Contact center of tomorrow",
-  "episode": "Contact center of tomorrow · 37",
-  "template": "tomorrow.html",
-  "scenes": [
-    {
-      "say": "Right phone. Wrong bike.",
-      "show": {
-        "hook": "Right phone. Wrong bike.",
-        "icon": "phone",
-        "bg": "coral"
-      }
-    },
-    {
-      "say": "I'm calling about the bike repair. Is it ready?",
-      "show": {
-        "voice": {
-          "badge": "Incoming call",
-          "turns": [
-            [
-              "caller",
-              "I'm calling about the bike repair. Is it ready?"
-            ],
-            [
-              "ai",
-              "I've got the red bike here."
-            ],
-            [
-              "caller",
-              "Mine's blue. The red one's my dad's."
-            ]
-          ],
-          "upto": 1
-        }
-      },
-      "speaker": "caller"
-    },
-    {
-      "say": "I've got the red bike here.",
-      "show": {
-        "voice": {
-          "badge": "Incoming call",
-          "turns": [
-            [
-              "caller",
-              "I'm calling about the bike repair. Is it ready?"
-            ],
-            [
-              "ai",
-              "I've got the red bike here."
-            ],
-            [
-              "caller",
-              "Mine's blue. The red one's my dad's."
-            ]
-          ],
-          "upto": 2
-        }
-      },
-      "speaker": "ai"
-    },
-    {
-      "say": "Mine's blue. The red one's my dad's.",
-      "show": {
-        "voice": {
-          "badge": "Incoming call",
-          "turns": [
-            [
-              "caller",
-              "I'm calling about the bike repair. Is it ready?"
-            ],
-            [
-              "ai",
-              "I've got the red bike here."
-            ],
-            [
-              "caller",
-              "Mine's blue. The red one's my dad's."
-            ]
-          ],
-          "upto": 3
-        }
-      },
-      "speaker": "caller"
-    },
-    {
-      "say": "In this simulation, a shared phone number brings up Dad's repair in Dynamics three sixty five.",
-      "show": {
-        "flow": {
-          "head": "ProUCX adapter",
-          "nodes": [
-            [
-              "Call",
-              "phone"
-            ],
-            [
-              "Dynamics 365",
-              "crm"
-            ],
-            [
-              "Bike repair",
-              "ticket"
-            ],
-            [
-              "Call log",
-              "doc"
-            ]
-          ],
-          "active": 2,
-          "fail": 2
-        }
-      },
-      "caption": "In this simulation, a shared phone number brings up Dad's repair in Dynamics 365."
-    },
-    {
-      "say": "The third party ProUCX adapter for Amazon Connect documents screen pop and call logging.",
-      "show": {
-        "flow": {
-          "head": "ProUCX adapter",
-          "nodes": [
-            [
-              "Call",
-              "phone"
-            ],
-            [
-              "Dynamics 365",
-              "crm"
-            ],
-            [
-              "Bike repair",
-              "ticket"
-            ],
-            [
-              "Call log",
-              "doc"
-            ]
-          ],
-          "active": 3
-        }
-      }
-    },
-    {
-      "say": "Switch to the blue bike. After wrap up, whose record has the call?",
-      "show": {
-        "big": "Dad or daughter?",
-        "sub": "Open the activity log"
-      }
-    },
-    {
-      "say": "Save this test. Try a shared number, confirm the repair, then check where the call landed.",
-      "show": {
-        "list": [
-          "Check which record opens",
-          "Verify the caller and repair",
-          "Find the call after wrap-up"
-        ],
-        "head": "Test a shared number",
-        "upto": 3
-      }
-    },
-    {
-      "say": "Follow Call Path Notes for the contact center of tomorrow.",
-      "show": {
-        "big": "Call Path Notes",
-        "sub": "Follow the call into the log."
-      }
-    }
-  ],
-  "post": {
-    "linkedin": "Whose repair opens when a family shares a phone number?\n\nThe third-party ProUCX adapter for Amazon Connect and Dynamics 365 documents screen pop and call logging. In this simulation Dad’s red bike opens for his daughter’s blue bike. Check the activity log after switching records.\n\nBefore the next adapter trial:\n\n1. Check which record opens.\n2. Verify the caller and repair.\n3. Find the call after wrap-up.\n\nWhich shared number would you test?\n\nContact center of tomorrow · 37\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #Dynamics365 #ContactCenter",
-    "youtube": {
-      "title": "How to Test Amazon Connect Screen Pop in Dynamics 365 #shorts",
-      "description": "Whose repair opens when a family shares a phone number? The third-party ProUCX adapter for Amazon Connect and Dynamics 365 documents screen pop and call logging. In this simulation Dad’s red bike opens for his daughter’s blue bike. Check the activity log after switching records.\n\nThe practice: Check which record opens. Verify the caller and repair. Find the call after wrap-up.\n\nEpisode 37 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#AmazonConnect #Dynamics365 #ContactCenter #Shorts",
-      "tags": [
-        "Dynamics 365 screen pop",
-        "Amazon Connect Dynamics 365",
-        "ProUCX adapter",
-        "wrong customer record",
-        "call activity log",
-        "shared phone number",
-        "CRM identity matching",
-        "call logging",
-        "wrap up",
-        "CRM integration",
-        "inbound calls",
-        "contact center",
-        "call center",
-        "customer service",
-        "Call Path Notes"
-      ]
-    },
-    "tiktok": "Save this screen pop test for families who share a number. #amazonconnect #dynamics365 #contactcenter #callcenter #customerservice"
+ "id": "166-tomorrow-screen-pop",
+ "title": "One number. Two bikes. Guess!",
+ "series": "Contact center of tomorrow",
+ "episode": "Contact center of tomorrow · 37",
+ "template": "spin.html",
+ "fps": 60,
+ "seconds": 24,
+ "data": {
+  "n": 8,
+  "go": 5.0,
+  "stop": 10.6,
+  "turns": 17,
+  "dad": 12.9,
+  "ask": 17.1,
+  "fixed": 18.2,
+  "vote": 20.1
+ },
+ "scenes": [
+  {
+   "at": 0.05,
+   "say": "One number. Two bikes. Guess!",
+   "caption": "1 number. 2 bikes.|*GUESS!*"
+  },
+  {
+   "at": 2.9,
+   "say": "Is my blue bike ready?",
+   "speaker": "caller",
+   "caption": "He wants|*the BLUE one*"
+  },
+  {
+   "at": 5.0,
+   "say": "Watch it slow down.",
+   "caption": "Where will|*it STOP?*"
+  },
+  {
+   "at": 10.8,
+   "say": "Your red bike is ready!",
+   "speaker": "ai",
+   "caption": "“Your *RED* bike|is ready!”"
+  },
+  {
+   "at": 12.9,
+   "say": "That's my dad's!",
+   "speaker": "caller",
+   "caption": "That’s my|*DAD’S!*"
+  },
+  {
+   "at": 14.9,
+   "say": "Same number. Wrong person.",
+   "caption": "Same number.|*WRONG person*"
+  },
+  {
+   "at": 17.1,
+   "say": "Just ask who is calling.",
+   "caption": "Just ask:|*who is calling?*"
+  },
+  {
+   "at": 20.1,
+   "say": "Who shares your number?",
+   "caption": "Who shares|*YOUR number?*"
+  },
+  {
+   "at": 21.9,
+   "say": "Follow for the next one."
   }
+ ],
+ "follow": "A new AI fail|every day. Follow!",
+ "followY": 1655,
+ "post": {
+  "linkedin": "Whose repair opens when a family shares one phone number?\n\nIn this simulation a boy asks for his blue bike. The screen finds the number, opens his dad's file, and the AI proudly announces the red one. The phone number was right. The person was not.\n\nThird-party adapters such as ProUCX for Amazon Connect and Dynamics 365 document screen pop and call logging. A shared number is worth testing on any of them.\n\nBefore the next adapter trial:\n\n1. Check which record opens.\n2. Verify the caller and the repair.\n3. Find the call in the log after wrap-up.\n\nWhich shared number would you test first?\n\nContact center of tomorrow · 37\n\nSimulated example. Voice-over is AI-generated.\n\n#AmazonConnect #Dynamics365 #ContactCenter",
+  "youtube": {
+   "title": "Guess Before It Stops: Red or Blue? 🚲 #shorts",
+   "description": "One phone number, two bikes, one wheel. He wants the blue one. Did you guess where it stops?\n\nWho shares your phone number? Tell us in the comments.\n\nEpisode 37 of the series Contact center of tomorrow: when a family shares a number, the customer file that opens may belong to someone else. Check which record opens, verify the caller, then find the call in the log. Simulated example, AI-generated voices. Call Path Notes is an independent publication by the founder of ConnectOps.\n\nSubscribe: a new AI fail every day.\n\n#Simulation #Guess #AI #ContactCenter #Shorts",
+   "tags": [
+    "guess before it stops",
+    "spin the wheel",
+    "red or blue",
+    "wheel animation",
+    "guessing game",
+    "ai fail",
+    "funny ai",
+    "simulation",
+    "shared phone number",
+    "wrong customer record",
+    "screen pop",
+    "Amazon Connect Dynamics 365",
+    "CRM integration",
+    "contact center",
+    "call center",
+    "customer service",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "Red or blue? Guess before it stops 🚲 Who shares your number? Simulated example. Voices are AI-generated. Follow: a new AI fail every day. #simulation #ai #fail #guess #customerservice"
+ }
 }
