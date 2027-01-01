@@ -82,6 +82,7 @@
   {"id": "230-call-two-bots", "date": "2027-01-04", "time": "20:30", "networks": ["youtube"]},
   {"id": "169-tomorrow-stale-status", "date": "2027-01-05", "time": "12:15", "networks": ["youtube"]},
   {"id": "170-tomorrow-missing-quote", "date": "2027-01-05", "time": "18:15", "networks": ["youtube"]},
+  {"id": "236-secret-fake-ring", "date": "2027-01-05", "time": "20:30", "networks": ["youtube"]},
   {"id": "172-tomorrow-slow-lookup", "date": "2027-01-06", "time": "12:15", "networks": ["youtube"]},
   {"id": "173-tomorrow-early-shift", "date": "2027-01-06", "time": "18:15", "networks": ["youtube"]},
   {"id": "175-tomorrow-confirm-change", "date": "2027-01-07", "time": "12:15", "networks": ["youtube"]},
