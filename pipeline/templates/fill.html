@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+body{margin:0}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script src="viral.js"></script>
+<script>
+// Guess how many: marbles multiply on every note inside a glass shape until it is full; then the number, and the next shape.
+// Real 2D physics, computed once in setup(). data: {R, rounds:[{shape (of SHAPES), start, q (seconds per sixteenth), colors}], song:[[sixteenths, midi]...],
+// full (sixteenth of the last note), bars:[[bass, chord...] x2 per bar], pickup, hold (s before the glass bursts)}
+const FPS=60,SUB=5,CX=540,CY=985,CELL=6;let END,D,R,SND=[],RD=[];
+const poly=(n,f)=>Array.from({length:n},(_,i)=>f(i/n*TAU));
+function soft(P,k=3){for(let j=0;j<k;j++){const Q=[];P.forEach((p,i)=>{const q=P[(i+1)%P.length];Q.push([mix(p[0],q[0],.25),mix(p[1],q[1],.25)],[mix(p[0],q[0],.75),mix(p[1],q[1],.75)])});P=Q}return P}
+const SHAPES={heart:()=>poly(160,a=>{const s=Math.sin(a);return[29.5*16*s*s*s,-29.5*(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))-25]}),
+  star:()=>soft(Array.from({length:10},(_,i)=>{const r=i%2?288:535,a=i*TAU/10-Math.PI/2;return[r*Math.cos(a),r*Math.sin(a)+30]}),3),
+  cat:()=>soft([[-395,-455],[-345,-470],[-150,-300],[0,-318],[150,-300],[345,-470],[395,-455],[440,-120],[445,120],[330,335],[130,425],[-130,425],[-330,335],[-445,120],[-440,-120]],3)};
+// Signed distance to the glass (positive inside) on a grid, so that hundreds of marbles stay cheap.
+function field(P){const W=Math.ceil(1080/CELL)+1,H=Math.ceil(1200/CELL)+1,F=new Float32Array(W*H);for(let j=0;j<H;j++)for(let i=0;i<W;i++){const X=i*CELL-540,Y=j*CELL-600;let d=1e9,c=false;for(let k=0,l=P.length-1;k<P.length;l=k++){const a=P[l],b=P[k],ex=b[0]-a[0],ey=b[1]-a[1],u=clamp(((X-a[0])*ex+(Y-a[1])*ey)/(ex*ex+ey*ey)),dx=X-a[0]-ex*u,dy=Y-a[1]-ey*u;d=Math.min(d,dx*dx+dy*dy);if(b[1]>Y!==a[1]>Y&&X<(a[0]-b[0])*(Y-b[1])/(a[1]-b[1])+b[0])c=!c}F[j*W+i]=Math.sqrt(d)*(c?1:-1)}
+  return(X,Y)=>{const u=Math.max(0,Math.min(W-1.01,(X+540)/CELL)),v=Math.max(0,Math.min(H-1.01,(Y+600)/CELL)),i=u|0,j=v|0,f=u-i,g=v-j,k=j*W+i,a=F[k],b=F[k+1],c=F[k+W],d=F[k+W+1];const gx=mix(b-a,d-c,g),gy=mix(c-a,d-b,f),l=Math.hypot(gx,gy)||1;return[mix(mix(a,b,f),mix(c,d,f),g),gx/l,gy/l]}}
+const area=P=>Math.abs(P.reduce((s,p,i)=>{const q=P[(i+1)%P.length];return s+p[0]*q[1]-q[0]*p[1]},0)/2);
+function simulate(r,k){reseed(4242+k*97);const P=SHAPES[r.shape](),sd=field(P);r.P=P;r.max=Math.round((r.fill||.9)*area(P)/(Math.PI*R*R));r.fullAt=r.start+D.full*r.q;r.pop=r.fullAt+(k<D.rounds.length-1?D.hold:99);r.from=k?r.start-.35:0;r.to=Math.min(END,r.pop+1.5);
+  const E=[...new Set([...r.notes.map(n=>n.b),...Array.from({length:D.full/2},(_,i)=>i*2)])].filter(b=>b>0&&b<=D.full).sort((a,b)=>a-b),B=[],snaps=[],hx=[],G=1500,dt=1/FPS/SUB;r.births=[];
+  const add=(X,Y,vx,vy,t)=>{const c=r.colors[Math.floor(rnd()*r.colors.length)];B.push({x:X,y:Y,vx,vy,t,c});r.births.push(t)};add(-60,-130,170,40,r.from-9);let e=0;const n0=Math.round(r.from*FPS),n1=Math.round(r.to*FPS);
+  for(let f=n0;f<=n1;f++){const t=f/FPS;while(e<E.length&&r.start+E[e]*r.q<=t+1e-6){const u=E[e]/D.full,want=u>=1?r.max:Math.max(Math.min(B.length+1,r.max),Math.round(r.max*Math.pow(u,1.75)));const pool=B.length;let m=Math.min(want,r.max)-B.length;while(m-->0){// the liveliest marble splits
+        let best=null,bs=-1e9;for(let q=0;q<7;q++){const b=B[Math.floor(rnd()*pool)],s=Math.hypot(b.vx,b.vy)-b.y*.6+rnd()*200;if(s>bs){bs=s;best=b}}const a=rnd()*TAU,w=1-.65*u;add(best.x+2*Math.cos(a),best.y+2*Math.sin(a),-best.vx*.6+260*w*(rnd()-.5),-(420+420*rnd())*w,t);best.vx+=120*(rnd()-.5);best.vy-=150*w}e++}
+    const S=new Float32Array(B.length*2);B.forEach((b,i)=>{S[2*i]=b.x;S[2*i+1]=b.y});snaps.push(S);const open=t>=r.pop;if(open&&!r.burst){r.burst=1;for(const b of B){const l=Math.hypot(b.x,b.y)||1,v=500+700*rnd();b.vx=b.x/l*v;b.vy=b.y/l*v-500}}
+    for(let s=0;s<SUB;s++){for(const b of B){b.vy+=G*dt;b.x+=b.vx*dt;b.y+=b.vy*dt}
+      if(open)continue;const D2=2*R;for(let it=0;it<7;it++){const g=new Map();B.forEach((b,i)=>{const q=((b.x+2000)/D2|0)*1000+((b.y+2000)/D2|0);b.q=q;const l=g.get(q);l?l.push(i):g.set(q,[i])});
+        for(let i=0;i<B.length;i++){const a=B[i];for(const o of[0,1,1000,1001,999]){const l=g.get(a.q+o);if(l)for(const j of l){if(!o&&j<=i)continue;const b=B[j],dx=b.x-a.x,dy=b.y-a.y,z=dx*dx+dy*dy;if(z>=D2*D2)continue;const L=Math.sqrt(z)||.01,nx=dx/L,ny=dy/L,m=(D2-L)*.46;a.x-=nx*m;a.y-=ny*m;b.x+=nx*m;b.y+=ny*m;if(!it){const v=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(v<0){const p=-(1+(v<-140?.72:0))*v/2;a.vx-=p*nx;a.vy-=p*ny;b.vx+=p*nx;b.vy+=p*ny}}}}}
+        for(const b of B){const w=sd(b.x,b.y),p=R+9-w[0];if(p>0){b.x+=w[1]*p;b.y+=w[2]*p;const v=b.vx*w[1]+b.vy*w[2];if(v<0){const k2=1+(v<-120?.84:0);b.vx-=k2*v*w[1];b.vy-=k2*v*w[2];if(v<-420&&!it)hx.push([t,-v])}}}}
+      for(const b of B){b.vx*=.9994;b.vy*=.9994;const v=Math.hypot(b.vx,b.vy);if(v>1500){b.vx*=1500/v;b.vy*=1500/v}}}}
+  r.B=B.map(b=>({t:b.t,c:b.c}));r.snaps=snaps;r.n0=n0;r.hx=hx;r.path=new Path2D();P.forEach((p,i)=>i?r.path.lineTo(...p):r.path.moveTo(...p));r.path.closePath()}
+window.setup=async tl=>{TL=tl;END=tl.duration;D=tl.data;R=D.R;await fonts();RD=D.rounds;RD.forEach((r,k)=>{let b=0;r.notes=D.song.map(([n,m])=>{const q={b,n,m:m+(r.key||0)};b+=n;return q});simulate(r,k)});
+  sound();window.info={rounds:RD.map(r=>({shape:r.shape,max:r.max,n:r.B.length,full:r.fullAt,pop:r.pop,out:r.snaps.at(r.pop>90?-1:Math.round(r.pop*FPS)-r.n0-2).reduce((s,v,i,A)=>s+(i%2&&Math.hypot(A[i-1],v)>560?1:0),0)}))};window.setTime(0)};
+function sound(){const s=(t,kind,o)=>{if(t>=0&&t<END)SND.push({t,kind,...o})};s(0,'pad',{gain:0});
+  RD.forEach((r,k)=>{const at=b=>r.start+b*r.q,key=r.key||0;for(const n of r.notes){s(at(n.b),'piano',{midi:n.m,gain:.36,len:Math.max(.5,n.n*r.q+.3)});s(at(n.b),'note',{midi:n.m,gain:.24});s(at(n.b),'pop',{midi:n.m-12,gain:.07})}
+    D.bars.forEach((h,i)=>{const t=at(D.pickup+i*4),[b,...c]=h;s(t,'piano',{midi:b+key,gain:.3,len:.5});if(i<D.bars.length-1)for(const m of c)s(t+2*r.q,'piano',{midi:m+key,gain:.13,len:.3})});
+    let last=-1;for(const[t,v]of r.hx)if(t-last>.05){s(t,'click',{gain:Math.min(.12,v/9000)});last=t}
+    const F=r.fullAt;s(F,'boom',{gain:.45});[48,60,64,67,72,76,84].forEach((m,j)=>{s(F,'piano',{midi:m+key,gain:.2,len:2.2});s(F+.05*j,'bell',{midi:m+12+key,gain:.07})});
+    if(r.pop<90){s(r.pop,'shatter',{gain:.4});s(r.pop,'boom',{gain:.35});s(r.pop+.05,'whoosh',{gain:.25})}else{s(F+.75,'meow',{gain:.5,len:.55,from:620,to:900});s(F+2.6,'meow',{gain:.4,len:.4,from:700,to:960});
+      (D.outro||[]).forEach(([b,m])=>{s(F+1.7+b*.15,'piano',{midi:m+key,gain:.32,len:1});s(F+1.7+b*.15,'note',{midi:m+key,gain:.18})})}})}
+window.sounds=()=>SND.map(e=>e.gain?{...e,gain:e.gain*.68}:e);
+const shards=[];
+window.setTime=t=>{x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;night(CY);let k=0;RD.forEach((r,i)=>{if(t>=r.from)k=i});
+  for(const i of[k-1,k]){const r=RD[i];if(!r||t>r.to)continue;const f=(t*FPS-r.n0),a=Math.max(0,Math.min(r.snaps.length-1,Math.floor(f+1e-6))),S=r.snaps[a],N=r.snaps[Math.min(r.snaps.length-1,a+1)],u=clamp(f-a),open=t>=r.pop,F=t-r.fullAt,beat=F>0&&!open?.035*Math.exp(-((F%.62))*7):0,inn=i?spring(t,r.from,.45):1,n=r.births.reduce((c,b)=>c+(b<=t+1e-6),0);
+    x.save();x.translate(CX,CY);x.scale((.6+.4*inn)*(1+beat),(.6+.4*inn)*(1+beat));
+    if(!open){x.save();x.globalAlpha=inn;x.fillStyle='rgba(150,180,255,.07)';x.fill(r.path);x.shadowColor=r.glow;x.shadowBlur=50;x.strokeStyle=r.glow;x.globalAlpha=.5*inn;x.lineWidth=16;x.stroke(r.path);x.restore()}
+    for(let j=0;j<S.length/2;j++){const b=r.B[j],X=mix(S[2*j],N[2*j],u),Y=mix(S[2*j+1],N[2*j+1],u),e=t-b.t;if(Y>1100)continue;const g=e<.22?.35+.65*spring(t,b.t,.22):1;if(g<.99){at(X,Y,g,()=>marble(0,0,R,b.c))}else marble(X,Y,R,b.c)}
+    x.globalCompositeOperation='lighter';for(let j=S.length/2-1;j>=0;j--){const e=t-r.B[j].t;if(e>.3)break;x.globalAlpha=.5*(1-e/.3);x.beginPath();x.arc(S[2*j],S[2*j+1],R+34*e/.3,0,TAU);x.strokeStyle='#FFFFFF';x.lineWidth=4;x.stroke()}x.globalCompositeOperation='source-over';x.globalAlpha=1;
+    if(!open){x.globalAlpha=inn;x.strokeStyle='rgba(235,243,255,.95)';x.lineWidth=9;x.lineJoin='round';x.stroke(r.path);x.globalAlpha=.55*inn;x.strokeStyle='#FFFFFF';x.lineWidth=3;x.save();x.translate(-6,-7);x.stroke(r.path);x.restore();x.globalAlpha=1;
+      if(F>0&&F<.5){x.globalAlpha=.6*(1-F/.5);x.fillStyle='#FFFFFF';x.fill(r.path);x.globalAlpha=1}
+      if(r.shape==='cat'&&F>.45)cat(F-.45)}
+    else{const q=t-r.pop;reseed(77+i);for(let j=0;j<90;j++){const p=r.P[Math.floor(rnd()*r.P.length)],l=Math.hypot(...p)||1,v=420+760*rnd(),w=rnd()*6,z=8+22*rnd();const X=p[0]+p[0]/l*v*q,Y=p[1]+p[1]/l*v*q-300*q+900*q*q,o=1-q/1.3;if(o<=0)break;x.save();x.translate(X,Y);x.rotate(w+q*7*(rnd()-.5)*3);x.globalAlpha=o*.85;x.fillStyle='#DCEBFF';x.beginPath();x.moveTo(-z,z*.5);x.lineTo(0,-z);x.lineTo(z*.8,z*.6);x.fill();x.restore()}x.globalAlpha=1;
+      if(q<.25){x.setTransform(1,0,0,1,0,0);x.fillStyle=`rgba(255,255,255,${.6*(1-q/.25)})`;x.fillRect(0,0,1080,1920)}}
+    x.restore();
+    if(i===k||open&&t<r.pop+.3&&i===k){// gauge, then the answer
+      const p=Math.min(1,n/r.max),Y=1610;if(F<0){x.save();box(190,Y-20,700,40,20,'rgba(255,255,255,.14)');if(p>.03)box(194,Y-16,692*p,32,16,r.glow);txt(Math.floor(p*100)+'%',540,Y+66,56);x.restore()}
+      else{const z=spring(t,r.fullAt,.5)*(open?1-clamp((t-r.pop)/.25):1);const up=Math.round(r.max*smooth(F/.45));at(540,Y+14,z,()=>{txt('*'+up+'* marbles',0,0,104)})}}}
+  const L=RD.at(-1);confetti2(t-L.fullAt);veil2();shout(t,262,96);signature('#FFFFFF','')};
+function veil2(){const f=x.createLinearGradient(0,0,0,420);f.addColorStop(0,'rgba(8,10,20,.8)');f.addColorStop(1,'rgba(8,10,20,0)');x.fillStyle=f;x.fillRect(0,0,1080,420)}
+function confetti2(u){if(u<=0)return;reseed(9);for(let i=0;i<90;i++){const v=rnd()*1080,s=260+380*rnd(),y=-60-900*rnd()+s*u;if(y<1960)at(v+50*Math.sin(u*3+i),y,1,()=>box(-11,-7,22,14,3,['#FFD23F','#FF5548','#5CC8FF','#58E0A0','#FFFFFF'][i%5]),i+u*(3+i%4))}}
+// The face that wakes up when the cat is full. u = seconds since it opened its eyes.
+function cat(u){const p=spring(u,0,.5),bl=(u>1.5&&u<1.66)||(u>3.6&&u<3.76)||(u>5.9&&u<6.05)?.08:1,mw=Math.max(0,Math.sin(Math.PI*clamp((u-.3)/.55)),Math.sin(Math.PI*clamp((u-2.15)/.4)));x.save();x.scale(p,p);x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=24;
+  const lk=18*Math.sin(u*1.3);for(const s of[-1,1]){x.save();x.translate(s*185,-25);x.scale(1,bl);x.beginPath();x.ellipse(0,0,92,104,0,0,TAU);x.fillStyle='#FFFFFF';x.fill();x.shadowBlur=0;x.beginPath();x.ellipse(lk,4,62,76,0,0,TAU);x.fillStyle='#2BD48F';x.fill();x.beginPath();x.ellipse(lk,4,30,66,0,0,TAU);x.fillStyle='#0B0F18';x.fill();dot(lk+22,-26,19,'#FFFFFF');dot(lk-18,30,9,'#FFFFFF');x.restore()}
+  x.shadowBlur=18;x.beginPath();x.moveTo(-38,108);x.quadraticCurveTo(0,92,38,108);x.quadraticCurveTo(22,148,0,152);x.quadraticCurveTo(-22,148,-38,108);x.fillStyle='#FF7FA8';x.fill();
+  if(mw>.03){x.beginPath();x.ellipse(0,205,34+14*mw,46*mw,0,0,TAU);x.fillStyle='#7A1830';x.fill()}line([[0,152],[0,170]],'#FFFFFF',11);for(const s of[-1,1]){x.beginPath();x.moveTo(0,170);x.quadraticCurveTo(s*34,210,s*78,178);x.strokeStyle='#FFFFFF';x.lineWidth=11;x.lineCap='round';x.stroke();for(const[a,b]of[[0,-22],[26,16],[52,54]])line([[s*150,120+a*.8],[s*(330+6*Math.sin(u*5)),100+a+b*.6]],'#FFFFFF',8)}x.restore()}
+</script></html>

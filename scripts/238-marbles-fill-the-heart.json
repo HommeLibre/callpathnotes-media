@@ -1,0 +1,731 @@
+{
+ "id": "238-marbles-fill-the-heart",
+ "title": "Marbles multiply on every note until they fill a heart, a star and a cat",
+ "series": "The machine",
+ "episode": "",
+ "template": "fill.html",
+ "oneOff": true,
+ "voice": false,
+ "fps": 60,
+ "seconds": 61.5,
+ "data": {
+  "R": 22,
+  "rounds": [
+   {
+    "shape": "heart",
+    "start": 0.3,
+    "q": 0.138,
+    "glow": "#FF4F7B",
+    "colors": [
+     "#FF2D55",
+     "#FF5E8A",
+     "#FF9EC0",
+     "#E5194B",
+     "#FFD1E0",
+     "#FF7A4D"
+    ]
+   },
+   {
+    "shape": "star",
+    "start": 19.55,
+    "q": 0.13,
+    "key": 2,
+    "glow": "#FFC83D",
+    "colors": [
+     "#FFC21A",
+     "#FF9D1F",
+     "#FFE27A",
+     "#FF7A1A",
+     "#FFF3C4",
+     "#FFD23F"
+    ]
+   },
+   {
+    "shape": "cat",
+    "fill": 0.94,
+    "start": 37.85,
+    "q": 0.122,
+    "key": 4,
+    "glow": "#3FD8FF",
+    "colors": [
+     "#22D3DD",
+     "#2F7BFF",
+     "#A04BFF",
+     "#FF6FC4",
+     "#FFD23F",
+     "#35D07F",
+     "#FF5548"
+    ]
+   }
+  ],
+  "song": [
+   [
+    1,
+    74
+   ],
+   [
+    1,
+    75
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    2,
+    84
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    2,
+    84
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    6,
+    84
+   ],
+   [
+    1,
+    84
+   ],
+   [
+    1,
+    86
+   ],
+   [
+    1,
+    87
+   ],
+   [
+    1,
+    88
+   ],
+   [
+    1,
+    84
+   ],
+   [
+    1,
+    86
+   ],
+   [
+    2,
+    88
+   ],
+   [
+    1,
+    83
+   ],
+   [
+    2,
+    86
+   ],
+   [
+    6,
+    84
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1,
+    75
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    2,
+    84
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    2,
+    84
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    7,
+    84
+   ],
+   [
+    1,
+    81
+   ],
+   [
+    1,
+    79
+   ],
+   [
+    1,
+    78
+   ],
+   [
+    1,
+    81
+   ],
+   [
+    1,
+    84
+   ],
+   [
+    2,
+    88
+   ],
+   [
+    1,
+    86
+   ],
+   [
+    1,
+    84
+   ],
+   [
+    1,
+    81
+   ],
+   [
+    6,
+    86
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1,
+    75
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    2,
+    84
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    2,
+    84
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    6,
+    84
+   ],
+   [
+    1,
+    84
+   ],
+   [
+    1,
+    86
+   ],
+   [
+    1,
+    87
+   ],
+   [
+    1,
+    88
+   ],
+   [
+    1,
+    84
+   ],
+   [
+    1,
+    86
+   ],
+   [
+    2,
+    88
+   ],
+   [
+    1,
+    83
+   ],
+   [
+    2,
+    86
+   ],
+   [
+    6,
+    84
+   ],
+   [
+    1,
+    84
+   ],
+   [
+    1,
+    86
+   ],
+   [
+    1,
+    88
+   ],
+   [
+    1,
+    84
+   ],
+   [
+    1,
+    86
+   ],
+   [
+    2,
+    88
+   ],
+   [
+    1,
+    84
+   ],
+   [
+    1,
+    86
+   ],
+   [
+    1,
+    84
+   ],
+   [
+    1,
+    88
+   ],
+   [
+    1,
+    84
+   ],
+   [
+    1,
+    86
+   ],
+   [
+    2,
+    88
+   ],
+   [
+    1,
+    84
+   ],
+   [
+    1,
+    86
+   ],
+   [
+    1,
+    84
+   ],
+   [
+    1,
+    88
+   ],
+   [
+    1,
+    84
+   ],
+   [
+    1,
+    86
+   ],
+   [
+    2,
+    88
+   ],
+   [
+    1,
+    83
+   ],
+   [
+    2,
+    86
+   ],
+   [
+    8,
+    84
+   ]
+  ],
+  "full": 122,
+  "pickup": 2,
+  "bars": [
+   [
+    48,
+    60,
+    64,
+    67
+   ],
+   [
+    46,
+    60,
+    64,
+    70
+   ],
+   [
+    41,
+    60,
+    65,
+    69
+   ],
+   [
+    40,
+    60,
+    64,
+    67
+   ],
+   [
+    43,
+    60,
+    64,
+    67
+   ],
+   [
+    43,
+    59,
+    65,
+    67
+   ],
+   [
+    48,
+    60,
+    64,
+    67
+   ],
+   [
+    48,
+    60,
+    64,
+    67
+   ],
+   [
+    48,
+    60,
+    64,
+    67
+   ],
+   [
+    46,
+    60,
+    64,
+    70
+   ],
+   [
+    41,
+    60,
+    65,
+    69
+   ],
+   [
+    40,
+    60,
+    64,
+    67
+   ],
+   [
+    45,
+    60,
+    64,
+    69
+   ],
+   [
+    38,
+    60,
+    66,
+    69
+   ],
+   [
+    43,
+    59,
+    62,
+    67
+   ],
+   [
+    43,
+    59,
+    65,
+    67
+   ],
+   [
+    48,
+    60,
+    64,
+    67
+   ],
+   [
+    46,
+    60,
+    64,
+    70
+   ],
+   [
+    41,
+    60,
+    65,
+    69
+   ],
+   [
+    40,
+    60,
+    64,
+    67
+   ],
+   [
+    43,
+    60,
+    64,
+    67
+   ],
+   [
+    43,
+    59,
+    65,
+    67
+   ],
+   [
+    48,
+    60,
+    64,
+    67
+   ],
+   [
+    48,
+    60,
+    64,
+    67
+   ],
+   [
+    48,
+    60,
+    64,
+    67
+   ],
+   [
+    46,
+    60,
+    64,
+    70
+   ],
+   [
+    41,
+    60,
+    65,
+    69
+   ],
+   [
+    44,
+    60,
+    65,
+    68
+   ],
+   [
+    43,
+    60,
+    64,
+    67
+   ],
+   [
+    43,
+    59,
+    65,
+    67
+   ],
+   [
+    48,
+    60,
+    64,
+    67
+   ],
+   [
+    48,
+    60,
+    64,
+    67
+   ]
+  ],
+  "hold": 1.6,
+  "outro": [
+   [
+    0,
+    72
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    2,
+    79
+   ],
+   [
+    3,
+    81
+   ],
+   [
+    4,
+    79
+   ],
+   [
+    6,
+    76
+   ],
+   [
+    8,
+    79
+   ],
+   [
+    10,
+    84
+   ],
+   [
+    14,
+    84
+   ],
+   [
+    16,
+    83
+   ],
+   [
+    18,
+    84
+   ],
+   [
+    22,
+    88
+   ],
+   [
+    24,
+    84
+   ],
+   [
+    28,
+    79
+   ],
+   [
+    30,
+    83
+   ],
+   [
+    32,
+    84
+   ]
+  ]
+ },
+ "scenes": [
+  {
+   "at": 0,
+   "say": "How many marbles fill the heart?",
+   "caption": "How many marbles|*fill the heart?*"
+  },
+  {
+   "at": 4.6,
+   "say": "Every note makes more",
+   "caption": "Every note|*makes more*"
+  },
+  {
+   "at": 9.8,
+   "say": "Say your number before 100%",
+   "caption": "Say your number|*before 100%*"
+  },
+  {
+   "at": 17.1,
+   "say": "The heart is full!",
+   "caption": "The heart|*is full!*"
+  },
+  {
+   "at": 19.3,
+   "say": "Now the star. More or less?",
+   "caption": "Now the star.|*More or less?*"
+  },
+  {
+   "at": 25.5,
+   "say": "It goes faster now",
+   "caption": "It goes|*faster now*"
+  },
+  {
+   "at": 31,
+   "say": "Will the tips fill up?",
+   "caption": "Will the tips|*fill up?*"
+  },
+  {
+   "at": 35.4,
+   "say": "Every corner. Satisfying!",
+   "caption": "Every corner.|*Satisfying!*"
+  },
+  {
+   "at": 37.6,
+   "say": "Last one... Guess what it is",
+   "caption": "Last one...|*Guess what it is*"
+  },
+  {
+   "at": 44.5,
+   "say": "It has 2 ears...",
+   "caption": "It has|*2 ears...*"
+  },
+  {
+   "at": 50.3,
+   "say": "Almost full...",
+   "caption": "Almost|*full...*"
+  },
+  {
+   "at": 52.75,
+   "say": "It's ALIVE!",
+   "caption": "It's|*ALIVE!*"
+  },
+  {
+   "at": 56.2,
+   "say": "Was your guess close?",
+   "caption": "Was your guess|*close?*"
+  }
+ ],
+ "follow": "You pick the next shape.|Follow!",
+ "followAt": 57.6,
+ "followY": 1480,
+ "post": {
+  "linkedin": "How many marbles fill a heart? Every note makes more of them, until the glass is full.\n\nComputer simulation.\n\n#Simulation #Satisfying #Animation",
+  "youtube": {
+   "title": "How Many Marbles Fill a HEART? ❤️ Guess Before 100% #shorts",
+   "description": "One marble drops into a glass heart, and every note of the music makes more. How many does it take to fill it? Then a star, then a last shape that wakes up when it is full.\n\nWrite your guess before 100%, and tell us which shape you want next.\n\nSubscribe: you pick the next shape.\n\nMusic: The Entertainer by Scott Joplin (public domain), arranged and synthesised by Call Path Notes. Computer simulation.\n\n#satisfying #marbles #simulation #guess #Shorts",
+   "tags": [
+    "satisfying",
+    "oddly satisfying",
+    "marbles",
+    "marble simulation",
+    "multiplying balls",
+    "fill the heart",
+    "how many marbles",
+    "guess the number",
+    "physics simulation",
+    "ball simulation",
+    "the entertainer",
+    "satisfying music",
+    "cat",
+    "relaxing",
+    "bouncing balls",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "How many marbles fill this heart? ❤️ Guess before 100% 👀 Wait for the last shape 🐱 Comment your number and follow, you pick the next shape 👇 Computer simulation. #satisfying #marbles #simulation #oddlysatisfying #guess"
+ }
+}
