@@ -1,5 +1,5 @@
 {
- "collected_at": "2026-12-31T23:44:24+01:00",
+ "collected_at": "2027-01-01T06:26:05+01:00",
  "channel": {
   "id": "UC8ZPdptQ0vMn690rjvIcy9Q",
   "title": "Call Path Notes",
@@ -9,6 +9,42 @@
  },
  "videos": [
   {
+   "id": "205-call-prove-human",
+   "video_id": "HkW7f_zxFYA",
+   "url": "https://www.youtube.com/shorts/HkW7f_zxFYA",
+   "title": "Prove You Are Human (Impossible Level) 🚌 #shorts",
+   "published_at": "2027-01-01T03:44:07Z",
+   "privacy": "private",
+   "publish_at": "2027-01-01T19:30:00Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "158-tomorrow-upsell",
+   "video_id": "MCDUBEg4VFo",
+   "url": "https://www.youtube.com/shorts/MCDUBEg4VFo",
+   "title": "This Sofa EATS People. The AI Keeps Selling 🛋️ #shorts",
+   "published_at": "2027-01-01T03:44:05Z",
+   "privacy": "private",
+   "publish_at": "2027-01-01T17:15:00Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "157-tomorrow-outage",
+   "video_id": "p0zbpPs9fa0",
+   "url": "https://www.youtube.com/shorts/p0zbpPs9fa0",
+   "title": "One of These Mondays Is FAKE 🎢 #shorts",
+   "published_at": "2027-01-01T03:44:02Z",
+   "privacy": "private",
+   "publish_at": "2027-01-01T11:15:00Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
    "id": "204-pause-first-call",
    "video_id": "W_XLvwSR7LQ",
    "url": "https://www.youtube.com/shorts/W_XLvwSR7LQ",
@@ -16,7 +52,7 @@
    "published_at": "2026-12-31T20:45:20Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1,
+   "views": 5,
    "likes": 0,
    "comments": 0
   },
@@ -28,7 +64,7 @@
    "published_at": "2026-12-31T20:11:26Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -40,7 +76,7 @@
    "published_at": "2026-12-31T20:05:44Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 3,
+   "views": 12,
    "likes": 0,
    "comments": 0
   },
@@ -52,7 +88,7 @@
    "published_at": "2026-12-31T19:30:21Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 3,
+   "views": 5,
    "likes": 0,
    "comments": 0
   },
@@ -64,7 +100,7 @@
    "published_at": "2026-12-31T17:15:27Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 3,
+   "views": 5,
    "likes": 0,
    "comments": 0
   },
@@ -76,7 +112,7 @@
    "published_at": "2026-12-31T11:15:06Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 8,
+   "views": 18,
    "likes": 1,
    "comments": 0
   },
@@ -88,7 +124,7 @@
    "published_at": "2026-12-31T09:00:16Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 3,
+   "views": 9,
    "likes": 1,
    "comments": 0
   },
@@ -100,9 +136,9 @@
    "published_at": "2026-12-31T08:19:39Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 415,
-   "likes": 10,
-   "comments": 5
+   "views": 491,
+   "likes": 12,
+   "comments": 8
   },
   {
    "id": "233-love-money-luck-2027",
@@ -112,7 +148,7 @@
    "published_at": "2026-12-31T07:48:53Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 30,
+   "views": 33,
    "likes": 1,
    "comments": 0
   },
@@ -124,7 +160,7 @@
    "published_at": "2026-12-31T07:46:47Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 76,
+   "views": 79,
    "likes": 1,
    "comments": 0
   },
@@ -136,7 +172,7 @@
    "published_at": "2026-12-31T07:43:53Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 164,
+   "views": 192,
    "likes": 2,
    "comments": 0
   },
@@ -148,7 +184,7 @@
    "published_at": "2026-12-31T05:29:49Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1085,
+   "views": 1127,
    "likes": 8,
    "comments": 1
   },
@@ -160,8 +196,8 @@
    "published_at": "2026-12-30T20:45:16Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1455,
-   "likes": 40,
+   "views": 1517,
+   "likes": 42,
    "comments": 10
   },
   {
@@ -196,7 +232,7 @@
    "published_at": "2026-12-30T15:12:14Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1118,
+   "views": 1131,
    "likes": 15,
    "comments": 1
   },
@@ -208,8 +244,8 @@
    "published_at": "2026-12-30T15:10:36Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 465,
-   "likes": 5,
+   "views": 466,
+   "likes": 6,
    "comments": 1
   },
   {
@@ -220,7 +256,7 @@
    "published_at": "2026-12-30T11:15:38Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 3,
+   "views": 4,
    "likes": 1,
    "comments": 0
   },
@@ -232,7 +268,7 @@
    "published_at": "2026-12-30T09:00:15Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1093,
+   "views": 1104,
    "likes": 17,
    "comments": 0
   },
@@ -244,7 +280,7 @@
    "published_at": "2026-12-30T08:19:00Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 6,
+   "views": 7,
    "likes": 1,
    "comments": 0
   },
@@ -256,7 +292,7 @@
    "published_at": "2026-12-30T08:13:26Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 2240,
+   "views": 2242,
    "likes": 57,
    "comments": 11
   },
@@ -268,7 +304,7 @@
    "published_at": "2026-12-30T08:10:27Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1099,
+   "views": 1103,
    "likes": 11,
    "comments": 0
   },
@@ -280,7 +316,7 @@
    "published_at": "2026-12-29T23:00:35Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 539,
+   "views": 544,
    "likes": 34,
    "comments": 2
   },
@@ -328,7 +364,7 @@
    "published_at": "2026-12-29T10:20:22Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1126,
+   "views": 1127,
    "likes": 7,
    "comments": 4
   },
@@ -352,8 +388,8 @@
    "published_at": "2026-12-29T05:30:19Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1084,
-   "likes": 15,
+   "views": 1096,
+   "likes": 16,
    "comments": 0
   },
   {
@@ -376,8 +412,8 @@
    "published_at": "2026-12-28T19:40:35Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1984,
-   "likes": 33,
+   "views": 1968,
+   "likes": 34,
    "comments": 7
   },
   {
@@ -424,7 +460,7 @@
    "published_at": "2026-12-28T13:11:31Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1937,
+   "views": 1946,
    "likes": 94,
    "comments": 26
   },
@@ -460,7 +496,7 @@
    "published_at": "2026-12-28T10:15:10Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1363,
+   "views": 1392,
    "likes": 17,
    "comments": 1
   },
@@ -496,7 +532,7 @@
    "published_at": "2026-12-27T19:34:56Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1672,
+   "views": 1681,
    "likes": 9,
    "comments": 0
   },
@@ -585,30 +621,6 @@
    "comments": 0
   },
   {
-   "id": "198-hot-mic-cat",
-   "video_id": "jr3QCJhkF2M",
-   "url": "https://www.youtube.com/shorts/jr3QCJhkF2M",
-   "title": "She Forgot to Mute. Her Cat Got Hired. #shorts",
-   "published_at": "2026-12-26T22:50:08Z",
-   "privacy": "public",
-   "publish_at": "",
-   "views": 44,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "197-battery-race",
-   "video_id": "WGcA3fb329M",
-   "url": "https://www.youtube.com/shorts/WGcA3fb329M",
-   "title": "1% Battery. 12 Callers Ahead. Would You Risk It? #shorts",
-   "published_at": "2026-12-26T21:40:33Z",
-   "privacy": "public",
-   "publish_at": "",
-   "views": 16,
-   "likes": 2,
-   "comments": 0
-  },
-  {
    "id": "197-battery-race",
    "video_id": "WGcA3fb329M",
    "url": "https://www.youtube.com/shorts/WGcA3fb329M",
@@ -633,6 +645,18 @@
    "comments": 0
   },
   {
+   "id": "197-trillion-tower",
+   "video_id": "7VqlA37GcDU",
+   "url": "https://www.youtube.com/shorts/7VqlA37GcDU",
+   "title": "How Tall Is $1 Trillion in $100 Bills? 😳 #shorts",
+   "published_at": "2026-12-26T20:35:21Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 1160,
+   "likes": 10,
+   "comments": 0
+  },
+  {
    "id": "141-tomorrow-forecast",
    "video_id": "PZG0AuW_v9c",
    "url": "https://www.youtube.com/shorts/PZG0AuW_v9c",
@@ -645,6 +669,18 @@
    "comments": 0
   },
   {
+   "id": "199-last-country",
+   "video_id": "F0T6PU5_JPY",
+   "url": "https://www.youtube.com/shorts/F0T6PU5_JPY",
+   "title": "32 Countries, 1 Survivor: Is Yours Still In? 🌍 #shorts",
+   "published_at": "2026-12-26T19:00:47Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 1476,
+   "likes": 4,
+   "comments": 0
+  },
+  {
    "id": "196-crush-seven",
    "video_id": "C5fd0sfZk34",
    "url": "https://www.youtube.com/shorts/C5fd0sfZk34",
@@ -652,7 +688,7 @@
    "published_at": "2026-12-26T18:24:52Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1067,
+   "views": 1069,
    "likes": 9,
    "comments": 2
   },
@@ -1036,7 +1072,7 @@
    "published_at": "2026-12-22T18:30:00Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 6,
+   "views": 7,
    "likes": 0,
    "comments": 0
   },
