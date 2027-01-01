@@ -1,13 +1,61 @@
 {
- "collected_at": "2027-01-01T06:26:05+01:00",
+ "collected_at": "2027-01-01T14:49:35+01:00",
  "channel": {
   "id": "UC8ZPdptQ0vMn690rjvIcy9Q",
   "title": "Call Path Notes",
-  "subscribers": 30,
-  "views": 31620,
-  "videos": 102
+  "subscribers": 33,
+  "views": 32817,
+  "videos": 106
  },
  "videos": [
+  {
+   "id": "157-tomorrow-outage",
+   "video_id": "p0zbpPs9fa0",
+   "url": "https://www.youtube.com/shorts/p0zbpPs9fa0",
+   "title": "One of These Mondays Is FAKE 🎢 #shorts",
+   "published_at": "2027-01-01T11:15:18Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 4,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "239-marble-vs-glass-floors",
+   "video_id": "JLaLo-vYMVM",
+   "url": "https://www.youtube.com/shorts/JLaLo-vYMVM",
+   "title": "1 Marble vs 150 Glass Floors 💥 Wait for the LAST One #shorts",
+   "published_at": "2027-01-01T08:25:38Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 83,
+   "likes": 2,
+   "comments": 1
+  },
+  {
+   "id": "238-marbles-fill-the-heart",
+   "video_id": "sxHMxiCNYyY",
+   "url": "https://www.youtube.com/shorts/sxHMxiCNYyY",
+   "title": "How Many Marbles Fill a HEART? ❤️ Guess Before 100% #shorts",
+   "published_at": "2027-01-01T08:09:27Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 85,
+   "likes": 1,
+   "comments": 0
+  },
+  {
+   "id": "237-eight-marbles-sing",
+   "video_id": "N98kZ0lRhV4",
+   "url": "https://www.youtube.com/shorts/N98kZ0lRhV4",
+   "title": "Pick a Marble 👀 Only ONE Turns Gold (Sound On) 🎵 #shorts",
+   "published_at": "2027-01-01T08:06:56Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 491,
+   "likes": 11,
+   "comments": 0
+  },
   {
    "id": "205-call-prove-human",
    "video_id": "HkW7f_zxFYA",
@@ -33,18 +81,6 @@
    "comments": 0
   },
   {
-   "id": "157-tomorrow-outage",
-   "video_id": "p0zbpPs9fa0",
-   "url": "https://www.youtube.com/shorts/p0zbpPs9fa0",
-   "title": "One of These Mondays Is FAKE 🎢 #shorts",
-   "published_at": "2027-01-01T03:44:02Z",
-   "privacy": "private",
-   "publish_at": "2027-01-01T11:15:00Z",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
    "id": "204-pause-first-call",
    "video_id": "W_XLvwSR7LQ",
    "url": "https://www.youtube.com/shorts/W_XLvwSR7LQ",
@@ -52,8 +88,8 @@
    "published_at": "2026-12-31T20:45:20Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 5,
-   "likes": 0,
+   "views": 11,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -64,7 +100,7 @@
    "published_at": "2026-12-31T20:11:26Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1,
+   "views": 2,
    "likes": 0,
    "comments": 0
   },
@@ -76,7 +112,7 @@
    "published_at": "2026-12-31T20:05:44Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 12,
+   "views": 18,
    "likes": 0,
    "comments": 0
   },
@@ -88,7 +124,7 @@
    "published_at": "2026-12-31T19:30:21Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 5,
+   "views": 14,
    "likes": 0,
    "comments": 0
   },
@@ -100,7 +136,7 @@
    "published_at": "2026-12-31T17:15:27Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 5,
+   "views": 7,
    "likes": 0,
    "comments": 0
   },
@@ -112,7 +148,7 @@
    "published_at": "2026-12-31T11:15:06Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 18,
+   "views": 23,
    "likes": 1,
    "comments": 0
   },
@@ -124,7 +160,7 @@
    "published_at": "2026-12-31T09:00:16Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 9,
+   "views": 11,
    "likes": 1,
    "comments": 0
   },
@@ -136,8 +172,8 @@
    "published_at": "2026-12-31T08:19:39Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 491,
-   "likes": 12,
+   "views": 586,
+   "likes": 15,
    "comments": 8
   },
   {
@@ -148,7 +184,7 @@
    "published_at": "2026-12-31T07:48:53Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 33,
+   "views": 35,
    "likes": 1,
    "comments": 0
   },
@@ -160,7 +196,7 @@
    "published_at": "2026-12-31T07:46:47Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 79,
+   "views": 81,
    "likes": 1,
    "comments": 0
   },
@@ -172,7 +208,7 @@
    "published_at": "2026-12-31T07:43:53Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 192,
+   "views": 214,
    "likes": 2,
    "comments": 0
   },
@@ -184,7 +220,7 @@
    "published_at": "2026-12-31T05:29:49Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1127,
+   "views": 1151,
    "likes": 8,
    "comments": 1
   },
@@ -196,8 +232,8 @@
    "published_at": "2026-12-30T20:45:16Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1517,
-   "likes": 42,
+   "views": 1602,
+   "likes": 44,
    "comments": 10
   },
   {
@@ -208,7 +244,7 @@
    "published_at": "2026-12-30T19:30:19Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 15,
+   "views": 16,
    "likes": 1,
    "comments": 0
   },
@@ -220,7 +256,7 @@
    "published_at": "2026-12-30T17:15:19Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 23,
+   "views": 24,
    "likes": 1,
    "comments": 0
   },
@@ -232,7 +268,7 @@
    "published_at": "2026-12-30T15:12:14Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1131,
+   "views": 1148,
    "likes": 15,
    "comments": 1
   },
@@ -244,7 +280,7 @@
    "published_at": "2026-12-30T15:10:36Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 466,
+   "views": 471,
    "likes": 6,
    "comments": 1
   },
@@ -268,7 +304,7 @@
    "published_at": "2026-12-30T09:00:15Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1104,
+   "views": 1116,
    "likes": 17,
    "comments": 0
   },
@@ -280,7 +316,7 @@
    "published_at": "2026-12-30T08:19:00Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 7,
+   "views": 8,
    "likes": 1,
    "comments": 0
   },
@@ -292,7 +328,7 @@
    "published_at": "2026-12-30T08:13:26Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 2242,
+   "views": 2246,
    "likes": 57,
    "comments": 11
   },
@@ -304,7 +340,7 @@
    "published_at": "2026-12-30T08:10:27Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1103,
+   "views": 1111,
    "likes": 11,
    "comments": 0
   },
@@ -316,8 +352,8 @@
    "published_at": "2026-12-29T23:00:35Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 544,
-   "likes": 34,
+   "views": 549,
+   "likes": 33,
    "comments": 2
   },
   {
@@ -328,7 +364,7 @@
    "published_at": "2026-12-29T20:45:38Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1789,
+   "views": 1792,
    "likes": 64,
    "comments": 16
   },
@@ -388,7 +424,7 @@
    "published_at": "2026-12-29T05:30:19Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1096,
+   "views": 1108,
    "likes": 16,
    "comments": 0
   },
@@ -412,7 +448,7 @@
    "published_at": "2026-12-28T19:40:35Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1968,
+   "views": 1974,
    "likes": 34,
    "comments": 7
   },
@@ -460,7 +496,7 @@
    "published_at": "2026-12-28T13:11:31Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1946,
+   "views": 1951,
    "likes": 94,
    "comments": 26
   },
@@ -496,7 +532,7 @@
    "published_at": "2026-12-28T10:15:10Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1392,
+   "views": 1416,
    "likes": 17,
    "comments": 1
   },
@@ -532,7 +568,7 @@
    "published_at": "2026-12-27T19:34:56Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1681,
+   "views": 1682,
    "likes": 9,
    "comments": 0
   },
@@ -561,6 +597,18 @@
    "comments": 0
   },
   {
+   "id": "143-tomorrow-chat-trace",
+   "video_id": "Ww1As3Bgm4Q",
+   "url": "https://www.youtube.com/shorts/Ww1As3Bgm4Q",
+   "title": "4 Machines, 1 Message: Which One Loses It? 👀 #shorts",
+   "published_at": "2026-12-27T17:15:19Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 7,
+   "likes": 1,
+   "comments": 0
+  },
+  {
    "id": "",
    "video_id": "eq9k4WUldGo",
    "url": "https://www.youtube.com/shorts/eq9k4WUldGo",
@@ -568,7 +616,7 @@
    "published_at": "2026-12-27T13:30:52Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 239,
+   "views": 241,
    "likes": 1,
    "comments": 0
   },
@@ -581,18 +629,6 @@
    "privacy": "public",
    "publish_at": "",
    "views": 20,
-   "likes": 2,
-   "comments": 0
-  },
-  {
-   "id": "206-press-vs-duck",
-   "video_id": "l2F8YX1Ol6I",
-   "url": "https://www.youtube.com/shorts/l2F8YX1Ol6I",
-   "title": "10 Objects vs Hydraulic Press: #1 Breaks It 🤯 #shorts",
-   "published_at": "2026-12-27T10:10:51Z",
-   "privacy": "public",
-   "publish_at": "",
-   "views": 177,
    "likes": 2,
    "comments": 0
   },
@@ -628,7 +664,7 @@
    "published_at": "2026-12-26T21:40:33Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 16,
+   "views": 18,
    "likes": 2,
    "comments": 0
   },
@@ -676,7 +712,7 @@
    "published_at": "2026-12-26T19:00:47Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1476,
+   "views": 1477,
    "likes": 4,
    "comments": 0
   },
@@ -1156,7 +1192,7 @@
    "published_at": "2026-12-21T19:56:02Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 19,
+   "views": 20,
    "likes": 1,
    "comments": 0
   },
