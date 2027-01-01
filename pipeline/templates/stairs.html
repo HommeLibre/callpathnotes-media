@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+body{margin:0}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script src="viral.js"></script>
+<script src="three.js"></script>
+<script src="marble3d.js"></script>
+<script>
+// Marbles hop in single file down a giant staircase around a tower, one hop per melody note. The last in line often leapfrogs to the front.
+// The steps vanish behind them: at every `drop` note the marble at the back falls with its step. The one left turns gold.
+// data: {parts:[{q, song:[[beats, midi]...], bass:[[beats, midi]...]}], start, drops:[bar numbers, 1 = first], seed, colors:[name, hex]...}
+const R0=7.6,DA=.152,DY=.98,RM=.47,AHEAD=13;let END,D,N,NOTES=[],BASS=[],ORD=[],OUT=[],STEPS=[],BALLS=[],SND=[],LAST,goldM,WG,TE,beam;
+const step=i=>{const a=-i*DA;return[R0*Math.sin(a),-i*DY,R0*Math.cos(a),a]};
+// Order of the file at every note, front first; OUT[k] = {note, ball}.
+function play(seed){reseed(seed);for(let i=0;i<9;i++)rnd();const o=[...Array(N).keys()],ord=[],out=[];for(let k=N-1;k>0;k--){const j=Math.floor(rnd()*(k+1));[o[k],o[j]]=[o[j],o[k]]}
+  const dn=D.drops.map(b=>NOTES.findIndex(n=>n.bar===b));NOTES.forEach((n,i)=>{if(i&&n.d>=.3&&o.length>1&&rnd()<.62&&!dn.includes(i)){const last=o.length-1,f=rnd()<.6?last:1+Math.floor(rnd()*last),[m]=o.splice(f,1);o.splice(Math.floor(rnd()*Math.max(1,f*.7)),0,m)}ord.push([...o]);if(dn.includes(i))out.push({i,b:o.pop()})});return{ord,out,win:o[0]}}
+window.trial=seed=>{const p=play(seed);return[...p.out.map(o=>D.colors[o.b][0]+'@'+NOTES[o.i].t.toFixed(1)),D.colors[p.win][0]].join(' ')};
+window.setup=async tl=>{TL=tl;END=tl.duration;D=tl.data;N=D.colors.length;await fonts();let t=D.start,bar=1;
+  for(const p of D.parts){let b=0;for(const[n,m]of p.song){NOTES.push({t:t+b*p.q,d:n*p.q,m,bar:bar+Math.floor(b/3+1e-6),on:b%3<1e-6});b+=n}let c=0;for(const[n,m]of p.bass){BASS.push({t:t+c*p.q,d:n*p.q,m});c+=n}if(Math.abs(b-c)>1e-6)throw new Error('song and bass differ: '+b+' '+c);t+=b*p.q;bar+=b/3}TE=NOTES.at(-1).t;
+  const g=play(D.seed);ORD=g.ord;OUT=g.out;LAST=g.win;
+  stage3d('#3A4FA8','#1B2358','#090B1C',33);S3.environmentIntensity=.75;S3.children.filter(o=>o.isLight).forEach(o=>o.intensity*=.5);R3.shadowMap.enabled=true;R3.shadowMap.type=T.PCFSoftShadowMap;
+  KEY=new T.DirectionalLight('#FFF6E6',1.8);KEY.castShadow=true;KEY.shadow.mapSize.set(1024,1024);Object.assign(KEY.shadow.camera,{left:-8,right:8,top:9,bottom:-9,near:1,far:40});KEY.shadow.bias=-.0008;KEY.shadow.normalBias=.04;S3.add(KEY,KEY.target);
+  const sh=new T.Shape(),w=.53,h=.95,q=.16;sh.moveTo(-w+q,-h);sh.lineTo(w-q,-h);sh.quadraticCurveTo(w,-h,w,-h+q);sh.lineTo(w,h-q);sh.quadraticCurveTo(w,h,w-q,h);sh.lineTo(-w+q,h);sh.quadraticCurveTo(-w,h,-w,h-q);sh.lineTo(-w,-h+q);sh.quadraticCurveTo(-w,-h,-w+q,-h);
+  const sg=new T.ExtrudeGeometry(sh,{depth:.5,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:3,curveSegments:5});sg.translate(0,0,-.55);sg.rotateX(-Math.PI/2);
+  for(let i=0;i<NOTES.length+N+AHEAD+4;i++){const c=new T.Color().setHSL((.58+i*.0135)%1,.78,.5),mt=new T.MeshStandardMaterial({color:c,roughness:.22,metalness:.02}),m=new T.Mesh(sg,mt);m.castShadow=m.receiveShadow=true;const p=step(i);m.rotation.y=p[3];S3.add(m);STEPS.push({i,m,mt,p,c})}
+  // tower: ribs and windows give the speed
+  const tx=texture(canvasOf(1024,1024,(g,W,H)=>{const l=g.createLinearGradient(0,0,W,0);for(let k=0;k<=16;k++)l.addColorStop(k/16,k%2?'#28357E':'#1C2560');g.fillStyle=l;g.fillRect(0,0,W,H);for(let a=0;a<8;a++)for(let b=0;b<4;b++){const X=a*128+44,Y=b*256+70+(a%2)*128;g.fillStyle=(a*3+b*5)%4?'#131A48':'#FFD98A';g.beginPath();g.roundRect(X,Y%H,40,74,20);g.fill()}g.fillStyle='#3F52B5';for(let b=0;b<2;b++)g.fillRect(0,b*512+14,W,12)}));tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.repeat.set(2,14);
+  const HT=250*.98+60;const tw=new T.Mesh(new T.CylinderGeometry(R0-1.05,R0-1.05,HT,120,1,true),new T.MeshStandardMaterial({map:tx,roughness:.5,metalness:.1}));tw.position.y=-HT/2+22;S3.add(tw);
+  D.colors.forEach(([,c],k)=>{const mt=marbleMat(c,k+1),m=new T.Mesh(new T.SphereGeometry(RM,40,28),mt);m.castShadow=true;S3.add(m);BALLS.push({k,m,mt,c:new T.Color(c)})});goldM=goldMat();goldM.roughness=.2;goldM.metalness=.65;goldM.emissive.set('#8A5200');
+  beam=new T.Mesh(new T.CylinderGeometry(1.7,.9,9,40,1,true),new T.MeshBasicMaterial({color:'#FFD75E',transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide}));S3.add(beam);
+  sound();window.info={notes:NOTES.length,end:TE,win:D.colors[LAST][0],trial:window.trial(D.seed)};window.setTime(0)};
+let KEY;
+function sound(){const s=(t,kind,o)=>{if(t>=0&&t<END)SND.push({t,kind,...o})};s(0,'pad',{gain:0});
+  NOTES.forEach((n,i)=>{const a=n.on?1:.8;s(n.t,'note',{midi:n.m,gain:.36*a});s(n.t,'piano',{midi:n.m,gain:.25*a,len:Math.max(.9,n.d+.5)});s(n.t,'bell',{midi:n.m+12,gain:.045*a});s(n.t,'click',{gain:.07});
+    const prev=i&&ORD[i-1],o=ORD[i];if(prev)for(const b of o)if(prev.indexOf(b)-o.indexOf(b)>1)s(n.t-n0(i)*.8,'pop',{midi:80,gain:.12})});
+  for(const b of BASS)s(b.t,'piano',{midi:b.m,gain:.24,len:Math.max(1,b.d+.3)});
+  OUT.forEach((o,k)=>{const t=NOTES[o.i].t;s(t,'crack',{gain:.34});s(t+.03,'shatter',{gain:.1});s(t,'thud',{gain:.45});s(t+.12,'whoosh',{gain:.25});for(let j=0;j<5;j++)s(t+.16+.085*j,'pop',{midi:76-4*j,gain:.13})});
+  const G=TE;s(G-1.9,'riser',{len:1.88,from:90,to:640,gain:.12});s(G,'boom',{gain:.6});[-24,-12,0,4,7,12].forEach(d=>s(G,'piano',{midi:67+d,gain:.24,len:4}));[0,4,7,12,16,19,24,28].forEach((d,j)=>{s(G+.1+.09*j,'bell',{midi:67+d,gain:.13});});
+  // the tune comes back softly under the last question
+  let c=0;const q=.5;for(const[n,m]of D.parts[0].song){const t=G+2.5+c*q;if(t>END-.25)break;s(t,'bell',{midi:m+12,gain:.13});s(t,'piano',{midi:m,gain:.24,len:1.6});if(Number.isInteger(c/3))[43,55,59].forEach(v=>s(t,'piano',{midi:v,gain:.16,len:2.2}));c+=n}}
+const n0=i=>NOTES[i].t-NOTES[i-1].t;
+window.sounds=()=>SND;
+const noteAt=t=>{let a=-1;for(let i=0;i<NOTES.length;i++){if(NOTES[i].t<=t)a=i;else break}return a};
+// Step under marble b at note i (before the first note they wait one step higher).
+const slot=(b,i)=>{const k=ORD[Math.max(0,i)].indexOf(b);return k<0?null:Math.max(-1,i)+N-k};
+window.setTime=t=>{const i=noteAt(t),n=NOTES[i],nx=NOTES[i+1],t0=n?n.t:0,t1=nx?nx.t:t0+1,u=nx?clamp((t-t0)/(t1-t0)):0,G=t-TE,gone=new Map(OUT.map((o,k)=>[o.b,{...o,k}]));
+  const tail=k=>{const o=ORD[Math.max(0,k)];return Math.max(-1,k)+N-o.length+1};
+  for(const s of STEPS){const p=s.p,front=Math.max(-1,i)+N,ah=s.i-front;let y=0,sc=1,vis=ah<=AHEAD&&s.i>front-26;
+    if(ah>AHEAD-1&&nx)sc=.001;if(ah>AHEAD-5&&ah<=AHEAD){const q=clamp((AHEAD-ah+u-1)/3.4);sc=q<=0?.001:spring(q,0,1);y=-2.2*(1-smooth(q))}
+    // left behind: falls shortly after the last marble has gone
+    const left=leave(s.i);if(t>left){const d=t-left;y-=9*d*d;s.m.rotation.z=d*1.3*(s.i%2?1:-1);s.m.rotation.x=d*.9;if(d>1.3)vis=false}else s.m.rotation.set(0,p[3],0);
+    let e=0;if(s.i===front&&i>=0)e=Math.exp(-(t-t0)*5);else if(s.i<front&&s.i>=tail(i)&&i>=0)e=.35*Math.exp(-(t-t0)*7);y-=.13*e;const gl=G>0?.45*Math.exp(-Math.abs(s.i-front)*.35)*clamp(G*4):0;
+    s.mt.emissive.copy(s.c).multiplyScalar(.9*e);if(gl){s.mt.emissive.r+=gl;s.mt.emissive.g+=.65*gl;s.mt.emissive.b+=.1*gl}
+    s.m.visible=vis&&sc>.01;s.m.scale.setScalar(sc);s.m.position.set(p[0],p[1]+y,p[2])}
+  for(const b of BALLS){const o=gone.get(b.k);let P,rot=0;b.m.visible=true;b.m.scale.setScalar(1);b.m.material=b.mt;
+    if(o&&i>=o.i){const d=t-NOTES[o.i].t,s=step(ORD[o.i].indexOf(b.k)<0?0:o.i+N-ORD[o.i].indexOf(b.k));const k=Math.max(0,d-.12),f=1+.3*k;P=[s[0]*f,s[1]+RM+1.1*Math.sin(Math.min(1,d/.24)*Math.PI)*(d<.24?.25:0)-6.5*k*k,s[2]*f];rot=k*5;if(d>1.5)b.m.visible=false}
+    else{const a=slot(b.k,i),c=nx?slot(b.k,i+1):a,A=step(a),hop=c-a;const e=u,S=step(mix(a,c,e));const dt=t1-t0,hh=nx?(hop===0?.25:Math.min(2.3,.42+1.5*dt+(hop>1?.55+.16*hop:0))):0;const lat=hop>1?.95*Math.sin(Math.PI*e):0,f=1+lat/R0;
+      P=[S[0]*f,S[1]+RM+hh*4*e*(1-e),S[2]*f];rot=(a+e*hop)*DA*R0/RM;const sq=i>=0?.13*Math.exp(-(t-t0)*22):0;b.m.scale.set(1+sq*.6,1-sq,1+sq*.6)}
+    b.m.position.set(...P);const an=Math.atan2(P[0],P[2]);b.m.rotation.set(0,0,0);b.m.rotateOnWorldAxis(V3(Math.sin(an),0,Math.cos(an)),rot%TAU);
+    if(b.k===LAST&&G>0){const z=smooth(G/.9);b.m.material=goldM;b.m.scale.setScalar(mix(1,2.7,z));b.m.position.y+=RM*1.7*z+1.15*z+.13*Math.sin(G*2.4);b.m.rotation.set(.3,G*1.5,.2);beam.visible=true;beam.position.set(P[0],P[1]+3.4,P[2])}}
+  beam.material.opacity=G>0?.2*clamp(G*3)*(.85+.15*Math.sin(t*5)):0;
+  // camera follows the middle of the file
+  const mid=k=>Math.max(-1,k)+N-(ORD[clamp01(k)].length-1)/2;let pos=0,wt=0;for(let q=-6;q<=6;q++){const tt=t+q*.13,k=noteAt(tt),a=NOTES[k],b=NOTES[k+1],v=b?clamp((tt-(a?a.t:0))/(b.t-(a?a.t:0))):0,g=Math.exp(-q*q/14);pos+=g*mix(mid(k),mid(b?k+1:k),v);wt+=g}pos/=wt;
+  let left=N;OUT.forEach(o=>left-=ramp(t,NOTES[o.i].t+.3,1.4));const zo=ramp(t,TE-.2,1.6),dist=mix(mix(15.5,30.5,(left-1)/(N-1)),12.5,zo),s=step(pos-1.35*(1-zo)),a=s[3]-.02+.07*Math.sin(t*.5),el=.5;
+  let sk=0;for(const o of OUT){const d=t-NOTES[o.i].t;if(d>0&&d<1)sk=Math.max(sk,.1*Math.exp(-d*9))}if(G>0)sk=.14*Math.exp(-G*9);
+  const tx=s[0],ty=s[1]+.3+zo*1.5,tz=s[2];CAM.position.set(tx+dist*Math.cos(el)*Math.sin(a)+sk*Math.sin(t*91),ty+dist*Math.sin(el)+sk*Math.cos(t*83),tz+dist*Math.cos(el)*Math.cos(a));CAM.lookAt(tx,ty,tz);CAM.setViewOffset(1080,1920,0,-60,1080,1920);
+  const kx=a-.5;KEY.position.set(tx+7*Math.sin(kx),ty+15,tz+9*Math.cos(kx));KEY.target.position.set(tx,ty,tz);KEY.target.updateMatrixWorld();
+  shoot(.3);if(G>0&&G<.3){x.fillStyle=`rgba(255,240,200,${.5*(1-G/.3)})`;x.fillRect(0,0,1080,1920)}veil();confetti(G-.1,80);
+  // one light per marble, crossed out when it has fallen
+  const ha=1-ramp(t,TE+1.2,.4);if(ha>0){x.save();x.globalAlpha=ha;box(540-N*50-14,1612,N*100+28,112,56,'rgba(8,10,28,.72)');BALLS.forEach((b,k)=>{const X=540+(k-(N-1)/2)*100,o=gone.get(b.k),out=o&&t>=NOTES[o.i].t;x.globalAlpha=ha*(out?.3:1);marble(X,1668,34,D.colors[k][1]);if(out){x.globalAlpha=ha;const p=spring(t,NOTES[o.i].t,.35);at(X,1668,p,()=>{line([[-24,-24],[24,24]],'#FFFFFF',9);line([[24,-24],[-24,24]],'#FFFFFF',9)})}});x.restore()}
+  shout(t,262,98);signature('#FFFFFF','')};
+const clamp01=k=>Math.max(0,Math.min(ORD.length-1,k));
+// Time at which step j is abandoned: the last marble has hopped off it, or it broke under one.
+const LV=new Map();function leave(j){if(LV.has(j))return LV.get(j);let v=1e9;for(let i=0;i<ORD.length;i++){const tl=i+N-ORD[i].length+1;const o=OUT.find(q=>q.i===i);if(o&&j===tl){v=NOTES[i].t+.1;break}if(tl>j){v=(i?NOTES[i].t:0)-.02+.12;break}}LV.set(j,v);return v}
+</script></html>
