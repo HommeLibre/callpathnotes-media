@@ -1,0 +1,675 @@
+{
+ "id": "237-eight-marbles-sing",
+ "title": "Eight marbles play one song on a spiral, and one turns gold",
+ "series": "The machine",
+ "episode": "",
+ "template": "spiral.html",
+ "webgl": true,
+ "oneOff": true,
+ "voice": false,
+ "fps": 60,
+ "seconds": 62,
+ "data": {
+  "q": 0.4,
+  "start": 0.25,
+  "loop": 8,
+  "song": [
+   [
+    1,
+    78
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1,
+    73
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    1,
+    73
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1,
+    73
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    0.5,
+    62
+   ],
+   [
+    0.5,
+    66
+   ],
+   [
+    0.5,
+    69
+   ],
+   [
+    0.5,
+    67
+   ],
+   [
+    0.5,
+    66
+   ],
+   [
+    0.5,
+    62
+   ],
+   [
+    0.5,
+    66
+   ],
+   [
+    0.5,
+    64
+   ],
+   [
+    0.5,
+    62
+   ],
+   [
+    0.5,
+    59
+   ],
+   [
+    0.5,
+    62
+   ],
+   [
+    0.5,
+    69
+   ],
+   [
+    0.5,
+    67
+   ],
+   [
+    0.5,
+    71
+   ],
+   [
+    0.5,
+    69
+   ],
+   [
+    0.5,
+    67
+   ],
+   [
+    0.5,
+    66
+   ],
+   [
+    0.5,
+    62
+   ],
+   [
+    0.5,
+    64
+   ],
+   [
+    0.5,
+    73
+   ],
+   [
+    0.5,
+    74
+   ],
+   [
+    0.5,
+    78
+   ],
+   [
+    0.5,
+    81
+   ],
+   [
+    0.5,
+    69
+   ],
+   [
+    0.5,
+    71
+   ],
+   [
+    0.5,
+    67
+   ],
+   [
+    0.5,
+    69
+   ],
+   [
+    0.5,
+    66
+   ],
+   [
+    0.5,
+    62
+   ],
+   [
+    0.5,
+    74
+   ],
+   [
+    0.5,
+    76
+   ],
+   [
+    0.5,
+    73
+   ],
+   [
+    1,
+    81
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    1,
+    78
+   ],
+   [
+    1,
+    73
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    0.5,
+    78
+   ],
+   [
+    0.5,
+    81
+   ],
+   [
+    0.5,
+    76
+   ],
+   [
+    0.5,
+    73
+   ],
+   [
+    0.5,
+    74
+   ],
+   [
+    0.5,
+    78
+   ],
+   [
+    0.5,
+    73
+   ],
+   [
+    0.5,
+    69
+   ],
+   [
+    0.5,
+    71
+   ],
+   [
+    0.5,
+    74
+   ],
+   [
+    0.5,
+    69
+   ],
+   [
+    0.5,
+    74
+   ],
+   [
+    0.5,
+    71
+   ],
+   [
+    0.5,
+    67
+   ],
+   [
+    0.5,
+    69
+   ],
+   [
+    0.5,
+    73
+   ],
+   [
+    0.25,
+    74
+   ],
+   [
+    0.25,
+    73
+   ],
+   [
+    0.25,
+    74
+   ],
+   [
+    0.25,
+    62
+   ],
+   [
+    0.25,
+    61
+   ],
+   [
+    0.25,
+    69
+   ],
+   [
+    0.25,
+    64
+   ],
+   [
+    0.25,
+    66
+   ],
+   [
+    0.25,
+    62
+   ],
+   [
+    0.25,
+    74
+   ],
+   [
+    0.25,
+    73
+   ],
+   [
+    0.25,
+    71
+   ],
+   [
+    0.25,
+    73
+   ],
+   [
+    0.25,
+    78
+   ],
+   [
+    0.25,
+    81
+   ],
+   [
+    0.25,
+    83
+   ],
+   [
+    0.25,
+    79
+   ],
+   [
+    0.25,
+    78
+   ],
+   [
+    0.25,
+    76
+   ],
+   [
+    0.25,
+    79
+   ],
+   [
+    0.25,
+    78
+   ],
+   [
+    0.25,
+    76
+   ],
+   [
+    0.25,
+    74
+   ],
+   [
+    0.25,
+    73
+   ],
+   [
+    0.25,
+    71
+   ],
+   [
+    0.25,
+    69
+   ],
+   [
+    0.25,
+    67
+   ],
+   [
+    0.25,
+    66
+   ],
+   [
+    0.25,
+    64
+   ],
+   [
+    0.25,
+    67
+   ],
+   [
+    0.25,
+    66
+   ],
+   [
+    0.25,
+    64
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1,
+    73
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    1,
+    73
+   ],
+   [
+    1,
+    78
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1,
+    73
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    1,
+    73
+   ]
+  ],
+  "bass": [
+   50,
+   45,
+   47,
+   42,
+   43,
+   38,
+   43,
+   45
+  ],
+  "home": 74,
+  "win": 5,
+  "gold": 54.2,
+  "tail": [
+   [
+    1,
+    78
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1,
+    73
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    1,
+    73
+   ],
+   [
+    4,
+    74
+   ]
+  ],
+  "colors": [
+   [
+    "red",
+    "#FF3B4E"
+   ],
+   [
+    "orange",
+    "#FF8A2B"
+   ],
+   [
+    "green",
+    "#35D07F"
+   ],
+   [
+    "blue",
+    "#2F7BFF"
+   ],
+   [
+    "pink",
+    "#FF6FC4"
+   ],
+   [
+    "purple",
+    "#A04BFF"
+   ],
+   [
+    "white",
+    "#EAF2FF"
+   ],
+   [
+    "turquoise",
+    "#22D3DD"
+   ]
+  ]
+ },
+ "scenes": [
+  {
+   "at": 0,
+   "say": "Pick a marble. One turns GOLD",
+   "caption": "Pick a marble.|*One turns GOLD*"
+  },
+  {
+   "at": 4.4,
+   "say": "8 marbles, 1 song",
+   "caption": "8 marbles,|*1 song*"
+  },
+  {
+   "at": 9.6,
+   "say": "Each one starts a little late",
+   "caption": "Each one starts|*a little late*"
+  },
+  {
+   "at": 15.2,
+   "say": "And it still fits...",
+   "caption": "And it|*still fits...*"
+  },
+  {
+   "at": 22.7,
+   "say": "All 8 at once Sound on!",
+   "caption": "All 8 at once|*Sound on!*"
+  },
+  {
+   "at": 29.3,
+   "say": "Down they go, one by one",
+   "caption": "Down they go,|*one by one*"
+  },
+  {
+   "at": 35,
+   "say": "Do you know this song?",
+   "caption": "Do you know|*this song?*"
+  },
+  {
+   "at": 41,
+   "say": "Still watching yours?",
+   "caption": "Still watching|*yours?*"
+  },
+  {
+   "at": 47.6,
+   "say": "Last ones... Hold on",
+   "caption": "Last ones...|*Hold on*"
+  },
+  {
+   "at": 51.6,
+   "say": "Who turns GOLD?",
+   "caption": "Who turns|*GOLD?*"
+  },
+  {
+   "at": 54.3,
+   "say": "PURPLE turns GOLD!",
+   "caption": "PURPLE|*turns GOLD!*"
+  },
+  {
+   "at": 57.6,
+   "say": "Which one did you pick?",
+   "caption": "Which one|*did you pick?*"
+  }
+ ],
+ "follow": "You pick the next song.|Follow!",
+ "followAt": 57.9,
+ "followY": 1660,
+ "post": {
+  "linkedin": "Eight marbles, one track, one song. Each one starts a little late, and it still fits: that is how a canon works.\n\nComputer animation.\n\n#Music #Animation #Satisfying",
+  "youtube": {
+   "title": "Pick a Marble 👀 Only ONE Turns Gold (Sound On) 🎵 #shorts",
+   "description": "Eight marbles hop down the same spiral. Every key they touch is a note, and each marble starts a little after the one before. All eight play the same song, and it still fits. At the end, only one of them turns gold.\n\nWhich colour did you pick? Tell us in the comments, with the song you want next.\n\nSubscribe: you pick the next song.\n\nMusic: Canon in D by Johann Pachelbel (public domain), arranged and synthesised by Call Path Notes. Computer animation.\n\n#satisfying #marbles #marblerun #music #Shorts",
+   "tags": [
+    "satisfying",
+    "oddly satisfying",
+    "marbles",
+    "marble run",
+    "marble race",
+    "marble music",
+    "pick a marble",
+    "pick a color",
+    "canon in d",
+    "pachelbel canon",
+    "satisfying music",
+    "musical marbles",
+    "3d animation",
+    "relaxing",
+    "asmr marbles",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "Pick a marble 👀 Only ONE turns gold 🏆 8 marbles, 1 spiral, 1 song: sound on 🎵 Which colour did you pick? Comment it and follow, you pick the next song 👇 Computer animation. #satisfying #marbles #marblerun #oddlysatisfying #music"
+ }
+}

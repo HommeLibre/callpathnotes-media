@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+body{margin:0}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script src="viral.js"></script>
+<script src="three.js"></script>
+<script src="marble3d.js"></script>
+<script>
+// A true canon: eight marbles hop down one spiral of musical keys, each one `loop` beats after the one before. Every key is
+// a note of `song`; because the harmony repeats every `loop` beats, all the entries fit together. The last one turns gold.
+// data: {q (seconds per beat), start, loop (beats), song:[[beats, midi]...] (a whole number of loops), bass:[one midi per beat], colors:[name, hex]..., win (index), gold (s), home (midi of the last note)}
+const R0=5.3,RIN=1.0,PITCH=.86,RM=.41;let END,D,Q,N,TM,LEN,TAB=[],KEYS=[],HITS=[],SND=[],BALLS=[],HALO,CORE,TEND,goldM,beam;
+const yOf=r=>.34*(r-RIN);
+function table(){let th=0,s=0;const b=PITCH/TAU,e=.004;TAB=[[0,0]];while(R0-b*th>RIN){const r=R0-b*th;s+=Math.hypot(r,b)*e;th+=e;TAB.push([s,th])}LEN=s}
+const theta=s=>{if(s<=0)return s/R0;if(s>=LEN)return TAB.at(-1)[1]+(s-LEN)/RIN;let a=0,b=TAB.length-1;while(b-a>1){const m=(a+b)>>1;TAB[m][0]<=s?a=m:b=m}return mix(TAB[a][1],TAB[b][1],(s-TAB[a][0])/(TAB[b][0]-TAB[a][0]))};
+const place=(s,off=0)=>{const th=theta(s),r=(s<0?R0-s*.02:Math.max(RIN,R0-PITCH*th/TAU))+off,a=th-1.8;return[r*Math.cos(a),yOf(r-off),r*Math.sin(a),a]};
+function keyGeo(s0,s1){const n=Math.max(2,Math.ceil((s1-s0)/.14)),P=[],I=[],w=.36,h=.17;for(let i=0;i<=n;i++){const s=mix(s0,s1,i/n);for(const[o,d]of[[-w,0],[w,0],[w,-h],[-w,-h]]){const p=place(s,o);P.push(p[0],p[1]+d,p[2])}}
+  for(let i=0;i<n;i++)for(let k=0;k<4;k++){const a=i*4+k,b=i*4+(k+1)%4,c=a+4,d=b+4;I.push(a,b,c,b,d,c)}const z=n*4;I.push(0,2,1,0,3,2,z,z+1,z+2,z,z+2,z+3);
+  let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setIndex(I);g=g.toNonIndexed();g.computeVertexNormals();return g}
+window.setup=async tl=>{TL=tl;END=tl.duration;D=tl.data;Q=D.q;await fonts();table();N=D.colors.length;const beats=D.song.reduce((a,n)=>a+n[0],0);TM=beats*Q;TEND=D.start+(N-1)*D.loop*Q+TM;
+  stage3d('#35307A','#191A42','#090A18');let b=0;for(const[n,m]of D.song){const s0=LEN*b/beats,s1=LEN*(b+n)/beats,hue=.62+.95*b/beats,c=new T.Color().setHSL(hue%1,.75,.13),mt=new T.MeshStandardMaterial({color:c,roughness:.3,metalness:.1,envMapIntensity:.45,side:T.DoubleSide});const me=new T.Mesh(keyGeo(s0+.035,s1-.035),mt);S3.add(me);KEYS.push({b,n,m,s0,s1,mt,me,mid:(s0+s1)/2});b+=n}
+  for(let k=0;k<N;k++){const t0=D.start+k*D.loop*Q,mt=marbleMat(D.colors[k][1],k+1),m=new T.Mesh(new T.SphereGeometry(RM,40,28),mt);S3.add(m);BALLS.push({k,t0,m,mt,c:new T.Color(D.colors[k][1]),T:KEYS.map(q=>t0+q.b*Q).concat(t0+TM)});KEYS.forEach((q,i)=>HITS.push({t:t0+q.b*Q,i,k}))}HITS.sort((a,b)=>a.t-b.t);
+  KEYS.forEach((q,i)=>q.h=HITS.filter(h=>h.i===i));
+  const w=new T.Mesh(new T.CylinderGeometry(RIN*.62,RIN*.3,2.6,48,1,true),new T.MeshStandardMaterial({color:'#2A2658',roughness:.3,metalness:.5,side:T.DoubleSide}));w.position.y=-1.4;S3.add(w);HALO=new T.Mesh(new T.TorusGeometry(RIN*.62,.05,12,64),new T.MeshBasicMaterial({color:'#FFD75E'}));HALO.rotation.x=Math.PI/2;HALO.position.y=-.08;S3.add(HALO);
+  goldM=goldMat();beam=new T.Mesh(new T.CylinderGeometry(1.5,.5,9,40,1,true),new T.MeshBasicMaterial({color:'#FFD75E',transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide}));beam.position.y=3.6;S3.add(beam);
+  sound();window.info={LEN,TM,TEND,keys:KEYS.length,hits:HITS.length,enter:BALLS.map(b=>b.t0),leave:BALLS.map(b=>b.t0+TM)};window.setTime(0)};
+function sound(){const s=(t,kind,o)=>{if(t>=0&&t<END)SND.push({t,kind,...o})};s(0,'pad',{gain:0});const OCT=[0,12,0,12,-12,0,12,0];
+  for(const h of HITS){const q=KEYS[h.i],m=q.m+OCT[h.k],live=Math.min(N,1+Math.floor((h.t-D.start)/(D.loop*Q))),g=.34/Math.sqrt(1+live*.55)*(q.n<.3?.7:1),pan=.6*Math.sin(h.k*2.4);s(h.t,'note',{midi:m,gain:g*(OCT[h.k]>0?.55:.9),pan});s(h.t,'piano',{midi:m,gain:g*.34,len:1.3,pan});if(OCT[h.k]>0)s(h.t,'bell',{midi:m,gain:g*.16,pan});s(h.t,'click',{gain:.045,pan})}
+  const nb=Math.round((TEND-D.start)/Q);for(let b=0;b<nb;b++){const m=D.bass[b%D.bass.length];s(D.start+b*Q,'piano',{midi:m,gain:.2,len:1.3});s(D.start+b*Q,'piano',{midi:m-12,gain:.11,len:1.2})}
+  BALLS.forEach((b,i)=>{const t=b.t0+TM;s(t+.12,'whoosh',{gain:.12});s(t+.42,'bell',{midi:D.home+(i%2?7:12),gain:.14});if(i)s(b.t0-.25,'pop',{midi:76+i,gain:.16})});
+  const E=TEND;[0,12,24,28,31,36].forEach((d,j)=>{s(E,'piano',{midi:D.home-36+d,gain:.26,len:3.2});s(E+.05*j,'bell',{midi:D.home-12+d,gain:.07})});s(E,'boom',{gain:.3});
+  const G=D.gold;s(G-2.0,'riser',{len:1.95,from:90,to:640,gain:.15});s(G,'boom',{gain:.6});[0,4,7,12,16,19,24].forEach((d,j)=>{s(G+.045*j,'bell',{midi:D.home-12+d,gain:.16});s(G,'piano',{midi:D.home-24+d,gain:.2,len:4.5})});
+  let b=0;for(const[n,m]of D.tail||[]){const t=G+1.0+b*Q*1.1;s(t,'note',{midi:m,gain:.34});s(t,'piano',{midi:m,gain:.28,len:2});s(t,'bell',{midi:m+12,gain:.08});s(t,'piano',{midi:D.bass[Math.floor(b)%D.bass.length],gain:.26,len:1.6});b+=n}}
+window.sounds=()=>SND;
+const GAP=.86;
+function ballAt(b,t){const t0=b.t0,v=LEN/TM;if(t<t0){// waiting in line, one step forward each time a marble leaves
+    const go=t0-GAP/v;if(t>=go)return place(-(t0-t)*v);let ahead=0;for(const o of BALLS)if(o.k<b.k)ahead+=1-ramp(t,o.t0-GAP/v,.42);return place(-GAP*(1+ahead))}
+  const u=t-t0;if(u<TM){const A=b.T;let i=0,j=A.length-1;while(j-i>1){const m=(i+j)>>1;A[m]<=t?i=m:j=m}const d=A[i+1]-A[i],f=(t-A[i])/d,p=place(u*v+.02);p[1]+=Math.min(1.1,3.7*d*d)*4*f*(1-f);p[4]=1;return p}
+  const e=u-TM,a=place(LEN)[3]+e*7,r=RIN*.98*(1-smooth(e/.5))+.12*smooth(e/.5);return[r*Math.cos(a),.25*Math.max(0,1-e*2)*Math.sin(e*6)-9*e*e,r*Math.sin(a),a]}
+window.setTime=t=>{const G=D.gold,w=new T.Color();
+  KEYS.forEach((q,i)=>{let e=new T.Color(0,0,0),dip=0;for(const h of q.h){const d=t-h.t;if(d<0)break;if(d<2.2){const f=1.25*Math.exp(-d*1.7);w.copy(BALLS[h.k].c);e.r+=w.r*f;e.g+=w.g*f;e.b+=w.b*f;dip=Math.max(dip,Math.exp(-d*11))}}
+    const g=t-G,r=Math.hypot(...[0,2].map(z=>place(q.mid)[z]));if(g>0){const z=g*5.2-(r-RIN),f=z>0?(.5*Math.exp(-z*.34)+.12):0;e.r+=f;e.g+=.62*f;e.b+=.1*f}else if(t>TEND){const z=(t-TEND)*9-(R0-r),f=z>0?.8*Math.exp(-z*.8):0;e.r+=f*.7;e.g+=f*.7;e.b+=f}
+    q.mt.emissive.copy(e);q.me.position.y=-.07*dip});
+  for(const b of BALLS){const gold=b.k===D.win&&t>G-.5;b.m.material=gold&&t>=G?goldM:b.mt;if(gold){const u=t-G,up=spring(t,G-.5,1.3);b.m.visible=true;b.m.position.set(0,mix(-2,2.15,up)+.16*Math.sin(u*2.2)*clamp(u),0);b.m.scale.setScalar(mix(1,4.1,smooth((u+.5)/.8)));b.m.rotation.set(.3,u*1.4,.2);continue}
+    const p=ballAt(b,t);b.m.visible=p[1]>-3;b.m.position.set(p[0],p[1]+RM,p[2]);const roll=(t<b.t0?0:(t-b.t0)*LEN/TM)/RM;b.m.rotation.set(0,0,0);b.m.rotateOnWorldAxis(V3(Math.cos(p[3]),0,Math.sin(p[3])),-roll%TAU)}
+  const gu=t-G;beam.visible=gu>-.5;beam.material.opacity=.0+.2*clamp((gu+.5)*3)*(.85+.15*Math.sin(t*5));HALO.material.color.set('#FFD75E').multiplyScalar(.5+.9*Math.max(0,...BALLS.map(b=>{const d=t-b.t0-TM-.3;return d>0?Math.exp(-d*3):0}),gu>0?1:0));
+  const zo=ramp(t,TEND-1,2.6),yaw=.42*Math.sin(t*.14+.35),el=mix(1.16,.9,zo)+.05*Math.sin(t*.21),dist=mix(36.3,24.5,zo)-1.1*Math.sin(Math.PI*clamp(t/TEND));CAM.position.set(Math.sin(yaw)*Math.cos(el)*dist,Math.sin(el)*dist,Math.cos(yaw)*Math.cos(el)*dist);CAM.lookAt(0,mix(-.2,1.15,zo),0);CAM.setViewOffset(1080,1920,0,mix(-40,-20,zo),1080,1920);
+  shoot(.5);if(gu>0&&gu<.3){x.fillStyle=`rgba(255,240,200,${.55*(1-gu/.3)})`;x.fillRect(0,0,1080,1920)}veil();confetti(gu-.1,80);
+  // One light per marble: in the line, on the keys, gone.
+  const ha=1-ramp(t,TEND+.3,.4);if(ha>0){x.save();x.globalAlpha=ha;BALLS.forEach((b,i)=>{const X=540+(i-(N-1)/2)*92,on=t>=b.t0,out=t>=b.t0+TM+.3,l=HITS.length;let p=0;if(on&&!out){const A=b.T;let z=0;for(const a of A){if(a>t)break;z=a}p=Math.exp(-(t-z)*9)}x.globalAlpha=ha*(out?.35:on?1:.5);marble(X,1660,24+9*p,D.colors[i][1]);if(out){x.globalAlpha=ha;line([[X-13,1660],[X-3,1671],[X+15,1648]],'#FFFFFF',7)}});x.restore()}
+  shout(t,262,98);signature('#FFFFFF','')};
+</script></html>
