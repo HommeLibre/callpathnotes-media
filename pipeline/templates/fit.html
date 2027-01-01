@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+body{margin:0}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script src="viral.js"></script>
+<script src="three.js"></script>
+<script src="marble3d.js"></script>
+<script>
+// Five holes in a polished floor. Upside-down tables flip, slide or glide into each one and close it exactly; every landing is a beat of the tune.
+// data: {q (seconds per beat), tune:[[eighths, midi]...], chords:[[root, third] per beat], levels:[{kind:'flip'|'iris'|'glide', shape:'ngon'|'heart', n, at (beat), first, step, done, bad, floor:[hex,hex], wood:[hex,hex]}]}
+// A level is centred at beat `at`, its first piece lands at beat `first`, then one piece every `step` beats. `bad` = the last piece lands crooked and is fixed at that beat.
+const H=.5,GAP=15.5,WALL=1.7;let END,D,Q,SND=[],KEY,goldM;
+const AX=V3(0,1,0);
+function outline(l){const P=[];if(l.shape==='heart'){const M=l.n*8;const raw=[];for(let i=0;i<720;i++){const a=i/720*TAU;raw.push([16*Math.sin(a)**3*.178,-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))*.178])}
+    // equal angles around the centre, starting at the notch
+    const c=[0,-.25],an=raw.map(p=>Math.atan2(p[0]-c[0],-(p[1]-c[1])));for(let k=0;k<M;k++){let a=k/M*TAU;if(a>Math.PI)a-=TAU;let b=0,bd=9;an.forEach((v,i)=>{const d=Math.abs(Math.atan2(Math.sin(v-a),Math.cos(v-a)));if(d<bd){bd=d;b=i}});P.push(raw[b])}l.c=c;l.sub=8;return P}
+  for(let k=0;k<l.n;k++){const a=(k+.5)/l.n*TAU;P.push([l.r*Math.sin(a),-l.r*Math.cos(a)])}l.c=[0,0];l.sub=1;return P}
+const shapeOf=P=>new T.Shape(P.map(p=>new T.Vector2(p[0],-p[1])));   // (x,z) on the floor -> shape plane
+function slab(P,depth,bev,ang=0,sc=.16){const g=new T.ExtrudeGeometry(shapeOf(P),{depth:depth-2*bev,bevelEnabled:bev>0,bevelSize:bev,bevelOffset:-bev-.006,bevelThickness:bev,bevelSegments:3,curveSegments:1});g.translate(0,0,-depth+bev);g.rotateX(-Math.PI/2);
+  const p=g.attributes.position,u=g.attributes.uv,c=Math.cos(ang),s=Math.sin(ang);for(let i=0;i<p.count;i++){const X=p.getX(i),Z=p.getZ(i);u.setXY(i,(X*c-Z*s)*sc+.5,(X*s+Z*c)*sc*.5+p.getY(i)*.2+.5)}return g}
+function woodTex(a,b,seed){reseed(seed);return wrap(canvasOf(1024,512,(g,w,h)=>{g.fillStyle=a;g.fillRect(0,0,w,h);for(let i=0;i<150;i++){const y=rnd()*h,A=2+9*rnd(),f=1+Math.floor(rnd()*2),q=rnd()*6;g.beginPath();for(let X=0;X<=w;X+=16){const Y=y+A*Math.sin(X/w*TAU*f+q);X?g.lineTo(X,Y):g.moveTo(X,Y)}g.globalAlpha=.1+.28*rnd();g.strokeStyle=rnd()<.7?b:'#FFF1D8';g.lineWidth=1+5*rnd()*rnd();g.stroke()}}))}
+function stone(a,b,seed){reseed(seed);return wrap(canvasOf(1024,1024,(g,w,h)=>{g.fillStyle=a;g.fillRect(0,0,w,h);for(let i=0;i<34;i++){const X=rnd()*w,Y=rnd()*h,R=60+200*rnd(),l=g.createRadialGradient(X,Y,0,X,Y,R);l.addColorStop(0,b+'20');l.addColorStop(1,b+'00');g.fillStyle=l;g.fillRect(0,0,w,h)}
+  g.strokeStyle='#FFFFFF';for(let i=0;i<20;i++){let X=rnd()*w,Y=rnd()*h,a=rnd()*6;g.globalAlpha=.07+.2*rnd();g.lineWidth=1+3*rnd();g.beginPath();g.moveTo(X,Y);for(let k=0;k<26;k++){a+=(rnd()-.5)*.9;X+=26*Math.cos(a);Y+=26*Math.sin(a);g.lineTo(X,Y)}g.stroke()}}))}
+function wrap(c){const t=texture(c);t.wrapS=t.wrapT=T.MirroredRepeatWrapping;return t}
+window.setup=async tl=>{TL=tl;END=tl.duration;D=tl.data;Q=D.q;await fonts();
+  stage3d('#2C3A78','#171D40','#090B18',33);S3.environmentIntensity=.5;R3.shadowMap.enabled=true;R3.shadowMap.type=T.PCFSoftShadowMap;S3.children.filter(o=>o.isLight).forEach(o=>o.intensity*=.3);
+  KEY=new T.DirectionalLight('#FFF4E0',1.75);KEY.castShadow=true;KEY.shadow.mapSize.set(2048,2048);Object.assign(KEY.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:1,far:40});KEY.shadow.bias=-.0006;KEY.shadow.normalBias=.03;S3.add(KEY,KEY.target);
+  goldM=goldMat();goldM.roughness=.3;goldM.metalness=.55;goldM.color.set('#FFC42E');goldM.emissive.set('#7A4A00');const brass=new T.MeshStandardMaterial({color:'#E8B54A',roughness:.25,metalness:1});
+  D.levels.forEach((l,li)=>{l.r=l.r||2.7;const P=outline(l),G=new T.Group();G.position.x=li*GAP;S3.add(G);l.G=G;l.P=P;
+    const W=GAP/2,pl=new T.Shape([[-W,-15],[W,-15],[W,15],[-W,15]].map(p=>new T.Vector2(...p)));pl.holes.push(new T.Path(P.map(p=>new T.Vector2(p[0]*1.004,-p[1]*1.004))));
+    const fg=new T.ExtrudeGeometry(pl,{depth:WALL,bevelEnabled:false});fg.translate(0,0,-WALL);fg.rotateX(-Math.PI/2);const u=fg.attributes.uv,p=fg.attributes.position;for(let i=0;i<p.count;i++)u.setXY(i,p.getX(i)*.11+.3*li,p.getZ(i)*.11+p.getY(i)*.1);
+    const fm=new T.MeshStandardMaterial({map:stone(l.floor[0],l.floor[1],40+li),roughness:.2,metalness:.05}),wm=new T.MeshStandardMaterial({color:blend(l.floor[0],'#000000',.35),roughness:.6});const fl=new T.Mesh(fg,[fm,wm]);fl.receiveShadow=true;G.add(fl);
+    const bt=new T.Mesh(new T.PlaneGeometry(GAP,10),new T.MeshBasicMaterial({color:'#05060C'}));bt.rotation.x=-Math.PI/2;bt.position.y=-WALL;G.add(bt);
+    const top=woodTex(l.wood[0],l.wood[1],11+li),mt=new T.MeshStandardMaterial({map:top,roughness:.24,metalness:.02}),un=new T.MeshStandardMaterial({color:blend(l.wood[1],'#FFFFFF',.12),map:top,roughness:.6});
+    l.pieces=[];for(let k=0;k<l.n;k++){const s=l.sub,E=[];for(let j=0;j<=s;j++)E.push(P[(k*s+j)%P.length]);const a=E[0],b=E.at(-1),C=l.c,mid=[(a[0]+b[0])/2,(a[1]+b[1])/2],L=Math.hypot(b[0]-a[0],b[1]-a[1]);
+      const ax=V3((b[0]-a[0])/L,0,(b[1]-a[1])/L),out=[mid[0]-C[0],mid[1]-C[1]],ol=Math.hypot(...out);out[0]/=ol;out[1]/=ol;
+      const hinge=new T.Group();hinge.position.set(mid[0],0,mid[1]);const body=new T.Group();body.position.set(-mid[0],0,-mid[1]);hinge.add(body);G.add(hinge);
+      const last=l.gold&&k===l.n-1,me=new T.Mesh(slab([C,...E],H,.035,Math.atan2(out[1],out[0])+Math.PI/2),last?goldM:mt);me.castShadow=me.receiveShadow=true;body.add(me);
+      const legs=[[.28,.5],[.84,.2],[.84,.8]];for(const[r,f]of legs){const e=[mix(a[0],b[0],f),mix(a[1],b[1],f)],X=mix(C[0],e[0],r),Z=mix(C[1],e[1],r),q=new T.Mesh(new T.CylinderGeometry(.09,.07,.55,14),brass);q.position.set(X,-H-.26,Z);q.castShadow=true;body.add(q)}
+      l.pieces.push({k,hinge,body,me,ax,out,a,b,mt,last,land:0})}
+    l.pieces.forEach((q,k)=>q.land=(l.first+(l.order?l.order[k]:k)*l.step)*Q);if(l.gold)l.pieces.at(-1).land=l.done*Q;
+    // gold light in the joints once the hole is closed
+    l.seam=new T.MeshBasicMaterial({color:'#FFD75E',transparent:true,opacity:0,depthWrite:false});const bar=(a,b,w)=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1]),m=new T.Mesh(new T.PlaneGeometry(d,w),l.seam);m.rotation.x=-Math.PI/2;m.rotation.z=-Math.atan2(b[1]-a[1],b[0]-a[0]);m.position.set((a[0]+b[0])/2,.012,(a[1]+b[1])/2);G.add(m)};
+    for(let k=0;k<l.n;k++)bar(l.c,P[k*l.sub],.05);P.forEach((p,i)=>bar(p,P[(i+1)%P.length],.075))});
+  sound();window.info={pieces:D.levels.reduce((a,l)=>a+l.n,0)};window.setTime(0)};
+function sound(){const s=(t,kind,o)=>{if(t>=0&&t<END)SND.push({t,kind,...o})};s(0,'pad',{gain:0});const e=Q/3,verse=D.chords.length*Q,tl=D.levels.at(-1).done*Q;
+  for(let v=0;v*verse<END;v++){let b=0;for(const[n,m]of D.tune){const t=v*verse+b*e;if(t<END-1){s(t,'piano',{midi:m,gain:.32,len:Math.min(2.4,n*e+.9)});s(t,'note',{midi:m,gain:.16});if(v)s(t,'bell',{midi:m+12,gain:.05})}b+=n}
+    D.chords.forEach(([r,th],i)=>{const t=v*verse+i*Q;if(t>END-1.2)return;s(t,'piano',{midi:r-12,gain:i%2?.17:.27,len:1.5});[r+7,r+12+th,r+19].forEach((m,j)=>s(t+(j+(i%2?0:0))*e,'piano',{midi:m,gain:.085+.02*(v>0),len:.9}))})}
+  for(const l of D.levels){const hit=(t,g,pan=0)=>{s(t,'thud',{gain:.5*g,pan});s(t,'click',{gain:.3*g,pan});s(t,'crack',{gain:.08*g,pan});s(t+.07,'click',{gain:.1*g,pan})};
+    if(l.kind==='iris'){for(let k=0;k<l.n;k++){s((l.first+k*l.step)*Q-.3,'whoosh',{gain:.1});hit((l.first+k*l.step)*Q,.55)}s(l.done*Q,'slam',{gain:.34,power:.4})}
+    else l.pieces.forEach((p,k)=>{s(p.land-.62,'whoosh',{gain:.12,pan:p.out[0]*.6});if(!p.last)hit(p.land,1,p.out[0]*.6)});
+    if(l.bad){const t=l.pieces.at(-1).land;s(t,'squeak',{gain:.1,len:.3});s(t,'boing',{gain:.14,from:150});s(t+Q*1.5,'boing',{gain:.08,from:190});s(l.done*Q-1.5,'riser',{len:1.48,from:80,to:620,gain:.12});s(l.done*Q,'slam',{gain:.45,power:.6})}
+    if(l.gold){s(l.done*Q-2.6,'riser',{len:2.58,from:70,to:760,gain:.16});s(l.done*Q,'boom',{gain:.6});s(l.done*Q,'slam',{gain:.35,power:.4});l.pieces.forEach((p,k)=>{const t=(l.done+5+k*.5)*Q;s(t,'bell',{midi:69+[0,3,7,12,15,19,24,19,15,12,7,3,0,7,12,24][k%16],gain:.08,pan:p.out[0]*.5});s(t+.25,'click',{gain:.14,pan:p.out[0]*.5})})}
+    [0,7,12,16,19,24].forEach((d,j)=>s(l.done*Q+.1+.06*j,'bell',{midi:69+(d===16?15:d),gain:.1}));s((l.out||l.done+2)*Q,'whoosh',{gain:.16})}}
+window.sounds=()=>SND;
+// 0 = lying outside upside down, 1 = in the hole. Arrives with speed, rebounds a little.
+const fall=(t,T1,d)=>{const u=(t-T1+d)/d;if(u<=0)return 0;if(u<1)return Math.pow(u,2.1);const e=t-T1;return 1-.035*Math.abs(Math.sin(e*17))*Math.exp(-e*13)};
+window.setTime=t=>{const B=t/Q,LS=D.levels;let sk=0;
+  LS.forEach((l,li)=>{const near=Math.abs(cam(B)-li)<1.15;l.G.visible=near;if(!near)return;const dn=(t-l.done*Q);
+    if(dn>=0)sk=Math.max(sk,(l.gold?.16:.08)*Math.exp(-dn*9));l.seam.opacity=dn>0?.95*Math.exp(-dn*(l.gold?.5:1.3)):0;
+    l.pieces.forEach((p,k)=>{const hg=p.hinge,bd=p.body;bd.rotation.set(0,0,0);hg.rotation.set(0,0,0);hg.quaternion.identity();hg.position.set((p.a[0]+p.b[0])/2,0,(p.a[1]+p.b[1])/2);let y=0;
+      if(l.kind==='flip'){let f=fall(t,p.land,.62);const wait=p.land-.62-t;let ang=Math.PI*(1-f);if(wait>0)ang-=.05*Math.abs(Math.sin(t*5+k*1.3))*ramp(t,(l.at-1)*Q,.4);
+        if(l.bad&&k===l.n-1&&t>=p.land&&dn<0){const e=t-p.land;ang=.2+.05*Math.sin(e*16)*Math.exp(-e*3)+.02*Math.sin(t*50)*ramp(t,l.done*Q-1.4,1.3);hg.position.y=.16;bd.rotation.y=0;hg.quaternion.setFromAxisAngle(p.ax,-ang);hg.rotateY(.13);return}
+        if(l.bad&&k===l.n-1&&dn>=0)ang=0;hg.quaternion.setFromAxisAngle(p.ax,-ang);if(t>=p.land&&t<p.land+.3)sk=Math.max(sk,.022*Math.exp(-(t-p.land)*14))}
+      else if(l.kind==='iris'){let m=0;for(let j=0;j<l.n;j++)m+=fall(t,(l.first+j*l.step)*Q,.34)/l.n;const o=(1-m)*2.35,d=[p.a[0]/l.r,p.a[1]/l.r];const dr=dn<0?0:0;hg.position.x+=d[0]*o;hg.position.z+=d[1]*o;y=H*(1-Math.pow(clamp((dn+.22)/.22),2));hg.position.y=y+.01*(y>0)}
+      else{const hv=p.last?2.9:1.3,d=p.last?2.6:.85,u=(t-p.land+d)/d,f=u<=0?0:smooth(Math.min(1,u/.72)),g=Math.pow(clamp((u-.66)/.34),2);const o=(1-f)*(p.last?1.2:1.9);hg.position.x+=p.out[0]*o;hg.position.z+=p.out[1]*o;const show=ramp(t,(l.at-4)*Q,.3);
+        hg.position.y=(mix(H+hv*.35+.12*Math.sin(t*3+k),mix(H+.12,0,g),f))*1;if(p.last){hg.position.y=u<1?mix(3.2+.15*Math.sin(t*3),0,Math.pow(clamp(u),5)):0;if(u<1){bd.parent.rotateY(0);hg.rotation.set(0,TAU*2*(1-smooth(u)),0)}hg.visible=t>p.land-d-2.4;hg.scale.setScalar(ramp(t,p.land-d-2.2,.6)||.001)}
+        // at the end every table spins once and comes back gold
+        if(l.gold&&dn>0){const a=(l.done+5+k*.5)*Q,s=clamp((t-a)/.55);if(s>0){hg.position.y=2.3*Math.sin(Math.PI*s);hg.quaternion.setFromAxisAngle(p.ax,-TAU*smooth(s));p.me.material=s>.5?goldM:(p.last?goldM:p.mt)}else p.me.material=p.last?goldM:p.mt}else p.me.material=p.last?goldM:p.mt}})});
+  const c=cam(B),li=Math.min(LS.length-1,Math.round(c)),l=LS[li],X=c*GAP,tv=Math.abs(c-Math.round(c));const pr=clamp((B-l.first)/(l.done-l.first));
+  const far=l.far||30,nearD=l.near||22,prev=LS[Math.max(0,li-1)];let dist=mix(far,nearD,smooth(pr*.9+.1*ramp(B,l.done,1)));dist+=tv*6;if(l.gold)dist=mix(dist,20.5,ramp(B,l.done+3,6));
+  const el=mix(1.0,1.13,smooth(pr))+.03*Math.sin(t*.7),yaw=.2*Math.sin(t*.33+.5);CAM.position.set(X+Math.sin(yaw)*Math.cos(el)*dist+sk*Math.sin(t*91),Math.sin(el)*dist+sk*Math.cos(t*83),Math.cos(yaw)*Math.cos(el)*dist);CAM.lookAt(X,0,0);CAM.setViewOffset(1080,1920,0,-60,1080,1920);
+  KEY.position.set(X-6,13,5);KEY.target.position.set(X,0,0);KEY.target.updateMatrixWorld();
+  shoot(.22);const lg=LS.at(-1),gu=t-lg.done*Q;if(gu>0&&gu<.3){x.fillStyle=`rgba(255,240,200,${.5*(1-gu/.3)})`;x.fillRect(0,0,1080,1920)}veil();confetti(gu-.1,80);
+  LS.forEach((_,k)=>dot(540+(k-(LS.length-1)/2)*62,438,k===li?15:11,k<=li?YEL:'rgba(255,255,255,.35)'));
+  shout(t,250,98);signature('#FFFFFF','')};
+// Which level the camera looks at (fractional while it travels).
+function cam(B){let c=0;D.levels.forEach((l,i)=>{if(i){c+=ramp(B,l.at-2.2,2.2)}});return c}
+</script></html>

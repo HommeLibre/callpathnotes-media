@@ -1,0 +1,654 @@
+{
+ "id": "242-tables-close-the-hole",
+ "title": "Tables flip into five holes and fit exactly",
+ "series": "The machine",
+ "episode": "",
+ "template": "fit.html",
+ "webgl": true,
+ "oneOff": true,
+ "voice": false,
+ "fps": 60,
+ "seconds": 61.6,
+ "data": {
+  "q": 0.625,
+  "tune": [
+   [
+    2,
+    72
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1.5,
+    76
+   ],
+   [
+    0.5,
+    77
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    2,
+    74
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    1.5,
+    67
+   ],
+   [
+    0.5,
+    69
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    2,
+    72
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1.5,
+    69
+   ],
+   [
+    0.5,
+    68
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    2,
+    71
+   ],
+   [
+    1,
+    68
+   ],
+   [
+    2,
+    64
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    2,
+    72
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1.5,
+    76
+   ],
+   [
+    0.5,
+    77
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    2,
+    74
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    1.5,
+    67
+   ],
+   [
+    0.5,
+    69
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    1.5,
+    72
+   ],
+   [
+    0.5,
+    71
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1.5,
+    68
+   ],
+   [
+    0.5,
+    66
+   ],
+   [
+    1,
+    68
+   ],
+   [
+    3,
+    69
+   ],
+   [
+    3,
+    69
+   ],
+   [
+    3,
+    79
+   ],
+   [
+    1.5,
+    79
+   ],
+   [
+    0.5,
+    78
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    2,
+    74
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    1.5,
+    67
+   ],
+   [
+    0.5,
+    69
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    2,
+    72
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1.5,
+    69
+   ],
+   [
+    0.5,
+    68
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    2,
+    71
+   ],
+   [
+    1,
+    68
+   ],
+   [
+    3,
+    64
+   ],
+   [
+    3,
+    79
+   ],
+   [
+    1.5,
+    79
+   ],
+   [
+    0.5,
+    78
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    2,
+    74
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    1.5,
+    67
+   ],
+   [
+    0.5,
+    69
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    1.5,
+    72
+   ],
+   [
+    0.5,
+    71
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1.5,
+    68
+   ],
+   [
+    0.5,
+    66
+   ],
+   [
+    1,
+    68
+   ],
+   [
+    6,
+    69
+   ]
+  ],
+  "chords": [
+   [
+    57,
+    3
+   ],
+   [
+    57,
+    3
+   ],
+   [
+    55,
+    4
+   ],
+   [
+    55,
+    4
+   ],
+   [
+    53,
+    4
+   ],
+   [
+    53,
+    4
+   ],
+   [
+    52,
+    4
+   ],
+   [
+    52,
+    4
+   ],
+   [
+    57,
+    3
+   ],
+   [
+    57,
+    3
+   ],
+   [
+    55,
+    4
+   ],
+   [
+    55,
+    4
+   ],
+   [
+    57,
+    3
+   ],
+   [
+    52,
+    4
+   ],
+   [
+    57,
+    3
+   ],
+   [
+    57,
+    3
+   ],
+   [
+    48,
+    4
+   ],
+   [
+    48,
+    4
+   ],
+   [
+    55,
+    4
+   ],
+   [
+    55,
+    4
+   ],
+   [
+    53,
+    4
+   ],
+   [
+    53,
+    4
+   ],
+   [
+    52,
+    4
+   ],
+   [
+    52,
+    4
+   ],
+   [
+    48,
+    4
+   ],
+   [
+    48,
+    4
+   ],
+   [
+    55,
+    4
+   ],
+   [
+    55,
+    4
+   ],
+   [
+    57,
+    3
+   ],
+   [
+    52,
+    4
+   ],
+   [
+    57,
+    3
+   ],
+   [
+    57,
+    3
+   ]
+  ],
+  "levels": [
+   {
+    "kind": "flip",
+    "shape": "ngon",
+    "n": 4,
+    "r": 3.0,
+    "at": 0,
+    "first": 1,
+    "step": 1,
+    "done": 4,
+    "far": 29,
+    "near": 20,
+    "order": [
+     0,
+     2,
+     1,
+     3
+    ],
+    "floor": [
+     "#1F5FD0",
+     "#7FB6FF"
+    ],
+    "wood": [
+     "#E0A565",
+     "#8A4B1F"
+    ]
+   },
+   {
+    "kind": "flip",
+    "shape": "ngon",
+    "n": 5,
+    "r": 2.8,
+    "at": 8,
+    "first": 10,
+    "step": 1,
+    "done": 14,
+    "far": 33,
+    "near": 20,
+    "order": [
+     0,
+     2,
+     4,
+     1,
+     3
+    ],
+    "floor": [
+     "#0E8F7C",
+     "#7FF0D5"
+    ],
+    "wood": [
+     "#B5532F",
+     "#571C10"
+    ]
+   },
+   {
+    "kind": "iris",
+    "shape": "ngon",
+    "n": 8,
+    "r": 2.8,
+    "at": 18,
+    "first": 19,
+    "step": 1,
+    "done": 27,
+    "far": 36,
+    "near": 19.5,
+    "floor": [
+     "#E8527F",
+     "#FFC3D6"
+    ],
+    "wood": [
+     "#F0D3A2",
+     "#B98343"
+    ]
+   },
+   {
+    "kind": "flip",
+    "shape": "ngon",
+    "n": 12,
+    "r": 2.7,
+    "at": 32,
+    "first": 33,
+    "step": 1,
+    "done": 50,
+    "bad": true,
+    "far": 37,
+    "near": 19,
+    "floor": [
+     "#5B36C9",
+     "#B9A0FF"
+    ],
+    "wood": [
+     "#F2B33D",
+     "#B3600E"
+    ]
+   },
+   {
+    "kind": "glide",
+    "shape": "heart",
+    "n": 16,
+    "at": 56,
+    "first": 57,
+    "step": 1,
+    "done": 80,
+    "gold": true,
+    "far": 35,
+    "near": 21,
+    "floor": [
+     "#23294A",
+     "#6E7FC4"
+    ],
+    "wood": [
+     "#E8313F",
+     "#8C0B1C"
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "at": 0,
+   "say": "Watch this hole disappear",
+   "caption": "Watch this hole|*disappear*"
+  },
+  {
+   "at": 3.0,
+   "say": "So satisfying",
+   "caption": "So|*satisfying*"
+  },
+  {
+   "at": 4.6,
+   "say": "Level 2: 5 tables",
+   "caption": "Level 2:|*5 tables*"
+  },
+  {
+   "at": 9.0,
+   "say": "Perfect fit",
+   "caption": "Perfect|*fit*"
+  },
+  {
+   "at": 10.9,
+   "say": "Level 3: all at once",
+   "caption": "Level 3:|*all at once*"
+  },
+  {
+   "at": 17.0,
+   "say": "Not one gap",
+   "caption": "Not one|*gap*"
+  },
+  {
+   "at": 19.0,
+   "say": "Level 4: 12 pieces",
+   "caption": "Level 4:|*12 pieces*"
+  },
+  {
+   "at": 23.5,
+   "say": "Do not blink...",
+   "caption": "Do not|*blink...*"
+  },
+  {
+   "at": 27.55,
+   "say": "NO! Fix it!",
+   "caption": "NO!|*Fix it!*"
+  },
+  {
+   "at": 31.3,
+   "say": "Finally... THANK YOU",
+   "caption": "Finally...|*THANK YOU*"
+  },
+  {
+   "at": 34.6,
+   "say": "Level 5: what is it?",
+   "caption": "Level 5:|*what is it?*"
+  },
+  {
+   "at": 40.2,
+   "say": "You see it now?",
+   "caption": "You see it|*now?*"
+  },
+  {
+   "at": 45.2,
+   "say": "One piece is missing",
+   "caption": "One piece|*is missing*"
+  },
+  {
+   "at": 50.1,
+   "say": "A heart for YOU",
+   "caption": "A heart|*for YOU*"
+  },
+  {
+   "at": 53.4,
+   "say": "All GOLD",
+   "caption": "All|*GOLD*"
+  },
+  {
+   "at": 57.4,
+   "say": "Which level was the best?",
+   "caption": "Which level|*was the best?*"
+  }
+ ],
+ "follow": "You pick the next shape.|Follow!",
+ "followAt": 57.6,
+ "followY": 1690,
+ "post": {
+  "linkedin": "Five holes, 45 tables, zero gaps.\n\nComputer animation.\n\n#Animation #Design #Satisfying",
+  "youtube": {
+   "title": "45 Tables vs 5 Holes: PERFECT Fit 😌 Level 4 Will Hurt #shorts",
+   "description": "Tables flip, slide and glide into five holes until the floor closes without a gap. 4 pieces, then 5, 8, 12 and 16. One of them lands crooked, and the last one is gold.\n\nWhich level was the best, 1 to 5? Tell us, with the shape you want next.\n\nSubscribe: you pick the next shape.\n\nMusic: Greensleeves (traditional, public domain), arranged and synthesised by Call Path Notes. Computer animation.\n\n#satisfying #oddlysatisfying #perfectfit #asmr #Shorts",
+   "tags": [
+    "satisfying",
+    "oddly satisfying",
+    "perfect fit",
+    "fits perfectly",
+    "tables",
+    "woodworking",
+    "puzzle",
+    "asmr",
+    "3d animation",
+    "simulation",
+    "satisfying video",
+    "relaxing",
+    "hole",
+    "heart",
+    "greensleeves",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "45 tables vs 5 holes 😌 PERFECT fit... until level 4 😖 Which level was the best, 1 to 5? Comment it and follow: you pick the next shape 👇 Computer animation. #satisfying #oddlysatisfying #perfectfit #asmr #puzzle"
+ }
+}
