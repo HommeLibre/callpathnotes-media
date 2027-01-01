@@ -1,49 +1,21 @@
 {
- "updatedAt": "2026-12-31T12:19:49+01:00",
+ "updatedAt": "2027-01-01T06:30:45+01:00",
  "youtube": {
-  "subscribers": 26,
-  "views": 22152,
-  "videoViews": 30030
+  "subscribers": 30,
+  "views": 31620,
+  "videoViews": 33023
  },
  "tiktok": {
-  "views": 3806,
+  "views": 4008,
   "likes": 69,
-  "posts": 89
+  "posts": 93
  },
  "linkedin": {
   "reactions": 0,
-  "impressions": 234
+  "impressions": 250
  },
  "ideasPending": 2,
  "upcoming": [
-  {
-   "id": "154-tomorrow-refund-denied",
-   "title": "This AI found the refund button",
-   "date": "2026-12-31",
-   "time": "12:15",
-   "networks": [
-    "linkedin",
-    "tiktok"
-   ]
-  },
-  {
-   "id": "155-tomorrow-case-fields",
-   "title": "The driver needed four digits",
-   "date": "2026-12-31",
-   "time": "18:15",
-   "networks": [
-    "tiktok"
-   ]
-  },
-  {
-   "id": "194-secret-hold-music",
-   "title": "Why hold music sounds awful",
-   "date": "2026-12-31",
-   "time": "20:30",
-   "networks": [
-    "tiktok"
-   ]
-  },
   {
    "id": "157-tomorrow-outage",
    "title": "One of these Mondays is fake",
@@ -51,8 +23,7 @@
    "time": "12:15",
    "networks": [
     "linkedin",
-    "tiktok",
-    "youtube"
+    "tiktok"
    ]
   },
   {
@@ -61,8 +32,7 @@
    "date": "2027-01-01",
    "time": "18:15",
    "networks": [
-    "tiktok",
-    "youtube"
+    "tiktok"
    ]
   },
   {
@@ -71,8 +41,7 @@
    "date": "2027-01-01",
    "time": "20:30",
    "networks": [
-    "tiktok",
-    "youtube"
+    "tiktok"
    ]
   },
   {
@@ -95,79 +64,40 @@
     "tiktok",
     "youtube"
    ]
+  },
+  {
+   "id": "212-secret-upside-down-keypad",
+   "title": "Why your calculator is upside down",
+   "date": "2027-01-02",
+   "time": "20:30",
+   "networks": [
+    "tiktok",
+    "youtube"
+   ]
+  },
+  {
+   "id": "163-tomorrow-free-ride",
+   "title": "4 machines. One word too many",
+   "date": "2027-01-03",
+   "time": "12:15",
+   "networks": [
+    "linkedin",
+    "tiktok",
+    "youtube"
+   ]
+  },
+  {
+   "id": "164-tomorrow-voice-pair",
+   "title": "Two voices, one order",
+   "date": "2027-01-03",
+   "time": "18:15",
+   "networks": [
+    "tiktok",
+    "youtube"
+   ]
   }
  ],
  "videos": [
-  {
-   "id": "079-transfer-context",
-   "title": "Start again, please",
-   "date": "2026-12-24",
-   "time": "08:30",
-   "tt": 5
-  },
-  {
-   "id": "056-callback-attempts",
-   "title": "Three calls, one callback request",
-   "date": "2026-12-24",
-   "time": "11:00",
-   "tt": 0
-  },
-  {
-   "id": "133-tomorrow-occupancy",
-   "title": "Everyone’s busy. Who answers?",
-   "date": "2026-12-24",
-   "time": "12:15",
-   "tt": 3
-  },
-  {
-   "id": "068-reopened-case",
-   "title": "Closed. Then reopened.",
-   "date": "2026-12-24",
-   "time": "13:30",
-   "tt": 0
-  },
-  {
-   "id": "092-aws-proficiencies",
-   "title": "Waiting for an expert who went home",
-   "date": "2026-12-24",
-   "time": "15:30",
-   "tt": 0
-  },
-  {
-   "id": "080-language-switch",
-   "title": "Wrong language, again",
-   "date": "2026-12-24",
-   "time": "17:00",
-   "tt": 1
-  },
-  {
-   "id": "134-tomorrow-brand-check",
-   "title": "Wrong speaker. Full marks?",
-   "date": "2026-12-24",
-   "time": "18:15",
-   "tt": 1
-  },
-  {
-   "id": "032-same-queue-name",
-   "title": "Same name, wrong queue",
-   "date": "2026-12-24",
-   "time": "19:30",
-   "tt": 2
-  },
-  {
-   "id": "135-tomorrow-pickup",
-   "title": "Please don’t make me repeat that.",
-   "date": "2026-12-24",
-   "time": "20:30",
-   "tt": 1
-  },
-  {
-   "id": "093-aws-last-agent",
-   "title": "Same agent as last time, until they're away",
-   "date": "2026-12-24",
-   "time": "21:30",
-   "tt": 19
-  },
   {
    "id": "044-message-expiry",
    "title": "Yesterday's warning is still playing",
@@ -441,7 +371,7 @@
    "title": "60 rings to break before 2027",
    "date": "2026-12-30",
    "time": "09:10",
-   "tt": 86
+   "tt": 88
   },
   {
    "id": "223-gold-ball-march",
@@ -504,6 +434,41 @@
    "tt": 0
   },
   {
+   "id": "229-2026-meets-2027",
+   "title": "2026 and 2027 meet for one second, at midnight",
+   "date": "2026-12-31",
+   "time": "06:29",
+   "tt": 1
+  },
+  {
+   "id": "231-365-days-2027",
+   "title": "365 days of 2026, one note each, and 2027 underneath",
+   "date": "2026-12-31",
+   "time": "08:43",
+   "tt": 30
+  },
+  {
+   "id": "232-zodiac-2027",
+   "title": "Your zodiac sign: which one gets the luckiest 2027?",
+   "date": "2026-12-31",
+   "time": "08:46",
+   "tt": 59
+  },
+  {
+   "id": "233-love-money-luck-2027",
+   "title": "Follow love, money and luck: catch all 3 for 2027",
+   "date": "2026-12-31",
+   "time": "08:48",
+   "tt": 53
+  },
+  {
+   "id": "228-birth-month-2027",
+   "title": "Your birth month: which one gets the luckiest 2027?",
+   "date": "2026-12-31",
+   "time": "09:19",
+   "tt": 0
+  },
+  {
    "id": "211-two-thousand-callers",
    "title": "2,000 bouncing callers draw four pictures",
    "date": "2026-12-31",
@@ -515,26 +480,42 @@
    "title": "This AI found the refund button",
    "date": "2026-12-31",
    "time": "12:15",
-   "tt": 0
+   "tt": 36
   },
   {
    "id": "155-tomorrow-case-fields",
    "title": "The driver needed four digits",
    "date": "2026-12-31",
-   "time": "18:15"
+   "time": "18:15",
+   "tt": 1
   },
   {
    "id": "194-secret-hold-music",
    "title": "Why hold music sounds awful",
    "date": "2026-12-31",
-   "time": "20:30"
+   "time": "20:30",
+   "tt": 3
+  },
+  {
+   "id": "235-the-6-leaves",
+   "title": "The 6 of 2026 takes the last train, and the 7 arrives at midnight",
+   "date": "2026-12-31",
+   "time": "21:05",
+   "tt": 6
+  },
+  {
+   "id": "234-kitten-vs-2026",
+   "title": "This kitten must squash 2026",
+   "date": "2026-12-31",
+   "time": "21:11",
+   "tt": 6
   },
   {
    "id": "204-pause-first-call",
    "title": "Pause on 2027: Who Calls You First? 📞",
    "date": "2026-12-31",
    "time": "21:45",
-   "tt": 77
+   "tt": 83
   },
   {
    "id": "157-tomorrow-outage",
@@ -592,13 +573,13 @@
   },
   {
    "id": "166-tomorrow-screen-pop",
-   "title": "Right phone. Wrong bike.",
+   "title": "One number. Two bikes. Guess!",
    "date": "2027-01-04",
    "time": "12:15"
   },
   {
    "id": "167-tomorrow-new-grader",
-   "title": "Same call. Lower grade.",
+   "title": "Two AI judges. Who falls?",
    "date": "2027-01-04",
    "time": "18:15"
   },
@@ -642,6 +623,18 @@
    "id": "176-tomorrow-rerank",
    "title": "The right answer came second.",
    "date": "2027-01-07",
+   "time": "18:15"
+  },
+  {
+   "id": "178-tomorrow-pooled-queues",
+   "title": "Flat forecast. Repairs is swamped.",
+   "date": "2027-01-08",
+   "time": "12:15"
+  },
+  {
+   "id": "179-tomorrow-fake-caller",
+   "title": "The polite caller hid a bug.",
+   "date": "2027-01-08",
    "time": "18:15"
   }
  ],
