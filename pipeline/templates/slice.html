@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+body{margin:0}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script src="viral.js"></script>
+<script src="three.js"></script>
+<script src="marble3d.js"></script>
+<script>
+// A blade opens an object, then dices it on a tune into thousands of cubes, which fly off and rebuild themselves as the next object.
+// Each round lasts P seconds; the last object becomes the first one, so the video loops.
+// data: {objects:[0 watermelon, 1 dragon fruit, 2 jawbreaker, 3 Earth, 4 geode with a gold heart], tune:[[64 midi notes] per round], roots:[midi per round]}
+const P=12.8,N=34,R=1.9,OPEN=.8,CUT=2.4,YC=5.6,ZC=7.2,BOOM=8.8,MORPH=10,SNAP=12;let END,D,U,G,mesh,KN,K2,BG=[],ring,rings=[],PIECES=0,SND=[],gold;
+const NOISE=`
+float h3(vec3 p){p=fract(p*.3183099+vec3(.71,.113,.419));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float ns(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fb(vec3 p){return .55*ns(p)+.3*ns(p*2.1+3.7)+.15*ns(p*4.3+9.1);}
+bool heart(vec3 q){float a=q.z/.36,b=(q.y+.03)/.36,k=a*a+b*b-1.;return abs(q.x)<.24&&k*k*k-a*a*b*b*b<0.;}
+`;
+const VERT=`attribute vec3 ic;uniform vec3 uM,uGap;uniform float uHalf,uSpin,uV,uKeep,uHit;uniform int uA,uB;varying vec3 vQ,vC;varying float vMix,vKp;varying vec3 vAx;
+${NOISE}
+vec3 shp(int id,vec3 q){float l=length(q);vec3 d=q/max(l,1e-4);if(id==0)return q*vec3(1.06,.97,.97);
+  if(id==1){float a=atan(d.z,d.x),f=asin(clamp(d.y,-1.,1.));float b=pow(max(0.,sin(a*3.5+floor((f+1.6)*2.4)*1.57)*sin((f+1.6)*7.5)),1.5);return q*(.9+.13*b*smoothstep(.75,1.,l))*vec3(.96,1.08,.96);}
+  if(id==4)return q*(.83+.3*fb(d*2.1+5.));return q;}
+mat3 ry(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}
+mat3 rx(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}
+`;
+const BODY=`
+ const float CL=2./${N}.;vec3 cq=(ic+.5)*CL-1.,q=cq+position*CL;float l=length(q);vec3 qc=l>1.?q/l:q;vec3 cc=length(cq)>1.?normalize(cq):cq;
+ float h=h3(ic+.5),h2=h3(ic.zxy*1.7+3.1);float v=clamp(uV*1.7-.7*(.55*h+.45*(cq.y*.5+.5)),0.,1.);v=v*v*(3.-2.*v);
+ vKp=uKeep>0.&&heart(cq)?1.:0.;float kp=vKp*uKeep*(1.-v);
+ vec3 pa,pc;if(v<.999){pa=shp(uA,qc);pc=shp(uA,cc);}if(v>.001){vec3 a2=shp(uB,qc),c2=shp(uB,cc);if(v<.999){pa=mix(pa,a2,v);pc=mix(pc,c2,v);}else{pa=a2;pc=c2;}}pa*=${R};pc*=${R};
+ mat3 M=ry(uSpin*(h-.5)*6.)*rx(uSpin*(h2-.5)*6.);if(vKp>.5)M=mat3(1.);
+ vec3 loc=M*(pa-pc)*(vKp>.5?1.:1.-.12*clamp(uSpin,0.,1.));
+ vec3 off=uGap*(min(ic,uM)-uM*.5);off*=1.-v;off*=1.-kp;
+ if(vKp>.5)loc*=1.-.12*uKeep;vec3 p=pc+off;if(vKp<.5&&uKeep>0.){float rr=length(p.yz)+1e-3,k=uKeep*(1.-v);p.yz=mix(p.yz,p.yz/rr*(2.35+rr*.55),k);p.x=mix(p.x,p.x*.55-.9,k);}p+=loc;if(vKp>.5)p*=1.+1.15*uKeep*(1.-v);
+ float sw=sin(3.14159*v);p=ry(sw*(1.2+1.6*h2))*p;p*=1.+sw*(.25+.35*h);p.y+=sw*(h2-.5)*2.2;
+ if(uHalf>0.){float s=ic.x<${N/2}.?-1.:1.;mat3 Hm=ry(s*1.12*uHalf);p=Hm*p;p.x+=s*1.06*uHalf;p.z-=.3*uHalf;p*=1.-.13*uHalf;M=Hm*M;}
+ p*=1.+uHit;
+ vQ=q;vC=cq;vMix=v;vAx=abs(normal);
+`;
+const FRAG=`varying vec3 vQ,vC;varying float vMix,vKp;varying vec3 vAx;varying vec3 vSurfN;uniform int uA,uB;uniform vec3 uGap,uM;uniform float uHalf,uKeep;
+${NOISE}
+vec3 pal(float i){i=mod(i,7.);return i<1.?vec3(1.,.16,.3):i<2.?vec3(1.,.52,.05):i<3.?vec3(1.,.86,.12):i<4.?vec3(.16,.82,.4):i<5.?vec3(.1,.66,1.):i<6.?vec3(.44,.26,.95):vec3(1.,.36,.75);}
+float seed(vec3 q,float f,float r){vec3 g=q*f+.5,i=floor(g),c=vec3(h3(i+1.3),h3(i+7.7),h3(i+4.1))*.4+.3;return step(length((fract(g)-c)*vec3(1.,1.5,1.)),r)*step(.35,h3(i+2.9));}
+// rgb in sRGB-like values; ro, me, em = roughness, metalness, glow
+vec3 skin(int id,vec3 q,bool s,inout float ro,inout float me,inout float em){float r=length(q);vec3 d=q/max(r,1e-4);
+ if(id==0){if(s){ro=.22;float a=atan(d.z,d.y),w=sin(a*6.+3.*(ns(d*5.)-.5)+1.4*(ns(d*13.)-.5));return mix(vec3(.5,.78,.25),vec3(.05,.3,.1),smoothstep(-.25,.3,w))*(.85+.3*ns(d*22.));}
+  ro=.3;vec3 c=mix(vec3(1.,.2,.27),vec3(.93,.08,.2),smoothstep(0.,.8,r))*(.9+.2*fb(q*9.));c=mix(c,vec3(1.,.72,.68),smoothstep(.8,.87,r));c=mix(c,vec3(.9,1.,.78),smoothstep(.86,.91,r));c=mix(c,vec3(.3,.62,.2),smoothstep(.94,.985,r));
+  if(r>.36&&r<.76&&seed(q,7.,.2)>.5){ro=.12;c=vec3(.1,.045,.03);}return c;}
+ if(id==1){if(s){ro=.35;float a=atan(d.z,d.x),f=asin(clamp(d.y,-1.,1.));float b=pow(max(0.,sin(a*3.5+floor((f+1.6)*2.4)*1.57)*sin((f+1.6)*7.5)),1.5);return mix(vec3(.93,.1,.45),vec3(.62,.86,.2),smoothstep(.45,.95,b))*(.85+.3*ns(d*12.));}
+  ro=.35;vec3 c=vec3(.97,.95,.96)*(.93+.1*fb(q*10.));c=mix(c,vec3(1.,.25,.6),smoothstep(.84,.93,r));if(r<.86&&seed(q,15.,.23)>.5)c=vec3(.06,.05,.07);return c;}
+ if(id==2){if(s){ro=.12;float k=ns(d*9.);vec3 c=vec3(.97,.95,.93);float n=ns(d*7.+2.);return mix(c,pal(floor(ns(d*3.+5.)*16.)),smoothstep(.58,.66,n));}
+  ro=.2;float z=r*10.+.12*ns(q*14.),i=floor(z),f=fract(z);vec3 c=pal(i+1.);return mix(c,vec3(1.,.97,.94),smoothstep(.8,.86,f)*(1.-smoothstep(.96,1.,f)));}
+ if(id==3){if(s){float n=fb(d*2.3+1.7)+.25*(ns(d*9.)-.5);float la=smoothstep(.5,.525,n);vec3 c=mix(mix(vec3(.02,.14,.46),vec3(.05,.42,.72),smoothstep(.36,.5,n)),mix(vec3(.16,.5,.17),vec3(.76,.62,.34),smoothstep(.54,.7,ns(d*4.+8.))),la);ro=mix(.2,.8,la);c=mix(c,vec3(.97),smoothstep(.84,.9,abs(d.y)+.07*ns(d*8.)));return mix(c,vec3(1.),.85*smoothstep(.56,.72,fb(d*vec3(3.,6.,3.)+11.)));}
+  ro=.6;float n=fb(q*6.);if(r>.975)return vec3(.42,.28,.18);if(r>.55){em=.35*(1.-smoothstep(.55,.95,r))+.12;return mix(vec3(1.,.36,.05),vec3(.62,.1,.05),smoothstep(.55,.95,r+.16*(n-.5)));}if(r>.2){em=.75;return mix(vec3(1.,.82,.2),vec3(1.,.52,.06),smoothstep(.2,.55,r+.12*(n-.5)));}em=1.1;return vec3(1.,.97,.8);}
+ if(heart(q)&&!s){ro=.16;me=1.;em=.35;return vec3(1.,.74,.2);}
+ if(s){ro=.9;return mix(vec3(.3,.29,.3),vec3(.56,.52,.47),fb(d*6.))*(.7+.6*ns(d*17.));}
+ float w=r+.05*(fb(q*5.)-.5);if(w>.86){ro=.85;return mix(vec3(.36,.34,.33),vec3(.5,.46,.43),ns(q*16.));}if(w>.7){ro=.25;return mix(vec3(.94,.95,1.),vec3(.35,.5,.86),.5+.5*sin(w*130.));}
+ float k=h3(floor(q*11.+ns(q*8.)*1.5));ro=.1;em=.25*k;return mix(vec3(.3,.08,.62),vec3(.8,.52,1.),k*k);}
+`;
+function material(){const m=new T.MeshStandardMaterial({color:'#FFFFFF',roughness:.4,metalness:0});m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);
+  s.vertexShader='varying vec3 vSurfN;\n'+VERT+s.vertexShader.replace('#include <beginnormal_vertex>',BODY+'vec3 objectNormal=M*normal;vSurfN=normalMatrix*(M*normalize(cq));').replace('#include <begin_vertex>','vec3 transformed=p;vSurfN=normalMatrix*(M*normalize(qc));');
+  s.fragmentShader=FRAG+s.fragmentShader
+   .replace('#include <map_fragment>',`bool srf=length(vQ)>.9985;float ro=.4,me=0.,em=0.;int id=vMix>.5?uB:uA;vec3 kc=skin(id,vQ,srf,ro,me,em);if(vKp>.5&&uKeep>.02&&vMix<.5){kc=vec3(1.,.74,.2);me=1.;ro=.22;em=.3;srf=false;}
+    vec3 lin=pow(max(kc,0.),vec3(2.2));if(!srf){vec3 g=clamp((uGap/.05)*step(.5,uM),0.,1.);float ao=dot(vAx,g);ao=max(ao,max(uHalf*1.3,step(.01,vMix)));lin*=mix(.5,1.,clamp(ao,0.,1.));}diffuseColor.rgb=lin;`)
+   .replace('#include <roughnessmap_fragment>','float roughnessFactor=ro;').replace('#include <metalnessmap_fragment>','float metalnessFactor=me;')
+   .replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nif(srf){normal=normalize(vSurfN);if(id==4||id==1){vec3 fn=normalize(cross(dFdx(vViewPosition),dFdy(vViewPosition)));normal=normalize(mix(normal,-fn*sign(dot(-fn,normal)),.55));}}')
+   .replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=lin*em;')};return m}
+window.setup=async tl=>{TL=tl;END=tl.duration;D=tl.data;await fonts();
+  U={uM:{value:V3(0,0,0)},uGap:{value:V3(0,0,0)},uHalf:{value:0},uSpin:{value:0},uV:{value:0},uKeep:{value:0},uHit:{value:0},uA:{value:0},uB:{value:1}};
+  stage3d('#2B3E8C','#141C44','#070914',33);S3.environmentIntensity=.75;BG=[['#2C7A54','#123528','#060D0B'],['#8A2C68','#3A1432','#0E060D'],['#3552B8','#18245A','#070A18'],['#35459A','#141B45','#05060F'],['#6A3CB0','#2A1852','#0A0614']].map(([a,b,c])=>texture(canvasOf(540,960,(g,w,h)=>{g.fillStyle=c;g.fillRect(0,0,w,h);const l=g.createRadialGradient(w/2,h*.54,20,w/2,h*.54,h*.6);l.addColorStop(0,a);l.addColorStop(.5,b);l.addColorStop(1,c);g.fillStyle=l;g.fillRect(0,0,w,h)})));
+  const c=[],L=2/N;for(let i=0;i<N;i++)for(let j=0;j<N;j++)for(let k=0;k<N;k++){const d=[i,j,k].map(v=>{const a=v*L-1,b=a+L;return a>=0?a:b<=0?-b:0});if(Math.hypot(...d)<1-1e-6){c.push([Math.hypot(i+.5-N/2,j+.5-N/2,k+.5-N/2),i,j,k]);PIECES++}c.sort((a,b)=>b[0]-a[0]);}
+  const b=new T.BoxGeometry(1,1,1),g=new T.InstancedBufferGeometry();g.index=b.index;g.attributes.position=b.attributes.position;g.attributes.normal=b.attributes.normal;g.setAttribute('ic',new T.InstancedBufferAttribute(new Float32Array(c.flatMap(q=>q.slice(1))),3));g.instanceCount=PIECES;
+  G=new T.Group();mesh=new T.Mesh(g,material());mesh.frustumCulled=false;G.add(mesh);S3.add(G);
+  const sh=new T.Shape([[-2.9,0],[2.9,0],[2.9,2.5],[-2.9,2.9]].map(p=>new T.Vector2(...p))),bg=new T.ExtrudeGeometry(sh,{depth:.035,bevelEnabled:true,bevelSize:.0,bevelThickness:.012,bevelSegments:1});bg.translate(0,0,-.0175);bg.rotateY(Math.PI/2);
+  const steel=new T.MeshStandardMaterial({color:'#DCE6F5',roughness:.16,metalness:1,emissive:'#8FA0C0',emissiveIntensity:.12}),mk=()=>{const k=new T.Group(),m=new T.Mesh(bg,steel),e=new T.Mesh(new T.BoxGeometry(.05,.07,5.8),new T.MeshBasicMaterial({color:'#FFFFFF'})),s=new T.Mesh(new T.BoxGeometry(.2,.3,5.8),goldMat());s.position.y=2.75;k.add(m,e,s);k.rotation.order='YXZ';G.add(k);return k};KN=mk();K2=mk();
+  ring=new T.Mesh(new T.CylinderGeometry(2.3,2.5,.22,90),new T.MeshStandardMaterial({color:'#39406E',roughness:.22,metalness:.7}));ring.position.y=-3.15;S3.add(ring);const rim=new T.Mesh(new T.TorusGeometry(2.3,.035,8,100),new T.MeshBasicMaterial({color:'#FFD75E'}));rim.rotation.x=Math.PI/2;rim.position.y=-3.03;S3.add(rim);
+  const sp=canvasOf(256,256,(g)=>{const l=g.createRadialGradient(128,128,8,128,128,126);l.addColorStop(0,'rgba(0,0,0,.75)');l.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=l;g.fillRect(0,0,256,256)});const dk=new T.Mesh(new T.CircleGeometry(2.2,60),new T.MeshBasicMaterial({map:texture(sp),transparent:true,depthWrite:false}));dk.rotation.x=-Math.PI/2;dk.position.y=-3.02;S3.add(dk);
+  gold=new T.PointLight('#FFC94A',0,14,1.2);gold.position.set(0,.6,3.6);S3.add(gold);
+  sound();window.info={PIECES};window.setTime(0)};
+function sound(){const s=(t,kind,o)=>{if(t>=0&&t<END)SND.push({t,kind,...o})};s(0,'pad',{gain:0});
+  D.objects.forEach((_,i)=>{const o=i*P,r=D.roots[i],n=D.tune[i],last=i===D.objects.length-1;
+    if(i===0)s(0,'whoosh',{gain:.3});s(o+.35,'whoosh',{gain:.35});s(o+OPEN,'slam',{gain:.42,power:.6});s(o+OPEN,'boom',{gain:.25});for(const m of[r-12,r,r+3,r+7,r+12])s(o+OPEN,'piano',{midi:m,gain:.2,len:2});for(const[k,m]of[12,15,19,24].entries())s(o+OPEN+.1+.1*k,'bell',{midi:r+m,gain:.13});
+    if(last)for(const[k,m]of[24,28,31,36].entries())s(o+OPEN+.5+.1*k,'bell',{midi:r+m,gain:.16});
+    for(let k=0;k<4;k++)s(o+CUT-.4+.1*k,'note',{midi:n[0]-4+k,gain:.16});
+    n.forEach((m,k)=>{const t=o+CUT+.1*k,ac=k%4===0;s(t,'piano',{midi:m,gain:ac?.3:.2,len:.5});s(t,'note',{midi:m,gain:.16});s(t,'crack',{gain:k<32?.12:.16,pan:k<32?mix(-.7,.7,k/31):k<48?0:mix(-.7,.7,(k-48)/15)});if(k%2===0)s(t,'thud',{gain:ac?.28:.16})});
+    for(let k=0;k<16;k++){const t=o+CUT+.4*k,c=k%8<6?[0,3,7]:[-1,4,7];s(t,'piano',{midi:r-24+(k%2?7:0),gain:.3,len:.6});for(const m of c)s(t+.2,'piano',{midi:r+m-(0),gain:.085,len:.3})}
+    s(o+BOOM-1,'riser',{len:.98,from:90,to:900,gain:.14});s(o+BOOM,'boom',{gain:.62});s(o+BOOM,'shatter',{gain:.14});const maj=last?4:3;for(const m of[-24,-12,0,maj,7,12])s(o+BOOM,'piano',{midi:r+m,gain:.2,len:2.6});for(let k=0;k<8;k++)s(o+BOOM+.15+.12*k,'bell',{midi:r+12+[0,maj,7,12,7,12,12+maj,19][k],gain:.1,pan:(k%3-1)*.5});
+    s(o+MORPH,'whoosh',{gain:.5});s(o+MORPH+.8,'whoosh',{gain:.5});for(let k=0;k<20;k++){s(o+MORPH+.1*k,'note',{midi:r+4+k,gain:.1+.006*k});s(o+MORPH+.1*k,'pop',{midi:r+16+k,gain:.05+.004*k,pan:Math.sin(k*1.7)*.7})}
+    const q=D.roots[(i+1)%D.roots.length];s(o+SNAP,'slam',{gain:.3,power:.3});for(const m of[-12,0,7,12])s(o+SNAP,'piano',{midi:q+m,gain:.22,len:.9})})}
+window.sounds=()=>SND;
+const key=(t,...k)=>{let v=k[0][1];for(let i=1;i<k.length;i++)if(t>k[i-1][0])v=mix(k[i-1][1],k[i][1],smooth((t-k[i-1][0])/(k[i][0]-k[i-1][0])));return v};
+window.setTime=T0=>{const nO=D.objects.length,i=Math.min(nO-1,Math.floor(T0/P)),t=T0-i*P,last=i===nO-1,a=D.objects[i],b=D.objects[(i+1)%nO],snap=t>=SNAP,m=N-1;
+  U.uA.value=a;U.uB.value=b;const mx=m*clamp((t-CUT)/(YC-CUT)),my=m*clamp((t-YC)/(ZC-YC)),mz=m*clamp((t-ZC)/(BOOM-ZC));U.uM.value.set(mx,my,mz);
+  const e=t-BOOM,bo=e>0?1-Math.exp(-e*5)*Math.cos(e*7):0,gb=.115+.012*Math.sin(Math.max(0,e)*5),g0=.05;U.uGap.value.set(mix(g0,gb,bo),mix(g0*.8,gb,bo),mix(g0,gb,bo));
+  U.uHalf.value=spring(t,OPEN+.05,.55)*(1-ramp(t,CUT-.42,.4));U.uSpin.value=e>0?Math.min(1,e*.8)*.5*(1-ramp(t,MORPH+.7,1.2)):0;const ms=last?10.65:MORPH;U.uV.value=clamp((t-ms)/(SNAP-ms));U.uKeep.value=last?ramp(t,BOOM,.5):0;
+  const sn=t-SNAP;U.uHit.value=sn>0?.07*Math.exp(-sn*6)*Math.cos(sn*22):t>OPEN&&t<OPEN+.3?-.02*Math.exp(-(t-OPEN)*12):0;
+  if(i===0&&t<.01)U.uHit.value=0;
+  const H=Math.PI/2;G.rotation.y=key(t,[0,.3],[OPEN-.2,0],[CUT-.5,0],[CUT+.1,.42],[YC,.5],[ZC-.05,.42+H],[BOOM,.5+H])+(t>BOOM?mix(0,Math.PI*2+.3-.5-H,smooth((t-BOOM)/(P-BOOM))*.35+.65*clamp((t-BOOM)/(P-BOOM))):0);
+  if(last&&e>0){const back=-.5-H+H+.12*Math.sin(e*2.2),r0=.5+H,rt=Math.PI*1.5;const u=smooth(e/.5),w=smooth((t-10.6)/(P-10.6));G.rotation.y=mix(mix(r0,rt+.22*Math.sin(e*2.4),u),Math.PI*2+.3,w)}
+  const col=x=>-R+2*R*x/N,bob=q=>.5-.5*Math.cos(q*TAU);let kv=false;KN.visible=K2.visible=false;KN.scale.y=K2.scale.y=1;KN.rotation.set(0,0,0);K2.rotation.set(0,0,0);
+  if(t<1.25||t>12.1){KN.visible=true;const tt=t>12?t-P:t;const y=tt<.3?2.05+.1*Math.sin(tt*6)+3*clamp((-tt-.35)*3):tt<OPEN?mix(2.05,-2.3,Math.pow((tt-.3)/(OPEN-.3),3)):mix(-2.3,7,Math.pow((tt-OPEN)/.45,1.4));KN.position.set(0,y,0)}
+  else if(t>CUT-.25&&t<BOOM){const k=(t-CUT)/.1,bb=.15+1.15*bob(k);if(t<YC){KN.visible=true;const q=Math.max(0,mx);KN.position.set(col(q)+g0*(q/2)-.02,-2.1+bb+6*clamp((CUT-t)*4),0)}
+    else for(const[K,d]of[[KN,0],[K2,1]]){K.visible=true;if(t<ZC){const q=Math.min(m,my+d);K.scale.y=.45;K.rotation.set(0,0,H);K.position.set(-1.6+bb,col(q)+g0*.8*(q/2),0)}else{const q=Math.min(m,mz+d);K.rotation.set(0,-H,0);K.position.set(0,-2.2+bb,col(q)+g0*(q/2))}}}
+  const Dz=key(t,[0,14.2],[OPEN,14.2],[OPEN+.5,15.6],[CUT,15.6],[YC,18],[BOOM,18.6],[BOOM+.55,last?22:25],[MORPH,last?20.5:24],[MORPH+1.1,last?21:22],[SNAP,14.2],[P,14.2]);let sk=0;for(const[q,A]of[[OPEN,.12],[BOOM,.2],[SNAP,.1]])if(t>=q)sk=Math.max(sk,A*Math.exp(-(t-q)*9));
+  const el=(.2+.05*Math.sin(T0/END*TAU*2))*(1-.85*ramp(t,YC-.2,.35)*(1-ramp(t,ZC-.1,.35)));CAM.position.set(sk*Math.sin(t*91),Math.sin(el)*Dz+sk*Math.cos(t*83),Math.cos(el)*Dz);CAM.lookAt(0,-.1,0);CAM.setViewOffset(1080,1920,0,-40,1080,1920);
+  S3.background=BG[snap?b:a];gold.intensity=last&&e>0?9*ramp(t,BOOM,.4)*(1-ramp(t,MORPH+.6,.7)):0;
+  shoot(.3);for(const[q,A]of[[BOOM,.55],[SNAP,.3]])if(t>=q&&t<q+.3){x.fillStyle=`rgba(255,250,235,${A*(1-(t-q)/.3)})`;x.fillRect(0,0,1080,1920)}veil(450);if(last)confetti(e-.05,70);
+  const cuts=t<OPEN||t>=SNAP?0:t<CUT?1:Math.min(99,1+Math.floor((mx<m/2?mx:mx)+my+mz)),pop=Math.exp(-((t*10)%1)*3)*(t>CUT&&t<BOOM?.05:0),show=e>0&&t<SNAP;
+  at(540,1690,(1+pop)*(T0>END-5.2?1-ramp(T0,END-5.2,.3):1),()=>{x.fillStyle='rgba(8,10,24,.8)';x.beginPath();x.roundRect(-330,-88,660,176,88);x.fill();if(show)txt(`*${Math.round(PIECES*clamp(e/.7)).toLocaleString('en-US')}* pieces`,0,0,82,{W:600});else txt(`*${cuts}* cut${cuts===1?'':'s'}`,0,0,100,{W:600})});
+  for(let k=0;k<nO;k++){const X=540+(k-(nO-1)/2)*62,on=k<i||(k===i);dot(X,438,k===i?15:11,on?YEL:'rgba(255,255,255,.3)')}
+  shout(T0,250,98);signature('#FFFFFF','')};
+</script></html>
