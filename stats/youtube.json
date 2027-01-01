@@ -1,13 +1,85 @@
 {
- "collected_at": "2027-01-01T14:49:35+01:00",
+ "collected_at": "2027-01-01T23:49:31+01:00",
  "channel": {
   "id": "UC8ZPdptQ0vMn690rjvIcy9Q",
   "title": "Call Path Notes",
-  "subscribers": 33,
-  "views": 32817,
-  "videos": 106
+  "subscribers": 38,
+  "views": 33365,
+  "videos": 111
  },
  "videos": [
+  {
+   "id": "205-call-prove-human",
+   "video_id": "HkW7f_zxFYA",
+   "url": "https://www.youtube.com/shorts/HkW7f_zxFYA",
+   "title": "Prove You Are Human (Impossible Level) 🚌 #shorts",
+   "published_at": "2027-01-01T19:30:29Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 3,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "243-last-marble-standing",
+   "video_id": "swVVJCxMyEw",
+   "url": "https://www.youtube.com/shorts/swVVJCxMyEw",
+   "title": "Pick a Color 👀 7 Marbles FALL, Only 1 Survives (Sound On) 🎵 #shorts",
+   "published_at": "2027-01-01T18:52:40Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 176,
+   "likes": 5,
+   "comments": 0
+  },
+  {
+   "id": "242-tables-close-the-hole",
+   "video_id": "99UBmYQkzWE",
+   "url": "https://www.youtube.com/shorts/99UBmYQkzWE",
+   "title": "45 Tables vs 5 Holes: PERFECT Fit 😌 Level 4 Will Hurt #shorts",
+   "published_at": "2027-01-01T18:44:05Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 300,
+   "likes": 2,
+   "comments": 0
+  },
+  {
+   "id": "158-tomorrow-upsell",
+   "video_id": "MCDUBEg4VFo",
+   "url": "https://www.youtube.com/shorts/MCDUBEg4VFo",
+   "title": "This Sofa EATS People. The AI Keeps Selling 🛋️ #shorts",
+   "published_at": "2027-01-01T17:15:36Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 1,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "241-twenty-four-marbles-meet",
+   "video_id": "RAdZmdyt9CA",
+   "url": "https://www.youtube.com/shorts/RAdZmdyt9CA",
+   "title": "24 Marbles, 24 Speeds: They Meet Only ONCE 🤯 Wait for It #shorts",
+   "published_at": "2027-01-01T14:46:33Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 955,
+   "likes": 23,
+   "comments": 0
+  },
+  {
+   "id": "240-guess-the-inside",
+   "video_id": "QKwLBViULaw",
+   "url": "https://www.youtube.com/shorts/QKwLBViULaw",
+   "title": "Guess What's INSIDE Before the Cut 🔪 Level 5 Has a Secret ❤️ #shorts",
+   "published_at": "2027-01-01T14:32:43Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 1236,
+   "likes": 19,
+   "comments": 0
+  },
   {
    "id": "157-tomorrow-outage",
    "video_id": "p0zbpPs9fa0",
@@ -16,7 +88,7 @@
    "published_at": "2027-01-01T11:15:18Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 4,
+   "views": 8,
    "likes": 0,
    "comments": 0
   },
@@ -28,8 +100,8 @@
    "published_at": "2027-01-01T08:25:38Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 83,
-   "likes": 2,
+   "views": 136,
+   "likes": 3,
    "comments": 1
   },
   {
@@ -40,7 +112,7 @@
    "published_at": "2027-01-01T08:09:27Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 85,
+   "views": 107,
    "likes": 1,
    "comments": 0
   },
@@ -52,32 +124,8 @@
    "published_at": "2027-01-01T08:06:56Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 491,
+   "views": 921,
    "likes": 11,
-   "comments": 0
-  },
-  {
-   "id": "205-call-prove-human",
-   "video_id": "HkW7f_zxFYA",
-   "url": "https://www.youtube.com/shorts/HkW7f_zxFYA",
-   "title": "Prove You Are Human (Impossible Level) 🚌 #shorts",
-   "published_at": "2027-01-01T03:44:07Z",
-   "privacy": "private",
-   "publish_at": "2027-01-01T19:30:00Z",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "158-tomorrow-upsell",
-   "video_id": "MCDUBEg4VFo",
-   "url": "https://www.youtube.com/shorts/MCDUBEg4VFo",
-   "title": "This Sofa EATS People. The AI Keeps Selling 🛋️ #shorts",
-   "published_at": "2027-01-01T03:44:05Z",
-   "privacy": "private",
-   "publish_at": "2027-01-01T17:15:00Z",
-   "views": 0,
-   "likes": 0,
    "comments": 0
   },
   {
@@ -88,7 +136,7 @@
    "published_at": "2026-12-31T20:45:20Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 11,
+   "views": 14,
    "likes": 1,
    "comments": 0
   },
@@ -100,7 +148,7 @@
    "published_at": "2026-12-31T20:11:26Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 2,
+   "views": 4,
    "likes": 0,
    "comments": 0
   },
@@ -112,7 +160,7 @@
    "published_at": "2026-12-31T20:05:44Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 18,
+   "views": 27,
    "likes": 0,
    "comments": 0
   },
@@ -124,7 +172,7 @@
    "published_at": "2026-12-31T19:30:21Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 14,
+   "views": 19,
    "likes": 0,
    "comments": 0
   },
@@ -136,7 +184,7 @@
    "published_at": "2026-12-31T17:15:27Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 7,
+   "views": 9,
    "likes": 0,
    "comments": 0
   },
@@ -148,7 +196,7 @@
    "published_at": "2026-12-31T11:15:06Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 23,
+   "views": 25,
    "likes": 1,
    "comments": 0
   },
@@ -160,7 +208,7 @@
    "published_at": "2026-12-31T09:00:16Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 11,
+   "views": 12,
    "likes": 1,
    "comments": 0
   },
@@ -172,7 +220,7 @@
    "published_at": "2026-12-31T08:19:39Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 586,
+   "views": 600,
    "likes": 15,
    "comments": 8
   },
@@ -184,7 +232,7 @@
    "published_at": "2026-12-31T07:48:53Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 35,
+   "views": 36,
    "likes": 1,
    "comments": 0
   },
@@ -208,7 +256,7 @@
    "published_at": "2026-12-31T07:43:53Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 214,
+   "views": 226,
    "likes": 2,
    "comments": 0
   },
@@ -220,7 +268,7 @@
    "published_at": "2026-12-31T05:29:49Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1151,
+   "views": 1147,
    "likes": 8,
    "comments": 1
   },
@@ -232,9 +280,9 @@
    "published_at": "2026-12-30T20:45:16Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1602,
-   "likes": 44,
-   "comments": 10
+   "views": 1645,
+   "likes": 50,
+   "comments": 12
   },
   {
    "id": "195-machine-lost-call",
@@ -244,7 +292,7 @@
    "published_at": "2026-12-30T19:30:19Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 16,
+   "views": 18,
    "likes": 1,
    "comments": 0
   },
@@ -268,7 +316,7 @@
    "published_at": "2026-12-30T15:12:14Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1148,
+   "views": 1159,
    "likes": 15,
    "comments": 1
   },
@@ -304,7 +352,7 @@
    "published_at": "2026-12-30T09:00:15Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1116,
+   "views": 1118,
    "likes": 17,
    "comments": 0
   },
@@ -328,7 +376,7 @@
    "published_at": "2026-12-30T08:13:26Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 2246,
+   "views": 2249,
    "likes": 57,
    "comments": 11
   },
@@ -352,7 +400,7 @@
    "published_at": "2026-12-29T23:00:35Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 549,
+   "views": 550,
    "likes": 33,
    "comments": 2
   },
@@ -364,7 +412,7 @@
    "published_at": "2026-12-29T20:45:38Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1792,
+   "views": 1794,
    "likes": 64,
    "comments": 16
   },
@@ -400,7 +448,7 @@
    "published_at": "2026-12-29T10:20:22Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1127,
+   "views": 1130,
    "likes": 7,
    "comments": 4
   },
@@ -412,7 +460,7 @@
    "published_at": "2026-12-29T08:06:40Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 185,
+   "views": 186,
    "likes": 0,
    "comments": 0
   },
@@ -424,8 +472,8 @@
    "published_at": "2026-12-29T05:30:19Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1108,
-   "likes": 16,
+   "views": 1125,
+   "likes": 17,
    "comments": 0
   },
   {
@@ -436,7 +484,7 @@
    "published_at": "2026-12-29T05:29:19Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 191,
+   "views": 192,
    "likes": 2,
    "comments": 0
   },
@@ -448,8 +496,8 @@
    "published_at": "2026-12-28T19:40:35Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1974,
-   "likes": 34,
+   "views": 1983,
+   "likes": 35,
    "comments": 7
   },
   {
@@ -496,7 +544,7 @@
    "published_at": "2026-12-28T13:11:31Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1951,
+   "views": 1950,
    "likes": 94,
    "comments": 26
   },
@@ -532,7 +580,7 @@
    "published_at": "2026-12-28T10:15:10Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1416,
+   "views": 1415,
    "likes": 17,
    "comments": 1
   },
@@ -597,18 +645,6 @@
    "comments": 0
   },
   {
-   "id": "143-tomorrow-chat-trace",
-   "video_id": "Ww1As3Bgm4Q",
-   "url": "https://www.youtube.com/shorts/Ww1As3Bgm4Q",
-   "title": "4 Machines, 1 Message: Which One Loses It? 👀 #shorts",
-   "published_at": "2026-12-27T17:15:19Z",
-   "privacy": "public",
-   "publish_at": "",
-   "views": 7,
-   "likes": 1,
-   "comments": 0
-  },
-  {
    "id": "",
    "video_id": "eq9k4WUldGo",
    "url": "https://www.youtube.com/shorts/eq9k4WUldGo",
@@ -629,6 +665,18 @@
    "privacy": "public",
    "publish_at": "",
    "views": 20,
+   "likes": 2,
+   "comments": 0
+  },
+  {
+   "id": "206-press-vs-duck",
+   "video_id": "l2F8YX1Ol6I",
+   "url": "https://www.youtube.com/shorts/l2F8YX1Ol6I",
+   "title": "10 Objects vs Hydraulic Press: #1 Breaks It 🤯 #shorts",
+   "published_at": "2026-12-27T10:10:51Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 177,
    "likes": 2,
    "comments": 0
   },
@@ -724,7 +772,7 @@
    "published_at": "2026-12-26T18:24:52Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1069,
+   "views": 1070,
    "likes": 9,
    "comments": 2
   },
@@ -736,7 +784,7 @@
    "published_at": "2026-12-26T17:15:25Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 11,
+   "views": 12,
    "likes": 1,
    "comments": 0
   },
@@ -1084,7 +1132,7 @@
    "published_at": "2026-12-22T20:30:30Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 15,
+   "views": 16,
    "likes": 0,
    "comments": 0
   },
@@ -1149,6 +1197,18 @@
    "comments": 0
   },
   {
+   "id": "010-queue-map",
+   "video_id": "n0G-JPF7kyg",
+   "url": "https://www.youtube.com/shorts/n0G-JPF7kyg",
+   "title": "Why Sales Calls Reach Billing After a Release #shorts",
+   "published_at": "2026-12-22T12:30:02Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 10,
+   "likes": 0,
+   "comments": 0
+  },
+  {
    "id": "009-shared-greeting",
    "video_id": "mSVXUYxfuwY",
    "url": "https://www.youtube.com/shorts/mSVXUYxfuwY",
@@ -1161,26 +1221,14 @@
    "comments": 0
   },
   {
-   "id": "126-satisfying-fold",
-   "video_id": "Mofp45_TMdg",
-   "url": "https://www.youtube.com/shorts/Mofp45_TMdg",
-   "title": "Why Callers Repeat Themselves After a Transfer #shorts",
-   "published_at": "2026-12-22T06:33:12Z",
+   "id": "009-shared-greeting",
+   "video_id": "mSVXUYxfuwY",
+   "url": "https://www.youtube.com/shorts/mSVXUYxfuwY",
+   "title": "Why One Greeting Changed Three Phone Lines #shorts",
+   "published_at": "2026-12-22T10:00:27Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 9,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "127-satisfying-rhythm",
-   "video_id": "OGTzqIjLoSM",
-   "url": "https://www.youtube.com/shorts/OGTzqIjLoSM",
-   "title": "12 Callers Redial at Once: Watch the Line #shorts",
-   "published_at": "2026-12-22T05:28:20Z",
-   "privacy": "public",
-   "publish_at": "",
-   "views": 10,
+   "views": 5,
    "likes": 0,
    "comments": 0
   },
@@ -1276,7 +1324,7 @@
    "published_at": "2026-12-20T19:19:16Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 17,
+   "views": 18,
    "likes": 1,
    "comments": 0
   },
@@ -1288,7 +1336,7 @@
    "published_at": "2026-12-20T12:11:55Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 53,
+   "views": 54,
    "likes": 1,
    "comments": 0
   },
