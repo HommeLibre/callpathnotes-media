@@ -1,0 +1,897 @@
+{
+ "id": "248-jelly-vs-knife-2",
+ "title": "Jelly against the knife, round 2: one jelly becomes 512",
+ "series": "The machine",
+ "episode": "",
+ "template": "jellies.html",
+ "webgl": true,
+ "oneOff": true,
+ "voice": false,
+ "fps": 60,
+ "seconds": 60,
+ "data": {
+  "balls": [
+   {
+    "look": 0,
+    "in": 0,
+    "first": 0.8,
+    "close": 3.4,
+    "cuts": [
+     [
+      4.3,
+      "x",
+      [
+       -0.667,
+       -0.333,
+       0.333,
+       0.667
+      ]
+     ],
+     [
+      4.9,
+      "z",
+      [
+       -0.667,
+       -0.333,
+       0,
+       0.333,
+       0.667
+      ]
+     ],
+     [
+      5.5,
+      "y",
+      [
+       -0.667,
+       -0.333,
+       0,
+       0.333,
+       0.667
+      ]
+     ]
+    ],
+    "burst": 6.4,
+    "drop": 9.0,
+    "gap": 0.42,
+    "glow": "#FF3050",
+    "bg": [
+     "#2FA6C9",
+     "#135066",
+     "#04141C"
+    ]
+   },
+   {
+    "look": 1,
+    "in": 10.3,
+    "first": 11.9,
+    "close": 14.7,
+    "seq": [
+     [
+      15.5,
+      "x",
+      7,
+      0.5
+     ],
+     [
+      16.7,
+      "z",
+      7,
+      0.5
+     ],
+     [
+      17.9,
+      "y",
+      7,
+      0.5
+     ]
+    ],
+    "burst": 19.6,
+    "drop": 22.9,
+    "gap": 0.36,
+    "glow": "#FF8A30",
+    "bg": [
+     "#5A4AA8",
+     "#231C52",
+     "#090716"
+    ]
+   }
+  ],
+  "live": {
+   "in": 24.3,
+   "wake": 27.0,
+   "splits": [
+    29.6,
+    33.4,
+    36.4,
+    39.4
+   ],
+   "swarm": 45.2,
+   "merge": 47.4,
+   "crown": 50.6,
+   "bg": [
+    "#D64BA0",
+    "#5E1B52",
+    "#180714"
+   ]
+  },
+  "tempo": [
+   [
+    0,
+    0.235
+   ],
+   [
+    12,
+    0.215
+   ],
+   [
+    23,
+    0.2
+   ],
+   [
+    24,
+    0.25
+   ],
+   [
+    29,
+    0.25
+   ],
+   [
+    33,
+    0.21
+   ],
+   [
+    45,
+    0.13
+   ],
+   [
+    47.4,
+    0.13
+   ],
+   [
+    49,
+    0.2
+   ],
+   [
+    60,
+    0.2
+   ]
+  ],
+  "rest": [
+   [
+    29.3,
+    31.5
+   ],
+   [
+    47.35,
+    49.3
+   ]
+  ],
+  "song": [
+   [
+    1,
+    47
+   ],
+   [
+    1,
+    49
+   ],
+   [
+    1,
+    50
+   ],
+   [
+    1,
+    52
+   ],
+   [
+    1,
+    54
+   ],
+   [
+    1,
+    50
+   ],
+   [
+    2,
+    54
+   ],
+   [
+    1,
+    53
+   ],
+   [
+    1,
+    49
+   ],
+   [
+    2,
+    53
+   ],
+   [
+    1,
+    52
+   ],
+   [
+    1,
+    48
+   ],
+   [
+    2,
+    52
+   ],
+   [
+    1,
+    47
+   ],
+   [
+    1,
+    49
+   ],
+   [
+    1,
+    50
+   ],
+   [
+    1,
+    52
+   ],
+   [
+    1,
+    54
+   ],
+   [
+    1,
+    50
+   ],
+   [
+    1,
+    54
+   ],
+   [
+    1,
+    59
+   ],
+   [
+    1,
+    57
+   ],
+   [
+    1,
+    54
+   ],
+   [
+    1,
+    50
+   ],
+   [
+    1,
+    54
+   ],
+   [
+    4,
+    57
+   ],
+   [
+    1,
+    59
+   ],
+   [
+    1,
+    61
+   ],
+   [
+    1,
+    62
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    1,
+    62
+   ],
+   [
+    2,
+    66
+   ],
+   [
+    1,
+    65
+   ],
+   [
+    1,
+    61
+   ],
+   [
+    2,
+    65
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    60
+   ],
+   [
+    2,
+    64
+   ],
+   [
+    1,
+    59
+   ],
+   [
+    1,
+    61
+   ],
+   [
+    1,
+    62
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    1,
+    62
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    1,
+    62
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    4,
+    69
+   ],
+   [
+    1,
+    54
+   ],
+   [
+    1,
+    56
+   ],
+   [
+    1,
+    58
+   ],
+   [
+    1,
+    59
+   ],
+   [
+    1,
+    61
+   ],
+   [
+    1,
+    58
+   ],
+   [
+    2,
+    61
+   ],
+   [
+    1,
+    62
+   ],
+   [
+    1,
+    58
+   ],
+   [
+    2,
+    62
+   ],
+   [
+    1,
+    61
+   ],
+   [
+    1,
+    58
+   ],
+   [
+    2,
+    61
+   ],
+   [
+    1,
+    54
+   ],
+   [
+    1,
+    56
+   ],
+   [
+    1,
+    58
+   ],
+   [
+    1,
+    59
+   ],
+   [
+    1,
+    61
+   ],
+   [
+    1,
+    58
+   ],
+   [
+    2,
+    61
+   ],
+   [
+    1,
+    62
+   ],
+   [
+    1,
+    58
+   ],
+   [
+    2,
+    62
+   ],
+   [
+    4,
+    61
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    1,
+    68
+   ],
+   [
+    1,
+    70
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    1,
+    73
+   ],
+   [
+    1,
+    70
+   ],
+   [
+    2,
+    73
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1,
+    70
+   ],
+   [
+    2,
+    74
+   ],
+   [
+    1,
+    73
+   ],
+   [
+    1,
+    70
+   ],
+   [
+    2,
+    73
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    1,
+    68
+   ],
+   [
+    1,
+    70
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    1,
+    73
+   ],
+   [
+    1,
+    70
+   ],
+   [
+    2,
+    73
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1,
+    70
+   ],
+   [
+    2,
+    74
+   ],
+   [
+    4,
+    73
+   ],
+   [
+    1,
+    59
+   ],
+   [
+    1,
+    61
+   ],
+   [
+    1,
+    62
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    1,
+    62
+   ],
+   [
+    2,
+    66
+   ],
+   [
+    1,
+    65
+   ],
+   [
+    1,
+    61
+   ],
+   [
+    2,
+    65
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    60
+   ],
+   [
+    2,
+    64
+   ],
+   [
+    1,
+    59
+   ],
+   [
+    1,
+    61
+   ],
+   [
+    1,
+    62
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    1,
+    62
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    1,
+    62
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    4,
+    69
+   ],
+   [
+    1,
+    59
+   ],
+   [
+    1,
+    61
+   ],
+   [
+    1,
+    62
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    1,
+    62
+   ],
+   [
+    2,
+    66
+   ],
+   [
+    1,
+    65
+   ],
+   [
+    1,
+    61
+   ],
+   [
+    2,
+    65
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    60
+   ],
+   [
+    2,
+    64
+   ],
+   [
+    1,
+    59
+   ],
+   [
+    1,
+    61
+   ],
+   [
+    1,
+    62
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    1,
+    62
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    1,
+    62
+   ]
+  ]
+ },
+ "scenes": [
+  {
+   "at": 0,
+   "say": "ROUND 2: WATERMELON",
+   "caption": "ROUND 2:|*WATERMELON*"
+  },
+  {
+   "at": 1.0,
+   "say": "Look INSIDE",
+   "caption": "Look|*INSIDE*"
+  },
+  {
+   "at": 4.0,
+   "say": "15 blades. GO",
+   "caption": "15 blades.|*GO*"
+  },
+  {
+   "at": 6.3,
+   "say": "So juicy",
+   "caption": "So|*juicy*"
+  },
+  {
+   "at": 10.0,
+   "say": "Now cut the EARTH",
+   "caption": "Now cut|*the EARTH*"
+  },
+  {
+   "at": 12.0,
+   "say": "It is HOT inside",
+   "caption": "It is|*HOT* inside"
+  },
+  {
+   "at": 15.2,
+   "say": "Faster... FASTER",
+   "caption": "Faster...|*FASTER*"
+  },
+  {
+   "at": 19.5,
+   "say": "Oops. Bye planet",
+   "caption": "Oops. Bye|*planet*"
+  },
+  {
+   "at": 23.9,
+   "say": "Oh no. HIM again",
+   "caption": "Oh no.|*HIM again*"
+  },
+  {
+   "at": 26.9,
+   "say": "New knife: PURE GOLD",
+   "caption": "New knife:|*PURE GOLD*"
+  },
+  {
+   "at": 29.65,
+   "say": "It WORKED?!",
+   "caption": "It|*WORKED?!*"
+  },
+  {
+   "at": 31.3,
+   "say": "Wait... there are TWO",
+   "caption": "Wait...|there are *TWO*"
+  },
+  {
+   "at": 33.45,
+   "say": "EIGHT?! Stop cutting",
+   "caption": "*EIGHT?!*|Stop cutting"
+  },
+  {
+   "at": 36.45,
+   "say": "64! STOP!!",
+   "caption": "*64!*|STOP!!"
+  },
+  {
+   "at": 39.45,
+   "say": "512 of them Well done.",
+   "caption": "*512* of them|Well done."
+  },
+  {
+   "at": 43.6,
+   "say": "They look ANGRY",
+   "caption": "They look|*ANGRY*"
+  },
+  {
+   "at": 47.5,
+   "say": "He ATE the knife",
+   "caption": "He ATE|*the knife*"
+  },
+  {
+   "at": 50.6,
+   "say": "Jelly KING",
+   "caption": "Jelly|*KING*"
+  },
+  {
+   "at": 53,
+   "say": "Cut him again? YES or NO",
+   "caption": "Cut him again?|*YES or NO*"
+  }
+ ],
+ "follow": "Round 3: you pick the weapon.|Follow!",
+ "followAt": 55.9,
+ "followY": 1700,
+ "post": {
+  "linkedin": "Jelly against the knife, round 2. Every cut makes it worse: one jelly becomes 512.\n\nComputer animation.\n\n#Animation #Design #Satisfying",
+  "youtube": {
+   "title": "Jelly vs Knife 2: 1 Cut = MORE Jellies 😳🔪 Up to 512! #shorts",
+   "description": "Round 2. A jelly watermelon, then a jelly Earth with a hot core, sliced into hundreds of pieces. Then the green jelly comes back, and every cut makes more of him: 2, 8, 64, 512.\n\nShould we cut him again? Comment YES or NO, and pick the weapon for round 3.\n\nSubscribe: you pick the weapon of round 3.\n\nRound 1: https://www.youtube.com/shorts/cdmAFOqgiuM\n\nMusic: In the Hall of the Mountain King by Edvard Grieg (public domain), arranged and synthesised by Call Path Notes. Computer animation.\n\n#satisfying #jelly #asmr #oddlysatisfying #Shorts",
+   "tags": [
+    "satisfying",
+    "oddly satisfying",
+    "jelly",
+    "jelly vs knife",
+    "jelly cutting",
+    "watermelon",
+    "jelly earth",
+    "soft body",
+    "simulation",
+    "3d animation",
+    "asmr",
+    "satisfying video",
+    "funny",
+    "cute",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "Jelly vs knife ROUND 2 🔪 Watermelon 🍉, Earth 🌍... then every cut makes MORE of him 😳 2, 8, 64, 512! Cut him again, YES or NO? Follow: you pick the weapon for round 3 👇 Computer animation. #satisfying #jelly #asmr #oddlysatisfying #simulation"
+ }
+}
