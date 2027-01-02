@@ -1,0 +1,448 @@
+{
+ "id": "247-jelly-vs-knife",
+ "title": "Jelly against the knife: from 2 pieces to 512, then the jelly wins",
+ "series": "The machine",
+ "episode": "",
+ "template": "jelly.html",
+ "webgl": true,
+ "oneOff": true,
+ "voice": false,
+ "fps": 60,
+ "seconds": 60,
+ "data": {
+  "q": 0.5,
+  "levels": [
+   {
+    "look": 0,
+    "n": 2,
+    "in": 0,
+    "cuts": [
+     [
+      2,
+      "x"
+     ],
+     [
+      3,
+      "z"
+     ],
+     [
+      4,
+      "y"
+     ]
+    ],
+    "burst": 5.5,
+    "drop": 8.5,
+    "bg": [
+     "#3A56C9",
+     "#1A2560",
+     "#070A1C"
+    ]
+   },
+   {
+    "look": 1,
+    "n": 4,
+    "in": 11,
+    "cuts": [
+     [
+      13.0,
+      "x"
+     ],
+     [
+      13.5,
+      "x"
+     ],
+     [
+      14.0,
+      "x"
+     ],
+     [
+      15.5,
+      "z"
+     ],
+     [
+      16.0,
+      "z"
+     ],
+     [
+      16.5,
+      "z"
+     ],
+     [
+      18.0,
+      "y"
+     ],
+     [
+      18.5,
+      "y"
+     ],
+     [
+      19.0,
+      "y"
+     ]
+    ],
+    "burst": 20.5,
+    "drop": 25,
+    "bg": [
+     "#F0A03A",
+     "#7A3B12",
+     "#1E0D06"
+    ]
+   },
+   {
+    "look": 2,
+    "n": 8,
+    "in": 27.5,
+    "cuts": [
+     [
+      30.0,
+      "x"
+     ],
+     [
+      30.5,
+      "x"
+     ],
+     [
+      31.0,
+      "x"
+     ],
+     [
+      31.5,
+      "x"
+     ],
+     [
+      32.0,
+      "x"
+     ],
+     [
+      32.5,
+      "x"
+     ],
+     [
+      33.0,
+      "x"
+     ],
+     [
+      34.5,
+      "z"
+     ],
+     [
+      35.0,
+      "z"
+     ],
+     [
+      35.5,
+      "z"
+     ],
+     [
+      36.0,
+      "z"
+     ],
+     [
+      36.5,
+      "z"
+     ],
+     [
+      37.0,
+      "z"
+     ],
+     [
+      37.5,
+      "z"
+     ],
+     [
+      39.0,
+      "y"
+     ],
+     [
+      39.5,
+      "y"
+     ],
+     [
+      40.0,
+      "y"
+     ],
+     [
+      40.5,
+      "y"
+     ],
+     [
+      41.0,
+      "y"
+     ],
+     [
+      41.5,
+      "y"
+     ],
+     [
+      42.0,
+      "y"
+     ]
+    ],
+    "burst": 44,
+    "heal": 55,
+    "burst2": 59,
+    "drop": 62.5,
+    "bg": [
+     "#5A4AA8",
+     "#231C52",
+     "#090716"
+    ]
+   },
+   {
+    "look": 3,
+    "n": 1,
+    "in": 65,
+    "cuts": [],
+    "bg": [
+     "#D64BA0",
+     "#5E1B52",
+     "#180714"
+    ]
+   }
+  ],
+  "tries": [
+   72,
+   80
+  ],
+  "snap": 90,
+  "tune": [
+   [
+    0.5,
+    91,
+    0.25
+   ],
+   [
+    0.75,
+    88,
+    0.25
+   ],
+   [
+    1,
+    91,
+    0.5
+   ],
+   [
+    1.5,
+    90,
+    0.5
+   ],
+   [
+    2,
+    87,
+    0.5
+   ],
+   [
+    2.5,
+    88,
+    0.5
+   ],
+   [
+    3,
+    86,
+    0.25
+   ],
+   [
+    3.25,
+    86,
+    0.25
+   ],
+   [
+    3.5,
+    86,
+    0.5
+   ],
+   [
+    4,
+    85,
+    0.25
+   ],
+   [
+    4.25,
+    85,
+    0.25
+   ],
+   [
+    4.5,
+    85,
+    0.5
+   ],
+   [
+    5,
+    84,
+    0.25
+   ],
+   [
+    5.25,
+    84,
+    0.25
+   ],
+   [
+    5.5,
+    84,
+    0.5
+   ],
+   [
+    6,
+    83,
+    0.25
+   ],
+   [
+    6.25,
+    88,
+    0.25
+   ],
+   [
+    6.5,
+    84,
+    0.25
+   ],
+   [
+    6.75,
+    88,
+    0.25
+   ],
+   [
+    7,
+    83,
+    0.5
+   ]
+  ],
+  "keys": [
+   0,
+   0,
+   3,
+   0,
+   5,
+   3,
+   0,
+   -2,
+   0,
+   3,
+   0,
+   0,
+   4,
+   4,
+   4
+  ]
+ },
+ "scenes": [
+  {
+   "at": 0,
+   "say": "1 cut = 2 jellies",
+   "caption": "1 cut =|*2 jellies*"
+  },
+  {
+   "at": 1.1,
+   "say": "2... 4... 8!",
+   "caption": "2... 4...|*8!*"
+  },
+  {
+   "at": 3,
+   "say": "So wobbly",
+   "caption": "So|*wobbly*"
+  },
+  {
+   "at": 5.3,
+   "say": "Level 2: 64 pieces",
+   "caption": "Level 2:|*64 pieces*"
+  },
+  {
+   "at": 8.8,
+   "say": "Now sideways",
+   "caption": "Now|*sideways*"
+  },
+  {
+   "at": 10.3,
+   "say": "Jiggle time",
+   "caption": "*Jiggle*|time"
+  },
+  {
+   "at": 13.5,
+   "say": "Level 3: 512 pieces",
+   "caption": "Level 3:|*512 pieces*"
+  },
+  {
+   "at": 17.2,
+   "say": "Faster... FASTER",
+   "caption": "Faster...|*FASTER*"
+  },
+  {
+   "at": 22,
+   "say": "512! Do not blink",
+   "caption": "*512!*|Do not blink"
+  },
+  {
+   "at": 27,
+   "say": "Wait... it HEALED?!",
+   "caption": "Wait...|*it HEALED?!*"
+  },
+  {
+   "at": 29.5,
+   "say": "Nope.",
+   "caption": "Nope."
+  },
+  {
+   "at": 32.3,
+   "say": "Level 4: he is sleeping",
+   "caption": "Level 4:|*he is sleeping*"
+  },
+  {
+   "at": 36.1,
+   "say": "Uh-oh.",
+   "caption": "Uh-oh."
+  },
+  {
+   "at": 38.2,
+   "say": "He is AWAKE",
+   "caption": "He is|*AWAKE*"
+  },
+  {
+   "at": 41.2,
+   "say": "Last try. Full power",
+   "caption": "Last try.|*Full power*"
+  },
+  {
+   "at": 45.05,
+   "say": "THE KNIFE BROKE!",
+   "caption": "*THE KNIFE*|BROKE!"
+  },
+  {
+   "at": 48,
+   "say": "Jelly wins",
+   "caption": "Jelly *wins*"
+  },
+  {
+   "at": 51,
+   "say": "Which jelly would you eat?",
+   "caption": "Which jelly|*would you eat?*"
+  }
+ ],
+ "follow": "You pick what the knife cuts next.|Follow!",
+ "followAt": 55.9,
+ "followY": 1700,
+ "post": {
+  "linkedin": "Jelly against a knife: 8, 64, 512 pieces. Then one jelly fights back.\n\nComputer animation.\n\n#Animation #Design #Satisfying",
+  "youtube": {
+   "title": "Jelly vs Knife: 1 to 512 PIECES 🔪 Level 4 Fights Back 😳 #shorts",
+   "description": "Strawberry jelly, two-colour jelly, rainbow jelly: 8, then 64, then 512 wobbly pieces, one cut per note. Then the knife wakes up the wrong jelly.\n\nWhich one would you eat: red, pink and blue, rainbow or green? Tell us in the comments, with what the knife should cut next.\n\nSubscribe: you pick what the knife cuts next.\n\nMusic: Dance of the Sugar Plum Fairy by Pyotr Ilyich Tchaikovsky (public domain), arranged and synthesised by Call Path Notes. Computer animation.\n\n#satisfying #jelly #asmr #oddlysatisfying #Shorts",
+   "tags": [
+    "satisfying",
+    "oddly satisfying",
+    "jelly",
+    "jelly cutting",
+    "jelly vs knife",
+    "soft body",
+    "simulation",
+    "3d animation",
+    "asmr",
+    "rainbow jelly",
+    "satisfying video",
+    "relaxing",
+    "funny",
+    "wobbly",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "Jelly vs knife 🔪 8, 64, 512 pieces... then level 4 fights back 😳 Which jelly would you eat: red, pink, rainbow or green? Comment it and follow: you pick what gets cut next 👇 Computer animation. #satisfying #jelly #asmr #oddlysatisfying #simulation"
+ }
+}
