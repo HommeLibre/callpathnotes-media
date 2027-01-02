@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-02T06:35:20+01:00",
+ "updatedAt": "2027-01-02T12:20:33+01:00",
  "youtube": {
   "subscribers": 40,
   "views": 33365,
@@ -8,7 +8,7 @@
  "tiktok": {
   "views": 4233,
   "likes": 74,
-  "posts": 103
+  "posts": 109
  },
  "linkedin": {
   "reactions": 0,
@@ -549,7 +549,8 @@
    "id": "160-tomorrow-case-handoff",
    "title": "4 machines. Watch the TAP",
    "date": "2027-01-02",
-   "time": "12:15"
+   "time": "12:15",
+   "tt": 0
   },
   {
    "id": "161-tomorrow-low-ratings",
