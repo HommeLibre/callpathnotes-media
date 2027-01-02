@@ -1,0 +1,680 @@
+{
+ "id": "249-jelly-vs-laser",
+ "title": "Jelly against the laser, round 3: sixty-four kings put sunglasses on",
+ "series": "The machine",
+ "episode": "",
+ "template": "lasers.html",
+ "webgl": true,
+ "oneOff": true,
+ "voice": false,
+ "fps": 60,
+ "seconds": 25,
+ "data": {
+  "balls": [
+   {
+    "look": 4,
+    "in": 0,
+    "first": 0.56,
+    "close": 2.5,
+    "cuts": [
+     [
+      3.1,
+      "x",
+      [
+       -0.667,
+       -0.333,
+       0.333,
+       0.667
+      ]
+     ],
+     [
+      3.6,
+      "z",
+      [
+       -0.714,
+       -0.429,
+       -0.143,
+       0.143,
+       0.429,
+       0.714
+      ]
+     ],
+     [
+      4.1,
+      "y",
+      [
+       -0.714,
+       -0.429,
+       -0.143,
+       0.143,
+       0.429,
+       0.714
+      ]
+     ]
+    ],
+    "burst": 4.7,
+    "drop": 6.6,
+    "gap": 0.42,
+    "glow": "#FF4FA8",
+    "bg": [
+     "#3F3AA8",
+     "#1B1850",
+     "#060514"
+    ]
+   }
+  ],
+  "live": {
+   "in": 7.7,
+   "splits": [
+    9.5,
+    11.4
+   ],
+   "shades": 13.3,
+   "fire": 15.2,
+   "boom": 17.4,
+   "merge": 18.9,
+   "bg": [
+    "#D64BA0",
+    "#5E1B52",
+    "#180714"
+   ]
+  },
+  "tempo": [
+   [
+    0,
+    0.14
+   ],
+   [
+    25,
+    0.14
+   ]
+  ],
+  "rest": [
+   [
+    13.2,
+    13.9
+   ],
+   [
+    17.4,
+    18.1
+   ]
+  ],
+  "song": [
+   [
+    4,
+    62
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    2,
+    69
+   ],
+   [
+    2,
+    69
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    2,
+    64
+   ],
+   [
+    2,
+    64
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    62
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1,
+    73
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    4,
+    62
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    2,
+    69
+   ],
+   [
+    2,
+    69
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    2,
+    64
+   ],
+   [
+    2,
+    64
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    62
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    4,
+    62
+   ],
+   [
+    4,
+    62
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    2,
+    69
+   ],
+   [
+    2,
+    69
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    2,
+    64
+   ],
+   [
+    2,
+    64
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    62
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1,
+    73
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    4,
+    62
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    2,
+    69
+   ],
+   [
+    2,
+    69
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    2,
+    64
+   ],
+   [
+    2,
+    64
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    67
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    62
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    4,
+    62
+   ],
+   [
+    4,
+    64
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    68
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    2,
+    71
+   ],
+   [
+    2,
+    71
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    1,
+    73
+   ],
+   [
+    1,
+    68
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    2,
+    66
+   ],
+   [
+    2,
+    66
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    68
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    1,
+    75
+   ],
+   [
+    1,
+    73
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    1,
+    68
+   ],
+   [
+    1,
+    66
+   ],
+   [
+    4,
+    64
+   ]
+  ],
+  "roots": [
+   38,
+   38,
+   33,
+   38
+  ]
+ },
+ "scenes": [
+  {
+   "at": 0,
+   "say": "ROUND 3: LASER",
+   "caption": "ROUND 3:|*LASER*"
+  },
+  {
+   "at": 0.8,
+   "say": "Candy INSIDE",
+   "caption": "Candy|*INSIDE*"
+  },
+  {
+   "at": 2.9,
+   "say": "More LASERS",
+   "caption": "More|*LASERS*"
+  },
+  {
+   "at": 4.6,
+   "say": "So crunchy",
+   "caption": "So|*crunchy*"
+  },
+  {
+   "at": 7.4,
+   "say": "Now the KING",
+   "caption": "Now|*the KING*"
+  },
+  {
+   "at": 9.55,
+   "say": "EIGHT kings?!",
+   "caption": "*EIGHT*|kings?!"
+  },
+  {
+   "at": 11.45,
+   "say": "64 kings! FULL POWER",
+   "caption": "*64* kings!|FULL POWER"
+  },
+  {
+   "at": 13.3,
+   "say": "Wait... SUNGLASSES?",
+   "caption": "Wait...|*SUNGLASSES?*"
+  },
+  {
+   "at": 15.25,
+   "say": "NOOOO",
+   "caption": "*NOOOO*"
+  },
+  {
+   "at": 17.45,
+   "say": "Bye laser",
+   "caption": "Bye|*laser*"
+  },
+  {
+   "at": 18.95,
+   "say": "Too COOL to cut",
+   "caption": "Too|*COOL* to cut"
+  },
+  {
+   "at": 20.9,
+   "say": "What is next?",
+   "caption": "What is|*next?*"
+  }
+ ],
+ "follow": "Round 4: you pick the weapon.|Follow!",
+ "followAt": 21.3,
+ "followY": 1700,
+ "post": {
+  "linkedin": "Jelly against the laser, round 3. Sixty-four kings, sixty-four pairs of sunglasses.\n\nComputer animation.\n\n#Animation #Design #Satisfying",
+  "youtube": {
+   "title": "Jelly vs LASER 😎 Wait for the Sunglasses #shorts",
+   "description": "Round 3. A candy jelly with rainbow layers meets the laser. Then the king comes back, splits into 64, and everyone puts sunglasses on.\n\nWhat should the jelly face next? Comment the weapon of round 4.\n\nSubscribe: you pick the weapon of round 4.\n\nRound 2: https://www.youtube.com/shorts/Dq3QYdeZJHI\nRound 1: https://www.youtube.com/shorts/cdmAFOqgiuM\n\nMusic: Galop infernal (Can-can) by Jacques Offenbach (public domain), arranged and synthesised by Call Path Notes. Computer animation.\n\n#satisfying #jelly #laser #oddlysatisfying #Shorts",
+   "tags": [
+    "satisfying",
+    "oddly satisfying",
+    "jelly",
+    "jelly vs laser",
+    "laser",
+    "jelly cutting",
+    "soft body",
+    "simulation",
+    "3d animation",
+    "asmr",
+    "satisfying video",
+    "funny",
+    "sunglasses",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "Jelly vs LASER, round 3 😎 Wait for the sunglasses 🕶️ 1 king, 8 kings, 64 kings... What should he face next? Comment the weapon and follow: you pick round 4 👇 Computer animation. #satisfying #jelly #laser #oddlysatisfying #simulation"
+ }
+}
