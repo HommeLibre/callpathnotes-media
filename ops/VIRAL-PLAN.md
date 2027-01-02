@@ -22,8 +22,8 @@ One line per episode still in the old format, in the order of the calendar. The 
 | 164-tomorrow-voice-pair | New page: one sentence, two voices race on two waveforms; the brief just said English. Question: which voice do you trust? | done 2026-12-31 |
 | 166-tomorrow-screen-pop | New page: one phone number, two bikes, red and blue, on a spinning wheel; it stops on Dad's. Question: guess before it stops | done 2027-01-01 |
 | 167-tomorrow-new-grader | split: the same call before two AI judges; one gives 100, the other 75. Which one is right? | done 2027-01-01 |
-| 169-tomorrow-stale-status | New page: a photo four minutes old next to the live picture; spot the difference; the manager shouts at the photo | |
-| 170-tomorrow-missing-quote | relay: "send another mug" becomes "I want a refund". Who said refund? | |
+| 169-tomorrow-stale-status | New page (yell.html): a boss yells at a four-minute-old picture while the live agent relaxes; the screen bursts. Who owes who a coffee? | done 2027-01-02 |
+| 170-tomorrow-missing-quote | New page (lineup.html): a police line-up, three suspects, one tape. Who said refund? 1, 2 or 3 | done 2027-01-02 |
 | 172-tomorrow-slow-lookup | New page: seven seconds of silence, a caller ages at every second. How long would you wait? The model took one, the lookup six | |
 | 173-tomorrow-early-shift | arena with agents instead of flags: one early shift, who gets it? Then: nobody published the tie breaker | |
 | 175-tomorrow-confirm-change | New page: a giant CONFIRM button and a tiny word; the parcel flies to the wrong house. Did you read it? | |

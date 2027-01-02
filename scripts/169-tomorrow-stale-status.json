@@ -1,129 +1,153 @@
 {
-  "id": "169-tomorrow-stale-status",
-  "title": "That late break might be old news.",
-  "series": "Contact center of tomorrow",
-  "episode": "Contact center of tomorrow · 40",
-  "template": "tomorrow.html",
-  "scenes": [
-    {
-      "say": "That late break might be old news.",
-      "show": {
-        "hook": "That late break might be old news.",
-        "icon": "clock",
-        "bg": "coral"
-      }
-    },
-    {
-      "say": "Lee's due for a break. The supervisor pulls up the schedule.",
-      "show": {
-        "versus": {
-          "left": {
-            "head": "Schedule",
-            "lines": [
-              "Lee on break"
-            ]
-          },
-          "right": {
-            "head": "Status panel",
-            "lines": [
-              "Lee on phones",
-              "Last update unknown"
-            ]
-          },
-          "show": "left"
-        }
-      }
-    },
-    {
-      "say": "The status panel still shows Lee on the phones. Time for a little chat?",
-      "show": {
-        "versus": {
-          "left": {
-            "head": "Schedule",
-            "lines": [
-              "Lee on break"
-            ]
-          },
-          "right": {
-            "head": "Status panel",
-            "lines": [
-              "Lee on phones",
-              "Last update unknown"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "say": "Hang on. Amazon Connect real time adherence data can take up to four minutes to refresh.",
-      "show": {
-        "counter": {
-          "head": "Adherence refresh",
-          "from": 0,
-          "to": 4,
-          "unit": " min",
-          "label": "Up to four minutes to refresh"
-        }
-      },
-      "caption": "Hang on. Amazon Connect real-time adherence data can take up to 4 minutes to refresh."
-    },
-    {
-      "say": "In this simulated example, the last call ended after the panel updated.",
-      "show": {
-        "big": "Call ended",
-        "sub": "More recent than the panel"
-      }
-    },
-    {
-      "say": "Check again. Lee's on break. Good thing we didn't call to ask why Lee was still taking calls.",
-      "show": {
-        "big": "On break",
-        "sub": "Updated status matches the plan"
-      }
-    },
-    {
-      "say": "Save this before coaching. Check the refresh time, find the last contact, then look again.",
-      "show": {
-        "list": [
-          "Check when the panel updated",
-          "Find the last contact end time",
-          "Recheck the current status"
-        ],
-        "head": "Before coaching on adherence",
-        "upto": 3
-      }
-    },
-    {
-      "say": "Follow Call Path Notes for the contact center of tomorrow.",
-      "show": {
-        "big": "Call Path Notes",
-        "sub": "Check the clock behind the alert."
-      }
-    }
+ "id": "169-tomorrow-stale-status",
+ "title": "This boss is yelling at a photo",
+ "series": "Contact center of tomorrow",
+ "episode": "Contact center of tomorrow · 40",
+ "template": "yell.html",
+ "fps": 60,
+ "seconds": 22.8,
+ "data": {
+  "shouts": [
+   [
+    0.2,
+    "LEE!"
+   ],
+   [
+    3.0,
+    "LEE!"
+   ],
+   [
+    4.3,
+    "BREAK!"
+   ],
+   [
+    7.5,
+    "HANG UP!"
+   ],
+   [
+    8.5,
+    "NOW!"
+   ],
+   [
+    10.0,
+    "LEE!"
+   ],
+   [
+    10.6,
+    "LEE!!"
+   ],
+   [
+    11.2,
+    "LEE!!!"
+   ]
   ],
-  "post": {
-    "linkedin": "Is Lee late for break or is the display behind?\n\nAmazon Connect real-time adherence data can take up to 4 minutes to refresh. In this simulation Lee’s call ended after the last update and the next view shows a break.\n\nBefore the next adherence conversation:\n\n1. Check when the panel updated.\n2. Find the last contact end time.\n3. Recheck the current status.\n\nWhat would you check before messaging Lee?\n\nContact center of tomorrow · 40\n\nSimulated example. Voice-over is AI-generated.\n\n#WorkforceManagement #AmazonConnect #ContactCenter",
-    "youtube": {
-      "title": "Why Amazon Connect Real-Time Adherence Can Look Wrong #shorts",
-      "description": "Is Lee late for break or is the display behind? Amazon Connect real-time adherence data can take up to 4 minutes to refresh. In this simulation Lee’s call ended after the last update and the next view shows a break.\n\nThe practice: Check when the panel updated. Find the last contact end time. Recheck the current status.\n\nEpisode 40 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#WorkforceManagement #AmazonConnect #ContactCenter #Shorts",
-      "tags": [
-        "Amazon Connect adherence delay",
-        "real time adherence refresh",
-        "four minute refresh",
-        "late break alert",
-        "schedule adherence",
-        "agent status",
-        "last contact time",
-        "workforce management",
-        "WFM",
-        "real time monitoring",
-        "supervisor coaching",
-        "contact center",
-        "call center",
-        "customer service",
-        "Call Path Notes"
-      ]
-    },
-    "tiktok": "Save this freshness check before coaching someone over a late break alert. #workforcemanagement #amazonconnect #contactcenter #callcenter #customerservice"
+  "props": [
+   [
+    -1,
+    "☕"
+   ],
+   [
+    5.5,
+    "🍩"
+   ],
+   [
+    8.9,
+    "🌴"
+   ],
+   [
+    10.3,
+    "🦩"
+   ]
+  ],
+  "age": 240,
+  "smash": 12.1,
+  "fresh": 13.2,
+  "rule": 17.2,
+  "vote": 19.2
+ },
+ "scenes": [
+  {
+   "at": 0.05,
+   "say": "This boss is yelling at a photo.",
+   "caption": "This boss yells|*at a PHOTO*"
+  },
+  {
+   "at": 2.9,
+   "say": "Lee! Take your break!",
+   "caption": "“Lee! Take|*your BREAK!*”",
+   "speaker": "agent"
+  },
+  {
+   "at": 5.3,
+   "say": "Meanwhile, the real Lee.",
+   "caption": "Meanwhile,|*the REAL Lee*"
+  },
+  {
+   "at": 7.4,
+   "say": "Hang up! Now!",
+   "caption": "“Hang up!|*NOW!*”",
+   "speaker": "agent"
+  },
+  {
+   "at": 9.9,
+   "say": "Lee! Lee! Lee!",
+   "caption": "“LEE!|*LEE! LEE!*”",
+   "speaker": "agent"
+  },
+  {
+   "at": 13.5,
+   "say": "Oh.",
+   "caption": "“Oh.”",
+   "speaker": "agent"
+  },
+  {
+   "at": 14.7,
+   "say": "That photo was four minutes old.",
+   "caption": "That photo was|*4 MINUTES old*"
+  },
+  {
+   "at": 17.2,
+   "say": "Check the time first.",
+   "caption": "Check the time|*FIRST*"
+  },
+  {
+   "at": 19.2,
+   "say": "Who owes who a coffee?",
+   "caption": "Who owes who|*a COFFEE?*"
+  },
+  {
+   "at": 21.1,
+   "say": "Follow for the next one."
   }
+ ],
+ "follow": "A new office fail|every day. Follow!",
+ "followY": 1645,
+ "post": {
+  "linkedin": "Is the agent late for break, or is the screen behind?\n\nIn this simulation a boss shouts at a status picture that is four minutes old. The real Lee has been on break the whole time.\n\nAmazon Connect real-time adherence data can take up to 4 minutes to refresh. A short gap between the panel and the person is not always a problem with the person.\n\nBefore the next adherence conversation:\n\n1. Check when the panel updated.\n2. Find the last contact end time.\n3. Recheck the current status.\n\nWhat do you check before messaging someone?\n\nContact center of tomorrow · 40\n\nSimulated example. Voices are AI-generated.\n\n#WorkforceManagement #AmazonConnect #ContactCenter",
+  "youtube": {
+   "title": "This Boss Is Yelling at a PHOTO 😡 #shorts",
+   "description": "The screen says Lee is still on a call. The boss gets louder, the glass starts to crack... and the real Lee is somewhere else. Watch the age of the picture.\n\nWho owes who a coffee? Tell us in the comments.\n\nEpisode 40 of the series Contact center of tomorrow: real-time adherence data in Amazon Connect can take up to 4 minutes to refresh. Check when the panel updated, find the last contact end time, then look again. Simulated example, AI-generated voices. Call Path Notes is an independent publication by the founder of ConnectOps.\n\nSubscribe: a new office fail every day.\n\n#Simulation #Funny #Boss #ContactCenter #Shorts",
+   "tags": [
+    "angry boss",
+    "boss yelling",
+    "funny boss",
+    "office fail",
+    "funny animation",
+    "screen smash",
+    "break time",
+    "work humor",
+    "simulation",
+    "real time adherence",
+    "Amazon Connect adherence delay",
+    "agent status",
+    "workforce management",
+    "supervisor",
+    "contact center",
+    "call center",
+    "customer service",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "This boss is yelling at a photo 😡 Who owes who a coffee? Simulated example. Voices are AI-generated. Follow: a new office fail every day. #boss #fail #simulation #funny #customerservice"
+ }
 }

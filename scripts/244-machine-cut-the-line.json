@@ -1,0 +1,242 @@
+{
+ "id": "244-machine-cut-the-line",
+ "title": "You are next in line. Forever.",
+ "series": "The machine",
+ "episode": "The machine · 4",
+ "template": "cutline.html",
+ "fps": 60,
+ "seconds": 23.4,
+ "data": {
+  "behind": 3,
+  "ev": [
+   [
+    2.1,
+    "v"
+   ],
+   [
+    2.9,
+    "s"
+   ],
+   [
+    3.8,
+    "v"
+   ],
+   [
+    4.5,
+    "s"
+   ],
+   [
+    5.1,
+    "v"
+   ],
+   [
+    5.7,
+    "s"
+   ],
+   [
+    6.3,
+    "v"
+   ],
+   [
+    6.8,
+    "s"
+   ],
+   [
+    7.3,
+    "v"
+   ],
+   [
+    7.7,
+    "s"
+   ],
+   [
+    8.1,
+    "v"
+   ],
+   [
+    8.5,
+    "s"
+   ],
+   [
+    8.9,
+    "v"
+   ],
+   [
+    9.3,
+    "s"
+   ],
+   [
+    10.3,
+    "v"
+   ],
+   [
+    10.6,
+    "v"
+   ],
+   [
+    10.9,
+    "v"
+   ],
+   [
+    11.2,
+    "v"
+   ],
+   [
+    11.5,
+    "v"
+   ],
+   [
+    11.8,
+    "v"
+   ],
+   [
+    12.1,
+    "v"
+   ],
+   [
+    12.4,
+    "v"
+   ]
+  ],
+  "reset": 14.2,
+  "ev2": [
+   [
+    15.9,
+    "v"
+   ],
+   [
+    16.5,
+    "s"
+   ],
+   [
+    17.0,
+    "v"
+   ],
+   [
+    17.6,
+    "s"
+   ],
+   [
+    18.1,
+    "s"
+   ],
+   [
+    18.9,
+    "v"
+   ],
+   [
+    19.5,
+    "s"
+   ],
+   [
+    20.0,
+    "v"
+   ],
+   [
+    20.6,
+    "s"
+   ],
+   [
+    21.1,
+    "s"
+   ],
+   [
+    21.8,
+    "v"
+   ],
+   [
+    22.3,
+    "s"
+   ],
+   [
+    22.9,
+    "v"
+   ]
+  ],
+  "rule": 14.6,
+  "vote": 19.4
+ },
+ "scenes": [
+  {
+   "at": 0.05,
+   "say": "You are next in line!",
+   "caption": "You are|*NEXT in line!*"
+  },
+  {
+   "at": 2.3,
+   "say": "Oh. A V.I.P.",
+   "caption": "Oh.|*A VIP*"
+  },
+  {
+   "at": 4.3,
+   "say": "And another one.",
+   "caption": "And|*ANOTHER one*"
+  },
+  {
+   "at": 7.0,
+   "say": "Your call is important to us.",
+   "caption": "“Your call is|*IMPORTANT to us*”",
+   "speaker": "ai"
+  },
+  {
+   "at": 10.1,
+   "say": "Oh no.",
+   "caption": "Oh|*NO...*"
+  },
+  {
+   "at": 12.4,
+   "say": "Thirteen passed you.",
+   "caption": "*13 VIPs*|passed you"
+  },
+  {
+   "at": 14.5,
+   "say": "New rule. Two of them, then you.",
+   "caption": "New rule:|*2 VIPs, then YOU*"
+  },
+  {
+   "at": 18.3,
+   "say": "Finally!",
+   "caption": "*FINALLY!*"
+  },
+  {
+   "at": 19.6,
+   "say": "Who always cuts in front of you?",
+   "caption": "Who always cuts|*in front of YOU?*"
+  },
+  {
+   "at": 21.6,
+   "say": "Follow for the next one."
+  }
+ ],
+ "follow": "A new simulation|every day. Follow!",
+ "followY": 1665,
+ "post": {
+  "linkedin": "You are next in line. You stay next in line.\n\nIn this simulation the blue marble is at the front of the queue. Every VIP goes ahead of it. Nothing is broken: the priority rule works exactly as written, and one caller never gets through.\n\nThen one rule changes. Two VIPs, then one regular caller. The VIPs still go first, and everybody moves.\n\nIf some of your queues always win, look at the oldest waiting contact in the others.\n\nWhat is the longest wait in your lowest priority queue?\n\nSimulated example. Voices are AI-generated.\n\n#ContactCenter #CustomerService #QueueManagement",
+  "youtube": {
+   "title": "You Are NEXT in Line... Forever 👑 #shorts",
+   "description": "You are the blue marble. You are next. Then a VIP slips in under you. Then another one. Watch how far back \"next\" can go, and what one small rule changes.\n\nWho always cuts in front of you? Tell us in the comments.\n\nSimulated example: VIPs always go first, then two VIPs for one regular caller. Voices are AI-generated. Call Path Notes is an independent publication by the founder of ConnectOps.\n\nSubscribe: a new simulation every day.\n\n#Satisfying #Simulation #Animation #Shorts",
+   "tags": [
+    "satisfying simulation",
+    "marble simulation",
+    "cutting in line",
+    "waiting in line",
+    "VIP line",
+    "funny animation",
+    "satisfying animation",
+    "marbles",
+    "physics simulation",
+    "you are next",
+    "skip the line",
+    "unfair",
+    "queue theory",
+    "priority queue",
+    "on hold",
+    "contact center",
+    "call center",
+    "customer service",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "You are next in line... forever 👑 Who always cuts in front of you? Simulated example. Voices are AI-generated. Follow: a new simulation every day. #satisfying #simulation #marbles #vip #customerservice"
+ }
+}

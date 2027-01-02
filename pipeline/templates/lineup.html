@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+body{margin:0}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script src="viral.js"></script>
+<script>
+// A police line-up: one word was said, three suspects deny, the tape is played, a cage falls on the guilty one, then on the one who wrote it under the wrong name.
+// data: {word, names: [3], note: "text", say: [[t0,t1,suspect 0-2]...], tape (s), lines: [[t, who, text]...], cage (s), cage2 (s), gift (s), vote (s)}.
+let D,S,END,SND=[];const PX=[200,540,880],PY=930;
+function robot(X,Y,s,c,mood,talk,t){at(X,Y,s,()=>{line([[0,-78],[0,-112]],'#9DB0D0',9);dot(0,-118,13,Math.sin(t*9)>0?YEL:CORAL);box(-112,-30,224,60,20,'#7C8DB0');box(-94,-80,188,160,44,c,'#FFFFFF',6);box(-72,-48,144,70,30,'#101827');
+  for(const q of [-1,1]){if(mood<0)line([[q*52,-34],[q*20,-16]],RED,12);else if(mood>0){x.beginPath();x.arc(q*34,-6,17,Math.PI,0);x.strokeStyle=GRN;x.lineWidth=10;x.stroke()}else dot(q*34,-13,14,SKY)}
+  box(-34,36,68,10+26*talk,9,'#101827')})}
+const talk=(w,t)=>{const q=S.find(v=>v.speaker===w&&t>v.start&&t<speechEnd(v));return q?.25+.75*Math.abs(Math.sin(t*15)*Math.sin(t*6.3)):0};
+window.sounds=()=>SND;
+const load=async tl=>{TL=tl;D=tl.data;S=tl.scenes;END=tl.duration;await fonts();await document.fonts.load(`240px "Noto Color Emoji"`)};
+const snd=(t,kind,o)=>{if(t>=0&&t<END)SND.push({t,kind,...o})};
+function confetti(t,t0,X,Y,n=50){const d=t-t0;if(d<0||d>1.5)return;reseed(9);for(let k=0;k<n;k++){const g=rnd()*TAU,v=250+rnd()*700,c=[YEL,GRN,SKY,CORAL][k%4];at(X+Math.cos(g)*v*d,Y+Math.sin(g)*v*d+800*d*d,1,()=>{x.fillStyle=c;x.fillRect(-10,-6,20,12)},d*7+k,1-ramp(d,.9,.6))}}
+window.setup=async tl=>{await load(tl);snd(0,'pad',{gain:.016});snd(.02,'slam',{gain:.35,power:.3});
+  D.say.forEach(([t],i)=>{snd(t-.05,'click',{gain:.7});snd(t,'thud',{gain:.5})});for(let t=.6;t<D.tape;t+=.8)snd(t,'note',{midi:45+(Math.round(t/.8)%2)*3,gain:.16});
+  snd(D.tape-.8,'whoosh',{gain:.35});for(let k=0;k<8;k++)snd(D.tape-.8+k*.09,'click',{gain:.35});snd(D.tape,'click',{gain:.8});snd(D.cage-.9,'riser',{len:.85,from:90,to:480,gain:.2});
+  for(const [t,g] of [[D.cage,1],[D.cage2,.75]]){snd(t,'slam',{gain:g,power:g});snd(t+.03,'boom',{gain:.6*g});snd(t+.08,'bell',{midi:50,gain:.3})}
+  snd(D.gift-.25,'whoosh',{gain:.3});[72,76,79,84].forEach((m,i)=>snd(D.gift+i*.08,'bell',{midi:m,gain:.24}));[0,1,2].forEach(i=>snd(D.vote+i*.14,'pop',{midi:70+i*4,gain:.4}));window.setTime(0)};
+function caller(X,Y,s,mood,tk,t){at(X,Y,s,()=>{box(-88,76,176,130,50,'#E4613F');dot(0,0,88,'#E8B98E');x.fillStyle='#3A2418';x.beginPath();x.arc(0,-14,92,Math.PI*.98,Math.PI*.02);x.quadraticCurveTo(40,-60,0,-42);x.quadraticCurveTo(-60,-20,-92,0);x.fill();dot(0,-100,34,'#3A2418');
+  for(const q of [-1,1]){dot(q*32,8,11,INK);if(mood<0)line([[q*18,-28],[q*50,-18]],INK,8)}x.beginPath();if(tk>.05){x.ellipse(0,46,20,6+22*tk,0,0,TAU);x.fillStyle='#7A2A22';x.fill()}else{mood<0?x.arc(0,64,20,Math.PI+.4,-.4):x.arc(0,32,26,.3,Math.PI-.3);x.strokeStyle=INK;x.lineWidth=8;x.stroke()}},.025*Math.sin(t*4))}
+function mug(X,Y,s,broken,rot=0){at(X,Y,s,()=>{const half=q=>{x.save();x.beginPath();if(broken){q<0?(x.moveTo(-90,-80),x.lineTo(4,-80),x.lineTo(-16,-30),x.lineTo(12,0),x.lineTo(-10,70),x.lineTo(-90,70)):(x.moveTo(100,-80),x.lineTo(4,-80),x.lineTo(-16,-30),x.lineTo(12,0),x.lineTo(-10,70),x.lineTo(100,70));x.closePath();x.clip()}
+    x.beginPath();x.arc(52,0,28,-1.3,1.3);x.strokeStyle=broken?'#DCE6FF':YEL;x.lineWidth=14;x.stroke();box(-54,-60,108,120,16,broken?'#DCE6FF':YEL);box(-54,-12,108,26,0,broken?SKY:CORAL);x.restore()};
+    if(broken){x.save();x.translate(-20,6);x.rotate(-.25);half(-1);x.restore();x.save();x.translate(20,10);x.rotate(.3);half(1);x.restore()}else half(0)},rot)}
+function cage(X,t,t0){const e=t-t0;if(e<-.35)return;const u=clamp((e+.35)/.35),Y=mix(-900,0,u*u)-(e>0?26*Math.abs(Math.sin(e*13))*Math.exp(-e*7):0);x.save();x.beginPath();x.rect(0,420,1080,1500);x.clip();x.translate(X,Y);box(-158,PY-205,316,34,12,'#C9D5F0');for(let k=0;k<6;k++)box(-150+k*57,PY-180,15,425,7,'#AEBCDD');box(-158,PY+230,316,34,12,'#C9D5F0');x.restore()}
+window.setTime=t=>{night(1000);const sh=[[D.cage,34],[D.cage2,22]].reduce((a,[q,g])=>a+(t>q?g*Math.exp(-(t-q)*6):0),0);x.save();x.translate(sh*Math.sin(t*117),sh*Math.cos(t*131));
+  // wall with height lines
+  box(-60,560,1200,690,0,'#2A3554');for(let k=0;k<7;k++){line([[0,620+k*90],[1080,620+k*90]],'rgba(255,255,255,.13)',k%2?4:9)}box(-60,1214,1200,40,0,'#121A30');
+  const cur=D.say.findIndex(([a,b])=>t>=a-.05&&t<b),who=t>D.cage-.05&&t<D.cage2?1:t>=D.cage2&&t<D.gift?2:t>=D.gift&&t<D.vote?0:cur>=0?D.say[cur][2]:-1,sweep=who<0;
+  const SX=sweep?540+340*Math.sin(t*(t>D.tape-.8&&t<D.cage?5:2.2)):PX[who],red=t>D.cage&&t<D.gift;
+  x.save();x.globalAlpha=.34;x.beginPath();x.moveTo(540-30,360);x.lineTo(540+30,360);x.lineTo(SX+190,1214);x.lineTo(SX-190,1214);x.fillStyle=red?RED:'#FFF3C4';x.fill();x.globalAlpha=.5;x.beginPath();x.ellipse(SX,1216,190,26,0,0,TAU);x.fill();x.restore();
+  // suspects
+  const bust=t>D.cage,m=i=>i===0?(t>D.gift?1:-1):i===1?(bust?-1:0):(t>D.cage2?-1:0),T=[0,0,0];S.forEach(s=>{if(s.who!=null&&t>s.start&&t<speechEnd(s))T[s.who]=.25+.75*Math.abs(Math.sin(t*15)*Math.sin(t*6.3))});
+  const bob=i=>who===i?-16*Math.abs(Math.sin(t*6)):0,jig=i=>(i===1&&t>D.tape&&t<D.cage?5*Math.sin(t*50):0);
+  caller(PX[0],PY+bob(0),1.15,m(0),T[0],t);if(t<D.gift)mug(PX[0]+80,PY+175,.95,1);else mug(PX[0]+10,mix(PY-420,PY+165,clamp((t-D.gift+.01)/.3)),1.25*Math.min(1,spring(t,D.gift-.05,.3)+.2),0,.1*Math.sin(t*6));
+  PX.slice(1).forEach((X,k)=>{const i=k+1;box(X-72,PY+66,144,170,34,i===1?'#3566C8':'#7A55C7');robot(X+jig(i),PY+bob(i),1.22,i===1?'#5C93FF':'#A98BEA',m(i),T[i],t+i);if(i===2){for(const q of [-1,1]){x.beginPath();x.arc(X+q*42,PY-14+bob(2),33,0,TAU);x.strokeStyle=YEL;x.lineWidth=7;x.stroke()}at(X-6,PY+155,1,()=>{box(-52,-62,104,124,10,'#FFF8E6',INK,5);for(let r=0;r<4;r++)line([[-34,-32+r*24],[r===1?10:34,-32+r*24]],r===1?RED:'#9AA3B8',7)},.08)}});
+  if(t>D.cage-.4)cage(PX[1],t,D.cage);if(t>D.cage2-.4)cage(PX[2],t,D.cage2);
+  PX.forEach((X,i)=>{const g=t>(i===1?D.cage:i===2?D.cage2:1e9);at(X,1318,1+(t<D.say[0][0]||t>D.vote?.07*Math.sin(t*7-i*1.2):0),()=>{box(-142,-66,284,132,26,g?RED:i===0&&t>D.gift?GRN:WHITE,who===i?YEL:null,10);rich(`${i+1}`,-92,4,104,{color:g?WHITE:INK,font:'Inter'});rich(D.names[i],46,D.names[i].includes('|')?-20:4,40,{color:g?WHITE:INK,font:'Inter',W:165})})});
+  // the word, hanging from the lamp
+  at(540,370,1,()=>{line([[-170,-10],[-150,90]],'#8C9ABB',6);line([[170,-10],[150,90]],'#8C9ABB',6);box(-235,80,470,138,26,RED,WHITE,8);rich('“'+D.word+'”',0,153,90,{color:WHITE,font:'Inter',W:430})},.045*Math.sin(t*2.6));
+  // bottom board: the notes, then the tape
+  const Q=(a,b,f,y=1500)=>{if(t<a||t>b)return;const p=spring(t,a,.4)*(1-ramp(t,b-.2,.2));at(540,y,p,f)};
+  const n3=D.say[0];Q(n3[0]+.5,D.say[1][0]-.1,()=>{box(-430,-88,860,176,26,'#FFF8E6',YEL,9);rich('NOTES   Caller said:|*'+D.note+'*',0,-34,62,{color:INK,hot:'#D6321F',font:'Inter',W:800,lh:1.25})});
+  if(t>D.tape-.8&&t<D.gift-.1){const p=spring(t,D.tape-.8,.4)*(1-ramp(t,D.gift-.3,.2)),back=t<D.tape,L=D.lines.filter(l=>t>=l[0]).pop();at(540,1510,p,()=>{box(-460,-100,920,200,36,'#1A2340',bust?RED:SKY,8);for(const q of [-1,1]){at(q*370,0,1,()=>{dot(0,0,66,'#F4EEE3');dot(0,0,24,INK);for(let k=0;k<3;k++)line([[0,0],[0,-54]].map(([a,b])=>[a*Math.cos(k*2.09)-b*Math.sin(k*2.09),a*Math.sin(k*2.09)+b*Math.cos(k*2.09)]),'#7C8DB0',9)},(back?-16:4)*t)}
+      if(L){const two=L[2].includes('|');rich(L[1]===1?'AI AGENT:':'CALLER:',0,two?-66:-46,36,{color:'#A9B8DA',font:'Inter'});rich(L[2],0,two?-10:26,two?56:60,{color:WHITE,hot:'#FF8A7E',font:'Inter',W:560})}else rich(back?'\u25C0\u25C0 REWIND':'\u25B6 PLAY',0,4,70,{color:YEL,font:'Inter'})})}
+  confetti(t,D.gift+.2,PX[0],PY,40);
+  if(t>D.cage&&t<D.cage+.15){x.globalAlpha=.6*(1-(t-D.cage)/.15);x.fillStyle='#FF8A80';x.fillRect(-60,-60,1200,2040);x.globalAlpha=1}
+  x.restore();shout(t,230,92);signature('#FFFFFF','Simulated example \u00b7 AI-generated voices')};
+</script></html>

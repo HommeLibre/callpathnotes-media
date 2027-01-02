@@ -1,188 +1,145 @@
 {
-  "id": "170-tomorrow-missing-quote",
-  "title": "The caller never said refund.",
-  "series": "Contact center of tomorrow",
-  "episode": "Contact center of tomorrow · 41",
-  "template": "tomorrow.html",
-  "scenes": [
-    {
-      "say": "The caller never said refund.",
-      "show": {
-        "hook": "The caller never said refund.",
-        "icon": "chat",
-        "bg": "cream"
-      }
-    },
-    {
-      "say": "The mug arrived in pieces.",
-      "show": {
-        "voice": {
-          "badge": "Transcript · Broken mug",
-          "turns": [
-            [
-              "caller",
-              "The mug arrived in pieces."
-            ],
-            [
-              "ai",
-              "Would you like a refund?"
-            ],
-            [
-              "caller",
-              "Could you send another? Preferably in fewer pieces."
-            ]
-          ],
-          "upto": 1
-        }
-      },
-      "speaker": "caller"
-    },
-    {
-      "say": "Would you like a refund?",
-      "show": {
-        "voice": {
-          "badge": "Transcript · Broken mug",
-          "turns": [
-            [
-              "caller",
-              "The mug arrived in pieces."
-            ],
-            [
-              "ai",
-              "Would you like a refund?"
-            ],
-            [
-              "caller",
-              "Could you send another? Preferably in fewer pieces."
-            ]
-          ],
-          "upto": 2
-        }
-      },
-      "speaker": "ai"
-    },
-    {
-      "say": "Could you send another? Preferably in fewer pieces.",
-      "show": {
-        "voice": {
-          "badge": "Transcript · Broken mug",
-          "turns": [
-            [
-              "caller",
-              "The mug arrived in pieces."
-            ],
-            [
-              "ai",
-              "Would you like a refund?"
-            ],
-            [
-              "caller",
-              "Could you send another? Preferably in fewer pieces."
-            ]
-          ],
-          "upto": 3
-        }
-      },
-      "speaker": "caller"
-    },
-    {
-      "say": "Now look at the quote our AI extracted. I want a refund. Who actually mentioned money?",
-      "show": {
-        "versus": {
-          "left": {
-            "head": "Proposed quote",
-            "lines": [
-              "“I want a refund.”"
-            ]
-          },
-          "right": {
-            "head": "Caller’s words",
-            "lines": [
-              "“The mug arrived in pieces.”",
-              "“Could you send another?”"
-            ]
-          },
-          "show": "left"
-        }
-      }
-    },
-    {
-      "say": "The assistant did. The caller asked for another mug. Even replacement would be a paraphrase.",
-      "show": {
-        "versus": {
-          "left": {
-            "head": "Proposed quote",
-            "lines": [
-              "“I want a refund.”"
-            ]
-          },
-          "right": {
-            "head": "Caller’s words",
-            "lines": [
-              "“The mug arrived in pieces.”",
-              "“Could you send another?”"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "say": "Information extraction accepts contextual hints. Tell it to copy only the caller's exact words.",
-      "show": {
-        "big": "Caller only",
-        "sub": "Copy the exact refund request"
-      }
-    },
-    {
-      "say": "You can specify a fallback for missing data. Here, the refund request should say absent.",
-      "show": {
-        "big": "Absent",
-        "sub": "No refund request from the caller"
-      }
-    },
-    {
-      "say": "Save this check. Match the speaker, label rewrites and guesses, and mark missing quotes absent.",
-      "show": {
-        "list": [
-          "Match exact words to the caller",
-          "Label paraphrases and inferences",
-          "Use a fallback for missing words"
-        ],
-        "head": "Check a customer quote",
-        "upto": 3
-      }
-    },
-    {
-      "say": "Follow Call Path Notes for the contact center of tomorrow.",
-      "show": {
-        "big": "Call Path Notes",
-        "sub": "Keep the speaker with the quote."
-      }
-    }
+ "id": "170-tomorrow-missing-quote",
+ "title": "Who said refund? 1, 2 or 3?",
+ "series": "Contact center of tomorrow",
+ "episode": "Contact center of tomorrow · 41",
+ "template": "lineup.html",
+ "fps": 60,
+ "seconds": 24.4,
+ "data": {
+  "word": "REFUND",
+  "names": [
+   "Caller",
+   "AI|agent",
+   "AI|notes"
   ],
-  "post": {
-    "linkedin": "Did the caller ask for a refund?\n\nInformation extraction accepts contextual hints and an explicit fallback for missing data. In this simulation the assistant mentions a refund. The caller asks for another mug, so a refund request attributed to the caller is an unsupported inference.\n\nBefore the next transcript review:\n\n1. Match exact words to the caller.\n2. Label paraphrases and inferences.\n3. Use a fallback for missing words.\n\nWhich field needs the caller’s exact words?\n\nContact center of tomorrow · 41\n\nSimulated example. Voice-over is AI-generated.\n\n#ConversationAnalytics #ContactCenterAI #ContactCenter",
-    "youtube": {
-      "title": "How to Check AI Customer Quotes Against a Transcript #shorts",
-      "description": "Did the caller ask for a refund? Information extraction accepts contextual hints and an explicit fallback for missing data. In this simulation the assistant mentions a refund. The caller asks for another mug, so a refund request attributed to the caller is an unsupported inference.\n\nThe practice: Match exact words to the caller. Label paraphrases and inferences. Use a fallback for missing words.\n\nEpisode 41 of the series Contact center of tomorrow.\n\nCall Path Notes explains how contact centers work, from voice AI to workforce planning.\n\nSimulated example, AI-generated voice-over. Call Path Notes is an independent publication by the founder of ConnectOps.\n\n#ConversationAnalytics #ContactCenterAI #ContactCenter #Shorts",
-      "tags": [
-        "AI invented customer quote",
-        "caller only extraction",
-        "transcript verification",
-        "missing data fallback",
-        "contextual hints",
-        "information extraction",
-        "speaker attribution",
-        "exact customer words",
-        "AI paraphrase",
-        "call transcript",
-        "quality assurance",
-        "contact center",
-        "call center",
-        "customer service",
-        "Call Path Notes"
-      ]
-    },
-    "tiktok": "Save this transcript check for AI quotes that put words in a caller’s mouth. #conversationanalytics #contactcenterai #contactcenter #callcenter #customerservice"
+  "note": "“I want a refund.”",
+  "say": [
+   [
+    2.9,
+    5.9,
+    2
+   ],
+   [
+    6.1,
+    8.5,
+    0
+   ],
+   [
+    8.7,
+    10.3,
+    1
+   ]
+  ],
+  "tape": 11.3,
+  "lines": [
+   [
+    11.5,
+    0,
+    "“My mug is broken.”"
+   ],
+   [
+    13.2,
+    1,
+    "“Would you like|a *REFUND?*”"
+   ]
+  ],
+  "cage": 15.0,
+  "cage2": 17.5,
+  "gift": 19.3,
+  "vote": 20.6
+ },
+ "scenes": [
+  {
+   "at": 0.05,
+   "say": "Who said refund?",
+   "caption": "Who said it?|*1, 2 or 3?*"
+  },
+  {
+   "at": 2.9,
+   "say": "The caller did. It's in my notes.",
+   "caption": "3: “*The caller* did.|It’s in my notes.”",
+   "speaker": "agent",
+   "who": 2
+  },
+  {
+   "at": 6.1,
+   "say": "Me? I just want a new mug!",
+   "caption": "1: “Me? I just want|*a NEW MUG!*”",
+   "speaker": "caller",
+   "who": 0
+  },
+  {
+   "at": 8.7,
+   "say": "Don't look at me.",
+   "caption": "2: “Don’t|*look at ME*”",
+   "speaker": "ai",
+   "who": 1
+  },
+  {
+   "at": 10.3,
+   "say": "Play the tape.",
+   "caption": "Play|*the TAPE*"
+  },
+  {
+   "at": 11.6,
+   "say": "My mug is broken.",
+   "speaker": "caller"
+  },
+  {
+   "at": 13.2,
+   "say": "Would you like a refund?",
+   "caption": "Wait...|*that VOICE*",
+   "speaker": "ai"
+  },
+  {
+   "at": 15.3,
+   "say": "Two said it.",
+   "caption": "*NUMBER 2*|said it!"
+  },
+  {
+   "at": 17.2,
+   "say": "Three blamed the caller.",
+   "caption": "3 blamed|*the CALLER*"
+  },
+  {
+   "at": 20.6,
+   "say": "Who did you pick?",
+   "caption": "Who did|*YOU pick?*"
+  },
+  {
+   "at": 22.2,
+   "say": "Follow for the next one."
   }
+ ],
+ "follow": "A new AI fail|every day. Follow!",
+ "followY": 1640,
+ "post": {
+  "linkedin": "Did the caller really ask for a refund?\n\nIn this simulation the notes say: \"Caller: I want a refund.\" The recording says something else. The caller wanted another mug. The assistant offered a refund, and the note-taker put that word in the caller's mouth.\n\nInformation extraction accepts contextual hints and an explicit fallback for missing data. Both help keep a guess from becoming a quote.\n\nBefore the next transcript review:\n\n1. Match exact words to the caller.\n2. Label paraphrases and inferences.\n3. Use a fallback for missing words.\n\nWhich field needs the caller's exact words?\n\nContact center of tomorrow · 41\n\nSimulated example. Voices are AI-generated.\n\n#ConversationAnalytics #ContactCenterAI #ContactCenter",
+  "youtube": {
+   "title": "Who Said REFUND? Pick 1, 2 or 3 🚨 #shorts",
+   "description": "One word, three suspects, one tape. The notes blame the caller, the caller wants a mug, and somebody is very quiet. Pick a number before the tape plays.\n\nWho did you pick? Tell us in the comments.\n\nEpisode 41 of the series Contact center of tomorrow: an AI summary can put one speaker's words in another speaker's mouth. Match exact words to the caller, label guesses, and use a fallback when the words are missing. Simulated example, AI-generated voices. Call Path Notes is an independent publication by the founder of ConnectOps.\n\nSubscribe: a new AI fail every day.\n\n#Simulation #WhoDidIt #AI #ContactCenter #Shorts",
+   "tags": [
+    "who did it",
+    "guess who",
+    "mystery game",
+    "police lineup",
+    "pick a number",
+    "ai fail",
+    "funny ai",
+    "funny animation",
+    "simulation",
+    "AI invented customer quote",
+    "AI summary mistake",
+    "transcript verification",
+    "speaker attribution",
+    "information extraction",
+    "contact center",
+    "call center",
+    "customer service",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "Who said refund? Pick 1, 2 or 3 before the tape 🚨 Simulated example. Voices are AI-generated. Follow: a new AI fail every day. #ai #fail #whodidit #simulation #customerservice"
+ }
 }
