@@ -1,13 +1,109 @@
 {
- "collected_at": "2027-01-02T06:25:45+01:00",
+ "collected_at": "2027-01-02T13:26:39+01:00",
  "channel": {
   "id": "UC8ZPdptQ0vMn690rjvIcy9Q",
   "title": "Call Path Notes",
-  "subscribers": 40,
-  "views": 33365,
-  "videos": 112
+  "subscribers": 44,
+  "views": 37574,
+  "videos": 118
  },
  "videos": [
+  {
+   "id": "160-tomorrow-case-handoff",
+   "video_id": "ms-yP-5RsgM",
+   "url": "https://www.youtube.com/shorts/ms-yP-5RsgM",
+   "title": "The Tap Leaks. The AI Repairs the BOILER 🌊 #shorts",
+   "published_at": "2027-01-02T11:15:33Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "249-jelly-vs-laser",
+   "video_id": "iYgcEOUHAR4",
+   "url": "https://www.youtube.com/shorts/iYgcEOUHAR4",
+   "title": "Jelly vs LASER 😎 Wait for the Sunglasses #shorts",
+   "published_at": "2027-01-02T09:38:54Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 415,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "248-jelly-vs-knife-2",
+   "video_id": "Dq3QYdeZJHI",
+   "url": "https://www.youtube.com/shorts/Dq3QYdeZJHI",
+   "title": "Jelly vs Knife 2: 1 Cut = MORE Jellies 😳🔪 Up to 512! #shorts",
+   "published_at": "2027-01-02T08:31:21Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 579,
+   "likes": 6,
+   "comments": 0
+  },
+  {
+   "id": "246-popcorn-pixels",
+   "video_id": "Yu3-2mJbmrs",
+   "url": "https://www.youtube.com/shorts/Yu3-2mJbmrs",
+   "title": "Every POP Is a Pixel 🍿 Guess the Animal Before 100% #shorts",
+   "published_at": "2027-01-02T06:38:02Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 85,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "247-jelly-vs-knife",
+   "video_id": "cdmAFOqgiuM",
+   "url": "https://www.youtube.com/shorts/cdmAFOqgiuM",
+   "title": "Jelly vs Knife: 1 to 512 PIECES 🔪 Level 4 Fights Back 😳 #shorts",
+   "published_at": "2027-01-02T06:28:07Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 1065,
+   "likes": 13,
+   "comments": 0
+  },
+  {
+   "id": "245-hungry-hole",
+   "video_id": "4xdV2751kWo",
+   "url": "https://www.youtube.com/shorts/4xdV2751kWo",
+   "title": "This Hole Eats EVERYTHING 🕳️ From a Button to the SUN ☀️ #shorts",
+   "published_at": "2027-01-02T06:22:33Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 622,
+   "likes": 9,
+   "comments": 0
+  },
+  {
+   "id": "212-secret-upside-down-keypad",
+   "video_id": "g-lu97YQET0",
+   "url": "https://www.youtube.com/shorts/g-lu97YQET0",
+   "title": "Why Your Calculator Is Upside Down 🔢 #shorts",
+   "published_at": "2027-01-02T05:26:22Z",
+   "privacy": "private",
+   "publish_at": "2027-01-02T19:30:00Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "161-tomorrow-low-ratings",
+   "video_id": "QnqolmFACf8",
+   "url": "https://www.youtube.com/shorts/QnqolmFACf8",
+   "title": "3 Bad Ratings. Everyone Throws TOMATOES at Zoe 🍅 #shorts",
+   "published_at": "2027-01-02T05:26:19Z",
+   "privacy": "private",
+   "publish_at": "2027-01-02T17:15:00Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
   {
    "id": "205-call-prove-human",
    "video_id": "HkW7f_zxFYA",
@@ -16,7 +112,7 @@
    "published_at": "2027-01-01T19:30:29Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 22,
+   "views": 86,
    "likes": 0,
    "comments": 0
   },
@@ -28,8 +124,8 @@
    "published_at": "2027-01-01T18:52:40Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 293,
-   "likes": 7,
+   "views": 445,
+   "likes": 10,
    "comments": 1
   },
   {
@@ -40,8 +136,8 @@
    "published_at": "2027-01-01T18:44:05Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1009,
-   "likes": 5,
+   "views": 1076,
+   "likes": 10,
    "comments": 0
   },
   {
@@ -52,8 +148,8 @@
    "published_at": "2027-01-01T17:15:36Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 4,
-   "likes": 0,
+   "views": 8,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -64,8 +160,8 @@
    "published_at": "2027-01-01T14:46:33Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1052,
-   "likes": 24,
+   "views": 1105,
+   "likes": 27,
    "comments": 0
   },
   {
@@ -76,8 +172,8 @@
    "published_at": "2027-01-01T14:32:43Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1323,
-   "likes": 21,
+   "views": 1369,
+   "likes": 24,
    "comments": 0
   },
   {
@@ -89,7 +185,7 @@
    "privacy": "public",
    "publish_at": "",
    "views": 14,
-   "likes": 0,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -100,8 +196,8 @@
    "published_at": "2027-01-01T08:25:38Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 159,
-   "likes": 4,
+   "views": 212,
+   "likes": 5,
    "comments": 1
   },
   {
@@ -124,8 +220,8 @@
    "published_at": "2027-01-01T08:06:56Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 937,
-   "likes": 11,
+   "views": 955,
+   "likes": 12,
    "comments": 0
   },
   {
@@ -220,7 +316,7 @@
    "published_at": "2026-12-31T08:19:39Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 610,
+   "views": 611,
    "likes": 16,
    "comments": 8
   },
@@ -232,7 +328,7 @@
    "published_at": "2026-12-31T07:48:53Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 37,
+   "views": 38,
    "likes": 1,
    "comments": 0
   },
@@ -256,7 +352,7 @@
    "published_at": "2026-12-31T07:43:53Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 239,
+   "views": 241,
    "likes": 2,
    "comments": 0
   },
@@ -268,7 +364,7 @@
    "published_at": "2026-12-31T05:29:49Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1150,
+   "views": 1152,
    "likes": 8,
    "comments": 1
   },
@@ -280,7 +376,7 @@
    "published_at": "2026-12-30T20:45:16Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1661,
+   "views": 1673,
    "likes": 51,
    "comments": 12
   },
@@ -316,7 +412,7 @@
    "published_at": "2026-12-30T15:12:14Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1168,
+   "views": 1180,
    "likes": 15,
    "comments": 1
   },
@@ -352,7 +448,7 @@
    "published_at": "2026-12-30T09:00:15Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1123,
+   "views": 1124,
    "likes": 17,
    "comments": 0
   },
@@ -405,6 +501,18 @@
    "comments": 2
   },
   {
+   "id": "",
+   "video_id": "kro82QLy9Ac",
+   "url": "https://www.youtube.com/shorts/kro82QLy9Ac",
+   "title": "27 décembre 2026",
+   "published_at": "2026-12-29T23:00:35Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 550,
+   "likes": 33,
+   "comments": 2
+  },
+  {
    "id": "202-pause-money",
    "video_id": "oit3SPCrEIM",
    "url": "https://www.youtube.com/shorts/oit3SPCrEIM",
@@ -412,7 +520,7 @@
    "published_at": "2026-12-29T20:45:38Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1796,
+   "views": 1803,
    "likes": 64,
    "comments": 16
   },
@@ -460,7 +568,7 @@
    "published_at": "2026-12-29T08:06:40Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 186,
+   "views": 187,
    "likes": 0,
    "comments": 0
   },
@@ -472,7 +580,7 @@
    "published_at": "2026-12-29T05:30:19Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1133,
+   "views": 1136,
    "likes": 17,
    "comments": 0
   },
@@ -513,28 +621,16 @@
    "comments": 0
   },
   {
-   "id": "215-bot-gear-level-2",
-   "video_id": "Y0vJaYn1F2A",
-   "url": "https://www.youtube.com/shorts/Y0vJaYn1F2A",
-   "title": "Level 2: This Bot Eats 1,000 Calls... Then Mom Calls 😳 #shorts",
-   "published_at": "2026-12-28T13:46:35Z",
+   "id": "146-tomorrow-workload",
+   "video_id": "mvL6OJTCXq4",
+   "url": "https://www.youtube.com/shorts/mvL6OJTCXq4",
+   "title": "Same Calls. Why Is One Side Drowning? 😰 #shorts",
+   "published_at": "2026-12-28T17:15:11Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 82,
-   "likes": 2,
-   "comments": 0
-  },
-  {
-   "id": "216-rice-doubles",
-   "video_id": "myvAU9quVOE",
-   "url": "https://www.youtube.com/shorts/myvAU9quVOE",
-   "title": "1 Grain of Rice Doubles 64 Times: Guess the End 🍚🤯 #shorts",
-   "published_at": "2026-12-28T13:35:09Z",
-   "privacy": "public",
-   "publish_at": "",
-   "views": 290,
+   "views": 26,
    "likes": 1,
-   "comments": 2
+   "comments": 0
   },
   {
    "id": "201-pause-superpower",
@@ -546,7 +642,7 @@
    "publish_at": "",
    "views": 1950,
    "likes": 93,
-   "comments": 25
+   "comments": 26
   },
   {
    "id": "",
@@ -592,7 +688,7 @@
    "published_at": "2026-12-28T08:01:07Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 229,
+   "views": 231,
    "likes": 1,
    "comments": 1
   },
@@ -1132,7 +1228,7 @@
    "published_at": "2026-12-22T20:30:30Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 16,
+   "views": 19,
    "likes": 0,
    "comments": 0
   },
@@ -1197,38 +1293,38 @@
    "comments": 0
   },
   {
-   "id": "010-queue-map",
-   "video_id": "n0G-JPF7kyg",
-   "url": "https://www.youtube.com/shorts/n0G-JPF7kyg",
-   "title": "Why Sales Calls Reach Billing After a Release #shorts",
-   "published_at": "2026-12-22T12:30:02Z",
+   "id": "009-shared-greeting",
+   "video_id": "mSVXUYxfuwY",
+   "url": "https://www.youtube.com/shorts/mSVXUYxfuwY",
+   "title": "Why One Greeting Changed Three Phone Lines #shorts",
+   "published_at": "2026-12-22T10:00:27Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 5,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "126-satisfying-fold",
+   "video_id": "Mofp45_TMdg",
+   "url": "https://www.youtube.com/shorts/Mofp45_TMdg",
+   "title": "Why Callers Repeat Themselves After a Transfer #shorts",
+   "published_at": "2026-12-22T06:33:12Z",
+   "privacy": "public",
+   "publish_at": "",
+   "views": 9,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "127-satisfying-rhythm",
+   "video_id": "OGTzqIjLoSM",
+   "url": "https://www.youtube.com/shorts/OGTzqIjLoSM",
+   "title": "12 Callers Redial at Once: Watch the Line #shorts",
+   "published_at": "2026-12-22T05:28:20Z",
    "privacy": "public",
    "publish_at": "",
    "views": 10,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "009-shared-greeting",
-   "video_id": "mSVXUYxfuwY",
-   "url": "https://www.youtube.com/shorts/mSVXUYxfuwY",
-   "title": "Why One Greeting Changed Three Phone Lines #shorts",
-   "published_at": "2026-12-22T10:00:27Z",
-   "privacy": "public",
-   "publish_at": "",
-   "views": 5,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "009-shared-greeting",
-   "video_id": "mSVXUYxfuwY",
-   "url": "https://www.youtube.com/shorts/mSVXUYxfuwY",
-   "title": "Why One Greeting Changed Three Phone Lines #shorts",
-   "published_at": "2026-12-22T10:00:27Z",
-   "privacy": "public",
-   "publish_at": "",
-   "views": 5,
    "likes": 0,
    "comments": 0
   },
@@ -1336,7 +1432,7 @@
    "published_at": "2026-12-20T12:11:55Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 54,
+   "views": 55,
    "likes": 1,
    "comments": 0
   },
