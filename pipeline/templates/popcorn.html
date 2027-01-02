@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+body{margin:0}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script src="viral.js"></script>
+<script src="three.js"></script>
+<script src="marble3d.js"></script>
+<script>
+// A pan of corn: every kernel pops on a note, flies to a board and becomes one pixel of a picture to guess.
+// Pictures are emoji (Noto, free licence) read at N columns. They grow from the bottom, the dark parts (eyes) come last.
+// data: {cols, q (s per beat), rounds:[{pic, name, up (semitones), at (s), fill (beats until complete), hold (beats), bg, bulb}], tune:[[beats, midi 0=rest]...], bass:[midi per 2 beats]}
+let END,D,R=[],POP,KER,BULB,PANG,FIRE,CAP=0,SND=[],BG=[],O,CC,BOARD;
+const G=52,PY=-21.6,PZ=14;
+function pixels(ch,N){const s=document.createElement('canvas');s.width=s.height=400;const g=s.getContext('2d',{willReadFrequently:true});g.font='300px "Noto Color Emoji"';g.textAlign='center';g.textBaseline='middle';g.fillText(ch,200,215);const d=g.getImageData(0,0,400,400).data;let a=400,b=0,c=400,e=0;for(let j=0;j<400;j++)for(let i=0;i<400;i++)if(d[4*(j*400+i)+3]>128){a=Math.min(a,i);b=Math.max(b,i);c=Math.min(c,j);e=Math.max(e,j)}
+  const S=Math.max(b-a,e-c)+1,k=S/N,nx=Math.round((b-a+1)/k),ny=Math.round((e-c+1)/k),out=[];for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){let q=[0,0,0,0],n=0;for(let v=.1;v<1;v+=.2)for(let u=.1;u<1;u+=.2){const o=4*(Math.min(399,Math.floor(c+(j+v)*k))*400+Math.min(399,Math.floor(a+(i+u)*k))),A=d[o+3]/255;q[0]+=d[o]*A;q[1]+=d[o+1]*A;q[2]+=d[o+2]*A;q[3]+=A;n++}if(q[3]/n>.5)out.push({x:i-(nx-1)/2,y:(ny-1)/2-j,h:(ny-j)/ny,c:[q[0]/q[3]/255,q[1]/q[3]/255,q[2]/q[3]/255]})}return out}
+function cornGeo(){reseed(21);const parts=[],col=[];const P=[],Nn=[],C=[];const bl=[[0,0,.1,.42],[.3,.16,0,.3],[-.28,.2,.02,.32],[.06,.36,-.02,.28],[-.2,-.22,.06,.3],[.25,-.22,.04,.29],[.02,.04,.34,.27]];
+  for(const[X,Y,Z,r]of bl){const g=new T.IcosahedronGeometry(r,1),p=g.attributes.position;const v=V3(0,0,0);for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const n=v.clone().normalize(),w=V3(v.x+X,v.y+Y,v.z+Z);let near=9;for(const q of bl)if(q[0]!==X||q[1]!==Y)near=Math.min(near,Math.hypot(w.x-q[0],w.y-q[1],w.z-q[2])-q[3]);P.push(w.x,w.y,w.z);Nn.push(n.x,n.y,n.z);const ao=mix(.55,1.06,clamp(near/.13+.25));C.push(ao,ao,ao)}}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(Nn,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));return g}
+window.setup=async tl=>{TL=tl;END=tl.duration;D=tl.data;await fonts();await document.fonts.load('60px "Noto Color Emoji"');O=new T.Object3D();CC=new T.Color();
+  stage3d('#333','#222','#111',30);S3.environmentIntensity=.55;BG=D.rounds.map(r=>texture(canvasOf(540,960,(g,w,h)=>{g.fillStyle=r.bg[2];g.fillRect(0,0,w,h);const l=g.createRadialGradient(w/2,h*.47,20,w/2,h*.47,h*.62);l.addColorStop(0,r.bg[0]);l.addColorStop(.5,r.bg[1]);l.addColorStop(1,r.bg[2]);g.fillStyle=l;g.fillRect(0,0,w,h)})));
+  D.rounds.forEach((r,k)=>{reseed(900+k*17);const px=pixels(r.pic,D.cols),o={...r,px,t0:r.at,notes:[]};
+    for(const p of px){const L=.3*p.c[0]+.59*p.c[1]+.11*p.c[2];p.key=.62*p.h+.38*rnd()+(L<(r.dark??.3)?.55:0);p.r1=rnd();p.r2=rnd();p.r3=rnd();const m=Math.max(...p.c),n=Math.min(...p.c);p.c=p.c.map(v=>clamp(L+(v-L)*1.18));CC.setRGB(...p.c,T.SRGBColorSpace);p.lin=[CC.r,CC.g,CC.b]}px.sort((a,b)=>a.key-b.key);
+    // the pops share the notes: few at first, a storm at the end
+    let b=0;const Q=r.q||D.q,tune=r.tune||D.tune;for(const[d,m]of tune){if(m)o.notes.push({t:r.at+b*Q,d,m:m+(r.up||0),b});b+=d}o.full=r.at+r.fill*Q;o.Q=Q;
+    const nn=o.notes.filter(n=>n.b<r.fill),curve=n=>Math.pow(clamp((n.b+n.d)/r.fill),r.pow||1.75);let i=0;nn.forEach((n,j)=>{const to=j===nn.length-1?px.length:Math.max(i+1,Math.round(px.length*curve(n)));const c=to-i;for(let q=0;i<to;i++,q++){px[i].t=n.t+(q?n.d*Q*.92*Math.pow(q/c,1):0)}n.c=c});
+    o.fall=o.full+r.hold*Q;
+    // where the kernels wait in the pan
+    const np=px.length;px.forEach((p,i)=>{const a=rnd()*TAU,rr=8.7*Math.sqrt(rnd());p.kx=rr*Math.cos(a);p.kz=rr*Math.sin(a);p.ky=.35+(1-rr/8.6)*1.1*p.r1+.25*p.r2;p.air=.78+.22*p.r2;p.land=p.t+p.air;p.out=o.fall+.5*(1-p.h)*0+.38*p.h+.16*p.r1});o.last=Math.max(...px.map(p=>p.land));R.push(o);CAP=Math.max(CAP,np)});
+  POP=new T.InstancedMesh(cornGeo(),new T.MeshStandardMaterial({vertexColors:true,roughness:.62}),CAP*2+10);KER=new T.InstancedMesh(new T.SphereGeometry(.42,10,8),new T.MeshStandardMaterial({color:'#FFFFFF',roughness:.25}),CAP*2+10);for(const m of[POP,KER]){m.frustumCulled=false;m.setColorAt(0,CC);S3.add(m)}
+  // board with cinema bulbs
+  const rr=(w,h,r)=>{const s=new T.Shape();s.moveTo(-w/2+r,-h/2);s.lineTo(w/2-r,-h/2);s.absarc(w/2-r,-h/2+r,r,-Math.PI/2,0);s.lineTo(w/2,h/2-r);s.absarc(w/2-r,h/2-r,r,0,Math.PI/2);s.lineTo(-w/2+r,h/2);s.absarc(-w/2+r,h/2-r,r,Math.PI/2,Math.PI);s.lineTo(-w/2,-h/2+r);s.absarc(-w/2+r,-h/2+r,r,Math.PI,Math.PI*1.5);return s};
+  const H=D.cols+1.6;BOARD=new T.Group();const fr=new T.Mesh(new T.ExtrudeGeometry(rr(H+2.6,H+2.6,2.6),{depth:1,bevelSize:.2,bevelThickness:.2}),new T.MeshStandardMaterial({color:'#C2182B',roughness:.35}));fr.position.z=-2.1;const pl=new T.Mesh(new T.ShapeGeometry(rr(H,H,1.6)),new T.MeshStandardMaterial({color:'#FFFFFF',roughness:.9,map:texture(canvasOf(1056,1056,(g,w)=>{g.fillStyle='#1A1420';g.fillRect(0,0,w,w)}))}));pl.material.map=null;pl.material.color.set('#17121F');pl.position.z=-.85;BOARD.add(fr,pl);S3.add(BOARD);
+  const dots=new T.InstancedMesh(new T.CircleGeometry(.13,10),new T.MeshBasicMaterial({color:'#3A3148'}),D.cols*D.cols);let q=0;for(let i=0;i<D.cols;i++)for(let j=0;j<D.cols;j++){O.position.set(i-(D.cols-1)/2,j-(D.cols-1)/2,-.8);O.updateMatrix();dots.setMatrixAt(q++,O.matrix)}BOARD.add(dots);
+  const n=15;BULB=new T.InstancedMesh(new T.SphereGeometry(.36,14,10),new T.MeshBasicMaterial(),n*4);for(let i=0;i<n*4;i++){const s=Math.floor(i/n),u=-H/2-.65+(H+1.3)*((i%n)+.5)/n,p=H/2+.68;O.position.set(...[[u,p],[p,-u],[-u,-p],[-p,u]][s],-.75);O.updateMatrix();BULB.setMatrixAt(i,O.matrix);BULB.setColorAt(i,CC)}BOARD.add(BULB);
+  // the pan
+  PANG=new T.Group();const ir=new T.MeshStandardMaterial({color:'#2B2F3A',roughness:.38,metalness:.75,side:T.DoubleSide}),pr=[[0,0],[9.2,0],[10.3,.5],[11.6,3.1],[12.2,3.3],[12.2,3.05],[11.9,2.9],[10.7,.2],[9.6,-.5],[0,-.5]].map(p=>new T.Vector2(...p));PANG.add(new T.Mesh(new T.LatheGeometry(pr,80),ir));PANG.position.set(0,PY,PZ);PANG.rotation.x=.42;S3.add(PANG);
+  FIRE=new T.PointLight('#FF7A1F',300,40,1.6);FIRE.position.set(0,PY-3,PZ+9);S3.add(FIRE);
+  CAM.position.set(0,2.5,118);CAM.lookAt(0,-2.5,0);
+  sound();window.info={px:R.map(r=>r.pic+r.px.length).join(' '),last:R.map(r=>+(r.last-r.full).toFixed(2)),falls:R.map(r=>+r.fall.toFixed(2)),full:R.map(r=>+r.full.toFixed(2))};window.setTime(0)};
+function sound(){const s=(t,kind,o)=>{if(t>=0&&t<END)SND.push({t,kind,...o})};s(0,'pad',{gain:0});
+  R.forEach((r,k)=>{for(const n of r.notes){s(n.t,'note',{midi:n.m,gain:.3});s(n.t,'piano',{midi:n.m-12,gain:.14,len:.5});s(n.t,'pop',{midi:60,gain:.3})}
+    let last=0;r.px.forEach((p,i)=>{if(p.t-last>.034){last=p.t;s(p.t,'pop',{midi:56+Math.floor(p.r1*22),gain:.1+.09*p.r2,pan:(p.r3-.5)*1.4});if(i%2)s(p.t,'crack',{gain:.05,pan:(p.r3-.5)*1.4})}});
+    const bs=r.bass||D.bass;bs.forEach((m,i)=>{for(let j=0;j<4;j++){const t=r.at+(i*2+j*.5)*r.Q;j%2?[12,16,19].forEach(c=>s(t,'piano',{midi:m+(r.up||0)+c,gain:.055,len:.22})):s(t,'piano',{midi:m+(r.up||0)+(j?7:0),gain:.28,len:.5})}});
+    const e=r.last;s(e,'boom',{gain:.35});[0,4,7,12,16].forEach((c,j)=>s(e+.07*j,'bell',{midi:79+(r.up||0)+c,gain:.14,pan:(j-2)*.3}));
+    if(k<R.length-1){const f=r.fall;s(f,'whoosh',{gain:.45});for(let j=0;j<26;j++)s(f+.25+j*.022,'click',{gain:.12+.1*rnd(),pan:rnd()-.5});for(let j=0;j<14;j++)s(f+.15+j*.045,'note',{midi:91+(r.up||0)-j*2,gain:.08})}})}
+window.sounds=()=>SND;
+window.setTime=t=>{let k=0;R.forEach((r,i)=>{if(t>=r.at-.75)k=i});const r=R[k],prev=R[k-1];S3.background=BG[t<r.at-.3&&prev?k-1:k];
+  let n=0,m=0;const th=.42,ct=Math.cos(th),st=Math.sin(th);const pan=(X,Y,Z)=>[X,PY+Y*ct-Z*st,PZ+Y*st+Z*ct];let hot=0;
+  const put=(M,i,X,Y,Z,s,a,b,c,col,w=0)=>{O.position.set(X,Y,Z);O.rotation.set(a,b,c);O.scale.set(s*(M===KER?.8:1),s*(M===KER?1.15:1),s);O.updateMatrix();M.setMatrixAt(i,O.matrix);M.setColorAt(i,CC.setRGB(mix(col[0],1,w),mix(col[1],1,w),mix(col[2],1,w)))};
+  const KC=[.95,.42,.03],prog=clamp((t-r.at)/(r.full-r.at));
+  for(const q of[prev,r]){if(!q)continue;const rev=t-q.last,isR=q===r;for(let i=0;i<q.px.length;i++){const p=q.px[i];
+    if(t<p.t){if(!isR)continue;const d=r.at-.72+.5*p.r1*.9,u=t-d;const[X,Y,Z]=pan(p.kx,p.ky,p.kz);if(k===0||u>.34){const ji=prog*.16*Math.abs(Math.sin(t*38+i*2.1)),late=clamp(1-(p.t-t)/.5);put(KER,m++,X,Y+ji+late*.25*Math.abs(Math.sin(t*50+i)),Z,.92,p.r1*6,p.r2*6,p.r3*6,KC,.35*late)}else if(u>-.1){const v=.34-u;put(KER,m++,X+p.kx*.1*v,Y+v*95,Z,.92,t*9+i,t*7,0,KC)}continue}
+    if(t>p.out){const v=t-p.out;const Y=p.y+7*v-62*v*v;if(Y<-44)continue;put(POP,n++,p.x+(p.r1-.5)*9*v,Y,1+9*v,1.12,v*6*(p.r2-.5),v*5,v*7*(p.r3-.5),p.lin);continue}
+    const u=(t-p.t)/p.air;if(u<1){const[X,Y,Z]=pan(p.kx,p.ky,p.kz),e=u,top=10+6*p.r3;const yy=mix(Y,p.y,1-Math.pow(1-e,2.1))+0,xx=mix(X,p.x,smooth(e)*.6+.4*e),zz=mix(Z,0,e)+Math.sin(Math.PI*e)*(9+9*p.r1);const g=Math.min(1,(t-p.t)/.09),sc=(1.12+.75*Math.sin(Math.PI*clamp(e*1.05)))*(.35+.65*g)*(1+.35*Math.exp(-Math.pow((t-p.t-.09)/.05,2)));put(POP,n++,xx,yy,zz,sc,(1-e)*(5*p.r1+4),(1-e)*(6*p.r2-3),p.r3*6+(1-e)*5,p.lin,.8*(1-clamp(e*2.2)))}
+    else{const v=t-p.land,b=Math.exp(-v*9)*Math.cos(v*30),wave=rev>0?Math.exp(-Math.pow((rev*26-Math.hypot(p.x,p.y+14))/4.5,2)):0,hop=rev>.9?Math.abs(Math.sin((t-q.last)*Math.PI/q.Q/1))*.35:0;put(POP,n++,p.x,p.y+hop*(rev>.9?1:0),.2+1.1*b+5*wave,1.13*(1+.28*b+.5*wave),p.r1*.9-.45,p.r2*.9-.45,p.r3*6,p.lin,.45*Math.max(0,Math.exp(-v*12))+.14*wave)}}}
+  POP.count=n;KER.count=m;for(const M of[POP,KER])if(M.instanceMatrix){M.instanceMatrix.needsUpdate=true;if(M.instanceColor)M.instanceColor.needsUpdate=true}
+  const beat=(t-r.at)/r.Q,bi=Math.floor(beat),won=t>r.last&&t<r.fall;for(let i=0;i<BULB.count;i++){const on=won?(i+Math.floor(t*12))%2===0:(i+bi)%3===0;CC.set(on?r.bulb:blend(r.bulb,'#1A0A0A',.78));BULB.setColorAt(i,CC)}BULB.instanceColor.needsUpdate=true;
+  const sh=prog>0&&prog<1?.18*prog*prog:0;PANG.position.x=sh*Math.sin(t*71);PANG.position.y=PY+sh*Math.cos(t*63);FIRE.intensity=(260+700*prog*prog)*(1+.15*Math.sin(t*31)+.1*Math.sin(t*53));
+  const w=t-r.last,zz=w>0&&t<r.fall+.3?smooth(w/.4)*(1-ramp(t,r.fall-.1,.35)):0;CAM.position.set(3.2*Math.sin(t*.55),2.5+1.2*Math.sin(t*.4),118-5*zz);CAM.lookAt(0,mix(-2.5,-1.2,zz),0);
+  shoot(.3);veil(470);if(k===R.length-1&&w>0)confetti(w,90);
+  const pc=Math.round(100*r.px.reduce((a,p)=>a+(t>=p.land?1:0),0)/r.px.length),la=r.name&&t>r.last&&t<r.fall+.2;
+  if(!r.quiet||t<r.at){const X=540,Y=1822;x.fillStyle='rgba(8,8,18,.72)';x.beginPath();x.roundRect(X-400,Y-27,800,54,27);x.fill();if(pc>2){x.fillStyle=r.bulb;x.beginPath();x.roundRect(X-394,Y-21,Math.max(42,788*pc/100),42,21);x.fill()}txt(`${pc}%`,X,Y+2,34,{color:pc>52?'#1A1020':'#FFFFFF'})}
+  shout(t,235,100)};
+</script></html>

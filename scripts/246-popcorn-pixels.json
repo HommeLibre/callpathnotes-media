@@ -1,0 +1,546 @@
+{
+ "id": "246-popcorn-pixels",
+ "title": "Every popcorn pop is one pixel: guess the animal",
+ "series": "The machine",
+ "episode": "",
+ "template": "popcorn.html",
+ "webgl": true,
+ "oneOff": true,
+ "voice": false,
+ "fps": 60,
+ "seconds": 60.0,
+ "data": {
+  "cols": 32,
+  "q": 0.37,
+  "tune": [
+   [
+    1,
+    79
+   ],
+   [
+    0.5,
+    0
+   ],
+   [
+    0.5,
+    74
+   ],
+   [
+    1,
+    79
+   ],
+   [
+    0.5,
+    0
+   ],
+   [
+    0.5,
+    74
+   ],
+   [
+    0.5,
+    79
+   ],
+   [
+    0.5,
+    74
+   ],
+   [
+    0.5,
+    79
+   ],
+   [
+    0.5,
+    83
+   ],
+   [
+    1,
+    86
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    84
+   ],
+   [
+    0.5,
+    0
+   ],
+   [
+    0.5,
+    81
+   ],
+   [
+    1,
+    84
+   ],
+   [
+    0.5,
+    0
+   ],
+   [
+    0.5,
+    81
+   ],
+   [
+    0.5,
+    84
+   ],
+   [
+    0.5,
+    81
+   ],
+   [
+    0.5,
+    78
+   ],
+   [
+    0.5,
+    81
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0.5,
+    79
+   ],
+   [
+    0.5,
+    79
+   ],
+   [
+    1.5,
+    79
+   ],
+   [
+    0.5,
+    83
+   ],
+   [
+    0.5,
+    81
+   ],
+   [
+    0.5,
+    79
+   ],
+   [
+    0.5,
+    79
+   ],
+   [
+    0.5,
+    78
+   ],
+   [
+    1.5,
+    78
+   ],
+   [
+    0.5,
+    81
+   ],
+   [
+    0.5,
+    84
+   ],
+   [
+    0.5,
+    78
+   ],
+   [
+    0.5,
+    81
+   ],
+   [
+    0.5,
+    79
+   ],
+   [
+    1.5,
+    79
+   ],
+   [
+    0.5,
+    83
+   ],
+   [
+    0.5,
+    81
+   ],
+   [
+    0.5,
+    79
+   ],
+   [
+    0.5,
+    79
+   ],
+   [
+    0.5,
+    78
+   ],
+   [
+    1.5,
+    78
+   ],
+   [
+    0.5,
+    81
+   ],
+   [
+    0.5,
+    84
+   ],
+   [
+    0.5,
+    78
+   ],
+   [
+    1,
+    79
+   ],
+   [
+    3,
+    0
+   ]
+  ],
+  "bass": [
+   43,
+   43,
+   43,
+   43,
+   50,
+   50,
+   50,
+   50,
+   43,
+   43,
+   50,
+   50,
+   43,
+   43,
+   50,
+   50,
+   43
+  ],
+  "rounds": [
+   {
+    "pic": "🐸",
+    "name": "FROG",
+    "up": 0,
+    "at": -1.48,
+    "pow": 1.45,
+    "fill": 28,
+    "hold": 6.3,
+    "bg": [
+     "#1E7A5A",
+     "#0D3B34",
+     "#051512"
+    ],
+    "bulb": "#FFD23F"
+   },
+   {
+    "pic": "🐼",
+    "name": "PANDA",
+    "up": 2,
+    "at": 11.84,
+    "pow": 1.75,
+    "fill": 28,
+    "hold": 6.3,
+    "bg": [
+     "#8A2C68",
+     "#3A1432",
+     "#12060F"
+    ],
+    "bulb": "#FF8AD0"
+   },
+   {
+    "pic": "🦊",
+    "name": "FOX",
+    "up": -2,
+    "at": 25.16,
+    "pow": 1.75,
+    "fill": 28,
+    "hold": 6.3,
+    "bg": [
+     "#3552B8",
+     "#18245A",
+     "#070A18"
+    ],
+    "bulb": "#5CC8FF"
+   },
+   {
+    "pic": "🦁",
+    "name": "LION",
+    "up": 3,
+    "at": 38.48,
+    "pow": 1.75,
+    "fill": 28,
+    "hold": 6.3,
+    "bg": [
+     "#8A4A1E",
+     "#3C1D10",
+     "#120806"
+    ],
+    "bulb": "#FFC02E"
+   },
+   {
+    "pic": "❤️",
+    "name": "",
+    "up": 0,
+    "at": 51.8,
+    "q": 0.3,
+    "fill": 10,
+    "hold": 60,
+    "pow": 1.1,
+    "tune": [
+     [
+      0.5,
+      79
+     ],
+     [
+      0.5,
+      83
+     ],
+     [
+      0.5,
+      86
+     ],
+     [
+      0.5,
+      91
+     ],
+     [
+      0.5,
+      79
+     ],
+     [
+      0.5,
+      83
+     ],
+     [
+      0.5,
+      86
+     ],
+     [
+      0.5,
+      91
+     ],
+     [
+      1,
+      91
+     ],
+     [
+      0.5,
+      79
+     ],
+     [
+      0.5,
+      83
+     ],
+     [
+      0.5,
+      86
+     ],
+     [
+      0.5,
+      91
+     ],
+     [
+      1,
+      95
+     ],
+     [
+      1,
+      79
+     ],
+     [
+      1,
+      83
+     ],
+     [
+      1,
+      86
+     ],
+     [
+      1,
+      83
+     ],
+     [
+      1,
+      79
+     ],
+     [
+      1,
+      83
+     ],
+     [
+      1,
+      86
+     ],
+     [
+      1,
+      91
+     ],
+     [
+      1,
+      79
+     ],
+     [
+      1,
+      83
+     ],
+     [
+      1,
+      86
+     ],
+     [
+      1,
+      91
+     ],
+     [
+      2,
+      95
+     ]
+    ],
+    "bass": [
+     43,
+     43,
+     43,
+     43,
+     43,
+     43,
+     43,
+     43,
+     43,
+     43,
+     43,
+     43,
+     43
+    ],
+    "bg": [
+     "#B0284A",
+     "#4A1026",
+     "#16050C"
+    ],
+    "bulb": "#FFD23F",
+    "quiet": true
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "at": 0,
+   "say": "Each POP is one pixel",
+   "caption": "Each POP|*is one pixel*"
+  },
+  {
+   "at": 2.6,
+   "say": "Guess the ANIMAL",
+   "caption": "Guess the|*ANIMAL*"
+  },
+  {
+   "at": 5.6,
+   "say": "Got it already?",
+   "caption": "Got it|*already?*"
+  },
+  {
+   "at": 9.51,
+   "say": "FROG! Too easy",
+   "caption": "*FROG!*|Too easy"
+  },
+  {
+   "at": 11.47,
+   "say": "Level 2 Who is this?",
+   "caption": "Level 2|*Who is this?*"
+  },
+  {
+   "at": 16.65,
+   "say": "Say it out loud",
+   "caption": "Say it|*out loud*"
+  },
+  {
+   "at": 22.83,
+   "say": "PANDA!",
+   "caption": "*PANDA!*"
+  },
+  {
+   "at": 24.79,
+   "say": "Level 3 HARDER",
+   "caption": "Level 3|*HARDER*"
+  },
+  {
+   "at": 29.97,
+   "say": "Cat? Dog? Look again",
+   "caption": "Cat? Dog?|*Look again*"
+  },
+  {
+   "at": 36.15,
+   "say": "FOX!",
+   "caption": "*FOX!*"
+  },
+  {
+   "at": 38.11,
+   "say": "Level 4 Be FAST",
+   "caption": "Level 4|*Be FAST*"
+  },
+  {
+   "at": 42.92,
+   "say": "Last chance to guess",
+   "caption": "Last chance|*to guess*"
+  },
+  {
+   "at": 49.47,
+   "say": "LION! King of corn",
+   "caption": "*LION!*|King of corn"
+  },
+  {
+   "at": 51.43,
+   "say": "How many did you get?",
+   "caption": "How many|*did you get?*"
+  },
+  {
+   "at": 56.2,
+   "say": "0, 1, 2, 3, 4? Be honest",
+   "caption": "0, 1, 2, 3, 4?|*Be honest*"
+  }
+ ],
+ "follow": "You pick the next animal.|Follow!",
+ "followAt": 56.7,
+ "followY": 1725,
+ "post": {
+  "linkedin": "Every kernel pops, flies and becomes one pixel. Four animals to guess.\n\nComputer animation.\n\n#Animation #Design #Satisfying",
+  "youtube": {
+   "title": "Every POP Is a Pixel 🍿 Guess the Animal Before 100% #shorts",
+   "description": "Every kernel in this pan pops on a note, flies to the board and becomes one pixel. Four animals appear, one popcorn at a time. Can you name each one before 100%?\n\nHow many did you get, 0 to 4? Tell us in the comments, with the animal you want next.\n\nSubscribe: you pick the next animal.\n\nMusic: Eine kleine Nachtmusik by Wolfgang Amadeus Mozart (public domain), arranged and synthesised by Call Path Notes. Pictures from Noto Emoji. Computer animation.\n\n#satisfying #popcorn #guess #oddlysatisfying #Shorts",
+   "tags": [
+    "satisfying",
+    "oddly satisfying",
+    "popcorn",
+    "guess the animal",
+    "guess the emoji",
+    "pixel art",
+    "quiz",
+    "brain test",
+    "simulation",
+    "3d animation",
+    "asmr",
+    "satisfying video",
+    "mozart",
+    "animals",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "Every POP is one pixel 🍿 Guess the animal before 100% 👀 Level 4 is fast! How many did you get, 0 to 4? Comment your score and follow: you pick the next animal 👇 Computer animation. #satisfying #popcorn #guess #quiz #oddlysatisfying"
+ }
+}
