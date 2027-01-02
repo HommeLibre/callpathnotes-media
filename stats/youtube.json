@@ -1,11 +1,11 @@
 {
- "collected_at": "2027-01-01T23:49:31+01:00",
+ "collected_at": "2027-01-02T06:25:45+01:00",
  "channel": {
   "id": "UC8ZPdptQ0vMn690rjvIcy9Q",
   "title": "Call Path Notes",
-  "subscribers": 38,
+  "subscribers": 40,
   "views": 33365,
-  "videos": 111
+  "videos": 112
  },
  "videos": [
   {
@@ -16,7 +16,7 @@
    "published_at": "2027-01-01T19:30:29Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 3,
+   "views": 22,
    "likes": 0,
    "comments": 0
   },
@@ -28,9 +28,9 @@
    "published_at": "2027-01-01T18:52:40Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 176,
-   "likes": 5,
-   "comments": 0
+   "views": 293,
+   "likes": 7,
+   "comments": 1
   },
   {
    "id": "242-tables-close-the-hole",
@@ -40,8 +40,8 @@
    "published_at": "2027-01-01T18:44:05Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 300,
-   "likes": 2,
+   "views": 1009,
+   "likes": 5,
    "comments": 0
   },
   {
@@ -52,7 +52,7 @@
    "published_at": "2027-01-01T17:15:36Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1,
+   "views": 4,
    "likes": 0,
    "comments": 0
   },
@@ -64,8 +64,8 @@
    "published_at": "2027-01-01T14:46:33Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 955,
-   "likes": 23,
+   "views": 1052,
+   "likes": 24,
    "comments": 0
   },
   {
@@ -76,8 +76,8 @@
    "published_at": "2027-01-01T14:32:43Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1236,
-   "likes": 19,
+   "views": 1323,
+   "likes": 21,
    "comments": 0
   },
   {
@@ -88,7 +88,7 @@
    "published_at": "2027-01-01T11:15:18Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 8,
+   "views": 14,
    "likes": 0,
    "comments": 0
   },
@@ -100,8 +100,8 @@
    "published_at": "2027-01-01T08:25:38Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 136,
-   "likes": 3,
+   "views": 159,
+   "likes": 4,
    "comments": 1
   },
   {
@@ -112,7 +112,7 @@
    "published_at": "2027-01-01T08:09:27Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 107,
+   "views": 108,
    "likes": 1,
    "comments": 0
   },
@@ -124,7 +124,7 @@
    "published_at": "2027-01-01T08:06:56Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 921,
+   "views": 937,
    "likes": 11,
    "comments": 0
   },
@@ -136,7 +136,7 @@
    "published_at": "2026-12-31T20:45:20Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 14,
+   "views": 15,
    "likes": 1,
    "comments": 0
   },
@@ -160,7 +160,7 @@
    "published_at": "2026-12-31T20:05:44Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 27,
+   "views": 29,
    "likes": 0,
    "comments": 0
   },
@@ -172,7 +172,7 @@
    "published_at": "2026-12-31T19:30:21Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 19,
+   "views": 20,
    "likes": 0,
    "comments": 0
   },
@@ -184,7 +184,7 @@
    "published_at": "2026-12-31T17:15:27Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 9,
+   "views": 10,
    "likes": 0,
    "comments": 0
   },
@@ -196,7 +196,7 @@
    "published_at": "2026-12-31T11:15:06Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 25,
+   "views": 27,
    "likes": 1,
    "comments": 0
   },
@@ -220,8 +220,8 @@
    "published_at": "2026-12-31T08:19:39Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 600,
-   "likes": 15,
+   "views": 610,
+   "likes": 16,
    "comments": 8
   },
   {
@@ -232,7 +232,7 @@
    "published_at": "2026-12-31T07:48:53Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 36,
+   "views": 37,
    "likes": 1,
    "comments": 0
   },
@@ -244,7 +244,7 @@
    "published_at": "2026-12-31T07:46:47Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 81,
+   "views": 82,
    "likes": 1,
    "comments": 0
   },
@@ -256,7 +256,7 @@
    "published_at": "2026-12-31T07:43:53Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 226,
+   "views": 239,
    "likes": 2,
    "comments": 0
   },
@@ -268,7 +268,7 @@
    "published_at": "2026-12-31T05:29:49Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1147,
+   "views": 1150,
    "likes": 8,
    "comments": 1
   },
@@ -280,8 +280,8 @@
    "published_at": "2026-12-30T20:45:16Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1645,
-   "likes": 50,
+   "views": 1661,
+   "likes": 51,
    "comments": 12
   },
   {
@@ -316,7 +316,7 @@
    "published_at": "2026-12-30T15:12:14Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1159,
+   "views": 1168,
    "likes": 15,
    "comments": 1
   },
@@ -352,7 +352,7 @@
    "published_at": "2026-12-30T09:00:15Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1118,
+   "views": 1123,
    "likes": 17,
    "comments": 0
   },
@@ -376,7 +376,7 @@
    "published_at": "2026-12-30T08:13:26Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 2249,
+   "views": 2251,
    "likes": 57,
    "comments": 11
   },
@@ -412,7 +412,7 @@
    "published_at": "2026-12-29T20:45:38Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1794,
+   "views": 1796,
    "likes": 64,
    "comments": 16
   },
@@ -472,7 +472,7 @@
    "published_at": "2026-12-29T05:30:19Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1125,
+   "views": 1133,
    "likes": 17,
    "comments": 0
   },
@@ -496,7 +496,7 @@
    "published_at": "2026-12-28T19:40:35Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1983,
+   "views": 1984,
    "likes": 35,
    "comments": 7
   },
@@ -545,8 +545,8 @@
    "privacy": "public",
    "publish_at": "",
    "views": 1950,
-   "likes": 94,
-   "comments": 26
+   "likes": 93,
+   "comments": 25
   },
   {
    "id": "",
@@ -616,7 +616,7 @@
    "published_at": "2026-12-27T19:34:56Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1682,
+   "views": 1684,
    "likes": 9,
    "comments": 0
   },
@@ -760,7 +760,7 @@
    "published_at": "2026-12-26T19:00:47Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 1477,
+   "views": 1478,
    "likes": 4,
    "comments": 0
   },
@@ -892,7 +892,7 @@
    "published_at": "2026-12-25T02:59:52Z",
    "privacy": "public",
    "publish_at": "",
-   "views": 7,
+   "views": 9,
    "likes": 1,
    "comments": 0
   },
