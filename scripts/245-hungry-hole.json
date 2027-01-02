@@ -1,0 +1,934 @@
+{
+ "id": "245-hungry-hole",
+ "title": "A hungry hole eats everything, from a button to the Sun",
+ "series": "The machine",
+ "episode": "",
+ "template": "hole.html",
+ "webgl": true,
+ "oneOff": true,
+ "voice": false,
+ "fps": 60,
+ "seconds": 60,
+ "data": {
+  "song": [
+   [
+    1,
+    76
+   ],
+   [
+    0.5,
+    71
+   ],
+   [
+    0.5,
+    72
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    0.5,
+    72
+   ],
+   [
+    0.5,
+    71
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    0.5,
+    69
+   ],
+   [
+    0.5,
+    72
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    0.5,
+    74
+   ],
+   [
+    0.5,
+    72
+   ],
+   [
+    1.5,
+    71
+   ],
+   [
+    0.5,
+    72
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    1,
+    72
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    2,
+    69
+   ],
+   [
+    0.5,
+    0
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    0.5,
+    77
+   ],
+   [
+    1,
+    81
+   ],
+   [
+    0.5,
+    79
+   ],
+   [
+    0.5,
+    77
+   ],
+   [
+    1.5,
+    76
+   ],
+   [
+    0.5,
+    72
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    0.5,
+    74
+   ],
+   [
+    0.5,
+    72
+   ],
+   [
+    1,
+    71
+   ],
+   [
+    0.5,
+    71
+   ],
+   [
+    0.5,
+    72
+   ],
+   [
+    1,
+    74
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    1,
+    72
+   ],
+   [
+    1,
+    69
+   ],
+   [
+    2,
+    69
+   ],
+   [
+    2,
+    76
+   ],
+   [
+    2,
+    72
+   ],
+   [
+    2,
+    74
+   ],
+   [
+    2,
+    71
+   ],
+   [
+    2,
+    72
+   ],
+   [
+    2,
+    69
+   ],
+   [
+    2,
+    68
+   ],
+   [
+    2,
+    71
+   ],
+   [
+    2,
+    76
+   ],
+   [
+    2,
+    72
+   ],
+   [
+    2,
+    74
+   ],
+   [
+    2,
+    71
+   ],
+   [
+    1,
+    72
+   ],
+   [
+    1,
+    76
+   ],
+   [
+    2,
+    81
+   ],
+   [
+    4,
+    80
+   ]
+  ],
+  "parts": [
+   {
+    "from": 0,
+    "to": 38,
+    "q": 0.38,
+    "up": 0,
+    "bass": [
+     52,
+     52,
+     57,
+     57,
+     52,
+     52,
+     57,
+     57,
+     50,
+     50,
+     48,
+     48,
+     52,
+     52,
+     57,
+     57
+    ]
+   },
+   {
+    "from": 0,
+    "to": 38,
+    "q": 0.35,
+    "up": 0,
+    "bass": [
+     52,
+     52,
+     57,
+     57,
+     52,
+     52,
+     57,
+     57,
+     50,
+     50,
+     48,
+     48,
+     52,
+     52,
+     57,
+     57
+    ]
+   },
+   {
+    "from": 38,
+    "to": 54,
+    "q": 0.32,
+    "up": 0,
+    "bass": [
+     57,
+     57,
+     52,
+     52,
+     57,
+     57,
+     52,
+     52,
+     57,
+     57,
+     52,
+     52,
+     57,
+     57,
+     52,
+     52
+    ]
+   },
+   {
+    "from": 0,
+    "to": 38,
+    "q": 0.27,
+    "up": 0,
+    "bass": [
+     52,
+     52,
+     57,
+     57,
+     52,
+     52,
+     57,
+     57,
+     50,
+     50,
+     48,
+     48,
+     52,
+     52,
+     57,
+     57
+    ]
+   },
+   {
+    "from": 0,
+    "to": 38,
+    "q": 0.235,
+    "up": 12,
+    "bass": [
+     52,
+     52,
+     57,
+     57,
+     52,
+     52,
+     57,
+     57,
+     50,
+     50,
+     48,
+     48,
+     52,
+     52,
+     57,
+     57
+    ]
+   }
+  ],
+  "grow": 0.515,
+  "size0": 0.015,
+  "eat": 49.29,
+  "burp": 52.59,
+  "seed": 77,
+  "menu": [
+   [
+    0,
+    2.2,
+    "button"
+   ],
+   [
+    0.3,
+    2.6,
+    "coin",
+    [
+     "#F2B01E"
+    ]
+   ],
+   [
+    0.6,
+    3.2,
+    "dice"
+   ],
+   [
+    0.6,
+    3.2,
+    "candy"
+   ],
+   [
+    1.8,
+    4.6,
+    "strawberry",
+    [
+     "#FF2F45"
+    ]
+   ],
+   [
+    2.2,
+    5,
+    "cookie",
+    [
+     "#D9964A"
+    ]
+   ],
+   [
+    2.4,
+    5.4,
+    "egg"
+   ],
+   [
+    3,
+    5.8,
+    "donut",
+    [
+     "#FF6FC4",
+     "#7A4426",
+     "#22C3DD"
+    ]
+   ],
+   [
+    3.2,
+    6,
+    "duck",
+    [
+     "#FFD02B"
+    ]
+   ],
+   [
+    3.2,
+    5.8,
+    "apple",
+    [
+     "#E5202F"
+    ]
+   ],
+   [
+    3.4,
+    6,
+    "cupcake",
+    [
+     "#FF6FC4",
+     "#22C3DD",
+     "#FFC928"
+    ]
+   ],
+   [
+    3.8,
+    6.6,
+    "mug"
+   ],
+   [
+    5,
+    7.8,
+    "ball",
+    [
+     "#FF3B4E",
+     "#35D07F"
+    ]
+   ],
+   [
+    5.4,
+    8,
+    "melon",
+    [
+     "#1F7A37"
+    ]
+   ],
+   [
+    6,
+    8.8,
+    "bear",
+    [
+     "#B5713A",
+     "#FF9DC8",
+     "#E8C48A"
+    ]
+   ],
+   [
+    7,
+    10,
+    "cone",
+    [
+     "#FF7420"
+    ]
+   ],
+   [
+    7.4,
+    10,
+    "chair"
+   ],
+   [
+    7.6,
+    10.4,
+    "barrel",
+    [
+     "#B5713A"
+    ]
+   ],
+   [
+    9,
+    12,
+    "cow",
+    [
+     "#FFFFFF"
+    ]
+   ],
+   [
+    10.4,
+    13.6,
+    "car"
+   ],
+   [
+    11,
+    15,
+    "tree",
+    [
+     "#2FA84F",
+     "#3DBB55",
+     "#1F8F4A",
+     "#7CC243"
+    ]
+   ],
+   [
+    11,
+    16,
+    "pine",
+    [
+     "#2FA84F",
+     "#3DBB55",
+     "#1F8F4A",
+     "#7CC243"
+    ]
+   ],
+   [
+    12.4,
+    15,
+    "bus",
+    [
+     "#FFC21F"
+    ]
+   ],
+   [
+    12.6,
+    16.4,
+    "house",
+    [
+     "#E5533D",
+     "#2F7BFF",
+     "#FF8A2B",
+     "#7E5BD6"
+    ]
+   ],
+   [
+    13.4,
+    16.6,
+    "barn",
+    [
+     "#D1342F"
+    ]
+   ],
+   [
+    14,
+    17.4,
+    "mill",
+    [
+     "#E5533D",
+     "#2F7BFF"
+    ]
+   ],
+   [
+    14.4,
+    18,
+    "light",
+    [
+     "#E5342F"
+    ]
+   ],
+   [
+    15.6,
+    20,
+    "block",
+    [
+     "#F2765B",
+     "#4FA3D9",
+     "#F2C14E",
+     "#7BC8A4",
+     "#C287E8"
+    ]
+   ],
+   [
+    16,
+    19.5,
+    "wheel",
+    [
+     "#FF3B4E",
+     "#A04BFF"
+    ]
+   ],
+   [
+    17.4,
+    22.6,
+    "tower",
+    [
+     "#2E6BD6",
+     "#7E5BD6",
+     "#1FA3A3",
+     "#E0567A"
+    ]
+   ],
+   [
+    18.4,
+    22,
+    "pyramid",
+    [
+     "#EBC06A"
+    ]
+   ],
+   [
+    21.5,
+    28,
+    "mount",
+    [
+     "#AAAAAA",
+     "#BBBBBB",
+     "#C1C1C1"
+    ]
+   ],
+   [
+    22.5,
+    28.2,
+    "volcano",
+    [
+     "#6A4B45"
+    ]
+   ],
+   [
+    24,
+    29,
+    "island",
+    [
+     "#35B04A"
+    ]
+   ],
+   [
+    27.6,
+    50,
+    "rock",
+    [
+     "#8D7B6C",
+     "#6E7FA8",
+     "#A8785A",
+     "#8A6FA8",
+     "#5E8F8A"
+    ]
+   ],
+   [
+    27.8,
+    35,
+    "sat",
+    [
+     "#F2B01E"
+    ]
+   ],
+   [
+    27.8,
+    36,
+    "rocket",
+    [
+     "#FF3B4E"
+    ]
+   ],
+   [
+    28.5,
+    38,
+    "ufo",
+    [
+     "#FF3B4E",
+     "#35D07F",
+     "#A04BFF"
+    ]
+   ],
+   [
+    30,
+    40,
+    "comet",
+    [
+     "#5CC8FF"
+    ]
+   ],
+   [
+    38.6,
+    50,
+    "world",
+    [
+     "#35D07F",
+     "#FF8A2B",
+     "#FF6FC4",
+     "#22C3DD",
+     "#A04BFF",
+     "#FFC928",
+     "#FF3B4E"
+    ]
+   ],
+   [
+    39,
+    50,
+    "world",
+    [
+     "#35D07F",
+     "#FF8A2B",
+     "#FF6FC4",
+     "#22C3DD",
+     "#A04BFF",
+     "#FFC928",
+     "#FF3B4E"
+    ]
+   ]
+  ],
+  "big": [
+   [
+    20.2,
+    "eiffel",
+    1.2,
+    1
+   ],
+   [
+    38.3,
+    "moon",
+    0.9,
+    1
+   ],
+   [
+    39.7,
+    "mars",
+    0.9,
+    1
+   ],
+   [
+    41,
+    "earth",
+    0.8,
+    1
+   ],
+   [
+    43.6,
+    "nept",
+    0.8,
+    1
+   ],
+   [
+    45.4,
+    "saturn",
+    0.8,
+    1
+   ],
+   [
+    46.6,
+    "jup",
+    0.8,
+    1
+   ]
+  ],
+  "lands": [
+   [
+    0,
+    "#F2B880",
+    "#E89F60",
+    "#7FD3FF",
+    "#FFE0B8",
+    0,
+    "#FFFFFF"
+   ],
+   [
+    6.2,
+    "#7BD36B",
+    "#5FBF55",
+    "#4DB8FF",
+    "#C6F0FF",
+    0,
+    "#FFFFFF"
+   ],
+   [
+    15.2,
+    "#8E9BB8",
+    "#7683A3",
+    "#5A8CFF",
+    "#FFD9C2",
+    0,
+    "#FFFFFF"
+   ],
+   [
+    21.6,
+    "#3CC3E8",
+    "#25A9D6",
+    "#2F7BFF",
+    "#D2F5FF",
+    0,
+    "#FFFFFF"
+   ],
+   [
+    27.8,
+    "#15123A",
+    "#6A5BFF",
+    "#07061A",
+    "#1E1650",
+    1,
+    "#FFB02E"
+   ],
+   [
+    43,
+    "#2A0C36",
+    "#FF5FA8",
+    "#0A0416",
+    "#3A1246",
+    1,
+    "#FFD23F"
+   ]
+  ]
+ },
+ "scenes": [
+  {
+   "at": 0,
+   "say": "This hole eats EVERYTHING",
+   "caption": "This hole eats|*EVERYTHING*"
+  },
+  {
+   "at": 3.2,
+   "say": "Snacks first...",
+   "caption": "Snacks|*first...*"
+  },
+  {
+   "at": 6.4,
+   "say": "Now your TOYS",
+   "caption": "Now your|*TOYS*"
+  },
+  {
+   "at": 10.3,
+   "say": "Hey! Not the COW",
+   "caption": "Hey! Not|*the COW*"
+  },
+  {
+   "at": 13,
+   "say": "Bye bye HOUSE",
+   "caption": "Bye bye|*HOUSE*"
+  },
+  {
+   "at": 16.4,
+   "say": "It wants the CITY",
+   "caption": "It wants|*the CITY*"
+  },
+  {
+   "at": 17.8,
+   "say": "Even PARIS?!",
+   "caption": "Even|*PARIS?!*"
+  },
+  {
+   "at": 22.8,
+   "say": "MOUNTAINS? Snack.",
+   "caption": "MOUNTAINS?|*Snack.*"
+  },
+  {
+   "at": 27.9,
+   "say": "No more GROUND",
+   "caption": "No more|*GROUND*"
+  },
+  {
+   "at": 33,
+   "say": "STILL hungry",
+   "caption": "STILL|*hungry*"
+  },
+  {
+   "at": 37.2,
+   "say": "NOT the MOON!",
+   "caption": "NOT the|*MOON!*"
+  },
+  {
+   "at": 40.7,
+   "say": "Wait... that was EARTH",
+   "caption": "Wait... that|*was EARTH*"
+  },
+  {
+   "at": 43.6,
+   "say": "Somebody STOP it!",
+   "caption": "Somebody|*STOP it!*"
+  },
+  {
+   "at": 47.2,
+   "say": "NOT THE SUN!!!",
+   "caption": "NOT THE|*SUN!!!*"
+  },
+  {
+   "at": 49.39,
+   "say": "...",
+   "caption": "..."
+  },
+  {
+   "at": 50.589999999999996,
+   "say": "Is it full?",
+   "caption": "Is it|*full?*"
+  },
+  {
+   "at": 52.589999999999996,
+   "say": "BUUURP!",
+   "caption": "*BUUURP!*"
+  },
+  {
+   "at": 54.49,
+   "say": "What should it eat next?",
+   "caption": "What should it|*eat next?*"
+  }
+ ],
+ "follow": "You pick its next meal.|Follow!",
+ "followAt": 56.4,
+ "followY": 1765,
+ "post": {
+  "linkedin": "One hole, one note per bite, from a button to the Sun.\n\nComputer animation.\n\n#Animation #Design #Satisfying",
+  "youtube": {
+   "title": "This Hole Eats EVERYTHING 🕳️ From a Button to the SUN ☀️ #shorts",
+   "description": "A tiny hole swallows a button. Then snacks, toys, a cow, houses, a whole city, mountains, the Moon, Earth... One bite per note, and it never stops growing. Wait for the last bite.\n\nWhat should it eat next? Tell us in the comments.\n\nSubscribe: you pick its next meal.\n\nMusic: Korobeiniki (traditional Russian folk song, public domain), arranged and synthesised by Call Path Notes. Computer animation, sizes simplified.\n\n#satisfying #oddlysatisfying #simulation #hole #Shorts",
+   "tags": [
+    "satisfying",
+    "oddly satisfying",
+    "hole",
+    "hungry hole",
+    "black hole",
+    "eats everything",
+    "size comparison",
+    "simulation",
+    "3d animation",
+    "satisfying video",
+    "asmr",
+    "planets",
+    "universe",
+    "relaxing",
+    "funny",
+    "Call Path Notes"
+   ]
+  },
+  "tiktok": "This hole eats EVERYTHING 🕳️ A button, a cow, a city... then the SUN ☀️ Wait for the end 😂 What should it eat next? Comment it and follow: you pick its next meal 👇 Computer animation. #satisfying #oddlysatisfying #simulation #hole #funny"
+ }
+}

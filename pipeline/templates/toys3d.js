@@ -1,0 +1,64 @@
+// Little 3D toys built from simple solids, one merged mesh each, colours on the vertices. Load after kit.js and three.js.
+// A toy stands on y = 0 and fits in a circle of radius 1 (towers may be up to 3.6 high).
+const toyMat=()=>new T.MeshStandardMaterial({vertexColors:true,roughness:.42,metalness:.04});
+function solid(g,c,x=0,y=0,z=0,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1){const m=new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion().setFromEuler(new T.Euler(rx,ry,rz)),new T.Vector3(sx,sy,sz));g=g.index?g.toNonIndexed():g;const P=g.attributes.position,n=P.count,col=new Float32Array(n*3),k=new T.Color();
+  for(let i=0;i<n;i++){k.set(typeof c==='function'?c(P.getX(i),P.getY(i),P.getZ(i)):c);col[3*i]=k.r;col[3*i+1]=k.g;col[3*i+2]=k.b}g.applyMatrix4(m);return{p:g.attributes.position.array,n:g.attributes.normal.array,c:col}}
+const Bx=(w,h,d,c,...a)=>solid(new T.BoxGeometry(w,h,d),c,...a),Cy=(a,b,h,c,s=24,...r)=>solid(new T.CylinderGeometry(a,b,h,s,typeof c==='function'?28:1),c,...r),Sp=(r,c,...a)=>solid(new T.SphereGeometry(r,26,18),c,...a),
+  To=(R,r,c,...a)=>solid(new T.TorusGeometry(R,r,12,36),c,...a),Ball=(r,f,...a)=>solid(new T.SphereGeometry(r,72,48),f,...a);
+function toy(...parts){const g=new T.BufferGeometry();parts=parts.flat(9);for(const[k,a]of[['p','position'],['n','normal'],['c','color']]){const L=parts.reduce((s,q)=>s+q[k].length,0),o=new Float32Array(L);let i=0;for(const q of parts){o.set(q[k],i);i+=q[k].length}g.setAttribute(a,new T.BufferAttribute(o,3))}return g}
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i,i/n*TAU)).flat();
+const hsh=(a,b,c)=>{let h=Math.sin(a*127.1+b*311.7+c*74.7)*43758.5453;return h-Math.floor(h)};
+function vn(x,y,z){const X=Math.floor(x),Y=Math.floor(y),Z=Math.floor(z),f=v=>v*v*(3-2*v),u=f(x-X),v=f(y-Y),w=f(z-Z),q=(i,j,k)=>hsh(X+i,Y+j,Z+k);return mix(mix(mix(q(0,0,0),q(1,0,0),u),mix(q(0,1,0),q(1,1,0),u),v),mix(mix(q(0,0,1),q(1,0,1),u),mix(q(0,1,1),q(1,1,1),u),v),w)}
+const fbm=(x,y,z)=>.55*vn(x,y,z)+.3*vn(2.1*x+4,2.1*y,2.1*z)+.15*vn(4.3*x,4.3*y+7,4.3*z);
+// A lumpy solid: the sphere pushed in and out by noise (rocks, mountains, popcorn).
+function lumpy(r,amp,f,c,seed=0,flat=false,...a){const g=new T.SphereGeometry(r,30,22),P=g.attributes.position;for(let i=0;i<P.count;i++){const v=new T.Vector3().fromBufferAttribute(P,i),k=1+amp*(fbm(v.x/r*f+seed,v.y/r*f+5,v.z/r*f+9)-.5)*2;P.setXYZ(i,v.x*k,v.y*k,v.z*k)}let h=flat?g.toNonIndexed():g;h.computeVertexNormals();return solid(h,c,...a)}
+const win=(w,h,d,n,m,c,y0,x=0)=>rep(n,i=>rep(m,j=>{const X=(i-(n-1)/2)*w/n,Y=y0+(j+.5)*h/m;return[Bx(w/n*.55,h/m*.55,.03,c,x+X,Y,d/2+.01),Bx(w/n*.55,h/m*.55,.03,c,x+X,Y,-d/2-.01),Bx(.03,h/m*.55,w/n*.55,c,x+d/2*(w/d)+.01,Y,X*d/w),Bx(.03,h/m*.55,w/n*.55,c,x-d/2*(w/d)-.01,Y,X*d/w)]}));
+const W='#FFFFFF',K='#20242E',TOYS={
+ button:c=>[Cy(.95,.95,.22,c,40,0,.13,0),To(.86,.13,blend(c,'#FFFFFF',.25),0,.2,0,Math.PI/2),...rep(4,(i,a)=>[Cy(.14,.14,.05,blend(c,'#000000',.6),16,.32*Math.cos(a+.78),.25,.32*Math.sin(a+.78))])],
+ coin:c=>[Cy(.95,.95,.2,'#F2B01E',40,0,.1,0),To(.84,.08,'#FFD65A',0,.2,0,Math.PI/2),Bx(.16,.06,.9,'#FFE38A',0,.22,0)],
+ dice:c=>[Bx(1.3,1.3,1.3,c,0,.65,0),...[[0,0],[-.38,-.38],[.38,.38],[.38,-.38],[-.38,.38]].map(q=>Cy(.13,.13,.04,W,16,q[0],1.31,q[1])),...[[-.3,-.3],[.3,.3]].map(q=>Cy(.13,.13,.04,W,16,q[0],.65+q[1],.66,Math.PI/2)),Cy(.17,.17,.04,W,16,-.66,.65,0,0,0,Math.PI/2)],
+ candy:c=>[Sp(.6,(x,y,z)=>Math.sin(Math.atan2(y,z)*3+x*5)>0?c:W,0,.6,0),Cy(.5,.05,.5,c,14,.85,.6,0,0,0,-Math.PI/2),Cy(.5,.05,.5,c,14,-.85,.6,0,0,0,Math.PI/2)],
+ strawberry:c=>[Sp(.75,(x,y,z)=>hsh(Math.round(Math.atan2(x,z)*4),Math.round(y*8),1)>.8?'#FFE27A':'#FF2F45',0,.8,0,0,0,0,1,1.1,1),...rep(6,(i,a)=>[Sp(.3,'#38B54A',.3*Math.cos(a),1.5,.3*Math.sin(a),0,-a,-.3,1,.2,.45)]),Cy(.05,.06,.3,'#2C8C3A',8,0,1.7,0)],
+ cookie:c=>[Cy(.95,.9,.28,'#D9964A',36,0,.15,0),...rep(11,i=>[Sp(.13,'#4A2716',.75*Math.sqrt((i+.5)/11)*Math.cos(i*2.4),.3,.75*Math.sqrt((i+.5)/11)*Math.sin(i*2.4),0,0,0,1,.6,1)])],
+ donut:c=>[To(.62,.34,'#E0A259',0,.34,0,Math.PI/2),To(.62,.35,c,0,.42,0,Math.PI/2,0,0,1,1,.85),...rep(20,(i,a)=>[Bx(.14,.05,.05,['#FFFFFF','#FFD23F','#5CC8FF','#58E0A0'][i%4],(.62+.2*Math.sin(i*5))*Math.cos(a),.72,(.62+.2*Math.sin(i*5))*Math.sin(a),0,i*1.7,0)])],
+ egg:c=>[Sp(.66,(x,y)=>Math.abs(y)<.14?c:Math.abs(y)<.24?W:blend(c,'#FFFFFF',.45),0,.85,0,0,0,0,1,1.3,1)],
+ duck:c=>[Sp(.72,'#FFD02B',0,.6,.1,0,0,0,1,.8,1.2),Sp(.5,'#FFD02B',0,1.45,.45),Sp(.26,'#FF7A1F',0,1.38,.95,0,0,0,1.1,.4,1),Sp(.08,K,.24,1.6,.85),Sp(.08,K,-.24,1.6,.85),Sp(.3,'#FFC010',.66,.72,0,0,0,.3,.4,.7,1.2),Sp(.3,'#FFC010',-.66,.72,0,0,0,-.3,.4,.7,1.2),Cy(.02,.28,.5,'#FFD02B',12,0,.95,-.85,-.9)],
+ apple:c=>[Sp(.78,(x,y)=>blend('#E5202F','#FF6A4A',y+.4),0,.72,0,0,0,0,1,.92,1),Cy(.05,.05,.4,'#6B4226',8,0,1.55,0,0,0,.2),Sp(.26,'#4CC552',.26,1.62,0,0,0,.3,1,.25,.5)],
+ cupcake:c=>[Cy(.8,.58,.7,'#7E5BD6',20,0,.35,0),Sp(.8,c,0,.82,0,0,0,0,1,.5,1),Sp(.6,blend(c,'#FFFFFF',.2),0,1.14,0,0,0,0,1,.5,1),Sp(.38,blend(c,'#FFFFFF',.4),0,1.42,0,0,0,0,1,.6,1),Sp(.19,'#E5202F',0,1.74,0)],
+ mug:c=>[Cy(.68,.62,1.3,c,32,0,.65,0),Cy(.58,.58,.05,'#5A3218',32,0,1.3,0),To(.38,.1,c,.78,.68,0)],
+ ball:c=>[Sp(.85,(x,y,z)=>{const f=Math.atan2(z,x);return Math.abs(y)>.72?W:[c,W,'#FFD23F',W,'#2F7BFF',W][Math.floor((f/TAU+.5)*6)%6]},0,.85,0,.5,0,.4)],
+ melon:c=>[Sp(.82,(x,y,z)=>Math.sin(Math.atan2(z,x)*9+Math.sin(y*6))>.1?'#1F7A37':'#7BC950',0,.8,0,0,0,1.5,1,1.15,1)],
+ bear:c=>[Sp(.62,c,0,.62,0,0,0,0,1,1.05,.9),Sp(.4,blend(c,'#FFFFFF',.5),0,.6,.28,0,0,0,1,1,.8),Sp(.5,c,0,1.5,.05),Sp(.19,c,.38,1.92,0),Sp(.19,c,-.38,1.92,0),Sp(.22,blend(c,'#FFFFFF',.5),0,1.4,.42),Sp(.08,K,0,1.48,.64),Sp(.065,K,.19,1.64,.47),Sp(.065,K,-.19,1.64,.47),Sp(.24,c,.62,.92,.2,0,0,.7,1,1.5,1),Sp(.24,c,-.62,.92,.2,0,0,-.7,1,1.5,1),Sp(.27,c,.38,.22,.5,0,0,0,1,1,1.4),Sp(.27,c,-.38,.22,.5,0,0,0,1,1,1.4)],
+ cone:c=>[Bx(1.4,.14,1.4,'#F26A1B',0,.07,0),Cy(.12,.55,1.7,(x,y)=>(y>-.2&&y<.25)||y>.6?W:'#FF7420',28,0,.95,0)],
+ chair:c=>[Bx(1.2,.16,1.2,c,0,.95,0),Bx(1.2,1.2,.16,c,0,1.6,-.52),...[[-.5,-.5],[.5,-.5],[-.5,.5],[.5,.5]].map(q=>Cy(.07,.07,.95,'#8A5A33',8,q[0],.47,q[1]))],
+ barrel:c=>[Cy(.72,.72,.05,'#8A5427',28,0,1.5,0),Sp(.82,(x,y)=>Math.abs(Math.abs(y)-.4)<.09?'#5B6372':'#B5713A',0,.76,0,0,0,0,1,.93,1)],
+ cow:c=>[Bx(.85,.75,1.35,(x,y,z)=>W,0,.98,0),Sp(.3,K,.3,1.1,.2,0,0,0,.6,.9,1),Sp(.3,K,-.32,1.05,-.3,0,0,0,.5,.9,1.1),Sp(.26,K,.1,1.3,-.4,0,0,0,1,.5,1),Bx(.52,.52,.5,W,0,1.42,.82),Bx(.44,.26,.2,'#FFB3B8',0,1.26,1.1),Bx(.22,.12,.08,K,.38,1.58,.78),Bx(.22,.12,.08,K,-.38,1.58,.78),Sp(.05,K,.15,1.52,1.09),Sp(.05,K,-.15,1.52,1.09),...[[-.3,-.5],[.3,-.5],[-.3,.5],[.3,.5]].map(q=>Bx(.2,.65,.2,W,q[0],.32,q[1]))],
+ car:c=>[Bx(1,.42,1.85,c,0,.46,0),Bx(.86,.4,.95,'#BFE6FF',0,.84,-.08),Bx(.88,.1,.9,c,0,1.07,-.08),...[[-.5,-.55],[.5,-.55],[-.5,.55],[.5,.55]].map(q=>Cy(.25,.25,.18,K,18,q[0],.26,q[1],0,0,Math.PI/2)),Bx(.2,.13,.05,'#FFF2B0',.3,.5,.94),Bx(.2,.13,.05,'#FFF2B0',-.3,.5,.94),Bx(.2,.13,.05,'#FF3030',.3,.5,-.94),Bx(.2,.13,.05,'#FF3030',-.3,.5,-.94)],
+ tree:c=>[Cy(.14,.2,.8,'#8A5A33',10,0,.4,0),lumpy(.72,.18,2,c,3,true,0,1.3,0),lumpy(.5,.18,2,blend(c,'#FFFFFF',.18),8,true,.1,1.9,.05)],
+ pine:c=>[Cy(.13,.17,.5,'#7A4B2A',10,0,.25,0),Cy(0,.8,1,c,9,0,.9,0),Cy(0,.64,.9,blend(c,'#FFFFFF',.12),9,0,1.45,0),Cy(0,.45,.8,blend(c,'#FFFFFF',.24),9,0,1.95,0)],
+ bus:c=>[Bx(.8,.85,1.95,'#FFC21F',0,.68,0),Bx(.82,.3,1.6,'#25405F',0,.86,.02),Bx(.7,.35,.05,'#BFE6FF',0,.84,.98),Bx(.82,.07,1.97,K,0,.5,0),...[[-.4,-.6],[.4,-.6],[-.4,.6],[.4,.6]].map(q=>Cy(.22,.22,.16,K,18,q[0],.22,q[1],0,0,Math.PI/2))],
+ house:c=>[Bx(1.3,.9,1.2,'#FFF1D6',0,.45,0),Cy(0,1.16,.8,c,4,0,1.3,0,0,Math.PI/4,0),Bx(.28,.5,.05,'#8A4B2A',0,.25,.61),Bx(.26,.26,.05,'#69C6FF',.42,.52,.61),Bx(.26,.26,.05,'#69C6FF',-.42,.52,.61),Bx(.05,.26,.26,'#69C6FF',.66,.5,0),Bx(.05,.26,.26,'#69C6FF',-.66,.5,0),Bx(.2,.55,.2,'#B4533A',.4,1.5,-.2)],
+ barn:c=>[Bx(1.2,.85,1.4,'#D1342F',0,.42,0),Cy(.72,.72,1.44,'#8E1F1C',3,0,1.02,0,Math.PI/2,Math.PI/6*0,0,1,1,.7),Bx(.5,.6,.05,W,0,.3,.72),Bx(.4,.5,.06,'#A52A25',0,.27,.72),Cy(.3,.3,1.6,'#C9D2DC',18,.85,.8,-.2),Sp(.3,'#8FA3B5',.85,1.6,-.2)],
+ light:c=>[Cy(.34,.52,2.3,(x,y)=>Math.floor((y+3)*2.2)%2?W:'#E5342F',24,0,1.15,0),Cy(.46,.46,.1,K,24,0,2.33,0),Cy(.24,.24,.4,'#FFE27A',18,0,2.55,0),Cy(0,.36,.35,'#E5342F',18,0,2.92,0)],
+ mill:c=>[Cy(.42,.68,1.7,'#FFF1D6',18,0,.85,0),Cy(0,.52,.55,c,18,0,1.97,0),...rep(4,(i,a)=>[Bx(.26,1.15,.04,W,.62*Math.sin(a+.5),1.6+.62*Math.cos(a+.5),.68,0,0,-a-.5)]),Sp(.12,K,0,1.6,.68),Bx(.28,.5,.06,'#8A4B2A',0,.25,.66)],
+ block:c=>[Bx(1.25,2.2,1.25,c,0,1.1,0),win(1.25,1.95,1.25,3,5,'#FFF0B3',.15),Bx(1.35,.12,1.35,blend(c,'#000000',.35),0,2.24,0),Bx(.3,.3,.3,'#8996A6',.25,2.42,.2)],
+ tower:c=>[Bx(1.15,2.3,1.15,c,0,1.15,0),win(1.15,2.1,1.15,4,8,'#CFF1FF',.1),Bx(.8,.8,.8,blend(c,'#FFFFFF',.15),0,2.7,0),win(.8,.7,.8,3,3,'#CFF1FF',2.33),Cy(.02,.06,.8,W,8,0,3.45,0)],
+ wheel:c=>[To(.95,.05,c,0,1.15,0),To(.88,.03,W,0,1.15,0),...rep(8,(i,a)=>[Bx(.035,1.9,.035,W,0,1.15,0,0,0,a/2),Sp(.15,['#FF3B4E','#FFD23F','#2F7BFF','#35D07F'][i%4],.95*Math.cos(a),1.15+.95*Math.sin(a),0)]),Bx(.08,1.35,.08,'#7E8AA0',.28,.58,.12,0,0,.42),Bx(.08,1.35,.08,'#7E8AA0',-.28,.58,.12,0,0,-.42)],
+ eiffel:c=>[...[[-1,-1],[1,-1],[-1,1],[1,1]].map(q=>Bx(.2,1.25,.2,'#A8743F',q[0]*.5,.55,q[1]*.5,-q[1]*.35,0,q[0]*.35)),Bx(1,.12,1,'#C08A50',0,1.08,0),Cy(.26,.42,.9,'#A8743F',4,0,1.55,0,0,.785,0),Bx(.62,.1,.62,'#C08A50',0,2,0),Cy(.05,.24,1.3,'#B57F48',4,0,2.65,0,0,.785,0),Cy(.015,.03,.3,'#FFE27A',6,0,3.4,0)],
+ pyramid:c=>[Cy(0,1.3,1.5,(x,y)=>Math.floor((y+1)*9)%2?'#EBC06A':'#D9A64A',4,0,.75,0,0,Math.PI/4,0)],
+ mount:c=>{const g=new T.ConeGeometry(1.05,1.9,26,12),P=g.attributes.position;for(let i=0;i<P.count;i++){const X=P.getX(i),Y=P.getY(i),Z=P.getZ(i),k=1+.6*(fbm(X*2.4+c.charCodeAt(1),Y*2,Z*2.4)-.5);if(Y>-.94)P.setXYZ(i,X*k,Y*(1+.15*(k-1)),Z*k)}const h=g.toNonIndexed();h.computeVertexNormals();return[solid(h,(x,y,z)=>y+.35*vn(x*4,1,z*4)>.5?'#FFFFFF':y>-.35?'#7D8597':'#5F8F4E',0,.95,0)]},
+ volcano:c=>[Cy(.34,1.1,1.5,(x,y,z)=>y+.5*vn(Math.atan2(x,z)*3,0,2)>.75?'#FF5A1F':'#6A4B45',26,0,.75,0),Cy(.3,.3,.06,'#FFC02E',20,0,1.5,0),lumpy(.3,.3,2,'#E9E3E6',2,false,0,2,0),lumpy(.42,.3,2,'#D5CDD2',5,false,.2,2.5,0)],
+ island:c=>[Cy(1.05,1.05,.1,'#3EC6E8',36,0,.05,0),lumpy(.85,.15,2,'#F4D58A',1,false,0,.08,0,0,0,0,1,.28,1),Cy(.05,.08,1,'#9A6A3A',8,.1,.75,0,0,0,-.2),...rep(6,(i,a)=>[Sp(.35,'#35B04A',.22+.3*Math.cos(a),1.22,.3*Math.sin(a),0,-a,-.35,1,.12,.35)]),Cy(0,.4,.5,'#4FA85A',8,-.4,.42,.2)],
+ rock:c=>[lumpy(.82,.3,1.7,(x,y,z)=>fbm(x*4,y*4,z*4)>.55?blend(c,'#FFFFFF',.18):c,c.charCodeAt(2)+c.charCodeAt(4),true,0,.8,0)],
+ comet:c=>[lumpy(.5,.2,2,'#F2FCFF',4,true,0,.7,.5),...[[0,.45,2.4],[.16,.3,1.9],[-.16,.3,1.7]].map(q=>Cy(.01,q[1],q[2],(x,y)=>blend('#2F7BFF','#BDEBFF',.45-y*.5),16,q[0]*1.3,.72,.4-q[2]/2,-Math.PI/2,0,q[0]*-.9))],
+ ufo:c=>[Sp(1,'#B9C6DC',0,.55,0,0,0,0,1,.26,1),Sp(.48,'#8FF0FF',0,.72,0,0,0,0,1,.85,1),To(.84,.07,c,0,.55,0,Math.PI/2),...rep(8,(i,a)=>[Sp(.1,i%2?'#FFD23F':'#FF6FC4',.86*Math.cos(a),.48,.86*Math.sin(a))]),Sp(.2,'#58E07A',0,.85,.02),Sp(.055,K,.08,.92,.18),Sp(.055,K,-.08,.92,.18)],
+ world:c=>[Ball(.95,(x,y,z)=>{const n=fbm(x*2+c.charCodeAt(1)/9,y*5,z*2+c.charCodeAt(3)/7);return blend(blend(c,'#10102A',.45),blend(c,'#FFFFFF',.5),n*1.7-.35)},0,.95,0,0,0,.35)],
+ sat:c=>[Bx(.5,.5,.7,'#F2B01E',0,.8,0),Bx(.8,.04,.5,'#2F5BFF',.7,.8,0,.3),Bx(.8,.04,.5,'#2F5BFF',-.7,.8,0,.3),Cy(.34,.05,.25,W,20,0,.8,.48,Math.PI/2),Cy(.02,.02,.5,W,6,0,1.25,0)],
+ rocket:c=>[Cy(.36,.36,1.5,W,24,0,1.15,0),Cy(0,.36,.65,'#FF3B4E',24,0,2.22,0),Cy(.17,.17,.06,'#5CC8FF',18,0,1.5,.35,Math.PI/2),...rep(3,(i,a)=>[Bx(.08,.65,.45,'#FF3B4E',.45*Math.sin(a),.5,.45*Math.cos(a),0,a,0)]),Cy(.22,.32,.25,K,18,0,.3,0)],
+ moon:c=>[Ball(.95,(x,y,z)=>{let k=fbm(x*2.6+3,y*2.6,z*2.6);for(let i=0;i<16;i++){const a=i*2.4,h=1-2*(i+.5)/16,q=Math.sqrt(1-h*h),d=Math.hypot(x/.95-q*Math.cos(a),y/.95-h,z/.95-q*Math.sin(a)),R=.1+.16*hsh(i,2,3);if(d<R)k-=.28;else if(d<R*1.25)k+=.22}return blend('#8F929C','#F2F1EC',k*1.15)},0,.95,0)],
+ mars:c=>[Ball(.95,(x,y,z)=>y>.84?W:blend('#A83A1C','#F08A4B',fbm(x*2.4+1,y*4,z*2.4)*1.2-.05),0,.95,0)],
+ earth:c=>[Ball(.95,(x,y,z)=>{const n=fbm(x*1.9+1.7,y*1.9+2,z*1.9),cl=fbm(x*3+9,y*6,z*3);return Math.abs(y)>.82+.06*vn(x*6,y*6,z*6)?W:cl>.62?'#FFFFFF':n>.53?blend('#2FA84F','#D9C07A',(n-.53)*6):blend('#0E3FA8','#2C8BE8',n*1.6)},0,.95,0,0,0,.3)],
+ nept:c=>[Ball(.95,(x,y,z)=>blend('#1E4FE0','#6FB8FF',.5+.5*Math.sin(y*9+2*vn(x*2,y*3,z*2))),0,.95,0,0,0,.4)],
+ saturn:c=>[Ball(.66,(x,y,z)=>blend('#D9A55A','#FFE9B8',.5+.5*Math.sin(y*22+vn(x*3,y*3,z*3))),0,.9,0,0,0,.3),...[[.85,'#C79A5B'],[.96,'#F7DDA6'],[1.07,'#B98A4E'],[1.18,'#EBCB90']].map(q=>To(q[0],.055,q[1],0,.9,0,Math.PI/2,-.3,0,1,1,.15))],
+ jup:c=>[Ball(.95,(x,y,z)=>{const d=Math.hypot(x-.45,(y+.3)*1.8,z-.75);return d<.24?'#D1432B':blend('#B5743F','#FFF0D9',.5+.5*Math.sin(y*15+2.4*vn(x*3,y*7,z*3)))},0,.95,0,0,0,.1)],
+};
